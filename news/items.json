@@ -1,5 +1,60 @@
 [
  {
+  "r": "kr",
+  "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5090003",
+  "cat": "정책",
+  "who": "과학기술정보통신부",
+  "date": "12월 1일",
+  "title": "전 국민 무료 AI 비서 '모두의 AI', 12월 15일 문 연다",
+  "body": "정부가 SK텔레콤·KT·카카오 세 컨소시엄과 함께 만든 무료 AI 서비스를 15일부터 누구나 쓸 수 있게 한다고 밝혔어요. 대화형 챗봇에 공공·민간 서비스를 이어 주는 기능이 붙고, 정부 서비스도 차례로 더해질 예정이에요.",
+  "why": "돈을 내지 않아도 유료급 AI를 쓸 수 있게 되면 AI를 처음 써 보는 사람이 크게 늘 수 있어요.",
+  "src": "신아일보"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.theneuron.ai/news/aws-wants-ai-agents-to-have-rules-they-cant-talk-their-way-around/",
+  "cat": "기업용 AI",
+  "who": "AWS",
+  "date": "12월 1일",
+  "title": "AWS, AI 에이전트가 회사 규칙을 어기지 못하게 하는 도구 공개",
+  "body": "AWS가 re:Invent 행사에서 회사의 용어와 규칙을 AI에게 알려 주는 'AWS Context'를 정식 출시했어요. 쉬운 말로 적은 규칙을 AI 바깥에서 강제로 지키게 하는 'Greenlight'와 공개 모델 'Ergo'도 함께 내놨어요.",
+  "why": "회사에서 AI에게 일을 맡길 때 가장 걱정되는 '마음대로 행동하기'를 막는 장치라서 기업 도입이 빨라질 수 있어요.",
+  "src": "The Neuron"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/",
+  "cat": "개인정보",
+  "who": "Google",
+  "date": "12월 1일",
+  "title": "구글, 검색 기록을 AI 학습에서 빼는 선택지 따로 만든다",
+  "body": "구글이 검색 기록은 그대로 두면서도 그 기록이 앞으로 생성형 AI 학습에 쓰이지 않게 끌 수 있는 설정을 추가하기로 했어요. 소비자 단체의 비판이 이어지자 기존 방침을 바꾼 거예요.",
+  "why": "내 검색 기록이 AI 학습에 쓰일지 내가 직접 고를 수 있게 된다는 뜻이에요.",
+  "src": "The Neuron"
+ },
+ {
+  "r": "gl",
+  "url": "https://aitoolly.com/ai-news/2026-12-01",
+  "cat": "반도체",
+  "who": "Nvidia",
+  "date": "12월 1일",
+  "title": "엔비디아, 해외 AI 칩 위치 추적 강화",
+  "body": "엔비디아가 해외 데이터센터에 깔린 GPU 10만 개 이상의 위치를 확인할 수 있도록 관리 도구를 넓혔어요. 미국 밖 일부 클라우드 고객은 칩 위치를 확인하는 감시 소프트웨어를 써야 해요.",
+  "why": "AI 칩이 허가되지 않은 나라로 흘러가는 것을 막으려는 움직임이 더 강해지고 있다는 신호예요.",
+  "src": "AIToolly"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-1-2026/#amazon-quick",
+  "cat": "업무 도구",
+  "who": "Amazon",
+  "date": "12월 1일",
+  "title": "아마존, AI가 함께 일하는 문서·표·발표 앱 'Quick' 예고",
+  "body": "아마존이 AI 에이전트가 파일 안에서 사람과 같이 작업하는 문서·스프레드시트·발표 앱을 소개했어요. 문서 앱은 12월에 미리보기로 나오고, 표와 발표 앱은 내년 1월에 이어져요.",
+  "why": "워드·엑셀 같은 사무 프로그램 시장에 AI 중심의 새 경쟁자가 생긴 거예요.",
+  "src": "The Neuron"
+ },
+ {
   "r": "gl",
   "url": "https://bytebrief.ai/brief/2026-12-01",
   "cat": "AI 안전",
