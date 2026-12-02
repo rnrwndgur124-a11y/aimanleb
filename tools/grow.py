@@ -4,7 +4,7 @@ python3 tools/grow.py  (저장소 루트 기준으로 파일을 쓰고 sitemap.x
 import json, os, re, html, itertools, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(R)
-T = open('learn/how-ai-talks/index.html').read()
+T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_tpl.html')).read()
 HEAD = T[:T.find('<main>')]; FOOT = T[T.find('</main>'):]
 HEAD = HEAD.replace('<a href="/learn/" class=on>AI 강의</a>', '<a href="/learn/">AI 강의</a>')
 E = lambda s: html.escape(s, quote=True)
