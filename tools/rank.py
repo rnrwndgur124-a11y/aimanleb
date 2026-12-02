@@ -16,7 +16,7 @@ BODY = r'''
 <div class="chips" id="rkTabs" role="tablist"></div>
 <p class="small" style="margin:6px 0"><label><input type="checkbox" id="rkBlind"> 이름 가리고 한 투표(블라인드)만 보기</label> · <label><select id="rkDays"><option value="0">전체 기간</option><option value="30">최근 30일</option><option value="7">최근 7일</option></select></label></p>
 <div class="tw"><table id="rkTbl"><thead><tr><th>순위</th><th>AI</th><th>승률</th><th>이긴 판 / 나온 판</th></tr></thead><tbody></tbody></table></div>
-<p><a class="cta" href="/vs/">🏆 나도 투표하러 가기</a><a class="cta g" href="/what/">AI별 소개 보기</a></p>
+<p><a class="cta" href="/vs/">🏆 나도 투표하러 가기</a><a class="cta g" href="/stats/">📊 사용자 수로 본 AI 순위</a><a class="cta g" href="/tools/">🧰 분야별 AI 도구</a></p>
 <h2>이렇게 셉니다</h2>
 <ul>
 <li><b>승률</b> = 그 AI가 1등으로 뽑힌 판 ÷ 그 AI가 대결에 나온 판. 많이 나온 AI가 유리하지 않도록 비율로 봅니다.</li>
