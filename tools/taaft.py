@@ -261,3 +261,48 @@ sm = open('sitemap.xml').read()
 if '/calc/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/calc/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('calc ok')
+
+# ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
+NEWS = json.load(open('news/items.json'))
+NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
+def ndate(s):
+    m = re.match(r'(\d+)월 (\d+)일', s or '')
+    if not m: return None
+    y = TODAY_D.year if int(m.group(1)) <= TODAY_D.month else TODAY_D.year - 1
+    return datetime.date(y, int(m.group(1)), int(m.group(2))).isoformat()
+def ago2(d):
+    n = (TODAY_D - datetime.date.fromisoformat(d)).days
+    return '오늘' if n <= 0 else '어제' if n == 1 else '%d일 전' % n
+feed = [('t', t['add'], t) for t in LIVE] + [('n', ndate(x['date']), x) for x in NEWS if ndate(x['date'])]
+feed.sort(key=lambda z: (z[1], z[0] == 't'), reverse=True)
+items = []
+for kind, d, x in feed[:10]:
+    if kind == 't':
+        k = tasks_of(x)[0] if tasks_of(x) else ''
+        items.append('<li><span class="fa">%s</span><span class="ic" style="background:%s">%s</span><div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="bg %s">%s</span>'
+                     '<p class="ds">%s</p></div>%s</li>' % (ago2(d), color(x['s']), E(x['n'][0]), x['s'], E(x['n']), FCLS[x['fr']], FREE[x['fr']], E(x['d']),
+                                                            ('<a class="bg t ft" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0]))) if k else ''))
+    else:
+        items.append('<li><span class="fa">%s</span><span class="ic" style="background:#334155">📰</span><div class="bd"><a class="nm" href="/news/">%s</a>'
+                     '<p class="ds">%s</p></div><span class="bg ft">%s</span></li>' % (ago2(d), E(x['title']), E(x.get('why', '')), E(x.get('cat', '소식'))))
+today_n = len([z for z in feed if z[1] == TODAY])
+def cnt(path):
+    return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
+TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10)]
+FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
+        '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
+        '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
+        '.hfeed{max-width:1000px;margin:0 auto 26px;padding:0 12px}.hfeed h2{font-size:19px;margin:6px 0 8px}.hfeed .fa{flex:none;width:46px;font-size:12px;color:#888;padding-top:12px}'
+        '.hfeed .ft{flex:none;align-self:center}.hfeed .tl2 .bd{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}.hfeed .tl2 li{padding:11px 12px}.hfeed .ds{margin:2px 0 0}@media(max-width:600px){.hfeed .ft{display:none}.hfeed .fa{width:34px;font-size:11px}}</style>'
+        '<nav class="ftb" aria-label="모아 보기">' + ''.join('<a href="%s">%s <small>%s</small></a>' % (u, n, format(c, ',')) for u, n, c in TABS) + '</nav>'
+        '<section class="hfeed">' + CSS + '<h2>⚡ 방금 들어온 AI · 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
+        '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section><!--/FEED-->')
+H = open('index.html').read()
+if '<!--FEED-->' in H:
+    a = H.find('<!--FEED-->'); b = H.find('<!--/FEED-->') + len('<!--/FEED-->')
+else:
+    a = b = H.find('<div class="vs vsh5">')
+H = H[:a] + FEED + H[b:]
+open('index.html', 'w').write(H)
+print('home feed', len(items), 'today', today_n)
