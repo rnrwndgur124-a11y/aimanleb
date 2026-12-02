@@ -168,7 +168,7 @@ sb = ('<h1>➕ AI 서비스 등록 신청</h1><p>AI만렙에 소개되길 원하
       '<p><label>어떤 일에 쓰나요? (예: PPT 만들기, 자막)<br><input name="t" style="width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:16px"></label></p>'
       '<p><label>연락받을 이메일<br><input name="e" type="email" required style="width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:16px"></label></p>'
       '<p><button class="cta" style="border:0;cursor:pointer">메일로 신청하기</button></p><p class="small" style="color:#777">버튼을 누르면 내용이 채워진 메일 창이 열려요. 보내기만 누르면 신청 끝. 사실과 다른 내용은 싣지 않아요.</p></form>'
-      '<h2>이렇게 소개돼요</h2><ul><li>AI 상세 페이지(무료·한국어·이럴 때·비슷한 AI)</li><li>맞는 “할 일” 페이지 목록</li><li>「새로 들어온 AI」에 날짜와 함께</li></ul>'
+      '<h2>이렇게 소개돼요</h2><ul><li>AI 상세 페이지(무료·한국어·이럴 때·비슷한 AI)</li><li>맞는 “할 일” 페이지 목록</li><li>「새로 들어온 AI」에 날짜와 함께</li></ul><h2>추천 자리 (유료, 준비 중)</h2><p>할 일 페이지 맨 위 「추천」 자리와 첫 화면 소개 자리를 유료로 열 예정이에요. 방문자 수가 기준을 넘으면 먼저 신청한 곳부터 안내드려요. 추천 자리에는 항상 <b>「광고」</b> 표시를 붙이고, 무료 등록 순위는 돈으로 바꾸지 않아요.</p>'
       '<script>document.getElementById("sf").onsubmit=function(ev){ev.preventDefault();var f=this,v=function(k){return f.elements[k].value};var b="서비스 이름: "+v("n")+"\\n공식 주소: "+v("u")+"\\n한 줄 소개: "+v("d")+"\\n무료: "+v("f")+"\\n쓰임새: "+v("t")+"\\n연락처: "+v("e");'
       'location.href="mailto:rnrwndgur124@naver.com?subject="+encodeURIComponent("[AI만렙 등록 신청] "+v("n"))+"&body="+encodeURIComponent(b)};</script>')
 out.append(page('/submit/', 'AI 서비스 등록 신청 (무료) | AI만렙', '내 AI 서비스를 AI만렙에 무료로 등록 신청하세요. 확인 후 할 일별 페이지와 새로 들어온 AI에 소개됩니다.', 'AI 등록 신청', sb, [], 'AI 서비스 등록 신청'))
@@ -178,3 +178,86 @@ add = ''.join('<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>
 open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
 open('/tmp/newurls.txt', 'w').write('\n'.join('https://aimanleb.com' + p for p in out if p != '/saved/'))
 print(len(out), 'pages;', len(T), 'tools;', len(TASKS), 'tasks')
+
+# ===== /tools/ 전체 디렉토리 (필터·정렬·검색) — 기존 /tools/ 페이지의 목록 부분만 교체 =====
+GOF = {k: v[1] for k, v in TASKS.items()}
+GICON = {'글쓰기·대화': '💬', '공부·검색': '🔎', '이미지·디자인': '🖼️', '영상': '🎬', '목소리·음악': '🎵', '업무': '💼', '코딩': '💻', '한국 AI': '🇰🇷'}
+LIVE = [t for t in T if not t['st'].startswith('서비스 종료')]
+
+
+def drow(t):
+    gs = sorted(set(GOF[k] for k in tasks_of(t)))
+    sk = (t['n'] + ' ' + t['co'] + ' ' + t['d'] + ' ' + t['use'] + ' ' + ' '.join(TASKS[k][0] + ' ' + TASKS[k][3] for k in tasks_of(t)) + ' ' + FREE[t['fr']]).lower()
+    return row(t).replace('<li>', '<li data-g="%s" data-f="%s" data-k="%s" data-kr="%d" data-a="%s" data-o="%d" data-s="%s">' % (
+        E('|'.join(gs)), t['fr'], t['ko'], 1 if t['nat'] == '한국' else 0, t['add'], ORDER[t['s']], E(sk)), 1)
+
+
+DIR = ('<!--DIR-->' + CSS + '<style>.fb{position:sticky;top:0;z-index:5;background:#fff;padding:10px 0 8px;border-bottom:1px solid #eef0f6;margin-bottom:6px}'
+       '.fb input[type=search]{width:100%;padding:13px 14px;border:2px solid #d9dcef;border-radius:14px;font-size:17px}.fb input[type=search]:focus{border-color:#5b4cf0;outline:0}'
+       '.fch{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}.fch button{flex:none;border:1px solid #dde;background:#fff;border-radius:99px;padding:8px 13px;font-size:14.5px;cursor:pointer;white-space:nowrap}'
+       '.fch button.on{background:#5b4cf0;color:#fff;border-color:#5b4cf0}.fop{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14.5px;padding-top:4px}'
+       '.fop label{display:flex;gap:5px;align-items:center;cursor:pointer}.fop input{width:18px;height:18px}.fop select{padding:6px 8px;border:1px solid #ccd;border-radius:9px;font-size:14.5px}.fop b{color:#5b4cf0}</style>'
+       '<div class="fb"><input id="dq" type="search" placeholder="🔍 하고 싶은 일이나 이름: PPT, 자막, 번역, 그림, 무료…" aria-label="AI 찾기">'
+       '<div class="fch" id="dg"><button class="on" data-g="">전체</button>' + ''.join('<button data-g="%s">%s %s</button>' % (g, GICON[g], g) for g in GROUPS) + '</div>'
+       '<div class="fop"><label><input type="checkbox" id="df">무료로 시작만</label><label><input type="checkbox" id="dk">한국어 잘 됨</label><label><input type="checkbox" id="dkr">🇰🇷 한국 서비스</label>'
+       '<select id="ds" aria-label="정렬"><option value="o">추천순</option><option value="a">새로 들어온 순</option><option value="n">이름순</option></select><span><b id="dc"></b>개</span></div></div>'
+       '<ul class="tl2" id="dl">' + ''.join(drow(t) for t in rank(LIVE)) + '</ul><p id="d0" hidden>조건에 맞는 AI가 없어요. 조건을 줄이거나 <a href="/tasks/">할 일로 찾기</a>를 써 보세요.</p>'
+       '<p class="small" style="color:#777">종료된 서비스(소라 등)는 목록에서 뺐어요. 무료 범위·요금은 자주 바뀌니 공식 사이트에서 확인하세요.</p>'
+       '<script>(function(){var q=document.getElementById("dq"),L=document.getElementById("dl"),it=[].slice.call(L.children),g="",c=document.getElementById("dc");'
+       'try{var u=new URLSearchParams(location.search).get("q");if(u)q.value=u}catch(e){}'
+       'function run(){var v=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean),f=df.checked,k=dk.checked,kr=dkr.checked,n=0;it.forEach(function(e){var ok=(!g||e.dataset.g.split("|").indexOf(g)>=0)&&(!f||e.dataset.f==="Y")&&(!k||e.dataset.k==="Y")&&(!kr||e.dataset.kr==="1")&&v.every(function(w){return e.dataset.s.indexOf(w)>=0});e.style.display=ok?"":"none";if(ok)n++});c.textContent=n;document.getElementById("d0").hidden=n>0}'
+       'function srt(){var m=ds.value;it.sort(function(a,b){return m==="a"?(b.dataset.a.localeCompare(a.dataset.a)||a.dataset.o-b.dataset.o):m==="n"?a.querySelector(".nm").textContent.localeCompare(b.querySelector(".nm").textContent,"ko"):a.dataset.o-b.dataset.o});'
+       'if(m==="o"){it.sort(function(a,b){return (+a.dataset.r||0)-(+b.dataset.r||0)})}it.forEach(function(e){L.appendChild(e)})}'
+       'it.forEach(function(e,i){e.dataset.r=i});'
+       'document.getElementById("dg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;g=b.dataset.g;[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});run()});'
+       'q.oninput=run;df.onchange=dk.onchange=dkr.onchange=run;ds.onchange=function(){srt();run()};run()})();</script>' + SAVEJS + '<!--/DIR-->')
+P = 'tools/index.html'
+s = open(P).read()
+if '<!--DIR-->' in s:
+    a = s.find('<!--DIR-->'); b = s.find('<!--/DIR-->') + len('<!--/DIR-->')
+else:
+    a = s.find('<div class="srch">'); b = s.find('많은 AI 서비스는 가입 나이'); b = s.rfind('<div class="note"', 0, b)
+s = s[:a] + DIR + s[b:]
+s = re.sub(r'AI 도구 모음 <span class="grad">\d+개</span>', 'AI 도구 모음 <span class="grad">%d개</span>' % len(LIVE), s)
+s = re.sub(r'<title>AI 도구 모음 \d+개', '<title>AI 도구 모음 %d개' % len(LIVE), s)
+s = re.sub(r'할 일로 AI 찾기 \(\d+가지 · AI \d+개\)', '할 일로 AI 찾기 (%d가지 · AI %d개)' % (len(TASKS), len(LIVE)), s)
+s = s.replace('뭘 써야 할지 모르겠다면 여기서 골라 보세요. 이름이나 하고 싶은 일로 검색해도 돼요.', '하고 싶은 일로 검색하고, 무료·한국어로 걸러 보세요. ☆를 누르면 내 보관함에 모여요.')
+open(P, 'w').write(s)
+print('tools dir', len(LIVE))
+
+# ===== /calc/ AI 구독료 계산기 =====
+PLANS = [  # (이름, 금액, 통화, 근거)
+    ('챗GPT Go', 13000, 'KRW', '한국 앱스토어 표시가, 2026-10 확인'),
+    ('챗GPT Plus', 20, 'USD', 'OpenAI 공식, 미국 가격'),
+    ('챗GPT Pro (가장 낮은 단계)', 100, 'USD', 'OpenAI 공식, 2026-10 3단계(100·200·500달러)'),
+    ('클로드 Pro', 20, 'USD', 'Anthropic, 미국 월 결제 기준'),
+    ('제미나이 AI Pro', 29000, 'KRW', 'Google 한국 가격'),
+    ('그록 SuperGrok', 30, 'USD', 'xAI'),
+    ('미리캔버스 Pro', 13400, 'KRW', '2026-08 확인'),
+]
+rows = ''.join('<tr><td><label><input type="checkbox" class="cp" data-v="%s" data-c="%s"> %s</label></td><td class="r">%s</td><td class="small" style="color:#888">%s</td></tr>'
+               % (v, c, E(n), ('%s원' % format(v, ',')) if c == 'KRW' else ('%s달러' % v), E(src)) for n, v, c, src in PLANS)
+CALC = (CSS + '<style>.cc table{width:100%;border-collapse:collapse;font-size:15px}.cc td{padding:10px 6px;border-bottom:1px solid #eef0f6;vertical-align:middle}.cc .r{text-align:right;white-space:nowrap;font-weight:700}'
+        '.cc input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:6px}.tot{position:sticky;bottom:0;background:#5b4cf0;color:#fff;border-radius:16px;padding:14px 16px;margin:14px 0;font-size:17px}'
+        '.tot b{font-size:26px}.cc input[type=number],.cc input[type=text]{padding:9px;border:1px solid #ccd;border-radius:10px;font-size:16px}</style>'
+        '<span class="meta" style="color:var(--brand);font-weight:700">💰 계산기</span><h1>AI 구독료 계산기: 한 달에 원화로 얼마?</h1>'
+        '<p>쓰고 있거나 쓰려는 AI 구독을 체크하면 <b>한 달·1년 합계를 원화로</b> 바로 계산해요. 달러 요금은 아래 환율로 바꿔요.</p>'
+        '<div class="cc"><p><label>환율 1달러 = <input type="number" id="fx" value="1400" min="900" max="2500" step="10" style="width:110px"> 원</label><br><span class="small" style="color:#888">예시 값이에요. 카드 결제 때는 결제일 카드사 환율과 해외 결제 수수료가 붙어요. 내 카드 명세서 환율로 바꿔 넣으세요.</span></p>'
+        '<table><tbody>' + rows + '</tbody></table>'
+        '<p style="margin-top:12px"><b>직접 추가</b><br><input type="text" id="cn" placeholder="서비스 이름" style="width:42%"> <input type="number" id="cv" placeholder="금액" style="width:26%"> <select id="cc" style="padding:9px;border:1px solid #ccd;border-radius:10px;font-size:16px"><option value="USD">달러</option><option value="KRW">원</option></select> <button id="ca" class="cta" style="border:0;cursor:pointer;padding:9px 14px">추가</button></p>'
+        '<div class="tot">한 달 <b id="tm">0원</b><br><span id="ty">1년 0원</span> <span class="small" id="tn"></span></div>'
+        '<p class="small" style="color:#777">요금은 확인 시점 기준 참고값이에요(오른쪽 칸에 근거·날짜). 부가세 포함 여부와 지역 가격이 다를 수 있으니 결제 화면 금액이 정답이에요.</p></div>'
+        '<h2>돈 아끼는 법</h2><ul><li><b>무료부터</b>: 챗GPT·제미나이·클로드 모두 무료로 시작돼요. 한도에 자주 걸릴 때만 결제하세요. <a href="/chatgpt-free-vs-paid/">챗GPT 무료 vs 유료</a></li><li><b>하나만 고르기</b>: 비슷한 AI를 여러 개 결제하는 경우가 많아요. <a href="/vs/">AI 비교</a>로 하나를 고르세요.</li><li><b>무료 대안</b>: <a href="/tools/?q=무료">무료로 시작하는 AI</a>만 모아 보기.</li></ul>'
+        '<script>(function(){function f(n){return Math.round(n).toLocaleString("ko-KR")+"원"}function run(){var r=+document.getElementById("fx").value||0,t=0,k=0;document.querySelectorAll(".cp").forEach(function(c){if(c.checked){k++;t+=c.dataset.c==="USD"?c.dataset.v*r:+c.dataset.v}});'
+        'document.getElementById("tm").textContent=f(t);document.getElementById("ty").textContent="1년 "+f(t*12);document.getElementById("tn").textContent=k?"("+k+"개)":""}'
+        'document.addEventListener("change",function(e){if(e.target.classList.contains("cp")||e.target.id==="fx")run()});document.getElementById("fx").oninput=run;'
+        'document.getElementById("ca").onclick=function(){var n=document.getElementById("cn").value.trim(),v=+document.getElementById("cv").value,c=document.getElementById("cc").value;if(!n||!v)return;var tr=document.createElement("tr");'
+        'tr.innerHTML="<td><label><input type=\\"checkbox\\" class=\\"cp\\" checked> </label></td><td class=\\"r\\"></td><td class=\\"small\\" style=\\"color:#888\\">직접 입력</td>";var cb=tr.querySelector(".cp");cb.dataset.v=v;cb.dataset.c=c;tr.querySelector("label").appendChild(document.createTextNode(n));'
+        'tr.querySelector(".r").textContent=c==="KRW"?v.toLocaleString("ko-KR")+"원":v+"달러";document.querySelector(".cc tbody").appendChild(tr);document.getElementById("cn").value="";document.getElementById("cv").value="";run()};run()})();</script>')
+out_c = page('/calc/', 'AI 구독료 계산기 - 챗GPT·클로드·제미나이 한 달 원화로 얼마? | AI만렙',
+              '챗GPT Plus·Go, 클로드 Pro, 제미나이 AI Pro, SuperGrok 등 AI 구독을 체크하면 한 달·1년 요금을 원화로 계산. 환율 직접 입력, 서비스 추가 가능.',
+              'AI 구독료 계산기', CALC, [('챗GPT Plus 원화로 얼마예요?', '미국 가격 월 20달러예요. 환율과 카드 해외 결제 수수료에 따라 원화 금액이 달라지니, 계산기에 내 카드 환율을 넣어 보세요. 한국 앱 결제는 원화 고정 가격이 따로 있어요.')], 'AI 구독료 계산기')
+sm = open('sitemap.xml').read()
+if '/calc/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/calc/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('calc ok')
