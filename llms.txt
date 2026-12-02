@@ -1,0 +1,10 @@
+# AI만렙 (aimanleb.com)
+> 한국어로 AI를 쉽게 배우고 고르는 사이트. AI 순위·통계, 분야별 AI 도구 추천, AI끼리 비교, 활용법·프롬프트, AI 뉴스를 매일 업데이트합니다. 숫자는 공식 발표·기사 출처를 함께 적습니다.
+
+## 핵심 페이지
+- [AI 순위 2026: 한국인이 가장 많이 쓰는 AI](https://aimanleb.com/stats/): 와이즈앱·리테일, 마이크로소프트, 한국은행 자료로 본 한국 AI 앱 사용자 수·사용률
+- [한국인이 뽑은 AI 순위](https://aimanleb.com/rank/): AI만렙 이용자가 같은 질문에 대한 여러 AI 답을 비교해 투표한 승률
+- [AI 도구 모음](https://aimanleb.com/tools/): 분야별(채팅·검색·이미지·영상·음성·문서·코딩·한국 AI) 무료 여부와 한국어 지원
+- [AI 종류·요금 총정리](https://aimanleb.com/what/): 챗GPT·클로드·제미나이·그록·딥시크 등 무료 범위와 요금
+- [AI 1:1 비교](https://aimanleb.com/vs/): 같은 질문을 여러 AI에 동시에 보내 비교
+- [AI 활용법 30가지](https://aimanleb.com/how/), [프롬프트 모음](https://aimanleb.com/prompts/), [AI 뉴스](https://aimanleb.com/news/), [AI 용어 사전](https://aimanleb.com/words/)
