@@ -1,6 +1,72 @@
 [
  {
   "r": "kr",
+  "url": "https://www.fnnews.com/news/202612021113451821",
+  "cat": "정책",
+  "who": "과학기술정보통신부",
+  "date": "12월 2일",
+  "title": "'모두의 AI' 세 가지 얼굴 확정: 전화·카톡·TV로 쓴다",
+  "body": "정부가 15일 나오는 무료 AI의 세부 이름을 정했어요. SKT '에이닷올'은 전화·문자로, 카카오 '톡톡박사'는 카카오톡으로, KT '이음큐브'는 다음 포털과 TV로 쓸 수 있고, 처음엔 질문에 답하는 챗봇으로 시작해 내년부터 일을 대신 처리하는 기능을 늘려 간대요.",
+  "why": "스마트폰 앱을 따로 깔지 않아도 평소 쓰던 전화·카톡·TV로 AI를 쓸 수 있어 어르신도 쉽게 시작할 수 있어요.",
+  "src": "파이낸셜뉴스"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.aboutamazon.com/amazon-ergo",
+  "cat": "새 모델",
+  "who": "아마존",
+  "date": "12월 3일",
+  "title": "아마존, 누구나 받아 쓰는 코딩·에이전트 AI '에르고' 공개",
+  "body": "아마존이 코딩과 AI 에이전트 일에 맞춘 공개 가중치 모델 'Ergo'를 내놨어요. 자사 클라우드 Bedrock에서 싼 값에 쓸 수 있고, 모델 파일도 내려받을 수 있게 했어요.",
+  "why": "큰 회사가 쓸 만한 모델을 공개하면 작은 회사·개인 개발자도 비용 부담 없이 AI 서비스를 만들 수 있어요.",
+  "src": "Amazon"
+ },
+ {
+  "r": "gl",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+  "cat": "반도체",
+  "who": "엔비디아·스페이스X",
+  "date": "12월 2일",
+  "title": "엔비디아, 우주에 띄울 AI 컴퓨터 공개… 2027년 발사 목표",
+  "body": "엔비디아가 스페이스X와 함께 우주 환경을 견디는 AI 서버 'Kyber Galaxy'를 선보였어요. 최신 GPU 72개를 묶은 장비로, 첫 시스템을 2027년에 궤도로 올릴 계획이에요.",
+  "why": "전기·냉각 문제로 땅 위 데이터센터가 한계에 부딪히자 우주까지 AI 기지를 넓히려는 시도가 시작됐어요.",
+  "src": "NVIDIA"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.bbc.com/news/articles/cmpw4k8ve8z8o",
+  "cat": "의료",
+  "who": "영국 NHS",
+  "date": "12월 3일",
+  "title": "영국 공공의료, 심장마비 위험 미리 찾는 AI 도입 승인",
+  "body": "영국 국민보건서비스가 심장 혈관 주변 지방을 CT로 분석해 앞으로의 심장마비 위험을 알려 주는 AI 'CaRi-Heart'를 쓰기로 했어요. 영국 보건 지침도 대상 환자에게 이 검사를 권하기로 했어요.",
+  "why": "AI가 실험실을 넘어 나라 의료 시스템의 정식 검사로 들어가는 사례라 다른 나라에도 영향을 줄 수 있어요.",
+  "src": "BBC"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.thedeepview.com/articles/new-google-open-model-speeds-cancer-research",
+  "cat": "과학",
+  "who": "구글",
+  "date": "12월 2일",
+  "title": "구글, 약이 세포에 어떻게 듣는지 예측하는 공개 AI 'CellGemma'",
+  "body": "구글이 약이나 유전자 변화에 세포가 어떻게 반응할지 미리 계산해 주는 공개 모델을 내놨어요. 작업용 그래픽카드 한 장으로 돌릴 수 있지만 아직 사람 대상 검증 전 단계예요.",
+  "why": "신약 후보를 실험 전에 AI로 먼저 걸러 내면 암 연구 속도와 비용을 크게 줄일 수 있어요.",
+  "src": "The Deep View"
+ },
+ {
+  "r": "gl",
+  "url": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch",
+  "cat": "앱",
+  "who": "Anthropic",
+  "date": "12월 3일",
+  "title": "Claude, 애플워치에서 말로 대화한다",
+  "body": "AI 비서 Claude를 이제 애플워치에서 음성으로 쓸 수 있어요. 손목에서 바로 묻고, AI가 하려는 작업을 승인할 수도 있으며 아이폰과 연결돼 있어야 해요.",
+  "why": "휴대폰을 꺼내지 않고도 AI를 쓰는 시대가 오면서 AI가 점점 몸에 붙는 기기로 옮겨 가고 있어요.",
+  "src": "Claude 고객센터"
+ },
+ {
+  "r": "kr",
   "url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5090003",
   "cat": "정책",
   "who": "과학기술정보통신부",
