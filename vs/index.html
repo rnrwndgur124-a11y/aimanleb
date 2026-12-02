@@ -162,7 +162,7 @@
 <div class="swh" id="swh" hidden>← 옆으로 넘겨서 AI끼리 비교하세요 →</div><div class="cols" id="cols"></div>
 
 <div class="board">
- <div class="bd"><h2>🏆 내 승부 기록</h2><p id="bdsub">투표할 때마다 쌓여요. 이 브라우저에만 저장됩니다.</p><div id="score"></div><div class="row"><button class="btn gh" id="share">결과 문장 복사</button><button class="btn gh" id="reset">기록 지우기</button><span class="msg" id="smsg" style="font-size:13.5px;color:var(--mut)"></span></div></div>
+ <div class="bd"><h2>🏆 내 승부 기록</h2><p id="bdsub">투표할 때마다 쌓여요.</p><div id="score"></div><p style="margin:8px 0 0;font-size:14px"><a href="/rank/" style="font-weight:800">🇰🇷 한국인이 뽑은 AI 순위 보기 →</a></p><div class="row"><button class="btn gh" id="share">결과 문장 복사</button><button class="btn gh" id="reset">기록 지우기</button><span class="msg" id="smsg" style="font-size:13.5px;color:var(--mut)"></span></div></div>
  <div class="bd"><h2>🗂 최근 대결</h2><p>최근 30판까지 보여요.</p><div class="hist" id="hist"></div></div>
 </div>
 
@@ -481,12 +481,12 @@ function act(a,k){const r=st[tab].round;if(!r)return;
  if(a==='copy'){const t=r.res[k]&&r.res[k].text;if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>flash('복사했어요'));return}
  if(a==='vote'&&!r.voted){r.voted=true;r.win=k;
   if(!r.test){REC[tab]=REC[tab]||{};REC[tab][k]=(REC[tab][k]||0)+1;lset('vs_rec',JSON.stringify(REC));
-   HIST.unshift({t:tab,q:r.q.slice(0,80),w:k,n:r.keys,b:r.blind?1:0,d:Date.now()});HIST=HIST.slice(0,30);lset('vs_hist',JSON.stringify(HIST))}
+   HIST.unshift({t:tab,q:r.q.slice(0,80),w:k,n:r.keys,b:r.blind?1:0,d:Date.now()});HIST=HIST.slice(0,30);lset('vs_hist',JSON.stringify(HIST));try{const wm=String((r.models&&r.models[k])||'').replace(/[^\w.:\/-]/g,'').slice(0,60);window.dispatchEvent(new CustomEvent('vsvote',{detail:{t:tab,w:k,n:r.keys.join(','),m:wm,b:!!r.blind}}))}catch(e){}}
   renderCols(true);renderScore();$('#card').hidden=false;const it=item(tab,k);$('#msg').textContent=(r.blind?'정체 공개! ':'')+it.n+' 승리 🏆'+(r.test?' (연습 모드라 기록엔 안 남아요)':'');
  }}
 function renderScore(){if(!$('#score'))return;
  const rec=REC[tab]||{},its=T[tab].items,tot=its.reduce((a,i)=>a+(rec[i.k]||0),0);
- $('#bdsub').textContent=T[tab].n+' 대결 '+tot+'판 · 투표할 때마다 쌓여요. 이 브라우저에만 저장됩니다.';
+ $('#bdsub').textContent=T[tab].n+' 대결 '+tot+'판 · 내 기록은 이 브라우저에만, 승패만 익명으로 모아 「한국인이 뽑은 AI 순위」에 반영돼요.';
  const mx=Math.max(1,...its.map(i=>rec[i.k]||0));
  $('#score').innerHTML=its.slice().sort((a,b)=>(rec[b.k]||0)-(rec[a.k]||0)).map(i=>`<div class="sc"><b>${esc(i.n)}</b><div class="tr"><i style="width:${(rec[i.k]||0)/mx*100}%;background:${i.c}"></i></div><em>${rec[i.k]||0}승</em></div>`).join('');
  $('#hist').innerHTML=HIST.length?HIST.map(h=>{const it=item(h.t,h.w);return `<div><b>${esc(T[h.t]?T[h.t].n:'')} · ${esc(it?it.n:h.w)} 승</b>${h.b?' <small>(블라인드)</small>':''}<br><small>${esc(h.q)} · ${new Date(h.d).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></div>`}).join(''):'<div style="color:var(--mut)">아직 대결 기록이 없어요.</div>';
@@ -548,9 +548,10 @@ function autoGo(){if(!Q0)return;const q=Q0;Q0='';let on=false;try{on=P()&&P().au
 let tries=0;(function boot(){if(P()&&P().auth){refreshAcct();loadModels().then(autoGo);return}if(++tries<40)setTimeout(boot,250);else{refreshAcct();autoGo()}})();
 })();
 </script>
-<script type="module">try{const C={databaseURL:"https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tuzaworld-f5ebf"};const B='https://www.gstatic.com/firebasejs/13.4.0/';
+<script>window.__vsq=[];addEventListener('vsvote',function(e){if(window.__vsq)window.__vsq.push(e.detail)});</script><script type="module">try{const C={databaseURL:"https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tuzaworld-f5ebf"};const B='https://www.gstatic.com/firebasejs/13.4.0/';
 let uid;try{uid=localStorage.getItem('tw_uid')}catch(e){}if(!uid){uid='u'+Math.random().toString(36).slice(2,12)+Date.now().toString(36);try{localStorage.setItem('tw_uid',uid)}catch(e){}}
 const [A,D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-database.js')]);const db=D.getDatabase(A.getApps().length?A.getApp():A.initializeApp(C));
 const me=D.ref(db,'online/'+uid);D.onDisconnect(me).remove();const w=()=>D.set(me,{t:D.serverTimestamp(),p:location.pathname}).catch(()=>{});w();setInterval(w,2e4);
-const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);D.set(D.ref(db,'visits/'+day+'/'+uid),true).catch(()=>{});D.set(D.ref(db,'uniq/'+uid),true).catch(()=>{});}catch(e){}</script>
+const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);D.set(D.ref(db,'visits/'+day+'/'+uid),true).catch(()=>{});D.set(D.ref(db,'uniq/'+uid),true).catch(()=>{});
+const sendV=d=>D.push(D.ref(db,'vsv'),{t:d.t,w:d.w,n:d.n,m:d.m,b:d.b,d:D.serverTimestamp()}).catch(()=>{});(window.__vsq||[]).forEach(sendV);window.__vsq=null;addEventListener('vsvote',e=>sendV(e.detail));}catch(e){}</script>
 </body></html>
