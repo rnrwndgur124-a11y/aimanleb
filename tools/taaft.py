@@ -295,7 +295,7 @@ FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
         '.hfeed{max-width:1000px;margin:0 auto 26px;padding:0 12px}.hfeed h2{font-size:19px;margin:6px 0 8px}.hfeed .fa{flex:none;width:46px;font-size:12px;color:#888;padding-top:12px}'
         '.hfeed .ft{flex:none;align-self:center}.hfeed .tl2 .bd{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}.hfeed .tl2 li{padding:11px 12px}.hfeed .ds{margin:2px 0 0}@media(max-width:600px){.hfeed .ft{display:none}.hfeed .fa{width:34px;font-size:11px}}</style>'
-        '<nav class="ftb" aria-label="모아 보기">' + ''.join('<a href="%s">%s <small>%s</small></a>' % (u, n, format(c, ',')) for u, n, c in TABS) + '</nav>'
+        '<nav class="ftb" aria-label="모아 보기">' + ''.join('<a href="%s">%s <small>%s</small></a>' % (u, n, format(c, ',')) for u, n, c in TABS) + '</nav></div>'
         '<section class="hfeed">' + CSS + '<h2>⚡ 방금 들어온 AI · 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
         '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section><!--/FEED-->')
 H = open('index.html').read()
@@ -304,5 +304,6 @@ if '<!--FEED-->' in H:
 else:
     a = b = H.find('<div class="vs vsh5">')
 H = H[:a] + FEED + H[b:]
+H = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지', '<p class="hsub">AI %d개 · 할 일 %d가지' % (len(LIVE), len(TASKS)), H)
 open('index.html', 'w').write(H)
 print('home feed', len(items), 'today', today_n)
