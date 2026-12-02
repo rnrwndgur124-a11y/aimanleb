@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""AI만렙 페이지 늘리기: 새 AI 소개 6종 · 비교 쌍 · 상황별 사용법 30 · 프롬프트 모음.
+python3 tools/grow.py  (저장소 루트 기준으로 파일을 쓰고 sitemap.xml 갱신)"""
+import json, os, re, html, itertools, datetime
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(R)
+T = open('learn/how-ai-talks/index.html').read()
+HEAD = T[:T.find('<main>')]; FOOT = T[T.find('</main>'):]
+HEAD = HEAD.replace('<a href="/learn/" class=on>AI 강의</a>', '<a href="/learn/">AI 강의</a>')
+E = lambda s: html.escape(s, quote=True)
+AT = '2026년 12월'
+TODAY = datetime.date.today().isoformat()
+CSS = ('<style>.what table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}.what td,.what th{border-bottom:1px solid #e6e8f0;padding:9px 10px;text-align:left;vertical-align:top}'
+       '.what th{background:#f5f6fb}.what .cta{display:inline-block;background:var(--brand,#5b4cf0);color:#fff!important;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;margin:6px 6px 6px 0}'
+       '.what .cta.g{background:#fff;color:#333!important;border:1px solid #ccd}.what .tw{overflow-x:auto}.what .chips a{display:inline-block;border:1px solid #e1e3ee;border-radius:99px;padding:6px 12px;margin:4px 4px 0 0;text-decoration:none;font-size:14px}'
+       '.pr{position:relative;background:#f6f7fc;border:1px solid #e3e5f0;border-radius:12px;padding:12px 14px 12px;margin:10px 0;white-space:pre-wrap;font-size:15px;line-height:1.6}'
+       '.pr b.t{display:block;font-size:13px;color:#5b4cf0;margin-bottom:4px}.pr button{position:absolute;top:8px;right:8px;border:1px solid #ccd;background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}'
+       '.box{background:#fff8e6;border:1px solid #f1dca4;border-radius:12px;padding:12px 14px;margin:12px 0}</style>')
+COPYJS = ('<script>document.addEventListener("click",function(e){var b=e.target.closest(".pr button");if(!b)return;var t=b.parentNode.querySelector(".tx").innerText;'
+          'try{navigator.clipboard.writeText(t);b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="복사"},1500)}catch(x){}});</script>')
+
+def page(path, title, desc, crumb, body, faq, headline):
+    url = 'https://aimanleb.com' + path
+    h = HEAD
+    h = re.sub(r'<title>.*?</title>', '<title>' + E(title) + '</title>', h, count=1)
+    h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(desc) + '">', h, 1)
+    h = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="' + url + '">', h, 1)
+    h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + E(title) + '">', h, 1)
+    h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + E(desc) + '">', h, 1)
+    h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + url + '">', h, 1)
+    h = re.sub(r'<meta name="robots" content="[^"]*">\s*', '', h)
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', 'headline': headline, 'description': desc, 'datePublished': TODAY, 'dateModified': TODAY,
+         'author': {'@type': 'Organization', 'name': 'AI만렙'}, 'publisher': {'@type': 'Organization', 'name': 'AI만렙'}, 'mainEntityOfPage': url},
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', h, 1, flags=re.S)
+    fq = ('<h2>자주 묻는 질문</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in faq)) if faq else ''
+    m = '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › ' + crumb + '</p><article class="lesson what">' + CSS + body + fq + '</article></div>' + COPYJS
+    f = R + path + 'index.html'; os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(h + m + FOOT)
+    return path
+
+def prompt_box(t, p):
+    return '<div class="pr"><b class="t">%s</b><span class="tx">%s</span><button type="button">복사</button></div>' % (E(t), E(p))
+
+# ---------------- AI 목록 (기존 5 + 새 6) ----------------
+# k: 슬러그, ko, en, co, kind(chat/search/image/music/note/office), free(한 줄), price(대표 유료), good(잘하는 것 3), who(이런 사람)
+AI = {
+ 'chatgpt': dict(ko='챗GPT', en='ChatGPT', co='OpenAI', kind='대화', url='https://chatgpt.com', free='가입만 하면 무료. 짧은 시간에 쓸 수 있는 횟수가 정해져 있고, 넘으면 가벼운 모델로 바뀌어요.',
+   price='Plus 월 20달러(앱스토어 29,000원)', good=['글쓰기 · 요약 · 번역 두루두루', '이미지 만들기 · 사진 속 글자 읽기', '엑셀 · PDF 올려서 분석'], who='무엇이든 한 곳에서 해결하고 싶은 사람'),
+ 'claude': dict(ko='클로드', en='Claude', co='Anthropic', kind='대화', url='https://claude.ai', free='가입하면 무료. 몇 시간 단위로 쓸 수 있는 양이 정해져 있어요.',
+   price='Pro 월 20달러 안팎', good=['긴 문서 읽고 정리', '자연스러운 한국어 글', '코딩 · 문서 · 표 만들기'], who='보고서 · 긴 글을 많이 다루는 사람'),
+ 'gemini': dict(ko='제미나이', en='Gemini', co='Google', kind='대화', url='https://gemini.google.com', free='구글 계정만 있으면 무료. 무료 한도가 넉넉한 편이에요.',
+   price='AI Pro 월 29,000원', good=['지메일 · 드라이브 · 유튜브와 연결', '이미지 만들기 · 사진 편집(나노바나나)', '검색 섞인 최신 정보'], who='구글 서비스를 많이 쓰는 사람'),
+ 'grok': dict(ko='그록', en='Grok', co='xAI', kind='대화', url='https://grok.com', free='grok.com · 앱 · X 앱에서 무료. 몇 시간마다 횟수 제한이 있어요.',
+   price='SuperGrok 월 30달러', good=['X(트위터)에서 지금 도는 이야기', '짧고 직설적인 답', '이미지 · 짧은 영상(유료)'], who='실시간 화제 · 반응이 궁금한 사람'),
+ 'deepseek': dict(ko='딥시크', en='DeepSeek', co='DeepSeek (중국)', kind='대화', url='https://chat.deepseek.com', free='웹 · 앱 채팅은 무료예요.',
+   price='채팅 무료 · 개발자 API만 유료', good=['수학 · 논리 풀이 과정', '코딩 도움', '무료로 쓰는 추론 모델'], who='돈 안 들이고 풀이 과정을 보고 싶은 사람'),
+ 'perplexity': dict(ko='퍼플렉시티', en='Perplexity', co='Perplexity AI (미국)', kind='검색', url='https://www.perplexity.ai',
+   free='가입 없이도 검색 가능, 가입하면 무료 계정. 깊게 찾아 주는 「Pro 검색」은 무료에서 하루 몇 번으로 제한돼요.',
+   price='Pro 월 20달러(연 200달러) · 학생 월 10달러 · Max 월 200달러', good=['답마다 출처 링크를 달아 줌', '최신 뉴스 · 자료 찾기', '여러 회사 AI 모델을 골라 쓰기(Pro)'], who='출처가 있는 답이 필요한 학생 · 직장인',
+   since='2022년 12월', plans=[('무료', '0원', '출처 달린 검색, Pro 검색 하루 몇 번'), ('Pro', '월 20달러 (연 200달러)', 'Pro 검색 거의 무제한 · 딥 리서치 · 모델 선택'), ('교육용 Pro', '월 10달러', '학생 인증 시'), ('Max', '월 200달러', '최고 한도 · 고급 기능')],
+   warn=['출처가 달려 있어도 원문을 한 번 열어 확인하세요', 'Pro 검색 횟수는 자주 바뀌어요'], src=('Perplexity 요금', 'https://www.perplexity.ai/pro')),
+ 'copilot': dict(ko='코파일럿', en='Microsoft Copilot', co='Microsoft (미국)', kind='대화', url='https://copilot.microsoft.com',
+   free='윈도우 · 엣지 · 코파일럿 앱 · 웹에서 마이크로소프트 계정으로 무료. 워드 · 엑셀 안에서 쓰려면 Microsoft 365 구독이 필요해요.',
+   price='Microsoft 365 Personal 월 9.99달러 · Premium 월 19.99달러(미국 기준)', good=['윈도우 · 엣지에 기본으로 들어 있음', '워드 · 엑셀 · 파워포인트 안에서 바로(유료)', '이미지 만들기'], who='윈도우 · 오피스를 매일 쓰는 사람',
+   since='2023년 2월 (빙 챗으로 시작)', plans=[('무료 코파일럿', '0원', '대화 · 검색 · 이미지'), ('Microsoft 365 Personal', '월 9.99달러 (미국)', '오피스 앱 + 코파일럿, 1명'), ('Microsoft 365 Family', '월 12.99달러 (미국)', '최대 6명, AI 기능은 구독자 본인'), ('Microsoft 365 Premium', '월 19.99달러 (미국)', '한도 더 넉넉 · 고급 에이전트')],
+   warn=['예전 「Copilot Pro」는 새로 팔지 않고 Microsoft 365 Premium으로 바뀌었어요', '한국 가격은 결제 화면에서 원화로 확인하세요'], src=('Microsoft Copilot 요금', 'https://www.microsoft.com/en-us/microsoft-copilot/for-individuals')),
+ 'wrtn': dict(ko='뤼튼', en='wrtn', co='뤼튼테크놀로지스 (한국)', kind='대화', url='https://wrtn.ai',
+   free='카카오 · 네이버 · 구글 계정으로 가입하면 기본 기능은 무료예요. 일부 기능은 앱 안 유료 아이템(열쇠)을 써요.',
+   price='기본 무료 (일부 기능 유료 아이템)', good=['한국어 메뉴 · 한국형 도구(자기소개서 · 블로그 등)', '여러 회사 AI 모델을 불러 쓰기', '유튜브 요약 · 녹음 정리'], who='영어 화면이 부담스러운 사람',
+   since='2023년', plans=[('기본', '무료', '채팅 · 글쓰기 도구 · 검색'), ('유료 아이템', '앱 안 결제', '일부 기능 · 캐릭터 채팅 등')],
+   warn=['어떤 회사 모델이 답했는지 화면에서 바로 안 보일 수 있어요', '무료 범위가 자주 바뀌니 이용약관 확인'], src=('뤼튼 공식', 'https://wrtn.ai')),
+ 'midjourney': dict(ko='미드저니', en='Midjourney', co='Midjourney (미국)', kind='이미지', url='https://www.midjourney.com',
+   free='무료 체험이 없어요(2023년에 끝남). 갤러리 구경은 무료, 그림을 만들려면 구독해야 해요.',
+   price='Basic 월 10달러 · Standard 월 30달러 · Pro 월 60달러 · Mega 월 120달러', good=['그림 같은 고퀄리티 이미지', '스타일 · 분위기 표현', '짧은 영상 만들기'], who='돈을 내더라도 그림 퀄리티가 제일 중요한 사람',
+   since='2022년 7월', plans=[('Basic', '월 10달러 (연간 월 8달러)', '빠른 생성 시간 약 3.3시간, 느린 모드 없음'), ('Standard', '월 30달러 (연간 월 24달러)', '빠른 시간 15시간 + 느린 모드 무제한'), ('Pro', '월 60달러', '비공개(스텔스) 모드'), ('Mega', '월 120달러', '가장 많은 시간')],
+   warn=['무료로는 만들 수 없어요', '공개 갤러리에 그림이 올라가요(Pro 이상은 숨기기 가능)'], src=('Midjourney 요금 비교', 'https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans')),
+ 'suno': dict(ko='수노', en='Suno', co='Suno (미국)', kind='음악', url='https://suno.com',
+   free='가입하면 매일 50크레딧(노래 약 10곡) 무료. 무료로 만든 노래는 개인용으로만 써요.',
+   price='Pro 월 10달러 · Premier 월 30달러 (연간 20% 할인)', good=['가사 · 장르만 쓰면 노래 완성', '한국어 가사도 가능', '보컬 · 반주 분리(유료)'], who='노래 · 배경음악을 직접 만들어 보고 싶은 사람',
+   since='2023년 12월', plans=[('무료', '0원', '하루 50크레딧, 개인 용도만'), ('Pro', '월 10달러 (연간 월 8달러)', '월 2,500크레딧, 상업적 이용 가능'), ('Premier', '월 30달러 (연간 월 24달러)', '월 10,000크레딧 + 수노 스튜디오')],
+   warn=['무료로 만든 곡은 나중에 유료로 바꿔도 상업 이용 권한이 생기지 않아요', '크레딧은 다음 달로 넘어가지 않아요'], src=('Suno 요금 안내', 'https://help.suno.com/en/articles/14617153')),
+ 'notebooklm': dict(ko='노트북LM (제미나이 노트북)', en='NotebookLM', co='Google (미국)', kind='노트', url='https://notebooklm.google.com',
+   free='구글 계정으로 무료. 노트북 100개, 노트북마다 자료 50개, 하루 질문 50번 · 오디오 요약 3번까지(한도는 바뀔 수 있어요).',
+   price='Google AI Plus · Pro 구독에 포함 (한도 2~5배 이상)', good=['내가 올린 자료(PDF · 유튜브 · 웹)만 보고 답함', '자료를 팟캐스트처럼 들려주는 오디오 요약', '퀴즈 · 카드 · 슬라이드 만들기'], who='시험 공부 · 회의 자료 정리하는 사람',
+   since='2023년 7월 (2026년 7월 「제미나이 노트북」으로 이름 변경)', plans=[('무료', '0원', '노트북 100개 · 자료 50개 · 하루 질문 50번'), ('Google AI Plus', '월 7,500원', '노트북 200개 · 자료 100개'), ('Google AI Pro', '월 29,000원', '노트북 500개 · 자료 300개 · 한도 5배')],
+   warn=['자료에 없는 내용은 잘 모른다고 해요(그게 장점이기도)', '회사 기밀 자료는 회사 규정 먼저 확인'], src=('NotebookLM 한도 안내', 'https://support.google.com/notebooklm/answer/16213268')),
+}
+OLD = {'chatgpt', 'claude', 'gemini', 'grok', 'deepseek'}
+out = []
+
+# ---------------- 새 AI 소개 페이지 ----------------
+for s, a in AI.items():
+    if s in OLD: continue
+    ko = a['ko']
+    title = '%s 무료로 쓰는 법 · 요금 · 잘하는 일 총정리 (%s) | AI만렙' % (ko, AT)
+    desc = '%s(%s) 무료로 어디까지 되는지, 유료 요금(%s), 잘하는 일과 주의할 점을 %s 기준으로 정리했어요.' % (ko, a['en'], a['price'], AT)
+    b = '<span class="meta" style="color:var(--brand);font-weight:700">🤖 AI 종류 · %s 기준</span><h1>%s(%s) 무료로 쓰는 법과 요금 총정리</h1>' % (AT, ko, a['en'])
+    b += '<div class="box"><b>한 줄 요약</b>: %s에 좋은 %s AI예요. 무료: %s</div>' % (a['who'], a['kind'], a['free'])
+    b += '<table><tr><th>만든 곳</th><td>%s</td></tr><tr><th>처음 나온 때</th><td>%s</td></tr><tr><th>공식 주소</th><td><a href="%s" rel="nofollow noopener" target="_blank">%s</a></td></tr></table>' % (a['co'], a['since'], a['url'], a['url'].replace('https://', ''))
+    b += '<h2>%s 무료로 쓰는 법</h2><p>%s</p>' % (ko, a['free'])
+    b += '<h2>%s 요금제 (%s 기준)</h2><div class="tw"><table><thead><tr><th>요금제</th><th>가격</th><th>이런 사람에게</th></tr></thead><tbody>' % (ko, AT) + ''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % p for p in a['plans']) + '</tbody></table></div><p style="font-size:14px;color:#777">요금은 자주 바뀌고 나라 · 결제 수단마다 달라요. 결제 직전 화면 금액이 정답이에요.</p>'
+    b += '<h2>%s가 잘하는 일</h2><ul>' % ko + ''.join('<li>%s</li>' % x for x in a['good']) + '</ul>'
+    b += '<h2>쓸 때 주의할 점</h2><ul>' + ''.join('<li>%s</li>' % x for x in a['warn']) + '</ul>'
+    b += '<h2>다른 AI와 비교</h2><p class="chips" id="vsl-%s"></p>' % s
+    b += '<h2>다른 AI 소개</h2><p class="chips">' + ''.join('<a href="/what/%s/">%s</a>' % (x, AI[x]['ko']) for x in AI if x != s) + '<a href="/what/">AI 종류 · 요금 한눈에</a></p>'
+    b += '<p style="font-size:13px;color:#888">출처: <a href="%s" rel="nofollow noopener" target="_blank">%s</a> 및 %s 공개 자료. AI만렙은 각 회사와 관계없는 비교 사이트예요.</p>' % (a['src'][1], a['src'][0], AT)
+    faq = [('%s 무료로 쓸 수 있나요?' % ko, a['free']), ('%s 유료 요금은 얼마예요?' % ko, a['price'] + ' (%s 기준, 결제 화면에서 다시 확인)' % AT), ('%s는 누구에게 좋아요?' % ko, a['who'] + '에게 좋아요. 잘하는 일: ' + ', '.join(a['good']))]
+    out.append(page('/what/%s/' % s, title, desc, '<a href="/what/">AI 종류</a> › %s' % E(ko), b, faq, '%s 무료로 쓰는 법과 요금 총정리' % ko))
+
+# ---------------- 비교 페이지 ----------------
+CHAT = ['chatgpt', 'claude', 'gemini', 'grok', 'deepseek', 'perplexity', 'copilot', 'wrtn']
+SHORT = {'chatgpt': 'chatgpt', 'claude': 'claude', 'gemini': 'gemini', 'grok': 'grok', 'deepseek': 'deepseek'}
+existing = set(os.listdir('vs'))
+pairs = []
+for x, y in itertools.combinations(CHAT, 2):
+    slug = '%s-vs-%s' % (x, y)
+    if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
+    pairs.append((x, y, slug))
+pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
+          ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
+SPECIAL = {
+ ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
+ ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
+ ('suno', 'gemini'): '노래 한 곡을 통째로(가사 · 보컬 · 반주) 만드는 건 수노가 전문이고, 제미나이는 가사 쓰기와 아이디어 내기에 써요. 제미나이 쪽 음악 기능은 요금제 · 지역에 따라 달라요.',
+}
+def vs_page(x, y, slug):
+    a, b2 = AI[x], AI[y]
+    ka, kb = a['ko'], b2['ko']
+    title = '%s vs %s 차이 비교 — 무료 · 요금 · 뭐가 더 좋을까? (%s) | AI만렙' % (ka, kb, AT)
+    desc = '%s와 %s를 무료로 되는 것, 유료 요금, 잘하는 일로 비교했어요. 내 상황에 맞는 쪽을 1분 만에 골라 보세요.' % (ka, kb)
+    h = '<span class="meta" style="color:var(--brand);font-weight:700">⚔️ AI 비교 · %s 기준</span><h1>%s vs %s, 뭐가 다를까?</h1>' % (AT, ka, kb)
+    sp = SPECIAL.get((x, y))
+    h += '<div class="box"><b>한 줄 결론</b>: %s</div>' % (sp or '%s는 <b>%s</b>, %s는 <b>%s</b>에게 잘 맞아요. 둘 다 무료로 써 볼 수 있으니 같은 질문을 넣어 보고 고르는 게 제일 정확해요.' % (ka, a['who'], kb, b2['who']))
+    h += '<div class="tw"><table><thead><tr><th></th><th>%s</th><th>%s</th></tr></thead><tbody>' % (E(ka), E(kb))
+    h += '<tr><th>만든 곳</th><td>%s</td><td>%s</td></tr>' % (a['co'], b2['co'])
+    h += '<tr><th>종류</th><td>%s</td><td>%s</td></tr>' % (a['kind'], b2['kind'])
+    h += '<tr><th>무료</th><td>%s</td><td>%s</td></tr>' % (a['free'], b2['free'])
+    h += '<tr><th>대표 유료 요금</th><td>%s</td><td>%s</td></tr>' % (a['price'], b2['price'])
+    h += '<tr><th>잘하는 일</th><td>%s</td><td>%s</td></tr>' % ('<br>'.join(a['good']), '<br>'.join(b2['good']))
+    h += '<tr><th>이런 사람에게</th><td>%s</td><td>%s</td></tr></tbody></table></div>' % (a['who'], b2['who'])
+    h += '<h2>이럴 땐 %s</h2><ul>' % ka + ''.join('<li>%s</li>' % g for g in a['good']) + '</ul>'
+    h += '<h2>이럴 땐 %s</h2><ul>' % kb + ''.join('<li>%s</li>' % g for g in b2['good']) + '</ul>'
+    if x in SHORT or y in SHORT or a['kind'] == '대화':
+        h += '<p><a class="cta" href="/vs/">⚔️ 같은 질문을 여러 AI에 한 번에 물어보기</a></p>'
+    h += '<h2>각 AI 자세히</h2><p class="chips"><a href="/what/%s/">%s 무료 사용법 · 요금</a><a href="/what/%s/">%s 무료 사용법 · 요금</a><a href="/what/">AI 종류 전체</a></p>' % (x, ka, y, kb)
+    h += '<p style="font-size:13px;color:#888">요금 · 무료 범위는 %s 공개 자료 기준이고 자주 바뀌어요. AI만렙은 각 회사와 관계없는 비교 사이트예요.</p>' % AT
+    faq = [('%s랑 %s 중 뭐가 더 좋아요?' % (ka, kb), '%s는 %s, %s는 %s에게 맞아요. 같은 질문을 둘 다에 넣어 비교해 보는 게 가장 정확해요.' % (ka, a['who'], kb, b2['who'])),
+           ('%s랑 %s 둘 다 무료예요?' % (ka, kb), '%s: %s / %s: %s' % (ka, a['free'], kb, b2['free'])),
+           ('유료 요금은 얼마예요?' , '%s: %s / %s: %s (%s 기준)' % (ka, a['price'], kb, b2['price'], AT))]
+    return page('/vs/%s/' % slug, title, desc, '<a href="/vs/">AI 비교</a> › %s vs %s' % (E(ka), E(kb)), h, faq, '%s vs %s 차이 비교' % (ka, kb))
+VSLINKS = {}
+for x, y, slug in pairs:
+    out.append(vs_page(x, y, slug))
+for slug in sorted(set(os.listdir('vs'))):
+    m = re.match(r'([a-z]+)-vs-([a-z]+)$', slug)
+    if m:
+        for z in m.groups(): VSLINKS.setdefault(z, []).append(slug)
+for s in AI:
+    if s in OLD: continue
+    f = 'what/%s/index.html' % s; t = open(f).read()
+    links = ''.join('<a href="/vs/%s/">⚔️ %s</a>' % (v, ' vs '.join(AI[p]['ko'] for p in v.split('-vs-'))) for v in VSLINKS.get(s, []))
+    open(f, 'w').write(t.replace('<p class="chips" id="vsl-%s"></p>' % s, '<p class="chips">%s</p>' % links))
+
+# ---------------- 상황별 사용법 + 프롬프트 ----------------
+HOW = [
+ ('excel-formula', '엑셀 수식 만들기', '직장인', ['chatgpt', 'copilot', 'gemini'], '하고 싶은 걸 말로 설명하면 수식을 만들어 줘요. 열 이름과 예시 몇 줄을 같이 주면 정확해져요.',
+  [('수식 만들기', 'A열은 날짜, B열은 거래처, C열은 금액이야. 거래처가 "가나상사"인 것만 이번 달 금액을 더하는 엑셀 수식을 만들어 줘. 수식이 어떻게 돌아가는지도 한 줄로 설명해 줘.'),
+   ('오류 고치기', '이 엑셀 수식이 #N/A 오류가 나. 왜 그런지 쉽게 설명하고 고친 수식을 줘.\n수식: (여기에 붙여넣기)')], ['회사 실제 데이터는 이름 · 금액을 가짜로 바꿔서 넣으세요']),
+ ('self-intro', '자기소개서 쓰기', '취업', ['claude', 'chatgpt', 'wrtn'], '경험을 대충 적어 주면 지원 회사에 맞게 다듬어 줘요. 그대로 내지 말고 내 말투로 고치세요.',
+  [('초안 만들기', '나는 (경험 3줄)을 했어. (회사/직무)에 지원하는 자기소개서 「지원 동기」를 700자로 써 줘. 과장하지 말고 구체적인 숫자를 살려 줘.'),
+   ('첨삭', '아래 자기소개서를 면접관 입장에서 아쉬운 점 3가지를 짚고 고친 문장을 보여 줘.\n(자기소개서 붙여넣기)')], ['AI가 쓴 티가 나는 표현(「~하는 데 기여하고자」 등)은 줄이세요', '사실이 아닌 경험을 지어내지 않게 확인']),
+ ('ppt', '발표 PPT 만들기', '직장인', ['copilot', 'gemini', 'claude'], '주제와 듣는 사람, 시간을 알려 주면 슬라이드 목차와 문구를 짜 줘요.',
+  [('목차 짜기', '(주제)로 10분 발표를 해. 듣는 사람은 (대상)이야. 슬라이드 8장 목차와 장마다 핵심 문장 1개, 넣을 그림 아이디어를 표로 정리해 줘.'),
+   ('발표 대본', '아래 슬라이드 내용으로 1장당 40초 분량 발표 대본을 써 줘. 말하듯 자연스럽게.\n(슬라이드 내용)')], []),
+ ('email', '업무 메일 쓰기', '직장인', ['chatgpt', 'claude', 'copilot'], '상황과 원하는 결과만 말하면 예의 바른 메일로 바꿔 줘요.',
+  [('부탁 메일', '거래처 담당자에게 납품 일정을 3일 미뤄 달라고 부탁하는 메일을 써 줘. 이유는 (이유). 정중하지만 짧게.'),
+   ('답장 다듬기', '아래 메일 답장을 더 부드럽고 분명하게 고쳐 줘.\n(내 초안)')], ['받는 사람 이름 · 회사명은 보내기 전에 꼭 다시 확인']),
+ ('meeting-notes', '회의록 정리', '직장인', ['notebooklm', 'claude', 'chatgpt'], '녹음 받아쓰기나 메모를 붙여 넣으면 결정 사항과 할 일로 정리해 줘요.',
+  [('회의록', '아래 회의 메모를 「결정된 것 / 할 일(담당자 · 기한) / 다음 회의 안건」으로 정리해 줘.\n(메모 붙여넣기)')], ['회사 내부 회의는 회사 AI 사용 규정부터 확인']),
+ ('summary-pdf', '긴 PDF · 논문 요약', '학생 · 직장인', ['notebooklm', 'claude', 'chatgpt'], 'PDF를 올리고 무엇이 궁금한지 콕 집어 물으면 훨씬 정확해요.',
+  [('3줄 요약', '이 문서를 3줄로 요약하고, 가장 중요한 숫자 3개를 표로 뽑아 줘. 본문 어디에 있는지 쪽수도 적어 줘.'),
+   ('쉽게 설명', '이 논문의 핵심 주장을 중학생도 이해하게 설명하고, 한계점 2가지를 알려 줘.')], ['요약에 나온 숫자는 원문과 한 번 맞춰 보세요']),
+ ('study-quiz', '시험 공부 · 문제 만들기', '학생', ['notebooklm', 'gemini', 'chatgpt'], '교재나 필기를 주고 문제를 내 달라고 하면 스스로 점검할 수 있어요.',
+  [('문제 만들기', '아래 내용으로 객관식 5문제, 서술형 2문제를 만들어 줘. 정답과 해설은 맨 아래에 따로.\n(공부한 내용)'),
+   ('오답 설명', '이 문제를 내가 틀렸어. 내 풀이에서 어디가 틀렸는지 단계별로 짚어 줘.\n문제: ...\n내 풀이: ...')], ['과제를 그대로 베껴 내면 표절이 될 수 있어요']),
+ ('english', '영어 공부 · 회화 연습', '학생 · 직장인', ['chatgpt', 'gemini', 'claude'], '역할을 정해 주고 대화하면 회화 연습 상대가 돼요. 틀린 문장을 고쳐 달라고 하세요.',
+  [('회화 연습', '너는 카페 점원이야. 나는 영어로 주문하는 손님이야. 영어로만 대화하고, 내 문장이 틀리면 대화 끝에 고친 문장을 한국어 설명과 함께 알려 줘.'),
+   ('문장 첨삭', '아래 영어 문장을 자연스럽게 고치고, 왜 고쳤는지 한국어로 짧게 설명해 줘.\n(내 영어)')], []),
+ ('translate', '번역 자연스럽게 하기', '누구나', ['claude', 'chatgpt', 'gemini'], '누가 읽는 글인지 알려 주면 말투까지 맞춰 번역해 줘요.',
+  [('번역', '아래 글을 (언어)로 번역해 줘. 읽는 사람은 (대상)이고, 존댓말 · 격식 수준은 (원하는 정도)로.\n(원문)')], ['계약서 · 법률 문서는 전문가 검토가 필요해요']),
+ ('blog', '블로그 글 쓰기', '부업', ['claude', 'chatgpt', 'wrtn'], '주제 · 독자 · 꼭 넣을 내용을 알려 주면 글 뼈대를 잡아 줘요. 내 경험을 넣어야 검색에서 살아남아요.',
+  [('글 뼈대', '(주제)로 블로그 글을 쓰려고 해. 검색하는 사람이 궁금해할 질문 5개를 뽑고, 소제목 구성과 각 소제목에 들어갈 내용을 정리해 줘.'),
+   ('제목 짓기', '이 글 제목을 사람들이 실제로 검색할 만한 말로 10개 지어 줘. 30자 이내.\n(글 요약)')], ['AI 글을 그대로 복사하면 검색 순위가 떨어질 수 있어요. 내 사진 · 경험을 꼭 넣으세요']),
+ ('youtube-script', '유튜브 대본 쓰기', '부업', ['claude', 'chatgpt', 'gemini'], '영상 길이와 첫 10초에 무엇을 보여 줄지 정하면 대본이 살아나요.',
+  [('대본', '(주제)로 5분짜리 유튜브 대본을 써 줘. 첫 10초는 결론을 숨기는 질문으로 시작하고, 중간에 숫자 근거 2개, 끝은 댓글 질문으로 마무리.'),
+   ('썸네일 문구', '이 영상의 썸네일 문구를 7글자 이내로 10개 만들어 줘.\n(영상 내용)')], ['숫자 · 사실은 원문 출처로 확인 후 쓰기']),
+ ('image-make', 'AI로 그림 · 이미지 만들기', '누구나', ['gemini', 'chatgpt', 'midjourney'], '무엇을 · 어떤 분위기로 · 어떤 구도로 그릴지 순서대로 쓰면 원하는 그림에 가까워져요.',
+  [('그림 프롬프트', '밤의 바닷가 마을, 따뜻한 가로등 불빛, 수채화 느낌, 위에서 내려다보는 구도, 사람은 작게 한 명.'),
+   ('사진 고치기', '이 사진에서 배경의 전깃줄만 지워 주고 나머지는 그대로 둬.')], ['실존 인물 · 유명 캐릭터 · 로고 그림은 저작권 · 초상권 문제가 생길 수 있어요']),
+ ('song', 'AI로 노래 만들기', '누구나', ['suno', 'chatgpt', 'claude'], '가사는 대화형 AI로 쓰고, 노래는 수노로 만드는 조합이 많이 쓰여요.',
+  [('가사 쓰기', '(주제)로 노래 가사를 써 줘. 1절 · 후렴 · 2절 · 후렴 구조, 후렴은 따라 부르기 쉬운 한 줄 반복.'),
+   ('수노 스타일', 'k-pop, bright synth, female vocal, 120bpm, catchy chorus')], ['무료로 만든 곡은 상업적으로 쓸 수 없어요(수노 기준)']),
+ ('code-beginner', '코딩 처음 배우기', '학생 · 직장인', ['claude', 'chatgpt', 'deepseek'], '만들고 싶은 걸 말하면 코드와 함께 한 줄씩 설명해 달라고 하세요.',
+  [('따라 하며 배우기', '파이썬으로 (만들고 싶은 것)을 만들고 싶어. 나는 완전 초보야. 단계를 5개로 나눠서, 단계마다 코드와 설명을 주고 내가 실행해 볼 방법을 알려 줘.'),
+   ('오류 해결', '이 오류가 나. 무슨 뜻인지 쉽게 설명하고 고쳐 줘.\n(오류 메시지와 코드)')], ['비밀번호 · API 키는 코드에 넣어서 붙여넣지 마세요']),
+ ('travel', '여행 계획 짜기', '누구나', ['gemini', 'chatgpt', 'perplexity'], '날짜 · 인원 · 예산 · 취향을 알려 주면 일정표를 짜 줘요. 영업시간은 꼭 다시 확인하세요.',
+  [('일정 짜기', '(도시)로 2박 3일 여행을 가. 어른 2명, 예산 (금액), 맛집과 걷기를 좋아해. 하루씩 시간표로 짜고 이동 시간도 적어 줘.')], ['가게 영업시간 · 가격은 바뀌었을 수 있어요. 지도 앱으로 확인']),
+ ('recipe', '냉장고 재료로 요리', '누구나', ['chatgpt', 'gemini', 'claude'], '있는 재료만 말하면 만들 수 있는 요리를 추천해 줘요.',
+  [('요리 추천', '냉장고에 (재료 나열)이 있어. 30분 안에 만들 수 있는 저녁 메뉴 3개를 추천하고, 그중 하나의 레시피를 순서대로 알려 줘.')], ['알레르기가 있으면 먼저 말해 주세요']),
+ ('news-check', '뉴스 · 정보 사실 확인', '누구나', ['perplexity', 'gemini', 'chatgpt'], '출처를 달아 달라고 하고, 링크를 직접 열어 확인하는 게 핵심이에요.',
+  [('사실 확인', '이 이야기가 사실인지 확인해 줘. 근거가 된 기사 · 공식 자료 링크를 3개 달고, 확인 안 되는 부분은 확인 안 된다고 말해 줘.\n(내용)')], ['AI도 틀릴 수 있어요. 공식 출처를 직접 열어 보세요']),
+ ('resume', '이력서 · 경력기술서', '취업', ['claude', 'chatgpt', 'copilot'], '한 일을 「무엇을 · 어떻게 · 결과(숫자)」로 바꿔 달라고 하면 이력서가 단단해져요.',
+  [('경력 한 줄', '아래 내가 한 일을 이력서 경력 문장으로 바꿔 줘. 「무엇을 · 어떻게 · 결과(숫자)」 형식으로 한 줄씩.\n(한 일 메모)')], ['숫자는 실제 기록과 맞는지 확인']),
+ ('interview', '면접 준비', '취업', ['chatgpt', 'claude', 'gemini'], 'AI에게 면접관 역할을 맡기면 예상 질문과 꼬리 질문까지 연습할 수 있어요.',
+  [('모의 면접', '너는 (회사/직무) 면접관이야. 나에게 질문을 하나씩 하고, 내 답을 들은 뒤 꼬리 질문을 해 줘. 5문제가 끝나면 잘한 점과 고칠 점을 정리해 줘.')], []),
+ ('contract-read', '계약서 · 약관 쉽게 읽기', '누구나', ['claude', 'chatgpt', 'notebooklm'], '어려운 문장을 쉬운 말로 풀고, 나에게 불리할 수 있는 조항을 짚어 달라고 하세요.',
+  [('쉽게 풀기', '아래 계약서 조항을 쉬운 말로 풀어 주고, 내가 손해 볼 수 있는 부분을 표시해 줘. 확실하지 않은 건 전문가에게 물어보라고 알려 줘.\n(조항)')], ['AI는 법률 자문이 아니에요. 큰 계약은 전문가 확인']),
+ ('shopping', '물건 비교해서 사기', '누구나', ['perplexity', 'gemini', 'chatgpt'], '예산과 꼭 필요한 기능을 정해 주면 후보를 표로 비교해 줘요.',
+  [('비교표', '(물건)을 사려고 해. 예산 (금액), 꼭 필요한 건 (조건). 후보 3개를 가격 · 장점 · 단점 표로 비교하고, 가격은 확인한 날짜와 출처를 적어 줘.')], ['가격 · 재고는 쇼핑몰에서 다시 확인']),
+ ('kids-homework', '아이 숙제 도와주기', '부모', ['gemini', 'chatgpt', 'claude'], '답을 바로 주지 말고 힌트부터 달라고 하면 아이 공부가 돼요.',
+  [('힌트 먼저', '초등학교 4학년 수학 문제야. 답은 바로 말하지 말고, 아이가 스스로 풀 수 있게 힌트를 3단계로 줘.\n(문제)')], ['아이 이름 · 학교 등 개인정보는 넣지 마세요']),
+ ('sns-post', 'SNS 홍보 글 쓰기', '부업 · 사장님', ['chatgpt', 'claude', 'wrtn'], '가게 · 상품 특징과 이벤트를 주면 플랫폼별 길이에 맞춰 써 줘요.',
+  [('인스타 글', '(가게/상품) 홍보 글을 인스타그램용으로 써 줘. 첫 줄에 눈길 끄는 문장, 본문 5줄, 해시태그 10개. 과장 표현은 빼 줘.')], ['효능 · 효과를 과장하면 광고 규정에 걸릴 수 있어요']),
+ ('customer-reply', '리뷰 · 문의 답글', '사장님', ['chatgpt', 'claude', 'wrtn'], '화난 손님 리뷰도 사과 · 해결책 · 감사 순서로 정중하게 답할 수 있어요.',
+  [('리뷰 답글', '아래 손님 리뷰에 사장님 답글을 써 줘. 변명 없이 사과하고, 고칠 점과 다음 방문 혜택을 짧게.\n(리뷰)')], []),
+ ('data-chart', '데이터 정리 · 그래프', '직장인', ['chatgpt', 'claude', 'gemini'], '엑셀 · CSV 파일을 올리고 무엇을 보고 싶은지 말하면 표와 그래프로 정리해 줘요.',
+  [('분석', '이 파일에서 월별 매출 추이를 그래프로 그리고, 가장 많이 오른 달과 떨어진 달의 이유를 데이터에서 찾아 3줄로 정리해 줘.')], ['회사 데이터는 규정 확인 후 · 개인정보는 지우고']),
+ ('health-info', '건강 정보 찾기 (주의해서)', '누구나', ['perplexity', 'gemini', 'chatgpt'], '증상을 정리하고 병원에서 물어볼 질문을 만드는 데 쓰세요. 진단은 의사가 해요.',
+  [('진료 준비', '나는 (증상)이 (기간)째 있어. 병원에 가서 의사에게 설명할 내용을 정리하고, 물어볼 질문 5개를 만들어 줘.')], ['AI는 진단 · 처방을 대신할 수 없어요. 급하면 바로 병원 · 119']),
+ ('money-plan', '가계부 · 예산 짜기', '누구나', ['chatgpt', 'gemini', 'claude'], '한 달 수입과 지출 항목을 주면 예산표와 줄일 곳을 제안해 줘요.',
+  [('예산표', '한 달 수입 (금액), 고정 지출은 (항목과 금액)이야. 저축 (금액)을 목표로 생활비 예산표를 만들고, 줄일 수 있는 항목 3개를 제안해 줘.')], ['투자 판단은 스스로 · 전문가와. AI는 재무 상담사가 아니에요']),
+ ('naming', '이름 · 상호 짓기', '사장님 · 부업', ['claude', 'chatgpt', 'gemini'], '분위기 · 글자 수 · 피하고 싶은 느낌을 주면 후보를 많이 뽑아 줘요.',
+  [('이름 후보', '(업종) 가게 이름 후보 20개를 지어 줘. 2~4글자, 부르기 쉽고, (분위기) 느낌. 이미 유명한 브랜드와 겹치지 않게.')], ['상표 등록 여부는 특허청(키프리스)에서 확인']),
+ ('study-plan', '공부 계획표 짜기', '학생 · 수험생', ['chatgpt', 'gemini', 'claude'], '시험 날짜 · 과목 · 하루 공부 시간을 주면 주간 계획표를 짜 줘요.',
+  [('계획표', '(시험) D-30이야. 과목은 (과목), 하루 공부 가능 시간은 (시간). 주차별 목표와 하루 시간표를 표로 짜고, 복습 날도 넣어 줘.')], []),
+ ('presentation-voice', '말하기 · 발표 연습', '누구나', ['chatgpt', 'gemini', 'copilot'], '음성 대화 기능으로 발표를 들려주고 피드백을 받으면 혼자서도 연습돼요.',
+  [('발표 피드백', '지금부터 내가 발표를 할게. 다 들은 뒤 말이 빨랐던 부분, 군말(음 · 어), 핵심이 흐려진 부분을 짚어 주고 더 짧게 말하는 법을 알려 줘.')], []),
+]
+how_paths = []
+ALLP = []
+for slug, name, who, ais, intro, prompts, warns in HOW:
+    title = 'AI로 %s — 따라 하는 방법 · 복사해서 쓰는 프롬프트 (%s) | AI만렙' % (name, AT)
+    desc = 'AI로 %s 하는 법을 순서대로 정리하고, 바로 복사해서 쓰는 프롬프트를 담았어요. 추천 AI: %s.' % (name, ', '.join(AI[a]['ko'] for a in ais))
+    b = '<span class="meta" style="color:var(--brand);font-weight:700">🛠 AI 활용 · %s</span><h1>AI로 %s</h1>' % (who, name)
+    b += '<div class="box"><b>요점</b>: %s</div>' % intro
+    b += '<h2>추천 AI</h2><p class="chips">' + ''.join('<a href="/what/%s/">%s</a>' % (a, AI[a]['ko']) for a in ais) + '</p>'
+    b += '<h2>따라 하기</h2><ol><li>추천 AI 중 하나에 들어가 로그인해요(대부분 무료).</li><li>아래 프롬프트의 「복사」를 눌러 붙여 넣고, (괄호) 부분을 내 상황으로 바꿔요.</li><li>마음에 안 들면 「더 짧게」, 「예시를 넣어서」, 「표로」처럼 한 줄로 다시 부탁해요.</li><li>결과는 그대로 쓰지 말고 사실 · 숫자 · 말투를 내가 한 번 확인해요.</li></ol>'
+    b += '<h2>복사해서 쓰는 프롬프트</h2>' + ''.join(prompt_box(t, p) for t, p in prompts)
+    for t, p in prompts: ALLP.append((name, slug, t, p))
+    if warns: b += '<h2>주의할 점</h2><ul>' + ''.join('<li>%s</li>' % w for w in warns) + '</ul>'
+    b += '<p><a class="cta" href="/vs/">⚔️ 같은 질문을 여러 AI에 넣고 비교하기</a><a class="cta g" href="/prompts/">프롬프트 모음 전체 보기</a></p>'
+    faq = [('AI로 %s, 어떤 AI가 좋아요?' % name, '%s를 많이 써요. 대부분 무료로 시작할 수 있어요.' % ', '.join(AI[a]['ko'] for a in ais)), ('AI가 만든 결과를 그대로 써도 되나요?', '초안으로만 쓰고 사실 · 숫자 · 말투는 직접 확인하세요. ' + (' '.join(warns) if warns else ''))]
+    how_paths.append(page('/how/%s/' % slug, title, desc, '<a href="/how/">AI 활용법</a> › %s' % E(name), b, faq, 'AI로 %s' % name))
+out += how_paths
+
+# how 허브
+b = '<span class="meta" style="color:var(--brand);font-weight:700">🛠 AI 활용법 · %d가지</span><h1>AI로 이것까지 된다 — 상황별 사용법 %d가지</h1>' % (len(HOW), len(HOW))
+b += '<p>엑셀 수식, 자기소개서, 회의록, 시험 공부, 노래 만들기까지. 상황을 고르면 추천 AI와 바로 복사해 쓰는 프롬프트가 나와요.</p>'
+groups = {}
+for slug, name, who, *_ in HOW: groups.setdefault(who.split(' · ')[0], []).append((slug, name))
+for g, L in groups.items():
+    b += '<h2>%s</h2><p class="chips">' % g + ''.join('<a href="/how/%s/">%s</a>' % (s, n) for s, n in L) + '</p>'
+out.append(page('/how/', 'AI 활용법 %d가지 — 엑셀 · 자소서 · 회의록 · 공부 · 노래 만들기 (%s) | AI만렙' % (len(HOW), AT),
+                'AI로 할 수 있는 일 %d가지를 상황별로 정리했어요. 추천 AI와 복사해서 바로 쓰는 프롬프트까지.' % len(HOW), 'AI 활용법', b, [], 'AI 활용법 %d가지' % len(HOW)))
+
+# 프롬프트 모음 + 오늘의 프롬프트
+b = '<span class="meta" style="color:var(--brand);font-weight:700">📋 프롬프트 모음 · %d개</span><h1>복사해서 바로 쓰는 AI 프롬프트 %d개</h1>' % (len(ALLP), len(ALLP))
+b += '<div class="box" id="todayp"><b>📌 오늘의 프롬프트</b><div id="tp"></div></div>'
+b += '<p>(괄호)만 내 상황으로 바꿔서 챗GPT · 클로드 · 제미나이 등 아무 AI에 붙여 넣으세요.</p>'
+cur = None
+for name, slug, t, p in ALLP:
+    if name != cur:
+        b += '<h2><a href="/how/%s/">%s</a></h2>' % (slug, name); cur = name
+    b += prompt_box(t, p)
+b += ('<script>(function(){var L=%s;var d=new Date();var k=Math.floor((d.getTime()+9*3600e3)/864e5)%%L.length;var p=L[k];'
+      'var el=document.getElementById("tp");el.innerHTML=\'<div class="pr"><b class="t"></b><span class="tx"></span><button type="button">복사</button></div><a></a>\';'
+      'el.querySelector(".t").textContent=p[0]+" · "+p[2];el.querySelector(".tx").textContent=p[3];var a=el.querySelector("a");a.href="/how/"+p[1]+"/";a.textContent="이 활용법 자세히 →";})();</script>') % json.dumps(ALLP, ensure_ascii=False)
+out.append(page('/prompts/', 'AI 프롬프트 모음 %d개 — 복사해서 바로 쓰는 챗GPT · 클로드 · 제미나이 프롬프트 (%s) | AI만렙' % (len(ALLP), AT),
+                '엑셀 · 메일 · 자소서 · 공부 · 그림 · 노래까지 복사해서 바로 쓰는 AI 프롬프트 %d개. 매일 바뀌는 오늘의 프롬프트도 있어요.' % len(ALLP), '프롬프트 모음', b, [], 'AI 프롬프트 모음'))
+json.dump(ALLP, open('assets/prompts.json', 'w'), ensure_ascii=False)
+
+# what 허브에 새 AI 링크 추가
+w = open('what/index.html').read()
+if 'id="moreai"' not in w:
+    add = '<h2 id="moreai">다른 AI도 많이 써요</h2><p class="chips">' + ''.join('<a href="/what/%s/">%s — %s</a>' % (s, AI[s]['ko'], AI[s]['kind']) for s in AI if s not in OLD) + '</p>'
+    w = w.replace('<h2>자주 묻는 질문</h2>', add + '<h2>자주 묻는 질문</h2>', 1)
+    open('what/index.html', 'w').write(w)
+# vs 허브에 새 비교 링크
+v = open('vs/index.html').read()
+if 'id="morevs"' not in v:
+    add = '<section class="wrap" id="morevs" style="margin:24px auto"><h2>AI 1:1 비교 더 보기</h2><p class="chips" style="line-height:2.2">' + ''.join('<a href="/vs/%s/" style="display:inline-block;border:1px solid #e1e3ee;border-radius:99px;padding:6px 12px;margin:4px;text-decoration:none">%s vs %s</a>' % (s, AI[x]['ko'], AI[y]['ko']) for x, y, s in pairs) + '</p></section>'
+    v = v.replace('</main>', add + '</main>', 1)
+    open('vs/index.html', 'w').write(v)
+
+# sitemap
+sm = open('sitemap.xml').read()
+have = set(re.findall(r'<loc>([^<]+)</loc>', sm))
+new = ['https://aimanleb.com' + p for p in out if 'https://aimanleb.com' + p not in have]
+sm = sm.replace('</urlset>', ''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, TODAY) for u in new) + '</urlset>')
+open('sitemap.xml', 'w').write(sm)
+print('pages', len(out), 'new in sitemap', len(new), 'vs new', len(pairs), 'how', len(HOW), 'prompts', len(ALLP))
+open('/tmp/newurls.txt', 'w').write('\n'.join('https://aimanleb.com' + p for p in out))
