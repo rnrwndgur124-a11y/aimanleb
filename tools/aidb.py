@@ -558,7 +558,7 @@ TASKS = {
  'homework': ('숙제 도와주는 AI', '공부·검색', '🧒', '숙제 AI 문제 풀이 AI', '/how/kids-homework/'),
  'image': ('그림·이미지 만드는 AI', '이미지·디자인', '🖼️', 'AI 그림 그리기 무료 이미지 생성', '/how/image-make/'),
  'logo': ('로고·글자 넣은 이미지 AI', '이미지·디자인', '🔤', 'AI 로고 만들기 글자 이미지', '/how/logo-make/'),
- 'photo-edit': ('사진 편집·배경 바꾸는 AI', '이미지·디자인', '🪄', 'AI 사진 편집 배경 제거 사진 보정', '/how/photo-restore/'),
+ 'photo-edit': ('사진 편집·배경 바꾸는 AI', '이미지·디자인', '✨', 'AI 사진 편집 배경 제거 사진 보정', '/how/photo-restore/'),
  'design': ('카드뉴스·썸네일·포스터 AI', '이미지·디자인', '🎨', '썸네일 만들기 AI 카드뉴스 포스터', '/how/sns-post/'),
  'character': ('캐릭터·일러스트 AI', '이미지·디자인', '🧸', 'AI 캐릭터 만들기 일러스트', ''),
  'diagram': ('도표·인포그래픽 AI', '이미지·디자인', '📊', 'AI 도표 만들기 인포그래픽', '/how/data-chart/'),
