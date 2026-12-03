@@ -680,6 +680,21 @@ if add:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
 print('lists', len(lhub))
 
+# ===== /advertise/ 광고·제휴 =====
+abody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">📣 광고·제휴</span><h1>AI만렙 광고·제휴 안내</h1>'
+         '<p>AI만렙은 한국 사람이 <b>할 일·직업별로 AI를 찾고 비교하는</b> 사이트예요. 지금 AI %d개, 할 일 %d가지, 직업 %d개, 검색되는 페이지 약 %d개를 매일 늘리고 있어요.</p>' % (len(LIVE), len(TASKS), len(ROLES), len(os.listdir('tool')) + len(os.listdir('alt')) + len(os.listdir('task')) + 100)
+         + '<h2>이런 분께 맞아요</h2><ul><li>한국 사용자에게 AI 서비스를 알리고 싶은 국내·해외 AI 회사</li><li>AI 강의·교육, AI 관련 행사를 알리고 싶은 곳</li><li>뉴스레터 구독자에게 신제품을 소개하고 싶은 곳</li></ul>'
+         + '<h2>상품</h2><table class="ptb"><tr><td><b>무료 등록</b></td><td>AI 상세 페이지·할 일 페이지에 소개 (검토 후)</td><td class="r">무료</td></tr>'
+         '<tr><td><b>추천 자리</b></td><td>할 일 페이지 맨 위 · 첫 화면 소개 자리 (항상 「광고」 표시)</td><td class="r">준비 중</td></tr>'
+         '<tr><td><b>뉴스레터 스폰서</b></td><td>주간 「이번 주 AI 소식」 한 칸 소개</td><td class="r">준비 중</td></tr>'
+         '<tr><td><b>행사 알림</b></td><td>AI 행사 일정 페이지 소개 (공식 확인되는 행사)</td><td class="r">무료</td></tr></table>'
+         + '<h2>원칙</h2><ul><li>돈을 받은 자리에는 항상 <b>「광고」</b>를 표시해요.</li><li>무료 등록 순위·이용자 별점·순위 페이지는 돈으로 바꾸지 않아요.</li><li>사실과 다른 문구, 과장된 효능 문구는 싣지 않아요.</li></ul>'
+         + '<p><a class="cta" href="mailto:rnrwndgur124@naver.com?subject=%5BAI%EB%A7%8C%EB%A0%99%20%EA%B4%91%EA%B3%A0%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98%5D">✉️ 광고·제휴 문의 메일</a><a class="cta g" href="/submit/">➕ 무료 등록 신청</a></p>'
+         + '<style>.ptb{width:100%;border-collapse:collapse;font-size:15px}.ptb td{padding:10px 6px;border-bottom:1px solid #eef0f6;vertical-align:top}.ptb .r{text-align:right;font-weight:700;white-space:nowrap}</style>')
+page('/advertise/', 'AI만렙 광고·제휴 안내 - 한국 AI 사용자에게 AI 서비스 알리기', 'AI만렙 광고·제휴: AI 서비스 무료 등록, 추천 자리, 뉴스레터 스폰서, AI 행사 알림. 광고에는 항상 「광고」 표시.',
+     '광고·제휴', abody, [('AI 서비스를 소개받으려면 돈을 내야 하나요?', '아니요. 무료 등록 신청으로 검토 후 소개해요. 돈을 받은 추천 자리에는 항상 「광고」를 표시해요.')], 'AI만렙 광고·제휴')
+print('advertise ok')
+
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
