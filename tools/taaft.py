@@ -174,6 +174,11 @@ LISTS = [
     ('voice-music', '🎵 목소리·음악 AI 모음', '글 읽어 주기·더빙·노래·배경 음악 AI.', lambda t: _has(t, 'tts', 'song', 'dubbing')),
 ]
 
+# 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
+USERS = {'chatgpt': ('2,551만 명', '2026년 10월'), 'gemini': ('914만 명', '2026년 10월'), 'claude': ('500만 명', '2026년 10월'),
+         'copilot': ('196만 명', '2026년 9월'), 'grok': ('129만 명', '2026년 9월'), 'perplexity': ('129만 명', '2026년 9월'),
+         'adot': ('110만 명', '2026년 9월'), 'notebooklm': ('54만 명', '2026년 9월'), 'wrtn': ('38만 명', '2026년 9월'), 'genspark': ('32만 명', '2026년 9월')}
+
 ALT_OK = {t['s'] for t in T if len([u for u in T if u['s'] != t['s'] and not u['st'].startswith('서비스 종료') and set(u['tasks']) & set(t['tasks'])]) >= 4}
 out = []
 # --- 도구 상세
@@ -198,8 +203,8 @@ for t in T:
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + '<p style="font-size:17px">%s</p>' % E(t['d'])
             + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p><p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['url'], t['s'], ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
-            + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd></dl>'
-            % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']))
+            + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s</dl>'
+            % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
             + guide(t)
             + extra(t)
