@@ -528,8 +528,8 @@ dbody = (CSS + '<style>.dl2{list-style:none;padding:0}.dl2 li{border:1px solid #
                                                                 for s_, m_ in ALWAYS for n_ in [next((t['n'] for t in T if t['s'] == s_), s_)]) + '</ul>'
          + '<p class="small" style="color:#777">혜택 조건은 회사 사정으로 바뀔 수 있어요. 신청 전 공식 페이지 조건을 꼭 확인하세요. AI만렙은 혜택 회사에서 돈을 받지 않아요.</p>'
          + '<p><a class="cta g" href="/calc/">💰 구독료 계산기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>')
-page('/deals/', 'AI 무료·할인 혜택 모음 - 대학생 제미나이 1년 무료, 모두의 AI | AI만렙',
-     '지금 받을 수 있는 AI 무료·할인 혜택: 대학생 구글 AI 플러스 1년 무료(12/31 마감), 정부 무료 AI 모두의 AI, 언제나 무료로 쓰는 AI. 공식 확인된 것만.',
+page('/deals/', 'AI 무료·할인 혜택 모음 (%d월) - %s | AI만렙' % (TODAY_D.month, ', '.join(z[0] for z in [z for z in DEALS if not z[3] or z[3] >= TODAY][:3])),
+     '지금 받을 수 있는 AI 무료·할인 혜택 %d개: 대학생 구글 AI 플러스 1년 무료(12/31 마감), 캔바·어도비 파이어플라이·일레븐랩스 할인, 정부 무료 AI 모두의 AI. 공식 확인된 것만.' % len([1 for z in DEALS if not z[3] or z[3] >= TODAY]),
      'AI 혜택', dbody, [('대학생 제미나이 무료 아직 돼요?', '구글 공식 안내로 2026년 12월 31일까지 신청할 수 있어요. 결제 수단 등록이 필요하고, 1년 뒤 취소하지 않으면 정상 요금(12/3 기준 월 7,500원)이 자동 결제돼요.'),
                        ('모두의 AI는 언제부터 써요?', '보도 기준 12월 15일 출시 예정이에요. 출시되면 이 페이지에 쓰는 법을 올릴게요.')], 'AI 무료·할인 혜택')
 sm = open('sitemap.xml').read()
