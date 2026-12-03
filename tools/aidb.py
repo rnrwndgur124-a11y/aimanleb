@@ -537,6 +537,8 @@ TOOLS = [
 ('chatbox','챗박스','Chatbox AI','해외','L','L','https://chatboxai.app','여러 AI 모델을 한 앱에서 쓰는 데스크톱·모바일 채팅 앱.','여러 AI 한 앱에서',['chat', 'local'],'2026-12-03','',''),
 ('mixboard','믹스보드','Google','미국','Y','L','https://labs.google/mixboard','이미지를 보드에 모아 놓고 AI로 섞고 바꾸며 아이디어를 짜는 구글 실험 도구.','아이디어 무드보드',['image', 'design'],'2026-12-03','',''),
 ('pomelli','포멜리','Google','미국','Y','L','https://labs.google/pomelli','내 가게 홈페이지를 읽고 브랜드에 맞는 SNS 마케팅 이미지·문구를 만들어 주는 구글 실험 도구.','소상공인 SNS 홍보물',['sns', 'ad-video', 'design'],'2026-12-03','',''),
+('opal','오팔','Google','미국','Y','L','https://opal.google','말로 설명하면 AI 작은 앱(미니 앱)을 코딩 없이 만들어 주는 구글 실험 도구.','코딩 없이 AI 미니 앱 만들기',['web-app', 'agent-builder', 'automation'],'2026-12-03','',''),
+('skywork','스카이워크','Skywork','싱가포르','L','L','https://skywork.ai','조사·문서·슬라이드·엑셀을 한 번에 만들어 주는 AI 업무 에이전트.','보고서·발표 자료 통째로 맡기기',['agent', 'ppt', 'research'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
