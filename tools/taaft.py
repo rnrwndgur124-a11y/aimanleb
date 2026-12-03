@@ -1306,9 +1306,28 @@ HUBL = [('/tools/', '🧰', 'AI 도구 전체', '%d개' % C['ai'], '무료·한�
 FCSS = ('<style>.hfeed{max-width:1100px;margin:30px auto 0;padding:0 16px}.hfeed h2{font-size:21px;margin:0 0 8px}.hfeed .fa{flex:none;width:46px;font-size:12px;color:#888;padding-top:12px}'
         '.hfeed .ft{display:inline-block;margin-top:6px}.hfeed .tl2 .bd{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}.hfeed .tl2 li{padding:11px 12px}'
         '.hfeed .tl2 .ds{margin:2px 0 0}</style>')
+# 이번 주 바뀐 것: 공식 변경(발표일)과 AI만렙 확인(확인일)을 구분해 표시
+def _dd(x):
+    try: return (TODAY_D - datetime.date.fromisoformat(x)).days
+    except Exception: return 999
+_wk = []
+for c in CHANGES:
+    if _dd(c[0]) <= 14:
+        _wk.append((c[0], '<li><b>%s</b> · <a href="/changes/">%s</a> — %s <span class="small">(공식 변경 %s)</span></li>' % (E(c[1]), E(c[2]), E(c[4]), c[0])))
+_pc_ok = [(_s, max(re.findall(r'(\d{4}-\d{2}-\d{2}) 확인', ' '.join(' '.join(r) for r in _rows)) or ['']) ) for _s, _rows in PRICE.items()]
+_pc_ok = [(a2, d2) for a2, d2 in _pc_ok if d2 and _dd(d2) <= 7 and a2 in BY]
+if _pc_ok:
+    _wk.append(('0', '<li><b>요금 확인</b> · %s 등 %d곳의 요금을 공식 요금표로 확인했어요 <span class="small">(AI만렙 확인 %s)</span></li>' % (', '.join('<a href="/tool/%s/">%s</a>' % (a2, E(BY[a2]['n'])) for a2, _ in _pc_ok[:4]), len(_pc_ok), max(d2 for _, d2 in _pc_ok))))
+_cu_ok = [(a2, v2[3]) for a2, v2 in CU.items() if _dd(v2[3]) <= 7 and a2 in BY]
+if _cu_ok:
+    _wk.append(('0', '<li><b>상업적 이용 조건 확인</b> · %s 등 %d곳을 공식 도움말·약관으로 확인했어요 <span class="small">(AI만렙 확인 %s)</span></li>' % (', '.join('<a href="/commercial/#%s">%s</a>' % (a2, E(BY[a2]['n'])) for a2, _ in _cu_ok[:4]), len(_cu_ok), max(d2 for _, d2 in _cu_ok))))
+_wk.sort(key=lambda z: z[0], reverse=True)
+_nw = len([t for t in LIVE if t['add'] and _dd(t['add']) <= 7])
+WEEK = ('<section class="hfeed"><h2>🔄 이번 주 바뀐 것</h2><p class="small">「공식 변경」은 서비스가 발표한 날, 「AI만렙 확인」은 우리가 공식 자료를 다시 확인한 날이에요. 이번 주 새로 들어온 AI는 <a href="/new/">%d개</a>예요.</p><ul>%s</ul>'
+        '<p style="text-align:center"><a class="cta g" href="/changes/">문 닫거나 바뀐 AI 전체</a> <a class="cta g" href="/commercial/">상업적 이용 정리</a></p></section>' % (_nw, ''.join(x[1] for x in _wk[:8]))) if _wk else ''
 HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>⚡ 방금 들어온 AI · 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
-       '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section>'
-       '<section class="hub"><h2>📂 AI만렙 모아 보기</h2><p class="hubs">숫자는 %d월 %d일 기준 실제 개수예요(페이지를 만들 때 자동으로 셉니다). 모든 메뉴는 <a href="/menu/">☰ 전체 메뉴</a>에 있어요.</p><div class="hg">' % (TODAY_D.month, TODAY_D.day)
+       '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section>' + WEEK
+       + '<section class="hub"><h2>📂 AI만렙 모아 보기</h2><p class="hubs">숫자는 %d월 %d일 기준 실제 개수예요(페이지를 만들 때 자동으로 셉니다). 모든 메뉴는 <a href="/menu/">☰ 전체 메뉴</a>에 있어요.</p><div class="hg">' % (TODAY_D.month, TODAY_D.day)
        + ''.join('<a href="%s"><b>%s %s%s</b><span>%s</span></a>' % (u, ic, E(n), (' <small>%s</small>' % E(c)) if c else '', E(dsc)) for u, ic, n, c, dsc in HUBL)
        + '</div></section><!--/HUB-->')
 FEED = '<!--FEED--></div><!--/FEED-->'
