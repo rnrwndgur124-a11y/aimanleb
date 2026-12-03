@@ -602,7 +602,7 @@ for slug, name, who, ais, intro, prompts, warns in HOW:
     if warns: b += '<h2>주의할 점</h2><ul>' + ''.join('<li>%s</li>' % w for w in warns) + '</ul>'
     if L:
         b += '<h2>개인정보·보안 체크</h2><ul>' + ''.join('<li>%s</li>' % x for x in L['privacy']) + '</ul>'
-        b += '<p class="small"><b>AI별 기록·학습 설정</b> (각 회사 공식 도움말로 %s 확인)</p><ul class="small">' % CHECKED + ''.join('<li>%s</li>' % x for x in PRIV_COMMON) + '</ul>'
+        b += '<p class="small">챗GPT·제미나이·클로드에 넣은 대화가 학습에 쓰이는지와 끄는 법은 <a href="/ai-privacy/">AI 개인정보·학습 설정 비교</a>에 정리해 두었어요(%s 공식 도움말 확인).</p>' % CHECKED
         b += '<h2>출처</h2><ul class="src">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(t)) for t, u in L['sources'] + SRC_COMMON) + '</ul>'
         b += '<p class="small aiw">이 글은 AI만렙이 AI의 도움을 받아 쓰고, 설정·법·함수 설명은 위 공식 출처로 %s에 확인했어요. 예시는 가상의 인물·회사로 만들었어요. 틀린 내용을 발견하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>' % CHECKED
     b += '<p><a class="cta" href="/vs/">⚔️ 같은 질문을 여러 AI에 넣고 비교하기</a><a class="cta g" href="/prompts/">프롬프트 모음 전체 보기</a></p>'
