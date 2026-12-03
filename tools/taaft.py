@@ -978,7 +978,7 @@ bbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🏢 회
          + '<div class="box">ℹ️ 업체를 소개해 드릴 때 AI만렙이 업체로부터 <b>소개 수수료</b>를 받을 수 있어요. 회사가 내는 금액이 늘어나지는 않고, 추천은 회사 상황을 기준으로 해요.</div>'
          + '<p><a class="cta" href="%s">✉️ 무료 도입 상담 신청</a><a class="cta g" href="/for/">👥 직업별 AI 먼저 보기</a></p>' % MAILB
          + '<h2 id="sample">무료 추천서는 이렇게 받아요 (가상 예시)</h2><p class="small">아래는 이해를 돕기 위해 만든 <b>가상의 회사</b> 예시예요. 실제 고객 사례가 아니에요.</p>'
-         + '<div class="box"><b>가상 예시 · 직원 20명 유통 회사</b><div class="tw"><table class="rt2"><tr><th>업무</th><th>추천 도구</th><th>비용 참고</th><th>주의점</th></tr>'
+         + '<div class="box"><b>가상 예시 · 직원 20명 유통 회사</b><style>.bzs a,.bzs td:first-child{white-space:nowrap}</style><div class="tw"><table class="rt2 bzs"><tr><th>업무</th><th>추천 도구</th><th>비용 참고</th><th>주의점</th></tr>'
          + '<tr><td>보고서·메일 초안</td><td><a href="/tool/chatgpt/">챗GPT</a> 또는 <a href="/tool/claude/">클로드</a></td><td>개인 요금 예: ' + ' / '.join('%s %s' % (r[0], r[1]) for r in PRICE.get('chatgpt', [])[1:3]) + ' (' + price_date('chatgpt') + ' 공식 요금표 확인). 회사용 요금제는 상담 때 공식 요금표로 다시 확인</td><td>회사 기밀·고객 정보 입력 금지 규칙부터</td></tr>'
          + '<tr><td>회의록 정리</td><td><a href="/task/meeting/">회의록 써 주는 AI</a> 중 한국어가 잘 되는 것</td><td>무료로 시작해 사용량을 보고 결정</td><td>녹음 전 참석자에게 알리기</td></tr>'
          + '<tr><td>고객 문의 답변</td><td>답변 모음 + <a href="/task/cs-bot/">상담 챗봇</a></td><td>먼저 답변 모음(무료)부터</td><td>환불·보상은 사람이 답하기</td></tr></table></div>'
