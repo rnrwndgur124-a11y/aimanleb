@@ -94,6 +94,22 @@ TOOLS = [
  ('jasper','재스퍼','Jasper','미국','L','L','https://www.jasper.ai','마케팅 문구·광고 카피를 브랜드 말투로 써 주는 AI.','회사 마케팅 글 대량 작성',['writing','blog'],'2026-12-03','',''),
  ('copy-ai','카피AI','Copy.ai','미국','Y','L','https://www.copy.ai','영업·마케팅 글과 반복 업무 흐름을 자동으로 만들어 주는 AI.','광고 문구, 영업 메일',['writing','email','automation'],'2026-12-03','',''),
  ('microsoft-designer','마이크로소프트 디자이너','Microsoft','미국','Y','Y','https://designer.microsoft.com','글로 설명하면 SNS 그림·초대장·스티커를 만들어 주는 무료 디자인 AI.','무료로 SNS 이미지·초대장',['image','design'],'2026-12-03','',''),
+ ('poe','포','Quora','미국','Y','L','https://poe.com','챗GPT·클로드·제미나이 등 여러 회사 AI를 한 앱에서 골라 쓰는 서비스.','여러 AI 답을 비교해 보고 싶을 때',['chat', 'writing'],'2026-12-03','',''),
+ ('character-ai','캐릭터닷AI','Character.AI','미국','Y','L','https://character.ai','만화·영화 속 같은 캐릭터를 만들고 대화하는 AI.','캐릭터와 대화, 역할극, 외국어 대화 연습',['character', 'chat', 'english'],'2026-12-03','',''),
+ ('qwen','큐원','Alibaba','중국','Y','Y','https://chat.qwen.ai','알리바바가 만든 무료 AI 챗봇. 글·그림·영상 기능까지.','무료로 여러 기능을 써 보고 싶을 때',['chat', 'writing', 'image'],'2026-12-03','',''),
+ ('kimi','키미','Moonshot AI','중국','Y','L','https://kimi.com','긴 문서를 한 번에 읽는 데 강한 중국 AI 챗봇.','긴 자료 요약, 무료 대안이 필요할 때',['chat', 'summary'],'2026-12-03','',''),
+ ('you','유닷컴','You.com','미국','Y','L','https://you.com','검색 결과와 AI 답을 함께 보여 주는 AI 검색.','출처를 보며 찾아보고 싶을 때',['search', 'research'],'2026-12-03','',''),
+ ('lilys','릴리스AI','릴리스에이아이','한국','Y','Y','https://lilys.ai','유튜브 영상·PDF·웹 글을 넣으면 한국어로 요약 노트를 만들어 주는 국내 AI.','긴 유튜브 강의·자료를 빨리 훑을 때',['summary', 'study', 'notes'],'2026-12-03','',''),
+ ('clova-dubbing','클로바더빙','NAVER','한국','Y','Y','https://clovadubbing.naver.com','글을 넣으면 다양한 한국어 AI 목소리로 읽어 주는 네이버 서비스.','영상 내레이션, 발표 녹음',['tts', 'dubbing'],'2026-12-03','',''),
+ ('clipchamp','클립챔프','Microsoft','미국','Y','Y','https://clipchamp.com','윈도우에 들어 있는 무료 영상 편집기. 자동 자막·AI 목소리 기능.','PC에서 간단한 영상·쇼츠 편집',['video', 'subtitle', 'shorts'],'2026-12-03','',''),
+ ('photoshop','포토샵 (생성형 채우기)','Adobe','미국','L','Y','https://www.adobe.com/kr/products/photoshop.html','사진에서 원하는 부분을 지우거나 글로 설명해 새로 채우는 포토샵 AI 기능.','사진 속 사람·물건 지우기, 배경 늘리기',['photo-edit', 'image'],'2026-12-03','',''),
+ ('fireflies','파이어플라이즈','Fireflies.ai','미국','L','L','https://fireflies.ai','화상 회의에 들어가 녹음·받아쓰기·요약을 자동으로 해 주는 AI.','줌·구글 미트 회의록 자동화',['meeting', 'transcribe'],'2026-12-03','',''),
+ ('tldv','tl;dv','tl;dv','독일','L','L','https://tldv.io','화상 회의를 녹화하고 중요한 부분을 요약해 주는 회의 AI.','온라인 회의 녹화·요약',['meeting', 'transcribe'],'2026-12-03','',''),
+ ('scispace','사이스페이스','SciSpace','인도','L','L','https://scispace.com','논문을 찾고, 어려운 문장을 쉽게 풀어 주는 연구용 AI.','논문 읽기·자료 조사',['research', 'study'],'2026-12-03','',''),
+ ('invideo','인비디오','InVideo','미국','L','L','https://invideo.io','주제만 넣으면 대본·장면·내레이션까지 붙여 영상을 만들어 주는 AI.','유튜브·광고 영상 초안',['video', 'ad-video', 'shorts'],'2026-12-03','',''),
+ ('murf','머프','Murf AI','미국','L','L','https://murf.ai','사람 같은 AI 목소리로 내레이션을 만드는 서비스.','영상·교육 자료 내레이션',['tts'],'2026-12-03','',''),
+ ('julius','줄리어스','Julius AI','미국','L','L','https://julius.ai','엑셀·CSV 파일을 올리면 표·그래프로 분석해 주는 데이터 AI.','엑셀 자료 분석·그래프',['excel'],'2026-12-03','',''),
+ ('adobe-acrobat-ai','어도비 아크로뱃 AI 어시스턴트','Adobe','미국','L','Y','https://www.adobe.com/kr/acrobat/generative-ai-pdf.html','PDF를 열면 요약하고 질문에 답해 주는 아크로뱃 AI 기능.','긴 PDF 계약서·보고서 요약',['summary'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
