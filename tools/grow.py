@@ -165,6 +165,11 @@ AI = {
    price='Pro 월 14,900원 (연 결제 월 11,900원) · Premium 월 24,900원 (연 결제 월 20,750원)', good=['한국어 회의 · 강의 받아쓰기', '말하는 사람 구분(보이스매칭) · 자동 요약', '유튜브 · 파일 받아쓰기, 슬라이드 · 퀴즈 만들기'], who='회의록 · 강의 노트를 한국어로 정리하는 직장인 · 학생',
    since='한국 회사 액션파워의 서비스', plans=[('무료', '0원', '월 1,000크레딧 · 녹음 받아쓰기 월 4시간'), ('Pro', '월 14,900원 (연 142,800원)', '녹음 받아쓰기 무제한 · 파일 · 유튜브 월 45시간 · 광고 없음'), ('Premium', '월 24,900원 (연 249,000원)', '파일 · 유튜브 받아쓰기 무제한 · 맞춤 템플릿 요약')],
    warn=['회사 회의 녹음은 참석자 동의를 먼저 받으세요', '사람 이름 · 숫자는 받아쓰기가 틀릴 수 있어요'], src=('다글로 요금', 'https://daglo.ai/d/ko/pricing')),
+ 'lilys': dict(ko='리드레이 (옛 릴리스AI)', en='Readray (LilysAI)', co='리드레이 (한국)', kind='요약', url='https://readray.ai/ko',
+   free='가입하면 500크레딧, 매일 접속하면 출석 크레딧 100을 줘요. 유튜브 30분 요약에 20~60크레딧쯤 써요(공식 안내).',
+   price='스타터 월 7,920원 · 베이직 월 15,920원 · 프로 월 51,120원 (요금표 표시가)', good=['유튜브 · PDF · 녹음 · 웹 글을 한국어 요약 노트로', '자료 여러 개 한 번에 분석 · 채팅', '한글(HWP) 문서도 읽음'], who='긴 강의 · 영상 · 자료를 빨리 훑어야 하는 학생 · 직장인',
+   since='2026년 「릴리스AI」에서 「리드레이」로 이름 변경', plans=[('무료', '0원', '가입 500크레딧 + 매일 출석 100크레딧'), ('스타터', '월 7,920원', '월 5,000크레딧 · 여러 모델 선택'), ('베이직', '월 15,920원', '월 15,000크레딧 · 저장 60GB'), ('프로', '월 51,120원', '월 60,000크레딧 · 저장 200GB')],
+   warn=['요금표 금액이 연 결제(20% 할인) 기준인지 결제 화면에서 확인하세요', '예전 주소 lilys.ai는 readray.ai로 넘어가요'], src=('리드레이 요금', 'https://readray.ai/ko/pricing')),
 }
 OLD = {'chatgpt', 'claude', 'gemini', 'grok', 'deepseek'}
 out = []
@@ -197,7 +202,7 @@ for x, y in itertools.combinations(CHAT, 2):
     slug = '%s-vs-%s' % (x, y)
     if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
     pairs.append((x, y, slug))
-pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm')] if '%s-vs-%s' % (a_, b_) not in existing]
+pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm'), ('lilys', 'notebooklm'), ('lilys', 'liner')] if '%s-vs-%s' % (a_, b_) not in existing]
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
@@ -214,6 +219,8 @@ SPECIAL = {
  ('liner', 'notebooklm'): '모르는 걸 새로 찾아오는 건 라이너, 내가 올린 자료 안에서만 답하게 하는 건 노트북LM이에요. 과제는 라이너로 찾고 노트북LM으로 정리하면 좋아요.',
  ('canva', 'miricanvas'): '해외 템플릿 · 영상 · 팀 협업 폭은 캔바, 한국어 글꼴 · 카드뉴스 · 상세페이지처럼 한국형 디자인은 미리캔버스가 편해요. 둘 다 무료로 시작해 같은 디자인을 만들어 보세요.',
  ('daglo', 'notebooklm'): '녹음을 한국어로 받아쓰고 말한 사람을 나누는 건 다글로, 받아쓴 글 · 자료를 여러 개 모아 묻고 공부하는 건 제미나이 노트북(노트북LM)이 잘 맞아요. 다글로로 받아쓰고 노트북LM에 넣어 정리하는 사람이 많아요.',
+ ('lilys', 'notebooklm'): '유튜브 · 녹음 · 한글 문서를 넣고 한국어 요약 노트를 바로 받는 건 리드레이, 자료를 여러 개 모아 묻고 공부하는 건 제미나이 노트북(노트북LM)이 편해요. 노트북LM은 무료로 넉넉해요.',
+ ('lilys', 'liner'): '내가 가진 영상 · 문서를 요약하는 건 리드레이, 모르는 걸 출처 달린 검색으로 찾아오는 건 라이너예요. 둘 다 한국 회사예요.',
  ('gamma', 'copilot'): '처음부터 예쁜 발표 자료를 빨리 뽑는 건 감마, 회사 파워포인트 안에서 바로 고치는 건 코파일럿(Microsoft 365)이 편해요.',
  ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
  ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
