@@ -238,4 +238,12 @@ G = {
     'microsoft-designer': dict(start=['designer.microsoft.com 접속', '마이크로소프트 계정 로그인', '만들 디자인을 글로 설명'], good=['무료로 SNS 이미지·초대장'], bad=['하루 생성 횟수 제한'], q='봄 꽃 축제 인스타그램 포스터, 분홍색, 날짜 넣을 자리'),
     'khanmigo': dict(start=['khanmigo.ai 접속', '계정 만들기(선생님은 무료)', '과목 고르고 질문'], good=['답을 바로 주지 않고 생각하도록 도와줌'], bad=['한국어 지원이 제한적이에요'], q='(선생님) Make a 5-question quiz about fractions for 4th graders'),
     'elicit': dict(start=['elicit.com 가입', '연구 질문 입력', '논문 표에서 필요한 열 추가'], good=['논문 여러 개를 표로 비교 정리'], bad=['무료는 사용량 제한', '영어 질문이 결과가 좋아요'], q='What are the effects of remote work on productivity?'),
+    'triple': dict(start=['트리플 앱 설치', '여행지·날짜 입력', '「AI 일정 추천받기」로 코스 받기'], good=['AI가 짠 코스를 지도 동선으로', '항공·호텔 예약까지 한 앱'], bad=['AI 코스는 참고용 — 영업시간·휴무는 직접 확인'], q='(앱에서) 오사카 3박 4일, 맛집 위주 일정 추천받기'),
+    'helplaw24': dict(start=['helplaw24.go.kr 접속', '법률 고민을 검색창에 입력', '맞는 기관의 무료 상담·법률구조 신청'], good=['정부가 운영하는 무료 창구', '35개 기관 서비스를 한곳에서'], bad=['AI 검색 결과는 안내일 뿐, 실제 판단은 상담으로'], q='전세 보증금을 못 돌려받고 있어요. 어디에 상담하면 되나요?'),
+    'crack': dict(start=['crack.wrtn.ai 또는 앱', '가입(연령 확인)', '캐릭터 고르거나 만들기'], good=['한국어 캐릭터 이야기가 자연스러움'], bad=['대화에 개인정보는 넣지 마세요', '연령 제한 콘텐츠 설정 확인'], q='(캐릭터 만들기) 이름·성격·말투·세계관을 3줄로'),
+    'stitch': dict(start=['stitch.withgoogle.com 접속', '구글 계정 로그인', '만들 화면을 글로 설명'], good=['앱·웹 화면 시안을 빠르게', '피그마로 내보내기'], bad=['실험 서비스라 기능이 자주 바뀌어요'], q='반려견 산책 기록 앱의 첫 화면, 오늘 걸음 수와 지도'),
+    'saramin-ai-interview': dict(start=['사람인 로그인', 'AI 모의면접 이용권 확인(유료)', '채용 공고 주소 넣고 시작'], good=['지원 회사 맞춤 질문과 꼬리 질문'], bad=['유료(기간권)예요, 시작하면 환불 제한'], q='(지원할 공고 주소 붙여 넣기)'),
+    'researchrabbit': dict(start=['researchrabbit.ai 가입', '논문 하나 추가', '관련·인용 논문 지도 보기'], good=['무료로 관련 논문을 넓게 찾기'], bad=['영어 논문 위주'], q='(핵심 논문 1편을 넣고) Similar Work 보기'),
+    'loom': dict(start=['loom.com 가입·확장 설치', '화면 녹화', 'AI 제목·요약 확인 후 링크 공유'], good=['말로 설명하는 영상을 빠르게 공유'], bad=['무료는 영상 길이·개수 제한'], q='(화면 녹화 후) AI 요약을 메일로 붙여 보내기'),
+    'spline': dict(start=['spline.design 가입', '새 파일 → AI로 3D 만들기', '웹사이트에 넣는 코드 복사'], good=['웹용 3D를 코딩 없이'], bad=['처음엔 3D 조작이 낯설어요'], q='a cute 3D cloud character, pastel colors'),
 }
