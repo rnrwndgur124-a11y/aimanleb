@@ -276,3 +276,6 @@ html,body{overflow-x:clip}
 /* 5차: 문장 속 AI 이름 링크는 이름 중간에서 줄 안 바뀌게 */
 main p a[href^="/tool/"],main p a[href^="/tools/"],main li a[href^="/tool/"],.mtb a{white-space:nowrap}
 .sr a,.sr li a{white-space:normal!important}
+
+/* 6차: 첫 화면 히어로 오른쪽 빈 틈 고침 */
+.herox{max-width:none!important;box-sizing:border-box}
