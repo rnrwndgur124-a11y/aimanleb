@@ -301,6 +301,16 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
             + '<p><a class="cta g" href="/tasks/">✅ 할 일 전체 보기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a><a class="cta g" href="/submit/">➕ AI 서비스 등록 신청</a></p>' + SAVEJS)
     faq = [('%s 중 무료는?' % nm, ('무료로 시작할 수 있는 것: ' + ', '.join(free) + '.') if free else '대부분 무료 맛보기 뒤 유료예요.'),
            ('%s 뭘 써야 해요?' % nm, '한국어가 편하면 “한국어 잘 됨”, 돈을 안 쓰려면 “무료로 시작” 표시를 보고 2~3개를 직접 써 보세요. 같은 요청을 넣어 비교하면 바로 차이가 보여요.')]
+    _ko = [t['n'] for t in live if t['ko'] == 'Y']
+    _kr = [t['n'] for t in live if t['nat'] == '한국']
+    _pr = [(t['n'], PRICE[t['s']]) for t in live if t['s'] in PRICE]
+    if _ko:
+        faq.append(('한국어 잘 되는 %s는?' % nm, ', '.join(_ko[:8]) + (' 등 %d개예요.' % len(_ko) if len(_ko) > 8 else '이에요.' if _jong(_ko[-1]) else '예요.')))
+    if _kr:
+        faq.append(('한국 회사가 만든 %s는?' % nm, ', '.join(_kr[:6]) + '.'))
+    if _pr:
+        faq.append(('%s 요금은 얼마예요?' % nm, ' / '.join('%s: %s' % (a, ', '.join('%s %s' % (p[0], p[1]) for p in b[:3])) for a, b in _pr[:4]) + ' (결제 전 공식 요금표 확인)'))
+    faq.append(('%s 몇 개나 있어요?' % nm, 'AI만렙에 정리된 것만 %d개예요. 그중 무료로 시작할 수 있는 게 %d개예요.' % (len(live), len(free))))
     out.append(page('/task/%s/' % k, '%s 추천 %d가지 - %s무료·한국어 비교 (2026) | AI만렙' % (nm, len(live), (SEOK[k] + ' · ') if k in SEOK else ''),
                     ('%s %d가지를 무료 여부·한국어 지원·쓰임새로 비교. %s' % (nm, len(live), kw))[:150],
                     '<a href="/tasks/">할 일로 AI 찾기</a> › ' + E(nm), body, faq, '%s 추천' % nm))
