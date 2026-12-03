@@ -532,6 +532,11 @@ TOOLS = [
 ('sider','사이더','Sider','미국','L','Y','https://sider.ai/ko','브라우저 옆에 띄워 웹페이지 요약·번역·글쓰기를 하는 AI 사이드바.','웹 보면서 바로 요약·번역',['browser', 'summary', 'translate'],'2026-12-03','',''),
 ('maxai','맥스AI','MaxAI','미국','L','L','https://www.maxai.me','어떤 웹페이지든 옆에서 묻고 요약하고 답장을 쓰는 브라우저 AI.','웹페이지 요약·답장',['browser', 'summary', 'email'],'2026-12-03','',''),
 ('harpa','하르파 AI','HARPA AI','미국','L','L','https://harpa.ai','웹페이지를 읽고 요약하고 반복 작업까지 해 주는 브라우저 AI 에이전트.','웹 작업 자동화',['browser', 'automation', 'agent'],'2026-12-03','',''),
+('typingmind','타이핑마인드','TypingMind','해외','L','L','https://www.typingmind.com','내 API 키로 챗GPT·클로드·제미나이를 한 화면에서 쓰는 채팅 앱.','여러 AI를 내 키로 한곳에서',['chat'],'2026-12-03','',''),
+('open-webui','오픈 웹UI','Open WebUI','오픈소스','Y','L','https://openwebui.com','내 서버·컴퓨터에 설치해 쓰는 챗GPT 같은 화면. 올라마 등 로컬 모델과 연결.','회사 안에서 쓰는 AI 채팅',['local', 'chat'],'2026-12-03','',''),
+('chatbox','챗박스','Chatbox AI','해외','L','L','https://chatboxai.app','여러 AI 모델을 한 앱에서 쓰는 데스크톱·모바일 채팅 앱.','여러 AI 한 앱에서',['chat', 'local'],'2026-12-03','',''),
+('mixboard','믹스보드','Google','미국','Y','L','https://labs.google/mixboard','이미지를 보드에 모아 놓고 AI로 섞고 바꾸며 아이디어를 짜는 구글 실험 도구.','아이디어 무드보드',['image', 'design'],'2026-12-03','',''),
+('pomelli','포멜리','Google','미국','Y','L','https://labs.google/pomelli','내 가게 홈페이지를 읽고 브랜드에 맞는 SNS 마케팅 이미지·문구를 만들어 주는 구글 실험 도구.','소상공인 SNS 홍보물',['sns', 'ad-video', 'design'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
