@@ -1017,6 +1017,60 @@ for _p in ('/models/', '/weekly/'):
 open('sitemap.xml', 'w').write(sm)
 print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
 
+# ===== /changes/ 문 닫거나 이름 바뀐 AI (확인된 것만) =====
+CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 slug들, 출처명, 출처 URL)
+    ('2026-12-01', '종료', 'remove.bg (리무브비지)', 'remove-bg', '배경 지우기 단독 사이트를 닫고 캔바로 합쳤어요. 개발자 API는 레오나르도 AI로 옮겨졌어요.', ['canva', 'photoroom', 'pixelcut'], 'remove.bg 안내(12/3 접속 시 캔바로 연결)', 'https://www.remove.bg'),
+    ('2026-10-15', '종료', '카나나 (카카오)', 'kanana', '카카오가 따로 냈던 AI 메이트 앱·PC 서비스가 끝났어요. 카카오 AI는 카카오톡 안에서 써요.', ['chatgpt-kakao'], '카카오 AI 소식', 'https://www.kakaocorp.com/page/detail/11850'),
+    ('2026-09', '통합', '젯브레인스 AI → 젯브레인스 에어', 'jetbrains-ai', '여러 코딩 에이전트를 함께 부리는 「에어(Air)」로 묶였어요. 기존 AI 어시스턴트도 계속 쓸 수 있어요.', ['github-copilot', 'claude-code'], 'JetBrains 블로그', 'https://blog.jetbrains.com/blog/2026/09/22/introducing-jetbrains-air/'),
+    ('2026-09-24', '종료', '소라 API (OpenAI)', 'sora', '소라 웹·앱은 4월 26일, 개발자 API는 9월 24일 끝났어요.', ['veo', 'kling', 'runway'], 'OpenAI 도움말 센터', 'https://help.openai.com/en/articles/20001152'),
+    ('2026-08', '인수', '커서 → 스페이스X(SpaceXAI)', 'cursor', '스페이스X가 인수해 그록과 한 회사가 됐어요. 12월 3일 기준 cursor.com 요금 페이지는 그록 요금제로 연결돼요.', ['github-copilot', 'claude-code', 'codex'], 'cursor.com·grok.com 요금 페이지(12/3 확인)', 'https://grok.com/pricing'),
+    ('2026-08', '접속 불가', '로보 (LOVO·Genny)', 'lovo', '사이트가 「배포 중지」 화면만 나와요. 2026년 5월 회사가 파산(청산) 신청을 했다는 보도가 있어요.', ['typecast', 'elevenlabs'], 'lovo.ai 접속 확인(12/3)', 'https://lovo.ai'),
+    ('2026-07-30', '인수', '탭나인 → 트리센티스', 'tabnine', '코딩 AI 탭나인을 테스트 회사 트리센티스가 인수해 기업용 플랫폼에 합쳤어요.', ['github-copilot', 'claude-code'], 'Business Wire 보도자료', 'https://www.businesswire.com/news/home/20260730388427/en/'),
+    ('2026-07-16', '이름 변경', '노트북LM → 제미나이 노트북', 'notebooklm', '같은 서비스이고 이름만 바뀌었어요. 주소는 notebook.google.com, 예전 링크도 자동 연결돼요.', [], '구글 공식 블로그', 'https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/'),
+    ('2026-06', '이름 변경', '줌 AI 컴패니언 → 줌 AI · 줌메이트', 'zoom-ai', '「AI 컴패니언」 이름은 없어지고 기능은 줌 유료 요금제에 기본으로 들어갔어요. 할 일까지 처리하는 줌메이트는 따로 파는 상품이에요.', [], 'Zoom 블로그', 'https://www.zoom.com/en/blog/zoom-ai-companion-zoommate/'),
+    ('2026-05-28', '이름 변경', '르 샤 → 미스트랄 바이브', 'le-chat', '미스트랄의 챗봇이 「바이브」로 바뀌고 일 맡기기·코딩·대화 모드로 나뉘었어요. 대화·요금제는 그대로 옮겨져요.', [], 'Mistral 공식 발표', 'https://mistral.ai/news/vibe-agent/'),
+    ('2026-05-15', '종료', '루 코드 (Roo Code)', 'roo-code', 'VS Code 코딩 에이전트 개발이 끝났어요. 팀은 클라우드 에이전트 「루모트」로 옮겼어요.', ['cline', 'kilo-code'], 'The New Stack 보도', 'https://thenewstack.io/roo-code-cloud-ides-ai-coding/'),
+    ('2026-04-30', '종료', '위스크 (구글)', 'whisk', '그림 섞기 실험 도구가 끝나고 기능이 구글 플로우로 옮겨졌어요.', ['google-flow'], 'Google Workspace 업데이트', 'https://workspaceupdates.googleblog.com/2026/03/whisk-is-moving-to-flow-on-april-30-2026.html'),
+    ('2026-04-26', '종료', '소라 웹·앱 (OpenAI)', 'sora', 'OpenAI 영상 앱 소라가 문을 닫았어요.', ['veo', 'kling', 'runway'], 'OpenAI 도움말 센터', 'https://help.openai.com/en/articles/20001152'),
+    ('2023-07-24', '종료', '온글잎 폰트 제작', 'ownglyph', '손글씨로 폰트를 만들어 주던 기능이 끝났어요. 이미 만든 무료 폰트만 받을 수 있어요.', [], '온글잎 공지', 'https://ownglyph.com/notice'),
+    ('', '이름·주소 변경', '윈드서프 → 데빈 데스크톱', 'windsurf', 'windsurf.com이 devin.ai(데빈 데스크톱)로 연결돼요.', ['cursor', 'github-copilot'], 'windsurf.com 접속 확인(12/3)', 'https://devin.ai/desktop'),
+    ('', '이름·주소 변경', '릴리스AI → 리드레이', 'lilys', '국내 요약 AI 릴리스AI가 「리드레이(readray.ai)」로 이름을 바꿨어요.', [], 'readray.ai(12/3 확인)', 'https://readray.ai/ko'),
+    ('', '주소 변경', '라이너 → liner.com', 'liner', '예전 주소 getliner.com은 더 이상 열리지 않아요. 새 주소는 liner.com이에요.', [], 'liner.com(12/3 확인)', 'https://liner.com/ko'),
+    ('', '이름·주소 변경', '팟캐슬 → 어싱크', 'podcastle', 'podcastle.ai가 「어싱크(async.com)」로 연결돼요.', ['descript', 'riverside'], 'async.com(12/3 확인)', 'https://async.com'),
+    ('', '이름·주소 변경', 'LM아레나 → 아레나 AI', 'lmarena', 'AI 순위 사이트 주소가 arena.ai로 바뀌었어요.', [], 'arena.ai(12/3 확인)', 'https://arena.ai'),
+    ('', '이름·주소 변경', '트리플 → 놀(NOL)', 'triple', 'triple.guide가 야놀자의 NOL로 연결돼요.', ['mytrip-ai'], 'triple.guide 접속 확인(12/3)', 'https://nol.yanolja.com'),
+    ('', '인수', '컨티뉴 → 커서', 'continue', '공개 코딩 도우미 컨티뉴 사이트에 「커서가 인수」라고 나와요.', ['cline', 'kilo-code'], 'continue.dev(12/3 확인)', 'https://www.continue.dev'),
+    ('', '사업 전환', '헤드라', 'hedra', '공식 사이트가 기업용 AI 모델 서비스·연구 회사 소개로 바뀌었어요.', ['heygen', 'd-id'], 'hedra.com(12/3 확인)', 'https://www.hedra.com'),
+    ('', '사업 전환', '블랙박스 AI', 'blackbox', '공식 사이트가 기업용 AI 인프라 보안 서비스로 바뀌었어요.', ['github-copilot', 'claude-code'], 'blackbox.ai(12/3 확인)', 'https://www.blackbox.ai'),
+    ('', '사업 전환', '라이트소닉', 'writesonic', 'AI 글쓰기에서 AI 검색 노출 관리(GEO) 도구로 바뀌었어요.', ['surfer'], 'writesonic.com(12/3 확인)', 'https://writesonic.com'),
+]
+_ix2 = {t['s']: t for t in T}
+def _alt(ss):
+    a = [s_ for s_ in ss if s_ in _ix2]
+    return ('<br><span class="mw">대신: ' + ' · '.join('<a href="/tool/%s/">%s</a>' % (s_, E(_ix2[s_]['n'])) for s_ in a) + '</span>') if a else ''
+def _cli(c):
+    d = c[0]
+    dd = ('%s년 %d월 %d일' % (d[:4], int(d[5:7]), int(d[8:10]))) if len(d) == 10 else (('%s년 %d월' % (d[:4], int(d[5:7]))) if d else '날짜 미공개 · 12/3 확인')
+    nm = ('<a href="/tool/%s/"><b>%s</b></a>' % (c[3], E(c[2]))) if c[3] in _ix2 else '<b>%s</b>' % E(c[2])
+    return '<li><span class="ck ck%s">%s</span> %s <span class="mw">%s</span><br>%s%s<br><span class="mw">출처: <a href="%s" rel="nofollow noopener" target="_blank">%s</a></span></li>' % ('e' if c[1] in ('종료', '접속 불가') else 'r', E(c[1]), nm, dd, E(c[4]), _alt(c[5]), E(c[7]), E(c[6]))
+_dated = sorted([c for c in CHANGES if c[0]], key=lambda c: c[0], reverse=True)
+_undated = [c for c in CHANGES if not c[0]]
+_nend = len([c for c in CHANGES if c[1] in ('종료', '접속 불가')])
+cbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🪦 AI 서비스 변경 기록 · %s 기준</span>' % TODAY
+         + '<h1>문 닫거나 이름 바뀐 AI 모음 (2026)</h1>'
+         + '<p><b>한 줄 요약:</b> 즐겨 쓰던 AI가 갑자기 안 열리면 여기부터 보세요. 서비스 종료 %d곳, 이름·주소 변경·인수 %d곳을 날짜와 공식 출처, 대신 쓸 AI까지 정리했어요. AI만렙에 등록된 AI %d개의 공식 사이트를 12월 3일에 하나씩 열어 확인했어요.</p>' % (_nend, len(CHANGES) - _nend, len(T))
+         + '<h2>날짜순</h2><ol class="wl cl">' + ''.join(_cli(c) for c in _dated) + '</ol>'
+         + '<h2>날짜는 안 나왔지만 바뀐 것 (12/3 공식 사이트 확인)</h2><ol class="wl cl">' + ''.join(_cli(c) for c in _undated) + '</ol>'
+         + '<p>더 아는 소식이 있으면 <a href="mailto:rnrwndgur124@naver.com">메일</a>로 알려 주세요. 공식 출처를 확인한 뒤 올려요.</p>'
+         + '<style>.wl{padding-left:20px}.wl li{margin:0 0 14px;line-height:1.65}.mw{font-size:13px;color:#5f6475}.ck{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px}.cke{background:#fde8e8;color:#b42318}.ckr{background:#eef0ff;color:#4338ca}</style>')
+page('/changes/', '문 닫거나 이름 바뀐 AI 모음 (2026) - 노트북LM·소라·remove.bg·윈드서프 등', '서비스가 끝났거나 이름·주소가 바뀐 AI %d곳을 날짜·공식 출처·대신 쓸 AI와 함께 정리했어요. 노트북LM→제미나이 노트북, 소라 종료, remove.bg 종료, 르 샤→바이브 등.' % len(CHANGES),
+     'AI 변경 기록', cbody, [('노트북LM이 없어졌나요?', '아니요. 2026년 7월 16일 「제미나이 노트북」으로 이름만 바뀌었어요. notebook.google.com에서 그대로 써요.'), ('remove.bg가 안 열려요', '2026년 12월 1일 단독 사이트를 닫고 캔바로 합쳤어요. 캔바 배경 제거나 포토룸을 쓰세요.'), ('소라(Sora)는 이제 못 쓰나요?', '웹·앱은 2026년 4월 26일, API는 9월 24일 끝났어요. 영상 AI는 비오·클링·런웨이를 보세요.')], '문 닫거나 이름 바뀐 AI 모음')
+sm = open('sitemap.xml').read()
+if 'aimanleb.com/changes/<' not in sm:
+    sm = sm.replace('</urlset>', '<url><loc>https://aimanleb.com/changes/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY)
+open('sitemap.xml', 'w').write(sm)
+print('changes ok', len(CHANGES))
+
 # 마지막: 통합 검색 색인·공유 이미지 자동 갱신 (따로 실행하지 않아도 됨)
 import subprocess as _sp
 for _f in ('og.py', 'search.py'):
