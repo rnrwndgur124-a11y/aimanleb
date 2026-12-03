@@ -1,5 +1,60 @@
 [
  {
+  "r": "kr",
+  "url": "https://www.ksw-news.com/news/articleView.html?idxno=3071844",
+  "cat": "정책",
+  "who": "과기정통부",
+  "date": "12월 3일",
+  "title": "정부, 시민 100명과 'AI 혜택 격차' 토론회 열어",
+  "body": "국가인공지능전략위원회와 과기정통부가 두 번째 AI 쟁점 시민토론회를 열었어요. 시민 100명과 전문가들이 모여 누구나 AI 혜택을 고르게 누리는 방법을 이야기했대요.",
+  "why": "AI를 잘 쓰는 사람과 못 쓰는 사람의 차이를 줄이는 정책이 이런 자리에서 만들어져요.",
+  "src": "한국사회복지저널"
+ },
+ {
+  "r": "gl",
+  "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia/",
+  "cat": "투자",
+  "who": "구글",
+  "date": "12월 3일",
+  "title": "구글, 미국 조지아에 25조 원 규모 데이터센터 짓는다",
+  "body": "구글이 미국 조지아주 컬럼비아 카운티에 170억 달러(약 25조 원)짜리 데이터센터 단지를 세운대요. 전기·송전 비용은 구글이 모두 내고 지역에 해마다 4천만 달러를 내기로 했어요.",
+  "why": "AI 서비스가 커질수록 이를 돌릴 거대한 전산 시설 경쟁도 더 치열해지고 있어요.",
+  "src": "Google 블로그"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.generalatlantic.com/media-article/baseten-raises-3-billion-to-help-companies-build-durable-intelligence/",
+  "cat": "투자",
+  "who": "Baseten",
+  "date": "12월 3일",
+  "title": "AI 모델 실행 회사 베이스텐, 4조 원 넘게 투자받아",
+  "body": "AI 모델을 빠르게 돌려 주는 회사 베이스텐이 30억 달러를 새로 모았고 기업 가치는 300억 달러가 됐어요. 캔바·코인베이스 같은 회사들이 이미 이 서비스를 쓰고 있대요.",
+  "why": "AI를 만드는 것만큼 싸고 빠르게 돌리는 기술에도 큰돈이 몰리고 있다는 뜻이에요.",
+  "src": "General Atlantic"
+ },
+ {
+  "r": "gl",
+  "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+  "cat": "규칙",
+  "who": "인스타그램",
+  "date": "12월 2일",
+  "title": "인스타그램, 'AI 표시' 없는 진짜 같은 AI 사진은 덜 퍼뜨린다",
+  "body": "인스타그램이 사람이 찍은 것처럼 보이는 AI 이미지를 표시 없이 올리면 새 사람들에게 추천하지 않기로 했어요. AI라고 제대로 표시하면 노출이 줄지 않는대요.",
+  "why": "AI로 만든 사진을 올릴 때는 AI 표시를 붙이는 게 이제 손해가 아니라 필수예요.",
+  "src": "TechCrunch"
+ },
+ {
+  "r": "gl",
+  "url": "https://dailybulletin.rsna.org/en/2026/wed/wed08",
+  "cat": "의료",
+  "who": "RSNA",
+  "date": "12월 3일",
+  "title": "AI가 흉부 엑스레이에서 놓친 폐 결절 찾아내",
+  "body": "환자 약 5만 명이 참여한 시험에서 AI가 의사가 놓친 폐 결절 후보를 골라냈어요. 추가 검사로 결절 16개를 확인했고 그중 하나는 초기 폐암이었대요.",
+  "why": "흔한 엑스레이 검사만으로도 AI가 암을 더 일찍 찾는 데 도움을 줄 수 있어요.",
+  "src": "RSNA"
+ },
+ {
   "r": "gl",
   "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026/",
   "cat": "새 기능",
@@ -383,60 +438,5 @@
   "body": "구글이 11월 픽셀 업데이트를 시작하면서 Pixel 10 시리즈에도 Gemini Intelligence 기능을 넣었어요. 순서대로 배포돼서 받기까지 며칠 걸릴 수 있어요.",
   "why": "AI 기능이 새 폰에만 있는 게 아니라 업데이트로 작년 폰에도 들어오고 있어요.",
   "src": "Android Headlines"
- },
- {
-  "r": "gl",
-  "url": "https://news.bloombergtax.com/private-equity/anthropic-unveils-new-fable-mythos-ai-models-ahead-of-ipo",
-  "cat": "새 모델",
-  "who": "Anthropic",
-  "date": "11월 9일",
-  "title": "Anthropic, 최상위 AI 모델 Claude Fable 5.2·Mythos 5.2 공개",
-  "body": "Claude를 만드는 Anthropic이 가장 높은 등급의 새 모델 두 개를 내놨어요. 어려운 코딩, 긴 작업 같은 복잡한 일을 더 잘하는 쪽으로 성능을 올렸다고 밝혔어요.",
-  "why": "AI 회사들이 몇 달마다 새 모델을 내요. \"지금 쓰는 AI가 최신 버전인지\" 확인하는 습관이 중요해요.",
-  "src": "Bloomberg Tax"
- },
- {
-  "r": "gl",
-  "url": "https://www.techmeme.com/river?m=1",
-  "cat": "AI 범죄",
-  "who": "미국 법무부",
-  "date": "11월 6일",
-  "title": "AI로 CEO·변호사 사칭해 1억 2900만 달러 넘게 가로챈 일당 기소",
-  "body": "미국 법무부가 AI로 대형 로펌의 CEO와 변호사를 흉내 내 큰돈을 가로챈 혐의로 외국인 3명을 기소했다고 NBC가 보도했어요.",
-  "why": "목소리·영상까지 흉내 내는 AI 사기가 늘고 있어요. 돈 얘기가 나오면 다른 경로로 꼭 한 번 더 확인하세요.",
-  "src": "NBC News (Techmeme)"
- },
- {
-  "r": "kr",
-  "url": "https://zdnet.co.kr/view?no=20261106111202",
-  "cat": "정책",
-  "who": "국가AI전략위",
-  "date": "11월 6일",
-  "title": "AI 관련 법, 새로 만들기보다 기존 법 고치기 먼저… 국방·안보는 따로",
-  "body": "국가인공지능전략위원회가 AI 법을 새로 만드는 대신 AI 기본법과 기존 법률을 먼저 고치는 원칙을 정했어요. AI 기본법에서 빠진 국방·안보 분야는 따로 법을 만들기로 했어요.",
-  "why": "규제가 한꺼번에 쏟아지기보다 기존 틀 안에서 조금씩 바뀐다는 뜻이에요.",
-  "src": "ZDNet Korea"
- },
- {
-  "r": "kr",
-  "url": "https://dealsite.co.kr/articles/172236",
-  "cat": "새 모델",
-  "who": "카카오",
-  "date": "11월 6일",
-  "title": "카카오, 멀티모달 AI 모델 \"카나나-2-v-디사이드\" 오픈소스 공개",
-  "body": "카카오가 글과 이미지를 함께 이해하는 멀티모달 모델 Kanana-2-v-decide를 누구나 쓸 수 있는 오픈소스로 공개했어요.",
-  "why": "국내 회사도 자체 AI 모델을 만들어 공개하고 있어요. 한국어에 강한 모델이 늘어나는 건 좋은 소식이에요.",
-  "src": "딜사이트"
- },
- {
-  "r": "gl",
-  "url": "https://itcares.ca/en/blog/ai-news-this-week-november-2026-for-regular-people.html",
-  "cat": "새 기능",
-  "who": "Google",
-  "date": "11월 5일",
-  "title": "구글 Vids, AI 영상 한 달 3개 무료… Gemini는 \"그림 그리면 앱으로\"",
-  "body": "구글 Vids에서 15초짜리 AI 영상을 한 달에 3개까지 무료로 만들 수 있게 됐어요. Gemini에는 손으로 그린 스케치를 앱으로 바꿔 주는 기능이 소개됐어요.",
-  "why": "영상 만들기, 앱 만들기 같은 일이 점점 \"무료로 한번 해 보는\" 수준까지 내려오고 있어요.",
-  "src": "IT Cares"
  }
 ]
