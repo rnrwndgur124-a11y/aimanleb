@@ -744,6 +744,73 @@ H = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지', '<p class="hsub">A
 open('index.html', 'w').write(H)
 print('home feed', len(items), 'today', today_n)
 
+# ===== /models/ AI 모델(언어 모델) 비교 — 공식 가격표에서 확인한 값만 =====
+MCHK = '2026년 12월 3일'
+MODELS = [  # (회사, 모델, 입력$, 출력$, 무료 API, 메모, 앱 slug, 출처 URL)
+    ('OpenAI', 'GPT-6.2 Astra', 8.00, 40.00, '없음', '가장 높은 성능 등급', 'chatgpt', 'https://developers.openai.com/api/docs/pricing'),
+    ('OpenAI', 'GPT-6.2 Sol', 2.00, 10.00, '없음', '성능·가격 균형', 'chatgpt', 'https://developers.openai.com/api/docs/pricing'),
+    ('Anthropic', 'Claude Fable 5.2', 8.00, 40.00, '없음', '어려운 추론·긴 작업용', 'claude', 'https://platform.claude.com/docs/en/about-claude/pricing'),
+    ('Anthropic', 'Claude Opus 5.5', 4.00, 20.00, '없음', '긴 코딩·업무 에이전트용', 'claude', 'https://platform.claude.com/docs/en/about-claude/pricing'),
+    ('Anthropic', 'Claude Sonnet 5.5', 2.00, 10.00, '없음', '속도·성능 균형', 'claude', 'https://platform.claude.com/docs/en/about-claude/pricing'),
+    ('Anthropic', 'Claude Haiku 5.5', 0.10, 0.50, '없음', '대량·빠른 처리용 (입력 10만 토큰 이하 기준)', 'claude', 'https://platform.claude.com/docs/en/about-claude/pricing'),
+    ('Google', 'Gemini 4 Carbon', 4.00, 20.00, '없음', '구글 최고 성능 추론 모델', 'gemini', 'https://ai.google.dev/gemini-api/docs/pricing'),
+    ('Google', 'Gemini 4 Neon', 3.00, 15.00, '없음', '빠른 고성능, 100만 토큰 문맥', 'gemini', 'https://ai.google.dev/gemini-api/docs/pricing'),
+    ('Google', 'Gemini 4 Hydrogen', 1.50, 7.50, '있음', '일상 코딩·에이전트, 100만 토큰 문맥', 'gemini', 'https://ai.google.dev/gemini-api/docs/pricing'),
+    ('Google', 'Gemini 3.8 Flash', 0.75, 3.75, '있음', '12월 31일까지 할인가, 2027년 1월 1일부터 $1.50 / $7.50', 'gemini', 'https://ai.google.dev/gemini-api/docs/pricing'),
+    ('DeepSeek', 'DeepSeek V4 Pro', 1.32, 3.96, '없음', '바쁜 시간 기준, 한가한 시간엔 절반 ($0.66 / $1.98)', 'deepseek', 'https://api-docs.deepseek.com/quick_start/pricing'),
+    ('DeepSeek', 'DeepSeek V4.1 Flash', 0.30, 1.20, '없음', '바쁜 시간 기준, 한가한 시간엔 절반 ($0.15 / $0.60)', 'deepseek', 'https://api-docs.deepseek.com/quick_start/pricing'),
+]
+KMODELS = [  # 한국 모델: 공개 가격표 대신 쓰는 곳 안내
+    ('업스테이지', '솔라 (Solar)', '한국어에 강한 모델과 문서 인식(OCR) API', 'solar'),
+    ('LG AI연구원', '엑사원 (EXAONE)', '공개 모델은 내려받아 내 컴퓨터에서 실행', 'exaone'),
+    ('네이버', '하이퍼클로바X', '네이버 서비스와 기업용 API(네이버 클라우드)', 'hyperclova-x'),
+]
+def won(x):
+    return '%s원' % format(int(round(x * 1400, -1)), ',')
+mrows = ''.join('<tr><td><b>%s</b><br><span class="mco">%s</span></td><td class="r">$%.2f<br><span class="mw">약 %s</span></td><td class="r">$%.2f<br><span class="mw">약 %s</span></td><td>%s</td><td>%s · <a href="/tool/%s/">앱 보기</a></td></tr>' % (
+    E(m), E(c), i, won(i), o, won(o), fr, E(memo), slug) for c, m, i, o, fr, memo, slug, src in MODELS)
+cheap = sorted(MODELS, key=lambda z: z[2] + z[3])[:3]
+srcs = sorted({(c, s) for c, m, i, o, fr, memo, slug, s in MODELS})
+mbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🧠 AI 모델 비교 · %s 공식 가격표 확인</span>' % MCHK
+         + '<h1>AI 모델 가격 비교: GPT·클로드·제미나이·딥시크 한눈에</h1>'
+         + '<p><b>한 줄 요약:</b> 같은 회사 안에서도 모델에 따라 값이 수십 배 차이 나요. 지금 가장 싼 축은 <b>%s</b>·<b>%s</b>·<b>%s</b>이고, 제미나이 일부 모델은 <b>무료 API</b>도 있어요.</p>' % tuple(E(z[1]) for z in cheap)
+         + '<div class="box">💡 <b>앱으로 쓰는 분은 이 표가 필요 없어요.</b> 챗GPT·클로드·제미나이를 앱에서 쓰는 요금은 <a href="/calc/">AI 구독료 계산기</a>와 <a href="/what/">AI 종류·요금</a>을 보세요. 이 표는 <b>내 서비스·프로그램에 AI를 붙이는(API)</b> 분을 위한 가격이에요.</div>'
+         + '<h2>모델별 API 가격 (100만 토큰당)</h2><div class="tw"><table class="mtb"><tr><th>모델</th><th>입력</th><th>출력</th><th>무료 API</th><th>메모</th></tr>' + mrows + '</table></div>'
+         + '<p class="small">원화는 1달러 1,400원으로 어림한 값이에요. 기본(표준) 요금 기준이고 묶음 처리·캐시 할인은 뺐어요. 가격은 자주 바뀌니 결제 전에 각 회사 공식 가격표를 확인하세요.</p>'
+         + '<h2>토큰이 뭐예요?</h2><p>AI가 글을 잘게 나눠 세는 단위예요. <b>입력</b>은 내가 보내는 글(질문·문서), <b>출력</b>은 AI가 써 주는 글이에요. 출력이 보통 4~5배 비싸서, 답을 짧게 받으면 돈이 덜 들어요. 자세한 뜻은 <a href="/words/">AI 용어 사전</a>에 있어요.</p>'
+         + '<h2>어떤 모델을 고를까?</h2><ul><li><b>처음 시험해 볼 때:</b> 무료 API가 있는 제미나이 모델로 시작해 보세요.</li><li><b>글이 많고 단순한 일(분류·요약 대량):</b> 표에서 입력·출력이 싼 모델부터.</li><li><b>어려운 코딩·긴 작업:</b> 각 회사 상위 모델. 값이 비싸니 꼭 필요한 일에만.</li><li><b>여러 모델을 한 번에 시험:</b> <a href="/tool/openrouter/">오픈라우터</a>로 한 계정에서 비교, 실력 순위는 <a href="/tool/lmarena/">LM아레나</a>.</li></ul>'
+         + '<h2>한국 회사 AI 모델</h2><ul>' + ''.join('<li><b><a href="/tool/%s/">%s</a></b> (%s) — %s. 가격은 회사 안내 페이지에서 확인하세요.</li>' % (s, E(n), E(c), E(d)) for c, n, d, s in KMODELS) + '</ul>'
+         + '<h2>출처 (공식 가격표)</h2><ul>' + ''.join('<li><a href="%s" rel="noopener" target="_blank">%s 공식 가격표</a></li>' % (s, E(c)) for c, s in srcs) + '</ul>'
+         + '<style>.mtb{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px}.mtb th,.mtb td{padding:9px 8px;border-bottom:1px solid #e6e8f0;text-align:left;vertical-align:top}.mtb th{background:#f5f6fb;white-space:nowrap}.mtb .r{text-align:right;white-space:nowrap;font-weight:700}.mco,.mw{font-size:12.5px;color:#5f6475;font-weight:400}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}</style>')
+page('/models/', 'AI 모델 가격 비교 2026 - GPT·클로드·제미나이·딥시크 API 요금 한눈에', 'GPT-6.2, 클로드 오퍼스·소네트·하이쿠 5.5, 제미나이 4, 딥시크 V4 API 가격을 100만 토큰당 달러·원화로 비교. %s 공식 가격표 확인.' % MCHK,
+     'AI 모델 비교', mbody, [('가장 싼 AI 모델은?', '%s 기준 표준 요금으로는 %s가 가장 싸요(입력 $%.2f, 출력 $%.2f / 100만 토큰).' % (MCHK, cheap[0][1], cheap[0][2], cheap[0][3])),
+                         ('무료로 쓸 수 있는 AI API가 있나요?', '구글 제미나이 API는 일부 모델(예: Gemini 4 Hydrogen, Gemini 3.8 Flash)에 무료 등급이 있어요. 무료 등급 데이터는 제품 개선에 쓰일 수 있어요.'),
+                         ('앱 구독료와 API 가격은 다른가요?', '네. 챗GPT·클로드 앱 월 구독료와 API(쓴 만큼 내는 값)는 따로예요. 앱 요금은 AI 구독료 계산기를 보세요.')], 'AI 모델 가격 비교 2026')
+print('models ok', len(MODELS))
+
+# ===== /weekly/ 이번 주 AI 소식 (뉴스레터 웹판) =====
+wk0 = TODAY_D - datetime.timedelta(days=6)
+new_wk = [t for t in LIVE if t['add'] and t['add'] >= wk0.isoformat()]
+ev_wk = sorted([e for e in EVENTS if e[1] >= TODAY and e[0] <= (TODAY_D + datetime.timedelta(days=21)).isoformat()], key=lambda e: e[0])
+dl_wk = [z for z in DEALS if not z[3] or z[3] >= TODAY]
+wbody = ('<span class="meta" style="color:var(--brand);font-weight:700">📰 이번 주 AI 소식 · %d월 %d일 ~ %d월 %d일</span>' % (wk0.month, wk0.day, TODAY_D.month, TODAY_D.day)
+         + '<h1>이번 주 AI 소식: 꼭 알아야 할 것만</h1>'
+         + '<p><b>한 줄 요약:</b> 이번 주 AI 뉴스 %d개, 새로 들어온 AI %d개, 다가오는 AI 행사 %d개, 지금 받을 수 있는 혜택 %d개를 한 페이지에 모았어요.</p>' % (min(8, len(NEWS)), len(new_wk), len(ev_wk), len(dl_wk))
+         + '<h2>📰 주요 뉴스</h2><ol class="wl">' + ''.join('<li><b>%s</b> <span class="mw">%s · %s</span><br>%s%s</li>' % (E(n.get('title', '')), E(n.get('date', '')), E(n.get('src', '')), E(n.get('body', '')), (' <a href="%s" rel="noopener" target="_blank">원문</a>' % E(n['url'])) if n.get('url') else '') for n in NEWS[:8]) + '</ol><p><a href="/news/">AI 뉴스 전체 보기 →</a></p>'
+         + '<h2>🆕 이번 주 새로 들어온 AI (%d개)</h2><ul class="wl">' % len(new_wk) + ''.join('<li><a href="/tool/%s/"><b>%s</b></a> — %s</li>' % (t['s'], E(t['n']), E(t['use'])) for t in new_wk[:30]) + '</ul>' + ('<p><a href="/new/">새로 들어온 AI 전체 →</a></p>' if len(new_wk) > 30 else '')
+         + '<h2>📅 다가오는 AI 행사</h2><ul class="wl">' + (''.join('<li><b>%s</b> <span class="mw">%s ~ %s · %s</span><br>%s</li>' % (E(e[2]), e[0][5:].replace('-', '/'), e[1][5:].replace('-', '/'), E(e[3]), E(e[4])) for e in ev_wk) or '<li>3주 안에 확인된 행사가 없어요.</li>') + '</ul><p><a href="/events/">행사 일정 전체 →</a></p>'
+         + '<h2>🎁 지금 받을 수 있는 AI 혜택</h2><ul class="wl">' + ''.join('<li><b>%s</b> <span class="mw">%s%s</span><br>%s</li>' % (E(z[0]), E(z[1]), (' · %s까지' % z[3]) if z[3] else '', E(z[2])) for z in dl_wk) + '</ul><p><a href="/deals/">혜택 전체 →</a></p>'
+         + '<h2>🔔 매주 받아 보기</h2><p>이 페이지는 매주 새로 바뀌어요. <b>홈 화면에 추가</b>해 두거나, RSS 앱에 <a href="/news/rss.xml">AI 뉴스 RSS</a>를 등록하면 새 소식을 바로 받아요.</p>'
+         + '<style>.wl{padding-left:20px}.wl li{margin:0 0 12px;line-height:1.65}.mw{font-size:13px;color:#5f6475}</style>')
+page('/weekly/', '이번 주 AI 소식 - 새로 나온 AI·뉴스·행사·혜택 한 번에 (%d월 %d일)' % (TODAY_D.month, TODAY_D.day), '이번 주 꼭 알아야 할 AI 뉴스, 새로 들어온 AI %d개, 다가오는 AI 행사와 지금 받을 수 있는 혜택을 한 페이지에.' % len(new_wk),
+     '이번 주 AI 소식', wbody, [('얼마나 자주 바뀌나요?', '매일 업데이트할 때 함께 바뀌고, 지난 7일 기준으로 모아요.')], '이번 주 AI 소식')
+sm = open('sitemap.xml').read()
+for _p in ('/models/', '/weekly/'):
+    if 'aimanleb.com%s<' % _p not in sm:
+        sm = sm.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (_p, TODAY))
+open('sitemap.xml', 'w').write(sm)
+print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
+
 # 마지막: 통합 검색 색인·공유 이미지 자동 갱신 (따로 실행하지 않아도 됨)
 import subprocess as _sp
 for _f in ('og.py', 'search.py'):

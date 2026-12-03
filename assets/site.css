@@ -273,3 +273,6 @@ html,body{overflow-x:clip}
 @media(max-width:400px){.boxes{grid-template-columns:1fr 1fr!important;width:auto!important}.boxes>*{min-width:0!important}.hchat,.cpanel{width:auto!important;min-width:0!important}.sr a{word-break:break-all}}
 .nc .top b,.nc .top .rg,#dg button,.dfil label,.evf button,.rtab button,.sk button{white-space:nowrap}
 .nc .top{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+/* 5차: 문장 속 AI 이름 링크는 이름 중간에서 줄 안 바뀌게 */
+main p a[href^="/tool/"],main p a[href^="/tools/"],main li a[href^="/tool/"],.mtb a{white-space:nowrap}
+.sr a,.sr li a{white-space:normal!important}
