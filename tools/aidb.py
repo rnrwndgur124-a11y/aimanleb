@@ -456,5 +456,40 @@ TASKS = {
     'interview': ('면접 연습 AI', '글쓰기·대화', '🎤', 'AI 모의면접 면접 질문 연습 피드백', '/how/interview/'),
     'legal': ('법률 정보 찾는 AI', '공부·검색', '⚖️', '법률 AI 법률 상담 계약서 임대차 법률구조', '/how/contract-read/'),
     'local': ('내 컴퓨터에서 돌리는 AI', '코딩', '🖥️', '로컬 AI 오프라인 AI 설치형 무료 LLM', ''),
+    'upscale': ('사진 화질 올리는 AI', '이미지·디자인', '🔍', 'AI 화질 개선 사진 선명하게 업스케일 흐린 사진 복원', ''),
+    'bg-remove': ('배경 지우는 AI', '이미지·디자인', '✂️', 'AI 배경 제거 누끼 따기 배경 지우기 무료', ''),
+    'profile-photo': ('AI 프로필 사진', '이미지·디자인', '🤳', 'AI 프로필 사진 만들기 증명사진 셀카 보정', ''),
+    'cs-bot': ('고객 상담 챗봇 AI', '업무', '🎧', 'AI 상담 챗봇 쇼핑몰 고객센터 자동 응답', ''),
+    'sns': ('SNS 마케팅 AI', '업무', '📣', 'SNS 마케팅 AI 인스타 게시물 예약 홍보 문구', '/how/sns-post/'),
+    'seo': ('검색 상위 노출(SEO) AI', '글쓰기·대화', '📈', 'SEO AI 블로그 상위 노출 키워드 분석', '/how/blog/'),
+    'mindmap': ('마인드맵·생각 정리 AI', '업무', '🧠', 'AI 마인드맵 생각 정리 브레인스토밍', ''),
+    'podcast': ('팟캐스트 만드는 AI', '목소리·음악', '🎧', '팟캐스트 편집 AI 오디오 편집 녹음 음질', ''),
+    'noise': ('잡음 제거 AI', '목소리·음악', '🔇', '잡음 제거 AI 녹음 노이즈 제거 마이크 소음', ''),
+    'stem': ('보컬·반주 분리 AI', '목소리·음악', '🎚️', 'MR 만들기 보컬 제거 음원 분리 AI', ''),
+    'teacher': ('수업 준비하는 교사용 AI', '공부·검색', '🍎', '교사 AI 수업 자료 만들기 학습지 생성', ''),
+    'flashcard': ('암기 카드·퀴즈 AI', '공부·검색', '🃏', '암기 카드 AI 플래시카드 퀴즈 만들기 단어 외우기', '/how/study-quiz/'),
+    'math': ('수학 문제 풀어 주는 AI', '공부·검색', '➗', '수학 문제 풀이 AI 사진 찍으면 풀이 수학 앱', '/how/kids-homework/'),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
+
+# 할 일 추가분(12/3 저녁): 기존 AI에 새 할 일 연결
+EXTRA_TASKS = {
+ 'upscale': ['remini', 'topaz', 'letsenhance', 'magnific', 'clipdrop', 'krea', 'google-photos', 'epik', 'photoshop'],
+ 'bg-remove': ['remove-bg', 'photoroom', 'clipdrop', 'picsart', 'canva', 'meitu', 'photoshop', 'kinemaster', 'capcut'],
+ 'profile-photo': ['lensa', 'snow', 'b612', 'epik', 'remini'],
+ 'cs-bot': ['channel-talk', 'tidio', 'intercom-fin', 'zendesk', 'botpress', 'voiceflow', 'manychat', 'dify'],
+ 'sns': ['buffer', 'hootsuite', 'predis', 'adcreative', 'canva', 'mangoboard', 'miricanvas', 'vcat', 'manychat'],
+ 'seo': ['surfer', 'frase', 'semrush', 'ahrefs', 'writesonic', 'jasper'],
+ 'mindmap': ['xmind', 'mindmeister', 'whimsical', 'miro', 'napkin'],
+ 'podcast': ['descript', 'riverside', 'auphonic', 'adobe-podcast', 'notebooklm', 'elevenlabs'],
+ 'noise': ['krisp', 'nvidia-broadcast', 'adobe-podcast', 'auphonic', 'kinemaster', 'capcut'],
+ 'stem': ['lalal', 'moises', 'landr', 'bandlab', 'suno'],
+ 'teacher': ['curipod', 'diffit', 'padlet', 'magicschool', 'brisk', 'khanmigo', 'tooning', 'gamma'],
+ 'flashcard': ['quizlet', 'knowt', 'remnote'],
+ 'math': ['qanda', 'photomath', 'gauth', 'mathway', 'symbolab', 'wolfram', 'mathpix'],
+}
+_ix = {t[0]: t for t in TOOLS}
+for _k, _sl in EXTRA_TASKS.items():
+    for _s in _sl:
+        if _s in _ix and _k not in _ix[_s][9]:
+            _ix[_s][9].append(_k)
