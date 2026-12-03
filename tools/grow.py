@@ -140,6 +140,21 @@ AI = {
    price='Hobbyist 월 24달러 · Creator 월 35달러 · Business 월 65달러', good=['대본 글을 지우면 영상도 잘림', '「음」 「어」 자동 삭제 · 음질 보정', '팟캐스트 · 인터뷰 편집'], who='말 많은 영상 · 팟캐스트를 편집하는 사람',
    since='2017년 창업', plans=[('Hobbyist', '월 24달러 (연 결제 월 16달러)', '월 10시간 · 400 AI 크레딧'), ('Creator', '월 35달러 (연 결제 월 24달러)', '월 30시간 · 4K'), ('Business', '월 65달러 (연 결제 월 50달러)', '월 40시간 · 30개 언어 더빙')],
    warn=['한국어 받아쓰기 정확도는 한 번 시험해 보세요', '메뉴가 영어예요'], src=('Descript 요금', 'https://www.descript.com/pricing')),
+ 'liner': dict(ko='라이너', en='Liner', co='라이너 (한국)', kind='검색', url='https://liner.com/ko',
+   free='무료로 월 100크레딧, 고급 검색은 무제한이에요(광고 있음). 딥 리서치·이미지는 하루 1번.',
+   price='Pro 월 23,900원(연 결제 월 19,900원) · Max 월 47,900원(연 결제 월 39,900원)', good=['답마다 출처(논문 · 웹) 표시', '논문 찾기(라이너 스칼라) · 글쓰기(라이너 라이트)', '유료는 여러 회사 AI 모델을 한 곳에서'], who='과제 · 논문 · 보고서 자료를 찾는 학생 · 직장인',
+   since='2015년 창업한 한국 회사 · 2026년 주소를 getliner.com에서 liner.com으로 옮김', plans=[('무료', '0원', '월 100크레딧 · 고급 검색 무제한 · 딥 리서치 하루 1번 · 광고'), ('Pro', '월 23,900원 (연 결제 월 19,900원)', '월 1,000 에이전트 크레딧 · 딥 리서치 하루 20번 · 광고 없음'), ('Max', '월 47,900원 (연 결제 월 39,900원)', '월 2,500 에이전트 크레딧 · 딥 리서치 무제한')],
+   warn=['출처가 붙어도 원문을 한 번 열어 확인하세요', '예전 주소(getliner.com)는 더 이상 열리지 않아요'], src=('라이너 요금', 'https://liner.com/ko/pricing')),
+ 'manus': dict(ko='마누스', en='Manus', co='Manus (메타 인수)', kind='에이전트', url='https://manus.im',
+   free='무료로 하루 300크레딧을 줘요. 조사 · 웹사이트 · 슬라이드 같은 간단한 일을 맡겨 볼 수 있어요.',
+   price='Pro 월 20달러 · Max 월 200달러 (연 결제 17% 할인)', good=['목표만 주면 조사 · 정리 · 문서를 알아서', '웹사이트 · 발표 자료 · 이미지 · 영상까지', '여러 작업을 동시에 · 자동 반복 작업'], who='조사 · 보고서 같은 여러 단계 일을 통째로 맡기고 싶은 사람',
+   since='2025년 3월 공개 · 2025년 12월 메타가 인수', plans=[('무료', '0원', '하루 300크레딧 · 동시 작업 3개'), ('Pro', '월 20달러', '월 4,000크레딧 · 동시 작업 20개 · 와이드 리서치'), ('Max', '월 200달러', '월 40,000크레딧 · 다 쓰면 사용량만큼 결제')],
+   warn=['큰 작업은 크레딧이 빨리 닳아요. 작은 일로 먼저 시험하세요', '결과 속 숫자 · 출처는 직접 확인하세요'], src=('Manus 요금', 'https://manus.im/pricing')),
+ 'canva': dict(ko='캔바', en='Canva', co='Canva (호주)', kind='디자인', url='https://www.canva.com/ko_kr/',
+   free='무료로 템플릿 160만 개 이상과 기본 AI 기능을 쓸 수 있어요.',
+   price='Pro 월 9,900원 · Business 월 13,900원 (1인당)', good=['카드뉴스 · 썸네일 · 포스터 템플릿', '발표 자료 · 동영상 · 로고까지 한 곳에서', 'AI로 디자인 · 배경 지우기 · 글 쓰기'], who='디자인 프로그램 없이 SNS · 발표 자료를 만드는 사람',
+   since='2013년 출시', plans=[('무료', '0원', '템플릿 160만 개 이상 · 스톡 자료 470만 개 이상'), ('Pro', '월 9,900원', '템플릿 360만 개 이상 · 스톡 1억 4,100만 개 이상 · 연 결제 16% 할인'), ('Business', '월 13,900원 (1인당)', '팀 · 브랜드 관리 · 고급 인사이트')],
+   warn=['12월 4일까지 월간 구독 첫 3개월 반값, 이후 정상 요금 자동 결제', '초중고 교육 기관 · 비영리 단체는 프리미엄 기능 대부분을 무료로 쓸 수 있어요'], src=('캔바 요금', 'https://www.canva.com/ko_kr/pricing/')),
 }
 OLD = {'chatgpt', 'claude', 'gemini', 'grok', 'deepseek'}
 out = []
@@ -172,7 +187,7 @@ for x, y in itertools.combinations(CHAT, 2):
     slug = '%s-vs-%s' % (x, y)
     if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
     pairs.append((x, y, slug))
-pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot')] if '%s-vs-%s' % (a_, b_) not in existing]
+pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm')] if '%s-vs-%s' % (a_, b_) not in existing]
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
@@ -183,6 +198,10 @@ SPECIAL = {
  ('notion-ai', 'notebooklm'): '업무 문서를 쓰고 관리하는 곳은 노션 AI, 내 자료를 넣고 묻고 공부하는 데는 노트북LM이 잘 맞아요(노트북LM은 무료).',
  ('descript', 'vrew'): '한국어 자막 · 원화 결제 · 쉬운 메뉴는 브루, 영어 팟캐스트 · 인터뷰 편집은 디스크립트가 편해요.',
  ('runway', 'heygen'): '장면을 새로 만드는 AI 영상은 런웨이, 사람이 나와서 말하는 설명 영상은 헤이젠이에요.',
+ ('liner', 'perplexity'): '원화 결제 · 한국어 화면 · 논문 찾기(라이너 스칼라)는 라이너, 최신 뉴스 · 영어 웹 검색 폭은 퍼플렉시티가 편해요. 둘 다 무료로 같은 질문을 넣어 출처를 비교해 보세요.',
+ ('canva', 'gamma'): '카드뉴스 · 썸네일 · 포스터처럼 한 장짜리 디자인은 캔바, 주제만 넣고 발표 자료 여러 장을 한 번에 뽑는 건 감마가 빨라요.',
+ ('manus', 'chatgpt'): '대화하며 바로 답을 받는 건 챗GPT, 목표를 주고 조사 · 정리 · 결과물까지 여러 단계를 알아서 끝내게 하는 건 마누스예요. 마누스는 크레딧이 닳는 속도를 먼저 보세요.',
+ ('liner', 'notebooklm'): '모르는 걸 새로 찾아오는 건 라이너, 내가 올린 자료 안에서만 답하게 하는 건 노트북LM이에요. 과제는 라이너로 찾고 노트북LM으로 정리하면 좋아요.',
  ('gamma', 'copilot'): '처음부터 예쁜 발표 자료를 빨리 뽑는 건 감마, 회사 파워포인트 안에서 바로 고치는 건 코파일럿(Microsoft 365)이 편해요.',
  ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
  ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
