@@ -970,6 +970,19 @@ bbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🏢 회
          + '<h2>상담 순서</h2><ol><li><b>메일로 신청</b>: 회사 업종, 인원, 가장 시간이 많이 드는 업무 3가지</li><li><b>무료 추천</b>: 업무별 AI 도구, 요금제, 예상 월 비용, 주의할 점을 정리해 보내 드려요</li><li><b>필요하면 연결</b>: 직원 교육·도입 대행 업체를 소개해 드려요(업체와 직접 계약)</li></ol>'
          + '<div class="box">ℹ️ 업체를 소개해 드릴 때 AI만렙이 업체로부터 <b>소개 수수료</b>를 받을 수 있어요. 회사가 내는 금액이 늘어나지는 않고, 추천은 회사 상황을 기준으로 해요.</div>'
          + '<p><a class="cta" href="%s">✉️ 무료 도입 상담 신청</a><a class="cta g" href="/for/">👥 직업별 AI 먼저 보기</a></p>' % MAILB
+         + '<h2 id="check">3분 사전 진단 신청</h2><p class="small">아래를 고르고 「메일로 보내기」를 누르면 내용이 채워진 메일 창이 열려요. 이 페이지는 입력한 내용을 저장하지 않고, 메일을 보내야만 전달돼요. 회사 기밀·고객 개인정보는 적지 마세요.</p>'
+         + '<form id="dx" class="dx" onsubmit="return false">'
+         + '<label>업종<input name="biz" placeholder="예: 음식점, 제조, 학원, 쇼핑몰" maxlength="40"></label>'
+         + '<label>직원 수<select name="size"><option>1~4명</option><option>5~9명</option><option>10~49명</option><option>50~299명</option><option>300명 이상</option></select></label>'
+         + '<fieldset><legend>AI로 줄이고 싶은 일 (여러 개)</legend>' + ''.join('<label class="ck"><input type="checkbox" name="job" value="%s">%s</label>' % (x, x) for x in ['회의록·보고서', '고객 문의·리뷰 답글', '홍보 글·SNS', '홍보 이미지·영상', '엑셀·자료 정리', '번역·외국어 메일', '사내 교육 자료', '기타']) + '</fieldset>'
+         + '<label>원하는 도움<select name="want"><option>도구 추천과 월 비용만</option><option>직원 교육</option><option>도입·구축 대행 업체 연결</option><option>아직 모르겠음</option></select></label>'
+         + '<label>월 예산(대략)<select name="bud"><option>아직 없음</option><option>10만 원 이하</option><option>10~50만 원</option><option>50~200만 원</option><option>200만 원 이상</option></select></label>'
+         + '<label>더 적을 내용(선택)<textarea name="memo" maxlength="400" rows="3" placeholder="가장 시간이 많이 드는 일을 한 줄로"></textarea></label>'
+         + '<button type="button" class="cta" id="dxgo">✉️ 메일로 보내기</button></form>'
+         + '<script>(function(){var f=document.getElementById("dx");document.getElementById("dxgo").onclick=function(){var j=[].slice.call(f.querySelectorAll("input[name=job]:checked")).map(function(x){return x.value}).join(", ")||"-";'
+           'var b="[AI만렙 사전 진단 신청]\\n업종: "+(f.biz.value||"-")+"\\n직원 수: "+f.size.value+"\\n줄이고 싶은 일: "+j+"\\n원하는 도움: "+f.want.value+"\\n월 예산: "+f.bud.value+"\\n메모: "+(f.memo.value||"-")+"\\n\\n회신받을 연락처는 이 메일 주소로 해 주세요.";'
+           'location.href="mailto:rnrwndgur124@naver.com?subject="+encodeURIComponent("[AI만렙] 회사 AI 도입 사전 진단 신청")+"&body="+encodeURIComponent(b)}})()</script>'
+         + '<style>.dx{display:grid;gap:10px;max-width:560px}.dx label{display:grid;gap:4px;font-weight:600}.dx input,.dx select,.dx textarea{font:inherit;padding:9px;border:1px solid #d6d9e4;border-radius:10px}.dx fieldset{border:1px solid #e6e8f0;border-radius:10px;padding:8px 10px}.dx .ck{display:inline-flex;gap:6px;font-weight:400;margin:4px 12px 4px 0}</style>'
          + '<h2>AI 교육·도입 업체이신가요?</h2><p>AI 교육, 업무 자동화 구축, AI 도입 컨설팅을 하는 업체를 <b>파트너로 모집</b>해요. 상담 신청 회사와 맞으면 연결해 드려요.</p><p><a class="cta g" href="%s">🤝 파트너 신청 메일</a></p>' % MAILP
          + '<h2>미리 보면 좋은 페이지</h2><ul><li><a href="/calc/">AI 구독료 계산기</a> — 인원수 × 요금제로 월 비용 계산</li><li><a href="/models/">AI 모델 가격 비교</a> — 사내 시스템에 AI를 붙일 때(API)</li><li><a href="/compare/">AI 나란히 비교</a> — 후보 3개를 한 표로</li><li><a href="/tasks/">할 일로 AI 찾기</a> — 업무별 추천</li></ul>')
 page('/business/', '회사 AI 도입 무료 상담 - 업무별 AI 도구·요금 추천, 교육·도입 업체 연결', '회사 업무를 알려 주시면 맞는 AI 도구 조합과 예상 월 비용을 무료로 추천해 드려요. 직원 AI 교육·도입 대행 업체 연결, 파트너 모집.',
