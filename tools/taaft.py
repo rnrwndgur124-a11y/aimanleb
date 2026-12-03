@@ -92,6 +92,10 @@ PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'ideogram': [('Plus', '20달러/월', '연 결제 180달러 · 월 2,400크레딧 · ideogram.ai 요금표, 2026-12-03 확인'), ('Pro', '60달러/월', '연 결제 504달러 · 월 7,500크레딧')],
     'otter': [('Basic', '무료', '월 300분 받아쓰기'), ('Pro', '8.33달러/월(1인)', '연 결제 기준 · otter.ai 요금표, 2026-12-03 확인'), ('Business', '19.99달러/월(1인)', '연 결제 기준')],
     'descript': [('Hobbyist', '24달러/월', '연 결제 시 월 16달러 · 월 10시간 · descript.com 요금표, 2026-12-03 확인'), ('Creator', '35달러/월', '연 결제 시 월 24달러 · 월 30시간'), ('Business', '65달러/월', '연 결제 시 월 50달러')],
+    'vrew': [('Free', '0원', '월 200크레딧'), ('Light', '15,900원/월', '연 구독 127,000원 · 월 2,000크레딧 · vrew.ai 요금표, 2026-12-03 확인'), ('Standard', '36,000원/월', '연 구독 280,000원 · 월 10,000크레딧')],
+    'typecast': [('무료', '0원', '처음 3,000크레딧(약 5분), 출처 표기 필수'), ('베이직', '9,900원/월', '월 약 60분 · 상업 이용 · typecast.ai 요금표, 2026-12-03 확인'), ('플러스', '29,000원/월', '월 약 80분'), ('프로', '39,000원/월', '월 약 150분 · 감정 조절')],
+    'udio': [('무료', '0원', '하루 10크레딧 · 월 100크레딧'), ('Standard', '10달러/월', '연 결제 시 월 8달러 · udio.com 요금표, 2026-12-03 확인'), ('Pro', '30달러/월', '연 결제 시 월 24달러')],
+    'synthesia': [('Basic', '0원', '월 500크레딧 · 워터마크'), ('Starter', '29달러/월', '연 결제 시 월 18달러 · synthesia.io 요금표, 2026-12-03 확인'), ('Pro', '89달러/월', '연 결제 시 월 48달러(12월 할인)')],
     'perplexity': [('무료', '0원', '기본 검색'), ('Pro', '20달러/월', '연 결제 200달러 · perplexity.ai 요금표, 2026-12-03 확인'), ('Max', '200달러/월', '연 결제 2,000달러')],
     'gamma': [('무료', '0원', '가입 시 400크레딧, 한 번에 슬라이드 10장까지'), ('Plus', '10달러/월', '월 1,500크레딧 · gamma.app 요금표, 2026-12-03 확인'), ('Pro', '20달러/월', '월 4,000크레딧'), ('Ultra', '99달러/월', '월 20,000크레딧')],
     'elevenlabs': [('무료', '0원', '월 10,000크레딧, 상업 이용 불가'), ('Starter', '6달러/월', '상업 이용 · 12월 15일까지 첫 달 1달러 · elevenlabs.io 요금표, 2026-12-03 확인'), ('Creator', '22달러/월', '첫 달 11달러'), ('Pro', '99달러/월', '')],
@@ -208,7 +212,7 @@ ALT_OK = {t['s'] for t in T if len([u for u in T if u['s'] != t['s'] and not u['
 out = []
 # --- 도구 상세
 VS = set(os.listdir('vs')) if os.path.isdir('vs') else set()
-VSKEY = {'chatgpt': 'chatgpt', 'claude': 'claude', 'gemini': 'gemini', 'grok': 'grok', 'deepseek': 'deepseek', 'copilot': 'copilot', 'perplexity': 'perplexity', 'wrtn': 'wrtn', 'notebooklm': 'notebooklm', 'midjourney': 'midjourney', 'suno': 'suno'}
+VSKEY = {'chatgpt': 'chatgpt', 'claude': 'claude', 'gemini': 'gemini', 'grok': 'grok', 'deepseek': 'deepseek', 'copilot': 'copilot', 'perplexity': 'perplexity', 'wrtn': 'wrtn', 'notebooklm': 'notebooklm', 'midjourney': 'midjourney', 'suno': 'suno', 'elevenlabs': 'elevenlabs', 'typecast': 'typecast', 'udio': 'udio', 'heygen': 'heygen', 'synthesia': 'synthesia', 'ideogram': 'ideogram', 'notion-ai': 'notion-ai', 'descript': 'descript', 'vrew': 'vrew', 'runway': 'runway', 'gamma': 'gamma'}
 for t in T:
     sims = sorted([u for u in T if u['s'] != t['s'] and not u['st'] and set(u['tasks']) & set(t['tasks'])],
                   key=lambda u: (-len(set(u['tasks']) & set(t['tasks'])), u['n']))[:6]
@@ -216,7 +220,7 @@ for t in T:
     if t['s'] in VSKEY:
         for d in sorted(VS):
             p = d.split('-vs-')
-            if len(p) == 2 and VSKEY[t['s']] in p:
+            if len(p) == 2 and VSKEY[t['s']] in p and os.path.exists('vs/%s/index.html' % d):
                 o = p[1] if p[0] == VSKEY[t['s']] else p[0]
                 on = next((u['n'] for u in T if VSKEY.get(u['s']) == o), o)
                 vsl.append('<a class="bg t" href="/vs/%s/">%s vs %s</a>' % (d, E(t['n']), E(on)))
@@ -408,6 +412,9 @@ PLANS = [  # (이름, 금액, 통화, 근거)
     ('미드저니 Standard', 30, 'USD', '미드저니 공식, 2026-12-03 확인'),
     ('수노 Pro', 15000, 'KRW', 'suno.com 한국 요금, 2026-12-03 확인'),
     ('퍼플렉시티 Pro', 20, 'USD', 'perplexity.ai, 2026-12-03 확인'),
+    ('브루 Light', 15900, 'KRW', 'vrew.ai 월 구독, 2026-12-03 확인'),
+    ('타입캐스트 베이직', 9900, 'KRW', 'typecast.ai, 2026-12-03 확인'),
+    ('유디오 Standard', 10, 'USD', 'udio.com, 2026-12-03 확인'),
     ('런웨이 Standard', 15, 'USD', 'runway.com, 2026-12-03 확인'),
     ('헤이젠 Creator', 29, 'USD', 'heygen.com, 2026-12-03 확인'),
     ('아이디오그램 Plus', 20, 'USD', 'ideogram.ai, 2026-12-03 확인'),

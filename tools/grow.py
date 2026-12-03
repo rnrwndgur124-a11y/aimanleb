@@ -115,6 +115,31 @@ AI = {
    price='플러스 1인 월 16,800원 · 비즈니스 1인 월 36,000원', good=['노션 문서 요약 · 글쓰기', '회의 기록(노트테이커)', '내 워크스페이스 검색 · 에이전트'], who='노션으로 업무 · 공부를 관리하는 사람',
    since='2023년 2월', plans=[('무료', '0원', 'AI 체험판'), ('플러스', '1인 월 16,800원 (연 결제 14,000원)', 'AI 체험판 · 협업 기능'), ('비즈니스', '1인 월 36,000원 (연 결제 30,000원)', '노션 에이전트 · 노트테이커 · AI 전체')],
    warn=['회사 문서를 넣기 전에 회사 보안 규정을 확인하세요', 'AI 크레딧이 모자라면 추가 구매가 필요할 수 있어요'], src=('Notion 요금', 'https://www.notion.com/ko/pricing')),
+ 'typecast': dict(ko='타입캐스트', en='Typecast', co='네오사피엔스 (한국)', kind='목소리', url='https://typecast.ai/kr',
+   free='가입하면 처음 3,000크레딧(약 5분) 다운로드 무료. 무료로 받은 음성은 출처를 꼭 적어야 해요.',
+   price='베이직 월 9,900원 · 플러스 월 29,000원 · 프로 월 39,000원', good=['자연스러운 한국어 AI 성우', '감정 · 끝음 조절(프로)', '내 목소리 복제'], who='한국어 내레이션 · 유튜브 더빙을 만드는 사람',
+   since='네오사피엔스(2017년 창업)의 서비스', plans=[('무료', '0원', '처음 3,000크레딧(약 5분), 출처 표기 필수'), ('베이직', '월 9,900원', '월 약 60분 다운로드 · 상업 이용 · 퀵 클로닝'), ('플러스', '월 29,000원', '월 약 80분 · 속도 조절 · 4K 영상'), ('프로', '월 39,000원', '월 약 150분 · 감정 조절(스마트 이모션)'), ('비즈니스', '월 99,000원', '월 약 410분 · 기업용')],
+   warn=['무료 음성은 출처 표기를 빼면 안 돼요', '앱스토어 결제 금액은 웹과 다를 수 있어요'], src=('타입캐스트 요금', 'https://typecast.ai/kr/pricing')),
+ 'udio': dict(ko='유디오', en='Udio', co='Udio (미국)', kind='음악', url='https://www.udio.com',
+   free='매일 10크레딧 · 월 100크레딧 무료(하루 전체 길이 곡 3개까지).',
+   price='Standard 월 10달러 · Pro 월 30달러', good=['가사 · 장르로 노래 만들기', '노래 일부 고치기 · 이어 붙이기', '올린 음원을 참고해 만들기(유료)'], who='노래를 세밀하게 다듬고 싶은 사람',
+   since='2024년 4월', plans=[('무료', '0원', '하루 10크레딧 · 월 100크레딧'), ('Standard', '월 10달러 (연 결제 월 8달러)', '월 2,400크레딧 · 편집 기능'), ('Pro', '월 30달러 (연 결제 월 24달러)', '월 6,000크레딧 · 모든 기능')],
+   warn=['상업 이용 조건은 요금제 약관을 확인하세요', '남의 노래를 그대로 흉내 내는 요청은 피하세요'], src=('Udio 요금', 'https://www.udio.com/pricing')),
+ 'synthesia': dict(ko='신세시아', en='Synthesia', co='Synthesia (영국)', kind='영상', url='https://www.synthesia.io',
+   free='무료 Basic: 월 500크레딧, 워터마크, 짧은 영상.',
+   price='Starter 월 29달러 · Pro 월 89달러', good=['AI 아바타 교육 · 사내 영상', '140개 넘는 언어 더빙', '회사 템플릿 · 브랜드'], who='회사 교육 · 안내 영상을 많이 만드는 사람',
+   since='2017년 창업', plans=[('Basic', '0원', '월 500크레딧 · 워터마크'), ('Starter', '월 29달러 (연 결제 월 18달러)', '다운로드 · 로고 제거 · 연 15,000크레딧'), ('Pro', '월 89달러 (연 결제 월 48달러, 12월 할인)', '내 아바타 5개 · 연 72,000크레딧')],
+   warn=['연 결제 할인은 기간 한정일 수 있어요', '실존 인물 얼굴은 본인 동의 없이 쓰면 안 돼요'], src=('Synthesia 요금', 'https://www.synthesia.io/pricing')),
+ 'vrew': dict(ko='브루', en='Vrew', co='보이저엑스 (한국)', kind='영상', url='https://vrew.ai/ko/',
+   free='무료로 매월 200크레딧(음성 분석 최대 200분 등).',
+   price='Light 월 15,900원 · Standard 월 36,000원 (연 구독 시 할인)', good=['말을 자동 자막으로', '문서 고치듯 영상 컷 편집', 'AI 목소리 · 이미지 · 영상'], who='말하는 영상 · 강의 영상에 자막을 넣는 사람',
+   since='2019년', plans=[('Free', '0원', '월 200크레딧'), ('Light', '월 15,900원 (연 127,000원)', '월 2,000크레딧 · 워터마크 삭제'), ('Standard', '월 36,000원 (연 280,000원)', '월 10,000크레딧 · AI 내 목소리 5개'), ('Business', '월 75,900원 (연 605,000원)', '월 20,000크레딧 · 기업용')],
+   warn=['크레딧은 다음 달로 넘어가지 않아요', '자동 자막은 고유명사를 한 번 확인하세요'], src=('Vrew 요금', 'https://vrew.ai/ko/payment/pricepolicy')),
+ 'descript': dict(ko='디스크립트', en='Descript', co='Descript (미국)', kind='영상', url='https://www.descript.com',
+   free='무료로 시작할 수 있어요(기능 · 시간 제한).',
+   price='Hobbyist 월 24달러 · Creator 월 35달러 · Business 월 65달러', good=['대본 글을 지우면 영상도 잘림', '「음」 「어」 자동 삭제 · 음질 보정', '팟캐스트 · 인터뷰 편집'], who='말 많은 영상 · 팟캐스트를 편집하는 사람',
+   since='2017년 창업', plans=[('Hobbyist', '월 24달러 (연 결제 월 16달러)', '월 10시간 · 400 AI 크레딧'), ('Creator', '월 35달러 (연 결제 월 24달러)', '월 30시간 · 4K'), ('Business', '월 65달러 (연 결제 월 50달러)', '월 40시간 · 30개 언어 더빙')],
+   warn=['한국어 받아쓰기 정확도는 한 번 시험해 보세요', '메뉴가 영어예요'], src=('Descript 요금', 'https://www.descript.com/pricing')),
 }
 OLD = {'chatgpt', 'claude', 'gemini', 'grok', 'deepseek'}
 out = []
@@ -147,9 +172,18 @@ for x, y in itertools.combinations(CHAT, 2):
     slug = '%s-vs-%s' % (x, y)
     if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
     pairs.append((x, y, slug))
+pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot')] if '%s-vs-%s' % (a_, b_) not in existing]
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
+ ('elevenlabs', 'typecast'): '한국어 성우 느낌과 원화 결제는 타입캐스트, 여러 나라 말 · 효과음 · 내 목소리 복제를 폭넓게 쓰려면 일레븐랩스가 편해요.',
+ ('suno', 'udio'): '노래 한 곡을 빠르게 뽑기는 수노, 곡을 부분부분 고치며 다듬기는 유디오를 쓰는 사람이 많아요. 둘 다 무료로 먼저 들어 보세요.',
+ ('heygen', 'synthesia'): '유튜브 · 마케팅 영상과 영상 번역은 헤이젠, 회사 교육 · 사내 안내 영상은 신세시아가 잘 맞아요.',
+ ('midjourney', 'ideogram'): '분위기 있는 그림은 미드저니, 포스터 · 로고처럼 글자가 정확해야 하면 아이디오그램이 편해요.',
+ ('notion-ai', 'notebooklm'): '업무 문서를 쓰고 관리하는 곳은 노션 AI, 내 자료를 넣고 묻고 공부하는 데는 노트북LM이 잘 맞아요(노트북LM은 무료).',
+ ('descript', 'vrew'): '한국어 자막 · 원화 결제 · 쉬운 메뉴는 브루, 영어 팟캐스트 · 인터뷰 편집은 디스크립트가 편해요.',
+ ('runway', 'heygen'): '장면을 새로 만드는 AI 영상은 런웨이, 사람이 나와서 말하는 설명 영상은 헤이젠이에요.',
+ ('gamma', 'copilot'): '처음부터 예쁜 발표 자료를 빨리 뽑는 건 감마, 회사 파워포인트 안에서 바로 고치는 건 코파일럿(Microsoft 365)이 편해요.',
  ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
  ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
  ('suno', 'gemini'): '노래 한 곡을 통째로(가사 · 보컬 · 반주) 만드는 건 수노가 전문이고, 제미나이는 가사 쓰기와 아이디어 내기에 써요. 제미나이 쪽 음악 기능은 요금제 · 지역에 따라 달라요.',
