@@ -51,7 +51,7 @@ TOOLS = [
  ('veo','비오 (구글 Flow)','Google','미국','L','Y','https://labs.google/flow','구글 영상 AI. 대사·효과음까지 함께 만든 영상을 뽑아요.','소리까지 있는 짧은 영상',['video','photo-to-video','ad-video'],'2026-12-03','',''),
  ('hailuo','하이루오','MiniMax','중국','L','L','https://hailuoai.video','움직임이 큰 장면을 잘 만드는 영상 AI.','액션·역동적인 장면',['video','photo-to-video'],'2026-12-03','',''),
  ('luma','루마 드림 머신','Luma AI','미국','L','L','https://lumalabs.ai','사진 한 장을 움직이는 영상으로 바꿔 줘요.','사진 한 장으로 짧은 영상',['photo-to-video','video'],'2026-11-23','',''),
- ('pika','피카','Pika','미국','L','L','https://pika.art','짧고 재미있는 효과 영상을 쉽게 만드는 AI.','SNS용 재미있는 효과 영상',['video','shorts'],'2026-11-23','',''),
+ ('pika','피카','Pika','미국','L','L','https://pika.art','짧고 재미있는 효과 영상을 쉽게 만드는 AI. 지금은 자체 모델 말고도 클링 4.0·시댄스 2.5 같은 다른 회사 영상·이미지·음악 모델까지 한곳에서 골라 써요(12/3 공식 사이트).','SNS용 재미있는 효과 영상',['video','shorts'],'2026-11-23','',''),
  ('higgsfield','힉스필드','Higgsfield','미국','L','L','https://higgsfield.ai','여러 회사 영상·이미지 AI를 한곳에서 쓰는 서비스. 카메라 움직임 효과가 많아요.','여러 영상 AI를 비교해 쓰고 싶을 때',['video','photo-to-video','ad-video','image'],'2026-12-03','',''),
  ('heygen','헤이젠','HeyGen','미국','L','Y','https://www.heygen.com','AI 아바타가 대본을 읽어 주는 영상 제작 도구. 외국어 더빙도.','얼굴 안 나오는 설명 영상, 외국어 버전',['avatar','dubbing','ad-video'],'2026-11-23','',''),
  ('descript','디스크립트','Descript','미국','L','L','https://www.descript.com','글을 지우면 영상도 같이 잘리는 “문서처럼 편집” 도구.','팟캐스트·인터뷰 편집',['subtitle','transcribe','shorts'],'2026-11-23','',''),
