@@ -115,7 +115,7 @@ except Exception:
 
 ALIAS = {'chatgpt': 'chatgpt 챗지피티 쳇gpt 쳇지피티 지피티 gpt 오픈ai', 'gemini': '재미나이 제미니 gemini 바드', 'claude': '클로드 claude 앤트로픽', 'copilot': 'copilot 코파일럿 빙',
          'perplexity': '퍼플 perplexity', 'deepseek': '딥씩 deepseek', 'midjourney': '미드저니 mj', 'suno': '수노 suno 작곡', 'canva': '캔바 canva', 'capcut': '캡컷 capcut',
-         'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn'}
+         'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn', 'notebooklm': '노트북lm 노트북엘엠 제미나이 노트북 gemini notebook', 'le-chat': '르샤 르 샤 미스트랄 바이브 vibe', 'windsurf': '윈드서프 데빈 데스크톱 devin', 'lilys': '릴리스 릴리스ai 리드레이 readray', 'podcastle': '팟캐슬 어싱크 async', 'lmarena': 'lm아레나 엘엠아레나 아레나', 'zoom-ai': '줌 ai 컴패니언 줌메이트 zoommate', 'remove-bg': '리무브비지 리무브bg 누끼', 'triple': '트리플 놀 nol 야놀자'}
 
 
 def extra(t):
