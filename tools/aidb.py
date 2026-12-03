@@ -99,7 +99,7 @@ TOOLS = [
  ('qwen','큐원','Alibaba','중국','Y','Y','https://chat.qwen.ai','알리바바가 만든 무료 AI 챗봇. 글·그림·영상 기능까지.','무료로 여러 기능을 써 보고 싶을 때',['chat', 'writing', 'image'],'2026-12-03','',''),
  ('kimi','키미','Moonshot AI','중국','Y','L','https://kimi.com','긴 문서를 한 번에 읽는 데 강한 중국 AI 챗봇.','긴 자료 요약, 무료 대안이 필요할 때',['chat', 'summary'],'2026-12-03','',''),
  ('you','유닷컴','You.com','미국','Y','L','https://you.com','검색 결과와 AI 답을 함께 보여 주는 AI 검색.','출처를 보며 찾아보고 싶을 때',['search', 'research'],'2026-12-03','',''),
- ('lilys','릴리스AI','릴리스에이아이','한국','Y','Y','https://lilys.ai','유튜브 영상·PDF·웹 글을 넣으면 한국어로 요약 노트를 만들어 주는 국내 AI.','긴 유튜브 강의·자료를 빨리 훑을 때',['summary', 'study', 'notes'],'2026-12-03','',''),
+ ('lilys','리드레이 (옛 릴리스AI)','Readray (옛 LilysAI)','한국','L','Y','https://readray.ai/ko','유튜브 영상·PDF·녹음·웹 글을 넣으면 한국어로 요약 노트를 만들어 주는 국내 AI. 릴리스AI가 2026년 리드레이로 이름을 바꿨어요(12/3 공식 사이트 확인).','긴 유튜브 강의·자료를 빨리 훑을 때',['summary', 'study', 'notes'],'2026-12-03','',''),
  ('clova-dubbing','클로바더빙','NAVER','한국','Y','Y','https://clovadubbing.naver.com','글을 넣으면 다양한 한국어 AI 목소리로 읽어 주는 네이버 서비스.','영상 내레이션, 발표 녹음',['tts', 'dubbing'],'2026-12-03','',''),
  ('clipchamp','클립챔프','Microsoft','미국','Y','Y','https://clipchamp.com','윈도우에 들어 있는 무료 영상 편집기. 자동 자막·AI 목소리 기능.','PC에서 간단한 영상·쇼츠 편집',['video', 'subtitle', 'shorts'],'2026-12-03','',''),
  ('photoshop','포토샵 (생성형 채우기)','Adobe','미국','L','Y','https://www.adobe.com/kr/products/photoshop.html','사진에서 원하는 부분을 지우거나 글로 설명해 새로 채우는 포토샵 AI 기능.','사진 속 사람·물건 지우기, 배경 늘리기',['photo-edit', 'image'],'2026-12-03','',''),
