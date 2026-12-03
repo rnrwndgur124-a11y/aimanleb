@@ -156,6 +156,7 @@ def iye(w):
     if '가'<=c<='힣': return '이에요' if (ord(c)-0xAC00)%28 else '예요'
     return '이에요'
 
+ALT_OK = {t['s'] for t in T if len([u for u in T if u['s'] != t['s'] and not u['st'].startswith('서비스 종료') and set(u['tasks']) & set(t['tasks'])]) >= 4}
 out = []
 # --- 도구 상세
 VS = set(os.listdir('vs')) if os.path.isdir('vs') else set()
@@ -178,7 +179,7 @@ for t in T:
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + '<p style="font-size:17px">%s</p>' % E(t['d'])
-            + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p><p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a></p>' % (t['url'], t['s'], ','.join([t['s']] + [u['s'] for u in sims[:2]])) if not t['st'].startswith('서비스 종료') else '')
+            + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p><p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['url'], t['s'], ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd></dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
@@ -535,6 +536,44 @@ sm = open('sitemap.xml').read()
 if '/compare/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/compare/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('compare', len(CMP))
+
+# ===== /alt/<도구>/ ○○ 대안 =====
+ALT_N = 0
+for t in T:
+    if t['st'].startswith('서비스 종료') and not t['st']:
+        continue
+    alts = sorted([u for u in T if u['s'] != t['s'] and not u['st'].startswith('서비스 종료') and set(u['tasks']) & set(t['tasks'])],
+                  key=lambda u: (-len(set(u['tasks']) & set(t['tasks'])), {'Y': 0, 'L': 1, 'N': 2}[u['fr']], 0 if u['ko'] == 'Y' else 1, u['n']))[:8]
+    if len(alts) < 4:
+        continue
+    ALT_N += 1
+    free_a = [u['n'] for u in alts if u['fr'] == 'Y']
+    ko_a = [u['n'] for u in alts if u['ko'] == 'Y']
+    kr_a = [u['n'] for u in alts if u['nat'] == '한국']
+    trs = ''.join('<tr><td><a href="/tool/%s/"><b>%s</b></a><div class="small" style="color:#888">%s</div></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        u['s'], E(u['n']), E(u['co']), E(FREE[u['fr']]), E(KO.get(u['ko'], '거의 안 됨')), E(', '.join(TASKS[k][0].replace(' AI', '') for k in tasks_of(u) if k in t['tasks'])[:40].rstrip(', '))) for u in alts)
+    why = ('<p>%s%s 비슷한 일을 하는 AI를 겹치는 기능이 많은 순서로 골랐어요.</p>' % (E(t['n']), '와' if not ((ord(t['n'][-1]) - 0xAC00) % 28 if '가' <= t['n'][-1] <= '힣' else 1) else '과')
+           + '<ul>' + ('<li>💚 <b>무료로 시작</b>: %s</li>' % E(', '.join(free_a)) if free_a else '') + ('<li>🇰🇷 <b>한국어 잘 됨</b>: %s</li>' % E(', '.join(ko_a)) if ko_a else '')
+           + ('<li>🏠 <b>국산</b>: %s</li>' % E(', '.join(kr_a)) if kr_a else '') + '</ul>')
+    if t['st']:
+        why = '<div class="warn">⚠ %s</div>' % E(t['st']) + why
+    body = (CSS + '<style>.at{width:100%%;border-collapse:collapse;font-size:14.5px}.at th,.at td{border-bottom:1px solid #eef0f6;padding:9px 6px;text-align:left;vertical-align:top}.at th{color:#666;font-weight:600}.at td:nth-child(2),.at td:nth-child(3){white-space:nowrap;font-size:13px}</style>'
+            '<span class="meta" style="color:var(--brand);font-weight:700">🔁 대안 찾기</span><h1>%s 대안 AI %d가지</h1>' % (E(t['n']), len(alts)) + why
+            + '<div style="overflow-x:auto"><table class="at"><tr><th>AI</th><th>무료</th><th>한국어</th><th>겹치는 일</th></tr>' + trs + '</table></div>'
+            + '<h2>자세히 보기</h2><ul class="tl2">' + ''.join(row(u) for u in alts[:5]) + '</ul>'
+            + '<p><a class="cta g" href="/compare/?a=%s">⚖️ %s · %s · %s 나란히 비교</a><a class="cta g" href="/tool/%s/">%s 자세히</a></p>' % (','.join([t['s']] + [u['s'] for u in alts[:2]]), E(t['n']), E(alts[0]['n']), E(alts[1]['n']), t['s'], E(t['n']))
+            + NOTE + SAVEJS)
+    page('/alt/%s/' % t['s'], '%s 대안 AI %d가지 - 무료·한국어로 비슷한 AI 추천 | AI만렙' % (t['n'], len(alts)),
+         ('%s 말고 쓸 만한 AI: %s. 무료 여부·한국어 지원·겹치는 기능 비교.' % (t['n'], ', '.join(u['n'] for u in alts[:5])))[:150],
+         '<a href="/tool/%s/">%s</a> › 대안' % (t['s'], E(t['n'])), body,
+         [('%s 대신 무료로 쓸 수 있는 AI는?' % t['n'], (', '.join(free_a) + ' 등은 무료로 시작할 수 있어요.') if free_a else '비슷한 AI 대부분은 무료 맛보기 뒤 유료예요.'),
+          ('%s 비슷한 국산 AI는?' % t['n'], (', '.join(kr_a) + '가 있어요.') if kr_a else '겹치는 기능의 국산 AI는 아직 목록에 없어요. 할 일 페이지에서 「한국 AI」로 찾아보세요.')],
+         '%s 대안' % t['n'])
+sm = open('sitemap.xml').read()
+add = ''.join('<url><loc>https://aimanleb.com/alt/%s/</loc><lastmod>%s</lastmod></url>\n' % (d, TODAY) for d in sorted(os.listdir('alt')) if os.path.isdir('alt/' + d) and '/alt/%s/<' % d not in sm)
+if add:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
+print('alt', ALT_N)
 
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
