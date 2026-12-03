@@ -1178,7 +1178,35 @@ for k, c in _co.Counter(k for t in LIVE for k in tasks_of(t)).most_common(40):
     if len(ts) >= 15:
         _tf.append((k, len(ts), sum(t['fr'] == 'Y' for t in ts), sum(t['ko'] == 'Y' for t in ts)))
 _tf = sorted(_tf, key=lambda z: -z[2] / z[1])[:12]
-rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만렙 리포트 · %s 기준</span><h1>한국에서 쓰는 AI 도구 %d개 분석 리포트</h1>' % (TODAY, _n)
+import csv as _csv, json as _js
+_ym = TODAY[:7]
+_snap = {'n': _n, 'free': _fr['Y'], 'trial': _fr['L'], 'paid': _fr['N'], 'ko': _ko['Y'], 'kr': len(_kr), 'us': dict(_nat).get('미국', 0), 'closed': len(CHANGES)}
+_hp = 'tools/reporthist.json'
+try: _hist = _js.load(open(_hp))
+except Exception: _hist = {}
+_hist[_ym] = _snap; _js.dump(_hist, open(_hp, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+_months = sorted(_hist)
+_prev = _hist[_months[-2]] if len(_months) > 1 else None
+_lab = [('n', '등록 AI(서비스 중)'), ('free', '무료로 시작'), ('trial', '무료 맛보기'), ('paid', '유료만'), ('ko', '한국어 잘 됨'), ('kr', '국산 AI'), ('closed', '종료·이름 변경 기록')]
+def _dl(k):
+    if not _prev: return '-'
+    d = _snap[k] - _prev.get(k, 0); return ('+%d' % d) if d > 0 else ('%d' % d if d else '0')
+os.makedirs('report', exist_ok=True)
+with open('report/aimanleb-ai-tools.csv', 'w', newline='', encoding='utf-8-sig') as _f:
+    _w = _csv.writer(_f); _w.writerow(['slug', '이름', '만든 곳', '나라', '무료', '한국어', '할 일', '공식 주소', 'AI만렙 주소', '기준일'])
+    for t in LIVE: _w.writerow([t['s'], t['n'], t['co'], t['nat'], FREE[t['fr']], KO.get(t['ko'], '한국어 거의 안 됨'), ' / '.join(TASKS[k][0] for k in tasks_of(t)), t['url'], 'https://aimanleb.com/tool/%s/' % t['s'], TODAY])
+_cite = 'AI만렙, 「AI만렙 %d년 %d월 AI 도구 동향 리포트」(AI만렙 등록 AI %d개 기준, %s 집계), https://aimanleb.com/report/' % (TODAY_D.year, TODAY_D.month, _n, TODAY)
+_ds = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'AI만렙 AI 도구 데이터 (%s)' % _ym, 'description': 'AI만렙에 등록된 서비스 중인 AI 도구 %d개의 만든 나라·무료 여부·한국어 지원·쓰임새 분류. 월별 집계.' % _n,
+       'url': 'https://aimanleb.com/report/', 'creator': {'@type': 'Organization', 'name': 'AI만렙', 'url': 'https://aimanleb.com/'}, 'dateModified': TODAY, 'inLanguage': 'ko', 'isAccessibleForFree': True,
+       'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': 'https://aimanleb.com/report/aimanleb-ai-tools.csv'}]}
+_rh = ('<h2 id="monthly">월별 기록</h2><p class="small">매달 같은 기준으로 다시 세어 기록해요. 등록 범위가 늘어난 영향과 실제 시장 변화가 섞여 있으니, 증감은 <b>AI만렙 등록 도구 기준</b>으로만 읽어 주세요.</p>'
+       + '<div class="tw"><table class="rt2"><tr><th>항목</th>' + ''.join('<th>%s</th>' % m for m in _months[-6:]) + '<th>지난달 대비</th></tr>'
+       + ''.join('<tr><td>%s</td>%s<td>%s</td></tr>' % (lb, ''.join('<td>%d</td>' % _hist[m].get(k, 0) for m in _months[-6:]), _dl(k)) for k, lb in _lab) + '</table></div>'
+       + ('' if _prev else '<p class="small">첫 기록이 %s이라 지난달 대비는 다음 달부터 표시돼요.</p>' % _ym)
+       + '<h2 id="data">데이터 내려받기·인용하기</h2><p><a class="cta g" href="/report/aimanleb-ai-tools.csv" download>⬇️ CSV 내려받기 (AI %d개, 엑셀에서 열림)</a></p>' % _n
+       + '<div class="pr"><b class="t">출처 표기 문구</b><span class="tx">%s</span><button type="button">복사</button></div>' % E(_cite)
+       + '<script type="application/ld+json">%s</script>' % _js.dumps(_ds, ensure_ascii=False))
+rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만렙 리포트 · %s 기준</span><h1>AI만렙 %d년 %d월 AI 도구 동향 리포트 — 등록 AI %d개 분석</h1>' % (TODAY, TODAY_D.year, TODAY_D.month, _n)
       + '<p>AI만렙에 등록된 AI 도구 %d개를 무료 여부·한국어 지원·만든 나라·쓰임새로 나눠 셌어요. 숫자는 AI만렙 데이터베이스에서 이 페이지를 만들 때 자동으로 계산해요.</p>' % _n
       + '<div class="box"><b>한눈에</b><ul>'
       + '<li>가입만 하면 <b>무료로 시작</b>할 수 있는 AI: %d개(%s). 무료는 횟수·크레딧 제한이 있는 <b>맛보기</b>: %d개(%s). <b>유료만</b>: %d개(%s).</li>' % (_fr['Y'], _pc(_fr['Y']), _fr['L'], _pc(_fr['L']), _fr['N'], _pc(_fr['N']))
@@ -1186,11 +1214,11 @@ rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만�
       + '<li>만든 나라: 미국 %d개(%s), <b>한국 %d개</b>(%s).</li>' % (dict(_nat).get('미국', 0), _pc(dict(_nat).get('미국', 0)), len(_kr), _pc(len(_kr)))
       + '<li>국산 AI %d개 중 무료로 시작 %d개, 무료 맛보기 %d개, 유료만 %d개.</li>' % (len(_kr), _krf['Y'], _krf['L'], _krf['N'])
       + '<li>문을 닫았거나 이름이 바뀐 AI 기록: %d곳(<a href="/changes/">기록 보기</a>).</li></ul></div>' % len(CHANGES)
-      + '<h2>만든 나라별 AI 수 (상위 10)</h2><div class="tw"><table class="rt2"><tr><th>나라</th><th>AI 수</th><th>비율</th></tr>' + ''.join('<tr><td>%s</td><td>%d</td><td>%s</td></tr>' % (E(a), b, _pc(b)) for a, b in _nat) + '</table></div>'
-      + '<h2>쓰임새별 AI 수 (상위 12)</h2><div class="tw"><table class="rt2"><tr><th>할 일</th><th>AI 수</th></tr>' + ''.join('<tr><td><a href="/task/%s/">%s</a></td><td>%d</td></tr>' % (k, E(TASKS[k][0]), c) for k, c in _tc) + '</table></div>'
+      + '<h2 id="country">만든 나라별 AI 수 (상위 10)</h2><div class="tw"><table class="rt2"><tr><th>나라</th><th>AI 수</th><th>비율</th></tr>' + ''.join('<tr><td>%s</td><td>%d</td><td>%s</td></tr>' % (E(a), b, _pc(b)) for a, b in _nat) + '</table></div>'
+      + '<h2 id="task">쓰임새별 AI 수 (상위 12)</h2><div class="tw"><table class="rt2"><tr><th>할 일</th><th>AI 수</th></tr>' + ''.join('<tr><td><a href="/task/%s/">%s</a></td><td>%d</td></tr>' % (k, E(TASKS[k][0]), c) for k, c in _tc) + '</table></div>'
       + '<h2>무료로 시작하기 쉬운 분야</h2><p class="small">AI가 15개 이상인 할 일만, 「무료로 시작」 비율이 높은 순서예요.</p><div class="tw"><table class="rt2"><tr><th>할 일</th><th>AI 수</th><th>무료로 시작</th><th>한국어 잘 됨</th></tr>'
       + ''.join('<tr><td><a href="/task/%s/">%s</a></td><td>%d</td><td>%d개 (%d%%)</td><td>%d개 (%d%%)</td></tr>' % (k, E(TASKS[k][0]), n, f, f * 100 // n, ko, ko * 100 // n) for k, n, f, ko in _tf) + '</table></div>'
-      + '<h2>조사 방법과 한계</h2><ul><li>대상: AI만렙에 등록된 AI 도구 중 서비스 중인 %d개(서비스 종료 표시된 것 제외). 등록 범위는 한국 사람이 실제로 쓸 만한 서비스 위주라 전체 AI 시장을 대표하지는 않아요.</li>' % _n
+      + _rh + '<h2 id="method">조사 방법과 한계</h2><ul><li>대상: AI만렙에 등록된 AI 도구 중 서비스 중인 %d개(서비스 종료 표시된 것 제외). 등록 범위는 한국 사람이 실제로 쓸 만한 서비스 위주라 전체 AI 시장을 대표하지는 않아요.</li>' % _n
       + '<li>「무료로 시작」은 가입 후 돈을 내지 않고 계속 쓸 수 있는 무료 요금제가 있는 경우, 「무료 맛보기」는 횟수·크레딧·기간 제한이 있는 경우예요. 각 서비스 공식 사이트·요금표를 기준으로 분류했고, 요금은 자주 바뀌어요.</li>'
       + '<li>「한국어 잘 됨」은 한국어로 묻고 답하기가 자연스럽게 되는 경우예요.</li>'
       + '<li>한 AI가 여러 할 일에 들어갈 수 있어 쓰임새별 합계는 전체 수보다 커요.</li></ul>'
