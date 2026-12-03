@@ -197,6 +197,9 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
+TASK_WARN = {'legal': 'AI 답은 법률 판단이 아니에요. 실제 계약·소송은 변호사나 대한법률구조공단(국번 없이 132) 상담을 받으세요. AI가 말한 판례·조문은 꼭 원문으로 확인하세요.',
+             'ai-detect': 'AI 글 탐지 결과는 확률일 뿐이라 사람이 쓴 글도 AI로 나올 수 있어요. 결과만으로 단정하지 마세요.',
+             'interview': '없는 경험을 지어낸 답변은 면접에서 바로 드러나요. AI 답변은 내 경험으로 다시 쓰세요.'}
 for k, (nm, grp, ic, kw, how) in TASKS.items():
     L = rank([t for t in T if k in t['tasks']])
     live = [t for t in L if not t['st'].startswith('서비스 종료')]
@@ -205,6 +208,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live))
             + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 <b>' + E(', '.join(free[:4])) + '</b>' + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
+            + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
             + '<ul class="tl2">' + ''.join(row(t) for t in L) + '</ul>' + NOTE
             + '<h2>고르는 법</h2><ul><li><b>돈을 안 쓰고 싶다</b> → <span class="bg f">무료로 시작</span> 표시부터.</li><li><b>한국어가 중요하다</b> → “한국어 잘 됨” 표시.</li><li><b>둘 중 고민</b> → 같은 요청을 둘 다 넣어 보세요. <a href="/vs/">AI 비교</a>에서 한 번에 할 수 있어요.</li><li>☆를 누르면 <a href="/saved/">내 AI 보관함</a>에 모아 둘 수 있어요.</li></ul>'
             + ('<h2>같은 분야 다른 일</h2><div class="tgrid">' + ''.join('<a href="/task/%s/"><b>%s %s</b><small>%d</small></a>' % (k2, v[2], E(v[0]), len([t for t in T if k2 in t['tasks']])) for k2, v in rel) + '</div>' if rel else '')

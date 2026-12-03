@@ -4,16 +4,16 @@
 # status: '' 정상 / 그 밖의 글은 주의 표시(종료·제한)
 # (slug, 이름, 만든 곳, 나라, 무료, 한국어, 공식 주소, 한 줄 설명, 이럴 때, [할 일], 추가일, AI만렙 자세히, 상태)
 TOOLS = [
- ('chatgpt','챗GPT','OpenAI','미국','Y','Y','https://chatgpt.com','가장 많이 쓰는 AI 챗봇. 질문, 글쓰기, 번역, 그림, 음성 대화까지 한곳에서.','처음 AI를 써 볼 때, 메일·자기소개서 초안',['chat','writing','email','blog','resume','translate','summary','study','homework','image','excel','coding','learn-code', 'ocr'],'2026-11-23','/what/chatgpt/',''),
- ('gemini','제미나이','Google','미국','Y','Y','https://gemini.google.com','구글 계정만 있으면 바로 쓰는 AI. 지메일·드라이브·유튜브와 연결이 강점.','구글 서비스와 함께, 최신 정보 찾기, 사진 편집',['chat','writing','search','summary','study','image','photo-edit','video','translate','homework', 'ocr'],'2026-11-23','/what/gemini/',''),
- ('claude','클로드','Anthropic','미국','Y','Y','https://claude.ai','긴 글 읽기·요약, 자연스러운 글쓰기, 코딩과 문서 작업에 강한 AI.','긴 보고서·계약서 정리, 업무 글쓰기, 코딩',['chat','writing','email','resume','summary','research','excel','coding','web-app','learn-code','agent'],'2026-11-23','/what/claude/',''),
+ ('chatgpt','챗GPT','OpenAI','미국','Y','Y','https://chatgpt.com','가장 많이 쓰는 AI 챗봇. 질문, 글쓰기, 번역, 그림, 음성 대화까지 한곳에서.','처음 AI를 써 볼 때, 메일·자기소개서 초안',['chat','writing','email','blog','resume','translate','summary','study','homework','image','excel','coding','learn-code', 'ocr', 'travel', 'interview', 'legal'],'2026-11-23','/what/chatgpt/',''),
+ ('gemini','제미나이','Google','미국','Y','Y','https://gemini.google.com','구글 계정만 있으면 바로 쓰는 AI. 지메일·드라이브·유튜브와 연결이 강점.','구글 서비스와 함께, 최신 정보 찾기, 사진 편집',['chat','writing','search','summary','study','image','photo-edit','video','translate','homework', 'ocr', 'travel', 'interview'],'2026-11-23','/what/gemini/',''),
+ ('claude','클로드','Anthropic','미국','Y','Y','https://claude.ai','긴 글 읽기·요약, 자연스러운 글쓰기, 코딩과 문서 작업에 강한 AI.','긴 보고서·계약서 정리, 업무 글쓰기, 코딩',['chat','writing','email','resume','summary','research','excel','coding','web-app','learn-code','agent', 'interview', 'legal'],'2026-11-23','/what/claude/',''),
  ('copilot','마이크로소프트 코파일럿','Microsoft','미국','Y','Y','https://copilot.microsoft.com','윈도우·엣지·오피스와 연결된 마이크로소프트 AI 비서.','윈도우 PC에서 바로, 오피스 문서와 함께',['chat','writing','search','image', 'browser'],'2026-11-23','/what/copilot/',''),
  ('grok','그록','xAI','미국','Y','Y','https://grok.com','X(트위터) 실시간 글을 바탕으로 최신 화제를 잘 다루는 AI.','X에서 도는 반응·실시간 이야기 찾기',['chat','search','image'],'2026-11-23','/what/grok/',''),
  ('meta-ai','메타 AI','Meta','미국','Y','L','https://www.meta.ai','인스타그램·왓츠앱 안에서도 쓰는 메타의 AI 비서.','인스타그램·왓츠앱 안에서 바로 묻기',['chat','image'],'2026-11-23','',''),
  ('deepseek','딥시크','DeepSeek','중국','Y','Y','https://chat.deepseek.com','중국에서 만든 무료 AI. 수학·논리 풀이 과정을 길게 보여 줘요.','돈 안 들이고 수학·논리 문제 (개인정보는 넣지 않기)',['chat','study','homework','coding'],'2026-11-23','/what/deepseek/',''),
  ('le-chat','르 샤 (미스트랄)','Mistral AI','프랑스','Y','L','https://chat.mistral.ai','유럽 미스트랄의 AI 챗봇. 빠른 답변이 특징이에요.','빠른 답, 유럽 서비스를 쓰고 싶을 때',['chat','writing'],'2026-11-23','',''),
  ('wrtn','뤼튼','뤼튼테크놀로지스','한국','Y','Y','https://wrtn.ai','한국어 화면에서 여러 AI 모델을 골라 쓰는 국내 AI 서비스.','한국어 화면이 편할 때, 무료로 여러 AI',['chat','writing','korean','blog'],'2026-11-23','/what/wrtn/',''),
- ('perplexity','퍼플렉시티','Perplexity','미국','Y','Y','https://www.perplexity.ai','답마다 출처 링크를 달아 주는 AI 검색.','출처가 필요한 조사, 최신 정보 찾기',['search','research','homework'],'2026-11-23','/what/perplexity/',''),
+ ('perplexity','퍼플렉시티','Perplexity','미국','Y','Y','https://www.perplexity.ai','답마다 출처 링크를 달아 주는 AI 검색.','출처가 필요한 조사, 최신 정보 찾기',['search','research','homework', 'travel', 'legal'],'2026-11-23','/what/perplexity/',''),
  ('genspark','젠스파크','Genspark','미국','Y','Y','https://www.genspark.ai','질문하면 여러 자료를 모아 한 페이지 보고서로 정리하고 문서·슬라이드까지 만드는 AI.','조사 결과를 바로 문서로',['search','research','ppt','agent'],'2026-11-23','',''),
  ('consensus','컨센서스','Consensus','미국','Y','L','https://consensus.app','논문만 찾아서 근거를 보여 주는 AI 검색.','“연구로 확인된 사실인가?” 확인할 때',['research'],'2026-11-23','',''),
  ('elicit','일리싯','Elicit','미국','L','L','https://elicit.com','논문을 찾아 표로 비교·요약해 주는 연구 도우미.','논문 여러 편 한꺼번에 비교',['research','summary'],'2026-11-23','',''),
@@ -226,6 +226,10 @@ TOOLS = [
  ('gemini-cli','제미나이 CLI','Google','미국','Y','L','https://github.com/google-gemini/gemini-cli','터미널에서 제미나이에게 코드 작업을 시키는 무료 오픈소스 도구.','터미널 코딩 에이전트',['coding', 'agent'],'2026-12-03','',''),
  ('warp','워프','Warp','미국','L','L','https://www.warp.dev','AI가 명령어를 알려 주고 대신 실행해 주는 터미널.','터미널 명령어 도움',['coding'],'2026-12-03','',''),
  ('firebase-studio','파이어베이스 스튜디오','Google','미국','Y','L','https://firebase.studio','말로 설명하면 웹 앱을 만들고 바로 띄워 보는 구글 개발 도구.','무료로 앱 시제품 만들기',['web-app', 'coding'],'2026-12-03','',''),
+ ('triple','트리플','트리플','한국','Y','Y','https://triple.guide','항공·호텔 예약과 여행 일정을 한 앱에서. AI가 여행 코스를 짜 주고 동선을 보여 줘요.','해외여행 일정 짜기',['travel', 'korean'],'2026-12-03','',''),
+ ('tripomatic','트리포매틱','Tripomatic','체코','L','L','https://travel.sygic.com','지도에서 여행 일정을 짜고 AI 어시스턴트에게 추천을 받는 여행 플래너.','지도 보며 여행 동선 짜기',['travel'],'2026-12-03','',''),
+ ('saramin-ai-interview','사람인 AI 모의면접','사람인','한국','N','Y','https://www.saramin.co.kr','채용 공고 주소를 넣으면 맞춤 질문과 꼬리 질문으로 모의 면접을 보는 유료 서비스.','지원 회사 맞춤 면접 연습',['interview', 'korean'],'2026-12-03','',''),
+ ('helplaw24','법률구조 플랫폼','법무부·대한법률구조공단','한국','Y','Y','https://www.helplaw24.go.kr','법률 고민을 AI 검색으로 찾고 35개 기관의 무료 법률구조 서비스로 연결해 주는 정부 플랫폼.','무료 법률 상담 기관 찾기',['legal', 'korean'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -274,5 +278,8 @@ TASKS = {
     '3d': ('3D 모델 만드는 AI', '이미지·디자인', '🧊', 'AI 3D 모델 생성 3D 프린팅 게임 소품', ''),
     'interior': ('인테리어·집 꾸미기 AI', '이미지·디자인', '🛋️', 'AI 인테리어 방 꾸미기 평면도 시뮬레이션', ''),
     'browser': ('AI 브라우저', '업무', '🌐', 'AI 웹 브라우저 탭 요약 에이전트 브라우저', ''),
+    'travel': ('여행 일정 짜는 AI', '공부·검색', '✈️', 'AI 여행 계획 일정 추천 코스 동선', '/how/travel/'),
+    'interview': ('면접 연습 AI', '글쓰기·대화', '🎤', 'AI 모의면접 면접 질문 연습 피드백', '/how/interview/'),
+    'legal': ('법률 정보 찾는 AI', '공부·검색', '⚖️', '법률 AI 법률 상담 계약서 임대차 법률구조', '/how/contract-read/'),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
