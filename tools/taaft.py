@@ -878,7 +878,7 @@ wbody = ('<span class="meta" style="color:var(--brand);font-weight:700">📰 이
          + '<h2>🆕 이번 주 새로 들어온 AI (%d개)</h2><ul class="wl">' % len(new_wk) + ''.join('<li><a href="/tool/%s/"><b>%s</b></a> — %s</li>' % (t['s'], E(t['n']), E(t['use'])) for t in new_wk[:30]) + '</ul>' + ('<p><a href="/new/">새로 들어온 AI 전체 →</a></p>' if len(new_wk) > 30 else '')
          + '<h2>📅 다가오는 AI 행사</h2><ul class="wl">' + (''.join('<li><b>%s</b> <span class="mw">%s ~ %s · %s</span><br>%s</li>' % (E(e[2]), e[0][5:].replace('-', '/'), e[1][5:].replace('-', '/'), E(e[3]), E(e[4])) for e in ev_wk) or '<li>3주 안에 확인된 행사가 없어요.</li>') + '</ul><p><a href="/events/">행사 일정 전체 →</a></p>'
          + '<h2>🎁 지금 받을 수 있는 AI 혜택</h2><ul class="wl">' + ''.join('<li><b>%s</b> <span class="mw">%s%s</span><br>%s</li>' % (E(z[0]), E(z[1]), (' · %s까지' % z[3]) if z[3] else '', E(z[2])) for z in dl_wk) + '</ul><p><a href="/deals/">혜택 전체 →</a></p>'
-         + '<h2>🔔 매주 받아 보기</h2><p>이 페이지는 매주 새로 바뀌어요. <b>홈 화면에 추가</b>해 두거나, RSS 앱에 <a href="/news/rss.xml">AI 뉴스 RSS</a>를 등록하면 새 소식을 바로 받아요.</p>'
+         + '<h2>🔔 매주 메일로 받기</h2><p><a class="cta" href="https://maily.so/aimanleb" target="_blank" rel="noopener">📬 무료 뉴스레터 구독</a></p><p>메일리로 매주 1번 보내 드려요. 메일이 싫으면 <b>홈 화면에 추가</b>하거나 RSS 앱에 <a href="/news/rss.xml">AI 뉴스 RSS</a>를 등록하세요.</p>'
          + '<style>.wl{padding-left:20px}.wl li{margin:0 0 12px;line-height:1.65}.mw{font-size:13px;color:#5f6475}</style>')
 page('/weekly/', '이번 주 AI 소식 - 새로 나온 AI·뉴스·행사·혜택 한 번에 (%d월 %d일)' % (TODAY_D.month, TODAY_D.day), '이번 주 꼭 알아야 할 AI 뉴스, 새로 들어온 AI %d개, 다가오는 AI 행사와 지금 받을 수 있는 혜택을 한 페이지에.' % len(new_wk),
      '이번 주 AI 소식', wbody, [('얼마나 자주 바뀌나요?', '매일 업데이트할 때 함께 바뀌고, 지난 7일 기준으로 모아요.')], '이번 주 AI 소식')
