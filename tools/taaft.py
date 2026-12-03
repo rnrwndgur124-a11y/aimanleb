@@ -642,3 +642,8 @@ H = H[:a] + FEED + H[b:]
 H = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지', '<p class="hsub">AI %d개 · 할 일 %d가지' % (len(LIVE), len(TASKS)), H)
 open('index.html', 'w').write(H)
 print('home feed', len(items), 'today', today_n)
+
+# 마지막: 통합 검색 색인·공유 이미지 자동 갱신 (따로 실행하지 않아도 됨)
+import subprocess as _sp
+for _f in ('og.py', 'search.py'):
+    _sp.run(['python3', os.path.join(HERE, _f)], check=False)
