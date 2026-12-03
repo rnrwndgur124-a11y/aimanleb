@@ -228,6 +228,35 @@ LISTS = [
 ]
 
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
+# 상업적 이용: 공식 도움말·약관으로 확인한 것만 (slug: (요약, 출처 이름, 출처 주소, 확인일))
+CU = {
+    'suno': ('무료(Basic)로 만든 곡은 개인·비상업 용도만 돼요(곡 소유권은 수노). Pro·Premier 구독 중에 만든 곡은 상업적 이용(유통·수익 유튜브 등)이 돼요. 무료로 만든 곡은 나중에 구독해도 소급되지 않아요.', '수노 도움말', 'https://help.suno.com/en/articles/2416769', '2026-12-04'),
+    'midjourney': ('유료 구독자는 만든 이미지·영상을 상업적으로 쓸 수 있어요. 연 매출 100만 달러가 넘는 회사(또는 그 직원)는 Pro·Mega 요금제여야 해요.', '미드저니 도움말', 'https://docs.midjourney.com/hc/en-us/articles/27870375276557', '2026-12-04'),
+    'typecast': ('무료 플랜은 비상업 용도만 되고 출처 표기가 필수예요. 상업적 이용은 유료(베이직)부터 돼요.', '타입캐스트 출처 표기 안내', 'https://typecast.ai/kr/guideline', '2026-12-04'),
+    'elevenlabs': ('무료 플랜에는 상업 라이선스가 없어요(비상업 공유 시 출처 표기). 유료 구독 중에 만든 음성은 상업적으로 계속 쓸 수 있어요.', '일레븐랩스 도움말', 'https://help.elevenlabs.io/hc/en-us/articles/13313564601361', '2026-12-04'),
+    'canva': ('AI로 만든 결과물은 약관(AI Product Terms)을 지키는 한 개인·상업 용도로 쓸 수 있고, 캔바와의 관계에서는 만든 사람이 소유해요. 다만 나라에 따라 AI 결과물에 저작권이 인정되지 않을 수 있어요.', '캔바 도움말', 'https://www.canva.com/help/using-magic-studio-safely-and-legally/', '2026-12-04'),
+    'chatgpt': ('오픈AI 약관상 결과물(Output)의 권리는 이용자에게 있어요. 다만 다른 사람도 비슷한 결과를 받을 수 있고, 남의 권리를 침해하는 결과물은 쓰면 안 돼요.', '오픈AI 이용약관', 'https://openai.com/policies/row-terms-of-use/', '2026-12-04'),
+    'vrew': ('제공하는 무료 이미지·영상·배경음악은 영상에 넣어 상업적으로 써도 되지만, 원본만 따로 배포·판매할 수는 없어요. 법인·기업·기관·학교는 규모와 관계없이 비즈니스 플랜을 써야 해요.', '브루 도움말', 'https://docs.channel.io/vrew-kr/ko/articles/2d4dab07', '2026-12-04'),
+}
+LASTSWEEP = '2026-12-03'  # 등록된 AI 공식 사이트를 차례로 열어 본 정기 점검(열리지 않은 일부 제외)
+def price_date(s):
+    m = re.findall(r'(\d{4}-\d{2}-\d{2}) 확인', ' '.join(' '.join(r) for r in PRICE.get(s, [])))
+    return max(m) if m else ''
+def meta_rows(t):
+    s = t['s']; dom = re.sub(r'^https?://(www\.)?', '', t['url']).split('/')[0]
+    cu = CU.get(s)
+    r = '<dt>상업적 이용</dt><dd>' + (('%s <span class="small" style="color:#888">(<a href="%s" target="_blank" rel="noopener">%s</a>, %s 확인)</span>' % (E(cu[0]), cu[2], E(cu[1]), cu[3])) if cu
+         else '<span class="small" style="color:#666">AI만렙이 아직 확인하지 않았어요. 수익 영상·판매·광고에 쓰려면 공식 이용약관과 요금제의 상업적 이용 조건을 먼저 보세요.</span>') + '</dd>'
+    src = ['공식 사이트 <a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (E(t['url']), E(dom))]
+    pd = price_date(s)
+    if pd: src.append('요금: 공식 요금표(%s 확인)' % pd)
+    if s in USERS: src.append('이용자 수: 와이즈앱·리테일')
+    if cu: src.append('상업적 이용: %s' % E(cu[1]))
+    r += '<dt>정보 출처</dt><dd class="small">%s</dd>' % ' · '.join(src)
+    last = max([d for d in (t['add'], pd, cu[3] if cu else '') if d] or [''])
+    r += '<dt>마지막 확인</dt><dd class="small">%s <span style="color:#888">· AI만렙 등록 %s · 정기 점검 %s</span></dd>' % (last or LASTSWEEP, t['add'] or '-', LASTSWEEP)
+    return r
+
 USERS = {'chatgpt': ('2,551만 명', '2026년 10월'), 'gemini': ('914만 명', '2026년 10월'), 'claude': ('500만 명', '2026년 10월'),
          'copilot': ('196만 명', '2026년 9월'), 'grok': ('129만 명', '2026년 9월'), 'perplexity': ('129만 명', '2026년 9월'),
          'adot': ('110만 명', '2026년 9월'), 'notebooklm': ('54만 명', '2026년 9월'), 'wrtn': ('38만 명', '2026년 9월'), 'genspark': ('32만 명', '2026년 9월')}
@@ -256,8 +285,8 @@ for t in T:
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + '<p style="font-size:17px">%s</p>' % E(t['d'])
             + ('<p><a class="cta" href="/go/%s/" target="_blank" rel="nofollow noopener%s">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'], AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
-            + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s</dl>'
-            % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''))
+            + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
+            % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
             + guide(t)
             + extra(t)
@@ -532,8 +561,9 @@ dbody = (CSS + '<style>.dl2{list-style:none;padding:0}.dl2 li{border:1px solid #
                                                                 for s_, m_ in ALWAYS for n_ in [next((t['n'] for t in T if t['s'] == s_), s_)]) + '</ul>'
          + '<p class="small" style="color:#777">혜택 조건은 회사 사정으로 바뀔 수 있어요. 신청 전 공식 페이지 조건을 꼭 확인하세요. AI만렙은 혜택 회사에서 돈을 받지 않아요.</p>'
          + '<p><a class="cta g" href="/calc/">💰 구독료 계산기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>')
-page('/deals/', 'AI 무료·할인 혜택 모음 (%d월) - %s | AI만렙' % (TODAY_D.month, ', '.join(z[0] for z in [z for z in DEALS if not z[3] or z[3] >= TODAY][:3])),
-     '지금 받을 수 있는 AI 무료·할인 혜택 %d개: 대학생 구글 AI 플러스 1년 무료(12/31 마감), 캔바·어도비 파이어플라이·일레븐랩스 할인, 정부 무료 AI 모두의 AI. 공식 확인된 것만.' % len([1 for z in DEALS if not z[3] or z[3] >= TODAY]),
+_ACT = [z for z in DEALS if not z[3] or z[3] >= TODAY]
+page('/deals/', 'AI 무료·할인 혜택 모음 (%d월) - %s | AI만렙' % (TODAY_D.month, ', '.join(z[0] for z in _ACT[:2])),
+     '지금 받을 수 있는 AI 무료·할인 혜택 %d개: %s. 공식 발표·기사로 확인한 것만 싣고, 마감이 지나면 내려요.' % (len(_ACT), ' · '.join(z[0] for z in _ACT[:4])),
      'AI 혜택', dbody, [('대학생 제미나이 무료 아직 돼요?', '구글 공식 안내로 2026년 12월 31일까지 신청할 수 있어요. 결제 수단 등록이 필요하고, 1년 뒤 취소하지 않으면 정상 요금(12/3 기준 월 7,500원)이 자동 결제돼요.'),
                        ('모두의 AI는 언제부터 써요?', '보도 기준 12월 15일 출시 예정이에요. 출시되면 이 페이지에 쓰는 법을 올릴게요.')], 'AI 무료·할인 혜택')
 sm = open('sitemap.xml').read()
@@ -1210,3 +1240,11 @@ print('menu ok')
 import subprocess as _sp
 for _f in ('og.py', 'search.py'):
     _sp.run(['python3', os.path.join(HERE, _f)], check=False)
+# 개인용·검색 결과 페이지는 검색 색인에서 뺀다(링크는 따라가게)
+for _f in ('saved/index.html', 'search/index.html'):
+    try:
+        _h = open(_f).read()
+        if 'name="robots"' not in _h:
+            open(_f, 'w').write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1))
+    except Exception:
+        pass
