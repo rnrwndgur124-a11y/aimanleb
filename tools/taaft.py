@@ -50,14 +50,15 @@ def tasks_of(t):
 
 
 def row(t, show_tasks=True):
-    b = '<span class="bg %s">%s</span><span class="bg">%s</span><span class="bg">%s</span>' % (FCLS[t['fr']], FREE[t['fr']], KO.get(t['ko'], ''), E(t['nat']))
+    b = '<span class="bg %s">%s</span><span class="bg">%s</span>' % (FCLS[t['fr']], FREE[t['fr']], KO.get(t['ko'], '') or '한국어 거의 안 됨')
     if t['st']:
         b = '<span class="bg x">⚠ 주의</span>' + b
-    tk = ''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in tasks_of(t)[:4]) if show_tasks else ''
+    _tk = tasks_of(t)
+    tk = (''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:2]) + ('<a class="bg t more" href="/tool/%s/">+%d</a>' % (t['s'], len(_tk) - 2) if len(_tk) > 2 else '')) if show_tasks else ''
     a = ago(t['add'])
     return ('<li><span class="ic" style="background:%s">%s</span><div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
             '<p class="ds">%s</p>%s%s</div><button class="sv" data-sv="%s" aria-label="보관함">☆</button></li>'
-            % (color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co']), (' · ' + a) if a else '', E(t['d']), b, tk, t['s']))
+            % (color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk, t['s']))
 
 
 def rank(ts):

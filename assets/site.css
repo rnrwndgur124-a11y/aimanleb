@@ -228,3 +228,20 @@ footer{background:var(--ink)}
 .herox{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0 0 32px 32px;padding-left:max(24px,calc(50vw - 520px));padding-right:max(24px,calc(50vw - 520px))}
 .herox .ftb{justify-content:center}@media(max-width:1000px){.herox .ftb{justify-content:flex-start}}
 @media(min-width:900px){footer .fgrid{grid-template-columns:1.3fr repeat(4,1fr)!important}}
+/* ===== 가시성 개선 (2026-12-03): 작은 글씨 키우기 · 회색 글씨 진하게 · 모바일 메뉴 넘김 표시 ===== */
+.bg,a.bg,span.bg{font-size:13px!important;padding:3px 10px!important;line-height:1.5}
+.ag{font-size:13px!important;color:#5f6372!important}
+.fa{font-size:12.5px!important;color:#5f6372!important}
+.small,p.small,div.small{font-size:14px!important}
+[style*="color:#888"],[style*="color:#999"],[style*="color:#aaa"]{color:#5f6372!important}
+[style*="color:#777"]{color:#565a68!important}
+main p,main li{line-height:1.7}
+.tl2 .ds,.tl2 p{font-size:15px;color:#3b3f4c}
+h1{letter-spacing:-.02em;word-break:keep-all}
+h2,h3,p,li,td{word-break:keep-all}
+@media(max-width:720px){
+  header.top nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
+  header.top nav a{font-size:15px}
+  main p,main li{font-size:16px}
+}
+:focus-visible{outline:3px solid #5b4cf0;outline-offset:2px}
