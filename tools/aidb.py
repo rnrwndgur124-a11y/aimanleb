@@ -189,6 +189,22 @@ TOOLS = [
  ('kiro','키로','AWS','미국','L','L','https://kiro.dev','요구 사항 문서부터 코드까지 단계별로 만드는 AWS의 AI 코드 편집기.','기획서부터 차근차근 개발',['coding', 'agent'],'2026-12-03','',''),
  ('trae','트레이','ByteDance','싱가포르','Y','L','https://www.trae.ai','바이트댄스가 만든 AI 코드 편집기.','무료 AI 코드 편집기',['coding'],'2026-12-03','',''),
  ('huggingface','허깅페이스','Hugging Face','미국','Y','L','https://huggingface.co','공개 AI 모델·데이터·데모 앱이 모인 곳. 무료로 써 보는 데모가 많아요.','새 AI 모델 직접 써 보기',['learn-code', 'coding'],'2026-12-03','',''),
+ ('elice','엘리스','엘리스그룹','한국','L','Y','https://elice.io','AI 튜터가 코딩 실습을 도와주는 국산 코딩 교육 플랫폼.','코딩 처음 배우기',['learn-code', 'korean'],'2026-12-03','',''),
+ ('codeit','코드잇','코드잇','한국','L','Y','https://www.codeit.kr','파이썬·웹 개발을 배우며 막히면 AI에게 묻는 국산 코딩 강의.','코딩 입문·데이터 분석 배우기',['learn-code', 'korean'],'2026-12-03','',''),
+ ('polaris-office','폴라리스 오피스 AI','폴라리스오피스','한국','L','Y','https://www.polarisoffice.com','문서 초안·요약·발표 자료를 만드는 국산 오피스 AI.','한글·워드 문서 작업',['writing', 'summary', 'ppt', 'korean'],'2026-12-03','',''),
+ ('languagetool','랭귀지툴','LanguageTool','독일','Y','L','https://languagetool.org','영어 등 여러 언어 맞춤법·문법을 무료로 검사하는 도구.','영어 문법 무료 검사',['grammar', 'english'],'2026-12-03','',''),
+ ('kittl','키틀','Kittl','독일','L','L','https://www.kittl.com','티셔츠·로고·포스터 디자인을 AI와 템플릿으로 만드는 도구.','굿즈·로고 디자인',['design', 'logo'],'2026-12-03','',''),
+ ('looka','루카','Looka','캐나다','L','L','https://looka.com','회사 이름과 분위기를 넣으면 로고와 브랜드 세트를 만들어 주는 AI.','가게·회사 로고 만들기',['logo', 'design'],'2026-12-03','',''),
+ ('facetune','페이스튠','Lightricks','이스라엘','L','L','https://www.facetuneapp.com','셀카·인물 사진을 AI로 보정하는 앱.','인물 사진 보정',['photo-edit'],'2026-12-03','',''),
+ ('remini','레미니','Bending Spoons','이탈리아','L','L','https://remini.ai','흐린 옛날 사진을 선명하게 복원하는 AI 앱.','옛날 사진 복원',['photo-edit'],'2026-12-03','',''),
+ ('riverside','리버사이드','Riverside','이스라엘','L','L','https://riverside.fm','원격 팟캐스트·인터뷰를 고화질로 녹화하고 받아쓰기·클립까지 만드는 도구.','팟캐스트·인터뷰 녹화',['transcribe', 'video', 'shorts'],'2026-12-03','',''),
+ ('adobe-podcast','어도비 팟캐스트','Adobe','미국','Y','L','https://podcast.adobe.com','잡음 섞인 녹음을 스튜디오에서 녹음한 것처럼 깨끗하게 만드는 AI.','녹음 잡음 없애기',['transcribe'],'2026-12-03','',''),
+ ('lalal','랄랄AI','LALAL.AI','스위스','L','L','https://www.lalal.ai','노래에서 목소리·악기를 분리하는 AI.','반주(MR) 만들기',['song'],'2026-12-03','',''),
+ ('moises','모이세스','Moises','미국','L','Y','https://moises.ai','노래를 목소리·드럼·베이스로 나누고 템포·키를 바꾸는 연습 앱.','악기 연습·반주 만들기',['song'],'2026-12-03','',''),
+ ('brisk','브리스크','Brisk','미국','Y','L','https://www.briskteaching.com','선생님용 크롬 확장. 수업 자료·퀴즈·피드백을 빠르게 만들어요.','수업 자료·채점 피드백',['study'],'2026-12-03','',''),
+ ('magicschool','매직스쿨','MagicSchool','미국','Y','L','https://www.magicschool.ai','선생님이 쓰는 AI 도구 모음. 수업 계획·문제·가정통신문.','수업 계획·문제 만들기',['study', 'writing'],'2026-12-03','',''),
+ ('kahoot','카훗','Kahoot!','노르웨이','L','Y','https://kahoot.com','주제만 넣으면 AI가 퀴즈를 만들어 주는 게임형 퀴즈 서비스.','수업·모임 퀴즈 게임',['study'],'2026-12-03','',''),
+ ('zoom-ai','줌 AI 컴패니언','Zoom','미국','L','Y','https://www.zoom.com/ko/products/ai-assistant/','줌 회의 요약·할 일 정리·놓친 내용 묻기를 해 주는 AI.','줌 회의 요약',['meeting'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
