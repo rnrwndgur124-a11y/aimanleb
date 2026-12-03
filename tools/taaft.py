@@ -201,6 +201,18 @@ LISTS = [
     ('agents', '🤖 일을 대신 해 주는 AI 에이전트', '조사·예약·코딩처럼 여러 단계를 알아서 하는 AI.', lambda t: _has(t, 'agent', 'browser')),
     ('china-ai', '🇨🇳 중국 AI 모음 (개인정보 주의)', '중국 회사 AI. 무료가 많지만 개인정보·회사 자료는 넣지 마세요.', lambda t: t['nat'] == '중국'),
     ('voice-music', '🎵 목소리·음악 AI 모음', '글 읽어 주기·더빙·노래·배경 음악 AI.', lambda t: _has(t, 'tts', 'song', 'dubbing')),
+    ('owner-kit', '🏪 사장님 필수 AI', '가게 홍보물·SNS·상세페이지·고객 응대·홈페이지를 도와주는 AI.', lambda t: _has(t, 'sns', 'cs-bot', 'design') and t['fr'] != 'N'),
+    ('teacher-kit', '🍎 선생님·강사 수업 준비 AI', '학습지·수업 슬라이드·퀴즈·참여형 수업 AI.', lambda t: _has(t, 'teacher', 'flashcard')),
+    ('creator-kit', '🎥 크리에이터 영상 제작 세트', '영상 생성·편집·자막·더빙·잡음 제거까지.', lambda t: _has(t, 'video', 'subtitle', 'dubbing', 'noise') and t['fr'] != 'N'),
+    ('photo-kit', '📷 사진 보정·화질·배경 AI', '사진 보정, 화질 올리기, 배경 지우기, 프로필 사진 AI.', lambda t: _has(t, 'photo-edit', 'upscale', 'bg-remove', 'profile-photo')),
+    ('writing-kit', '✍️ 글쓰기·맞춤법·번역 세트', '글 초안·문장 다듬기·맞춤법·번역 AI.', lambda t: _has(t, 'writing', 'grammar', 'translate') and t['fr'] != 'N'),
+    ('research-kit', '🔬 논문·자료 조사 세트', '논문 찾기·요약·인용·PDF 질문 AI.', lambda t: _has(t, 'research', 'summary') and t['fr'] != 'N'),
+    ('nocode-kit', '🧩 코딩 없이 앱·홈페이지 만들기', '노코드로 홈페이지·앱·업무 도구를 만드는 AI.', lambda t: _has(t, 'web-app') and not _has(t, 'coding')),
+    ('dev-kit', '👩‍💻 개발자 코딩 에이전트', '코드 작성·리뷰·자동 수정을 맡기는 개발자용 AI.', lambda t: _has(t, 'coding') and _has(t, 'agent')),
+    ('local-kit', '🔒 내 컴퓨터에서 돌리는 AI', '인터넷에 자료를 보내지 않고 내 PC에서 쓰는 AI.', lambda t: _has(t, 'local')),
+    ('us-big', '🇺🇸 미국 대형 AI 회사 모음', '구글·마이크로소프트·오픈AI·메타·애플·앤트로픽·아마존이 만든 AI.', lambda t: any(x in t['co'] for x in ('Google', 'Microsoft', 'OpenAI', 'Meta', 'Apple', 'Anthropic', 'Amazon'))),
+    ('paid-worth', '💳 유료로만 쓰는 AI', '무료 요금제 없이 유료로 쓰는 AI. 결제 전 체험·환불 조건을 확인하세요.', lambda t: t['fr'] == 'N'),
+    ('meeting-kit', '🗂️ 회의·통화 기록 AI', '회의록·통화 요약·받아쓰기 AI.', lambda t: _has(t, 'meeting', 'transcribe')),
 ]
 
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
