@@ -45,6 +45,16 @@ def ago(d):
     return '오늘 추가' if n <= 0 else ('%d일 전 추가' % n if n < 30 else '')
 
 
+def _jong(w):
+    import re as _re
+    w = _re.sub(r'\s*\(.*?\)\s*$', '', w).strip()
+    c = w[-1] if w else ''
+    if '가' <= c <= '힣':
+        return (ord(c) - 0xAC00) % 28
+    return {'L': 8, 'M': 16, 'N': 4, 'R': 0}.get(c.upper(), 0) if c.isalpha() else (1 if c in '013678' else 0)
+def eun(w): return w + ('은' if _jong(w) else '는')
+def ro(w): j = _jong(w); return w + ('으로' if j and j != 8 else '로')
+
 def tasks_of(t):
     return [k for k in t['tasks'] if k in TASKS]
 
@@ -231,6 +241,20 @@ for t in T:
     faq = [('%s 무료예요?' % t['n'], {'Y': '네, 가입하면 무료로 시작할 수 있어요. 더 많이 쓰거나 고급 기능은 유료예요.', 'L': '무료로 맛보기(횟수·크레딧 제한)가 있고, 계속 쓰려면 유료예요.', 'N': '아니요, 유료로만 쓸 수 있어요.'}[t['fr']] + ' 요금은 자주 바뀌니 공식 사이트에서 확인하세요.'),
            ('%s 한국어 돼요?' % t['n'], {'Y': '한국어로 묻고 답하기가 잘 돼요.', 'L': '한국어 입력은 대부분 되지만 화면이나 결과 일부가 영어예요.'}.get(t['ko'], '')),
            ('%s 말고 비슷한 AI는?' % t['n'], (', '.join(u['n'] for u in sims) + ' 등이 비슷한 일을 해요.') if sims else 'AI만렙 할 일별 페이지에서 찾아보세요.')]
+    # 데이터로 만든 추가 질문 (페이지마다 다른 답)
+    if not t['st'].startswith('서비스 종료'):
+        _tk = tasks_of(t)
+        if _tk:
+            faq.append(('%s 뭘 할 수 있어요?' % ro(t['n']), '%s. 주로 %s에 많이 써요.' % (t['d'].rstrip('.'), ', '.join(TASKS[k][0] for k in _tk[:3]))))
+        _pr = PRICE.get(t['s'])
+        if _pr:
+            faq.append(('%s 요금은 얼마예요?' % t['n'], ' / '.join('%s %s' % (p[0], p[1]) for p in _pr) + ' (결제 전 공식 요금표 확인)'))
+        faq.append(('%s 어느 나라 회사가 만들었어요?' % eun(t['n']), '%s(%s)가 만들었어요.' % (t['co'], t['nat'])))
+        _g = GUIDE.get(t['s'])
+        if _g:
+            faq.append(('%s 처음 쓸 때 뭐부터 하면 돼요?' % t['n'], ' → '.join(_g['start']) + '. 첫 질문 예시: ' + _g['q']))
+            if _g['bad']:
+                faq.append(('%s 쓸 때 주의할 점은?' % t['n'], ' / '.join(_g['bad'])))
     title = '%s - %s 무료·한국어·비슷한 AI | AI만렙' % (t['n'], ('종료된 서비스' if t['st'].startswith('서비스 종료') else TASKS[tasks_of(t)[0]][0] if tasks_of(t) else 'AI'))
     out.append(page('/tool/%s/' % t['s'], title, ('%s: %s 무료 여부, 한국어 지원, 이럴 때 쓰면 좋은지, 비슷한 AI까지.' % (t['n'], t['d']))[:150],
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
