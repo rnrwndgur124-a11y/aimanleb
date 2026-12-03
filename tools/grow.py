@@ -155,6 +155,16 @@ AI = {
    price='Pro 월 9,900원 · Business 월 13,900원 (1인당)', good=['카드뉴스 · 썸네일 · 포스터 템플릿', '발표 자료 · 동영상 · 로고까지 한 곳에서', 'AI로 디자인 · 배경 지우기 · 글 쓰기'], who='디자인 프로그램 없이 SNS · 발표 자료를 만드는 사람',
    since='2013년 출시', plans=[('무료', '0원', '템플릿 160만 개 이상 · 스톡 자료 470만 개 이상'), ('Pro', '월 9,900원', '템플릿 360만 개 이상 · 스톡 1억 4,100만 개 이상 · 연 결제 16% 할인'), ('Business', '월 13,900원 (1인당)', '팀 · 브랜드 관리 · 고급 인사이트')],
    warn=['12월 4일까지 월간 구독 첫 3개월 반값, 이후 정상 요금 자동 결제', '초중고 교육 기관 · 비영리 단체는 프리미엄 기능 대부분을 무료로 쓸 수 있어요'], src=('캔바 요금', 'https://www.canva.com/ko_kr/pricing/')),
+ 'miricanvas': dict(ko='미리캔버스', en='MiriCanvas', co='미리디 (한국)', kind='디자인', url='https://www.miricanvas.com',
+   free='평생 무료로 템플릿 5만 개 이상, 사진·그래픽 35만 개 이상을 쓸 수 있어요(저장 공간 1GB).',
+   price='Pro 연 160,800원 (월 13,400원꼴, 부가세 포함)', good=['한국어 글꼴 · 한국형 템플릿이 많음', '카드뉴스 · 상세페이지 · 유튜브 썸네일', 'AI 프레젠테이션 · 이미지 · 배경 제거'], who='한국어 디자인을 빨리 만드는 소상공인 · 학생 · 직장인',
+   since='한국 회사 미리디의 디자인 플랫폼', plans=[('무료', '0원', '템플릿 5만 개 이상 · 저장 1GB'), ('Pro', '연 160,800원 (월 13,400원꼴)', '프리미엄 템플릿 · 사진 무제한 · 배경 제거 무제한 · 저장 10GB'), ('기업 · 교육', '문의', '팀 협업 · 교육용 무료 버전')],
+   warn=['무료 템플릿도 상업 이용 조건(라이선스 정책)을 한 번 보세요', '요금은 부가세 포함 가격이에요'], src=('미리캔버스 요금', 'https://www.miricanvas.com/ko/pricing')),
+ 'daglo': dict(ko='다글로', en='Daglo', co='액션파워 (한국)', kind='받아쓰기', url='https://daglo.ai',
+   free='무료로 월 1,000크레딧, 녹음 받아쓰기 월 4시간까지 써요.',
+   price='Pro 월 14,900원 (연 결제 월 11,900원) · Premium 월 24,900원 (연 결제 월 20,750원)', good=['한국어 회의 · 강의 받아쓰기', '말하는 사람 구분(보이스매칭) · 자동 요약', '유튜브 · 파일 받아쓰기, 슬라이드 · 퀴즈 만들기'], who='회의록 · 강의 노트를 한국어로 정리하는 직장인 · 학생',
+   since='한국 회사 액션파워의 서비스', plans=[('무료', '0원', '월 1,000크레딧 · 녹음 받아쓰기 월 4시간'), ('Pro', '월 14,900원 (연 142,800원)', '녹음 받아쓰기 무제한 · 파일 · 유튜브 월 45시간 · 광고 없음'), ('Premium', '월 24,900원 (연 249,000원)', '파일 · 유튜브 받아쓰기 무제한 · 맞춤 템플릿 요약')],
+   warn=['회사 회의 녹음은 참석자 동의를 먼저 받으세요', '사람 이름 · 숫자는 받아쓰기가 틀릴 수 있어요'], src=('다글로 요금', 'https://daglo.ai/d/ko/pricing')),
 }
 OLD = {'chatgpt', 'claude', 'gemini', 'grok', 'deepseek'}
 out = []
@@ -187,7 +197,7 @@ for x, y in itertools.combinations(CHAT, 2):
     slug = '%s-vs-%s' % (x, y)
     if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
     pairs.append((x, y, slug))
-pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm')] if '%s-vs-%s' % (a_, b_) not in existing]
+pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm')] if '%s-vs-%s' % (a_, b_) not in existing]
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
@@ -202,6 +212,8 @@ SPECIAL = {
  ('canva', 'gamma'): '카드뉴스 · 썸네일 · 포스터처럼 한 장짜리 디자인은 캔바, 주제만 넣고 발표 자료 여러 장을 한 번에 뽑는 건 감마가 빨라요.',
  ('manus', 'chatgpt'): '대화하며 바로 답을 받는 건 챗GPT, 목표를 주고 조사 · 정리 · 결과물까지 여러 단계를 알아서 끝내게 하는 건 마누스예요. 마누스는 크레딧이 닳는 속도를 먼저 보세요.',
  ('liner', 'notebooklm'): '모르는 걸 새로 찾아오는 건 라이너, 내가 올린 자료 안에서만 답하게 하는 건 노트북LM이에요. 과제는 라이너로 찾고 노트북LM으로 정리하면 좋아요.',
+ ('canva', 'miricanvas'): '해외 템플릿 · 영상 · 팀 협업 폭은 캔바, 한국어 글꼴 · 카드뉴스 · 상세페이지처럼 한국형 디자인은 미리캔버스가 편해요. 둘 다 무료로 시작해 같은 디자인을 만들어 보세요.',
+ ('daglo', 'notebooklm'): '녹음을 한국어로 받아쓰고 말한 사람을 나누는 건 다글로, 받아쓴 글 · 자료를 여러 개 모아 묻고 공부하는 건 제미나이 노트북(노트북LM)이 잘 맞아요. 다글로로 받아쓰고 노트북LM에 넣어 정리하는 사람이 많아요.',
  ('gamma', 'copilot'): '처음부터 예쁜 발표 자료를 빨리 뽑는 건 감마, 회사 파워포인트 안에서 바로 고치는 건 코파일럿(Microsoft 365)이 편해요.',
  ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
  ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
