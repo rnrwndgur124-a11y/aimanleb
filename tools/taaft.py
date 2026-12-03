@@ -700,11 +700,19 @@ print('compare', len(CMP))
 
 # ===== /alt/<도구>/ ○○ 대안 =====
 ALT_N = 0
+# 문 닫거나 바뀐 AI는 공식 안내·실제 대체재를 먼저
+ALTPIN = {'remove-bg': ['canva', 'photoroom', 'pixelcut', 'clipdrop'], 'whisk': ['google-flow', 'gemini', 'ideogram'], 'sora': ['veo', 'kling', 'runway', 'hailuo'],
+          'roo-code': ['cline', 'kilo-code', 'github-copilot', 'claude-code'], 'lovo': ['typecast', 'elevenlabs', 'clova-dubbing'], 'tabnine': ['github-copilot', 'claude-code', 'codex'],
+          'hedra': ['heygen', 'd-id', 'aistudios'], 'blackbox': ['github-copilot', 'claude-code', 'codex'], 'kanana': ['chatgpt-kakao', 'adot', 'wrtn'], 'ownglyph': ['canva', 'miricanvas']}
+def _ended(t):
+    return any(k in t['st'] for k in ('종료', '문을 닫', '배포 중지', '인수', '바뀌었어요'))
 for t in T:
     if t['st'].startswith('서비스 종료') and not t['st']:
         continue
     alts = sorted([u for u in T if u['s'] != t['s'] and not u['st'].startswith('서비스 종료') and set(u['tasks']) & set(t['tasks'])],
-                  key=lambda u: (-len(set(u['tasks']) & set(t['tasks'])), {'Y': 0, 'L': 1, 'N': 2}[u['fr']], 0 if u['ko'] == 'Y' else 1, u['n']))[:8]
+                  key=lambda u: (-len(set(u['tasks']) & set(t['tasks'])), {'Y': 0, 'L': 1, 'N': 2}[u['fr']], 0 if u['ko'] == 'Y' else 1, u['n']))
+    _pin = [x for x in (next((u for u in T if u['s'] == p), None) for p in ALTPIN.get(t['s'], [])) if x and not x['st']]
+    alts = (_pin + [u for u in alts if u not in _pin and not _ended(u)])[:8]
     if len(alts) < 4:
         continue
     ALT_N += 1
@@ -724,7 +732,7 @@ for t in T:
             + '<h2>자세히 보기</h2><ul class="tl2">' + ''.join(row(u) for u in alts[:5]) + '</ul>'
             + '<p><a class="cta g" href="/compare/?a=%s">⚖️ %s · %s · %s 나란히 비교</a><a class="cta g" href="/tool/%s/">%s 자세히</a></p>' % (','.join([t['s']] + [u['s'] for u in alts[:2]]), E(t['n']), E(alts[0]['n']), E(alts[1]['n']), t['s'], E(t['n']))
             + NOTE + SAVEJS)
-    page('/alt/%s/' % t['s'], '%s 대안 AI %d가지 - 무료·한국어로 비슷한 AI 추천 | AI만렙' % (t['n'], len(alts)),
+    page('/alt/%s/' % t['s'], ('%s 종료·변경 — 대신 쓸 AI %d가지 (2026) | AI만렙' if _ended(t) else '%s 대안 AI %d가지 - 무료·한국어로 비슷한 AI 추천 | AI만렙') % (t['n'], len(alts)),
          ('%s 말고 쓸 만한 AI: %s. 무료 여부·한국어 지원·겹치는 기능 비교.' % (t['n'], ', '.join(u['n'] for u in alts[:5])))[:150],
          '<a href="/tool/%s/">%s</a> › 대안' % (t['s'], E(t['n'])), body,
          [('%s 대신 무료로 쓸 수 있는 AI는?' % t['n'], (', '.join(free_a) + ' 등은 무료로 시작할 수 있어요.') if free_a else '비슷한 AI 대부분은 무료 맛보기 뒤 유료예요.'),
