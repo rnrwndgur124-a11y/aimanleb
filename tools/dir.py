@@ -72,6 +72,25 @@ T += [
  # 한국 회사 서비스를 한국 AI 쪽에도 보여 주기 (중복 표시용)
 ]
 KR_ALSO = ['라이너', '브루', '타입캐스트', '클로바노트', '다글로', '파파고']
+# aidb.py(AI만렙 전체 AI 목록)에서 여기에 없는 AI를 분야별로 더한다
+_adb = {}
+exec(open(os.path.join(HERE, 'aidb.py'), encoding='utf-8').read(), _adb)
+TCAT = {}
+for _c, _ks in [('chat', 'chat writing email blog resume grammar translate character'), ('search', 'search research summary study english homework ai-detect'),
+                ('image', 'image logo photo-edit design diagram 3d interior'), ('video', 'video photo-to-video subtitle shorts avatar ad-video'),
+                ('voice', 'tts song transcribe dubbing'), ('work', 'ppt meeting excel notes automation agent ocr browser'), ('code', 'coding web-app learn-code')]:
+    for _k in _ks.split():
+        TCAT[_k] = _c
+_have = {x[0] for x in T} | {x[6].rstrip('/') for x in T}
+for _x in _adb['TOOLS']:
+    _s, _n, _co, _nat, _fr, _ko, _url, _d, _use, _tk = _x[:10]
+    _st = _x[12] if len(_x) > 12 else ''
+    if _st.startswith('서비스 종료') or _n in _have or _url.rstrip('/') in _have:
+        continue
+    _cat = next((TCAT[k] for k in _tk if k in TCAT), 'kr' if _nat == '한국' else 'work')
+    T.append((_n, _cat, _co, _nat, _fr, _ko, _url, _d, _use, '/tool/%s/' % _s))
+    if _nat == '한국':
+        KR_ALSO.append(_n)
 CN = {k: n + ' ' + kw for k, ic, n, sub, kw in CATS}
 FREE = {'Y': '✅ 무료로 시작', 'L': '🟡 무료 맛보기', 'N': '💳 유료'}
 KO = {'Y': '잘 됨', 'L': '일부'}
