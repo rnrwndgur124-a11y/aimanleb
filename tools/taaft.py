@@ -64,6 +64,44 @@ def rank(ts):
     return sorted(ts, key=lambda t: (bool(t['st']), not t['ours'], {'Y': 0, 'L': 1, 'N': 2}[t['fr']], ORDER[t['s']]))
 
 
+import json as _json
+PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
+    'chatgpt': [('무료', '0원', '가입하면 무료'), ('Go', '13,000원/월', '한국 앱스토어 표시가, 2026-10 확인'), ('Plus', '20달러/월', 'OpenAI 공식'), ('Pro', '100달러/월부터', 'OpenAI 공식, 2026-10')],
+    'claude': [('무료', '0원', '가입하면 무료'), ('Pro', '20달러/월', 'Anthropic, 미국 월 결제 기준')],
+    'gemini': [('무료', '0원', '구글 계정'), ('AI Pro', '29,000원/월', 'Google 한국 가격')],
+    'grok': [('무료', '0원', '로그인'), ('SuperGrok', '30달러/월', 'xAI')],
+    'miricanvas': [('무료', '0원', '매일 무료 AI 크레딧'), ('Pro', '13,400원/월', '2026-08 확인')],
+}
+try:
+    NEWS = _json.load(open('news/items.json', encoding='utf-8'))
+except Exception:
+    NEWS = []
+
+
+ALIAS = {'chatgpt': 'chatgpt 챗지피티 쳇gpt 쳇지피티 지피티 gpt 오픈ai', 'gemini': '재미나이 제미니 gemini 바드', 'claude': '클로드 claude 앤트로픽', 'copilot': 'copilot 코파일럿 빙',
+         'perplexity': '퍼플 perplexity', 'deepseek': '딥씩 deepseek', 'midjourney': '미드저니 mj', 'suno': '수노 suno 작곡', 'canva': '캔바 canva', 'capcut': '캡컷 capcut',
+         'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn'}
+
+
+def extra(t):
+    if t['st'].startswith('서비스 종료'):
+        return ''
+    h = '<h2>💰 요금</h2>'
+    p = PRICE.get(t['s'])
+    if p:
+        h += '<table class="ptb">' + ''.join('<tr><td><b>%s</b></td><td class="r">%s</td><td class="small" style="color:#888">%s</td></tr>' % (E(a), E(b), E(c)) for a, b, c in p) + '</table>'
+        h += '<p class="small"><a href="/calc/">💰 내 AI 구독료 원화로 계산하기 →</a></p>'
+    else:
+        h += '<p>%s. 정확한 금액은 <a href="%s" target="_blank" rel="nofollow noopener">공식 사이트 요금 안내</a>에서 확인하세요. AI만렙은 확인된 금액만 적어요.</p>' % (E({'Y': '무료로 시작할 수 있고, 더 많이 쓰려면 유료 요금제', 'L': '무료 맛보기(횟수·크레딧 제한) 뒤 유료 요금제', 'N': '유료 요금제로만 쓸 수 있어요'}[t['fr']]), t['url'])
+    keys = [t['n'].lower()] + [w for w in ALIAS.get(t['s'], '').split() if len(w) >= 3 and w not in ('gpt', '빙')]
+    rel = [x for x in NEWS if any(k in (x.get('title', '') + x.get('body', '')).lower() for k in keys)][:5]
+    if rel:
+        h += '<h2>📰 최근 소식</h2><ul class="nrel">' + ''.join('<li><span class="small" style="color:#888">%s</span> <a href="%s" target="_blank" rel="nofollow noopener">%s</a><div class="small" style="color:#555">%s</div></li>' % (E(x['date']), E(x['url']), E(x['title']), E(x['body'][:90]) + '…') for x in rel) + '</ul>'
+    same = [u for u in T if u['co'] == t['co'] and u['s'] != t['s'] and not u['st'].startswith('서비스 종료')]
+    if same:
+        h += '<h2>🏢 %s의 다른 AI</h2><p>' % E(t['co']) + ''.join('<a class="bg t" href="/tool/%s/">%s</a>' % (u['s'], E(u['n'])) for u in same) + '</p>'
+    return h
+
 from aiguide import G as GUIDE
 
 
@@ -88,7 +126,7 @@ def guide(t):
 
 GCSS = ('<style>.gst{padding-left:22px;line-height:1.9;font-size:16px}.gq{background:#f6f5ff;border:1px solid #dcd8ff;border-radius:14px;padding:12px;margin:10px 0}'
         '.gq pre{white-space:pre-wrap;font-family:inherit;font-size:15px;margin:0 0 8px}.gqc{background:#5b4cf0;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:15px;cursor:pointer}'
-        '.gpc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gpc>div{background:#fff;border:1px solid #eef0f6;border-radius:14px;padding:12px}.gpc ul{margin:6px 0 0;padding-left:18px;line-height:1.7}'
+        '.ptb{width:100%;border-collapse:collapse;font-size:15px}.ptb td{padding:9px 6px;border-bottom:1px solid #eef0f6}.ptb .r{text-align:right;font-weight:700;white-space:nowrap}.nrel{padding-left:18px;line-height:1.6}.nrel li{margin-bottom:8px}.gpc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gpc>div{background:#fff;border:1px solid #eef0f6;border-radius:14px;padding:12px}.gpc ul{margin:6px 0 0;padding-left:18px;line-height:1.7}'
         '@media(max-width:640px){.gpc{grid-template-columns:1fr}}</style>'
         '<script>document.addEventListener("click",function(e){var b=e.target.closest(".gqc");if(!b)return;var t=b.parentNode.querySelector("pre").innerText;'
         '(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="복사하기"},1500)},function(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(r)})});</script>')
@@ -125,6 +163,7 @@ for t in T:
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd></dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']))
             + guide(t)
+            + extra(t)
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
             + ('<h2>비슷한 AI</h2><ul class="tl2">' + ''.join(row(u, False) for u in sims) + '</ul>' if sims else '')
@@ -221,10 +260,6 @@ GICON = {'글쓰기·대화': '💬', '공부·검색': '🔎', '이미지·디�
 LIVE = [t for t in T if not t['st'].startswith('서비스 종료')]
 
 
-ALIAS = {'chatgpt': 'chatgpt 챗지피티 쳇gpt 쳇지피티 지피티 gpt 오픈ai', 'gemini': '재미나이 제미니 gemini 바드', 'claude': '클로드 claude 앤트로픽', 'copilot': 'copilot 코파일럿 빙',
-         'perplexity': '퍼플 perplexity', 'deepseek': '딥씩 deepseek', 'midjourney': '미드저니 mj', 'suno': '수노 suno 작곡', 'canva': '캔바 canva', 'capcut': '캡컷 capcut',
-         'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn'}
-
 
 def drow(t):
     gs = sorted(set(GOF[k] for k in tasks_of(t)))
@@ -245,7 +280,7 @@ DIR = ('<!--DIR-->' + CSS + '<style>.fb{position:sticky;top:0;z-index:5;backgrou
        '<ul class="tl2" id="dl">' + ''.join(drow(t) for t in rank(LIVE)) + '</ul><p id="d0" hidden>조건에 맞는 AI가 없어요. 조건을 줄이거나 <a href="/tasks/">할 일로 찾기</a>를 써 보세요.</p>'
        '<p class="small" style="color:#777">종료된 서비스(소라 등)는 목록에서 뺐어요. 무료 범위·요금은 자주 바뀌니 공식 사이트에서 확인하세요.</p>'
        '<script>(function(){var SYN={"피피티":"ppt","파워포인트":"ppt","발표":"ppt","프레젠테이션":"ppt","이미지":"그림","사진":"사진","짤":"그림","음악":"노래","작곡":"노래","bgm":"노래","동영상":"영상","비디오":"영상","쇼츠":"쇼츠","릴스":"쇼츠","자소서":"자기소개서","이력서":"이력서","보고서":"요약","레포트":"요약","리포트":"요약","통역":"번역","영어":"영어","회의":"회의록","녹취":"받아쓰기","받아쓰기":"받아쓰기","stt":"받아쓰기","tts":"목소리","성우":"목소리","더빙":"더빙","누끼":"배경","코딩":"코딩","개발":"코딩","앱":"앱","홈페이지":"웹사이트","공짜":"무료","프리":"무료"};var q=document.getElementById("dq"),L=document.getElementById("dl"),it=[].slice.call(L.children),g="",c=document.getElementById("dc");'
-       'try{var u=new URLSearchParams(location.search).get("q");if(u)q.value=u}catch(e){}'
+       'try{var u=new URLSearchParams(location.search).get("q");if(u)q.value=u}catch(e){}if(location.hash==="#s")setTimeout(function(){q.focus()},60);'
        'function run(){var v=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean).map(function(w){return SYN[w]||w}),f=df.checked,k=dk.checked,kr=dkr.checked,n=0;it.forEach(function(e){var ok=(!g||e.dataset.g.split("|").indexOf(g)>=0)&&(!f||e.dataset.f==="Y")&&(!k||e.dataset.k==="Y")&&(!kr||e.dataset.kr==="1")&&v.every(function(w){return e.dataset.s.indexOf(w)>=0});e.style.display=ok?"":"none";if(ok)n++});c.textContent=n;document.getElementById("d0").hidden=n>0}'
        'function srt(){var m=ds.value;it.sort(function(a,b){return m==="a"?(b.dataset.a.localeCompare(a.dataset.a)||a.dataset.o-b.dataset.o):m==="n"?a.querySelector(".nm").textContent.localeCompare(b.querySelector(".nm").textContent,"ko"):a.dataset.o-b.dataset.o});'
        'if(m==="o"){it.sort(function(a,b){return (+a.dataset.r||0)-(+b.dataset.r||0)})}it.forEach(function(e){L.appendChild(e)})}'
