@@ -22,6 +22,8 @@ COPYJS = ('<script>document.addEventListener("click",function(e){var b=e.target.
 import hashlib, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from howlong import LONG, PRIV_COMMON, SRC_COMMON, CHECKED
+import json as _json, os as _os
+HOWVIDEO = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'howvideo.json')))
 PDF = os.path.join(R, 'tools', 'pagedates.json')
 try:
     PD = json.load(open(PDF))
@@ -582,7 +584,14 @@ for slug, name, who, ais, intro, prompts, warns in HOW:
         b += '<h2>따라 하기</h2><ol class="steps">' + ''.join('<li><b>%s</b><div class="sd">%s</div></li>' % (E(t), x) for t, x in L['steps']) + '</ol>'
     else:
         b += '<h2>따라 하기</h2><ol><li>추천 AI 중 하나에 들어가 로그인해요(대부분 무료).</li><li>아래 프롬프트의 「복사」를 눌러 붙여 넣고, (괄호) 부분을 내 상황으로 바꿔요.</li><li>마음에 안 들면 「더 짧게」, 「예시를 넣어서」, 「표로」처럼 한 줄로 다시 부탁해요.</li><li>결과는 그대로 쓰지 말고 사실 · 숫자 · 말투를 내가 한 번 확인해요.</li></ol>'
-    b += '<h2>복사해서 쓰는 프롬프트</h2>' + ''.join(prompt_box(t, p) for t, p in prompts)
+    V = HOWVIDEO.get(slug)
+    if V:  # 유튜브 영상과 짝 페이지: 영상에서 쓴 프롬프트 (tools/howvideo.json에 영상 ID를 넣으면 생김)
+        b += ('<h2 id="video">영상에서 쓴 실습 자료</h2><p class="small">%s · %s 공개</p>' % (E(V['title']), E(V['date']))
+              + '<div style="position:relative;padding-top:56.25%%;border-radius:12px;overflow:hidden"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/%s" title="%s" style="position:absolute;inset:0;width:100%%;height:100%%;border:0" allowfullscreen></iframe></div>' % (E(V['id']), E(V['title']))
+              + ''.join(prompt_box(t, p) for t, p in V.get('prompts', [])))
+    b += ('<div id="ytin" class="box" style="display:none">▶️ 영상 보고 오셨군요! 영상에서 쓴 프롬프트는 바로 아래에서 「복사」를 누르면 돼요.</div>'
+          '<script>try{if(/^(youtube|yt)/i.test(new URLSearchParams(location.search).get("utm_source")||""))document.getElementById("ytin").style.display="block"}catch(e){}</script>')
+    b += '<h2 id="prompt">복사해서 쓰는 프롬프트</h2>' + ''.join(prompt_box(t, p) for t, p in prompts)
     for t, p in prompts: ALLP.append((name, slug, t, p))
     if L:
         X = L['example']
