@@ -227,3 +227,4 @@ footer{background:var(--ink)}
 .home4{padding-top:0;background:#fff}
 .herox{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0 0 32px 32px;padding-left:max(24px,calc(50vw - 520px));padding-right:max(24px,calc(50vw - 520px))}
 .herox .ftb{justify-content:center}@media(max-width:1000px){.herox .ftb{justify-content:flex-start}}
+@media(min-width:900px){footer .fgrid{grid-template-columns:1.3fr repeat(4,1fr)!important}}
