@@ -608,8 +608,9 @@ def ndate(s):
 def ago2(d):
     n = (TODAY_D - datetime.date.fromisoformat(d)).days
     return '오늘' if n <= 0 else '어제' if n == 1 else '%d일 전' % n
-feed = [('t', t['add'], t) for t in LIVE] + [('n', ndate(x['date']), x) for x in NEWS if ndate(x['date'])]
-feed.sort(key=lambda z: (z[1], z[0] == 't'), reverse=True)
+feed = [('t', t['add'], t, i) for i, t in enumerate(LIVE)] + [('n', ndate(x['date']), x, i) for i, x in enumerate(NEWS) if ndate(x['date'])]
+feed.sort(key=lambda z: (z[1], z[0] == 't', z[3] if z[0] == 't' else -z[3]), reverse=True)
+feed = [z[:3] for z in feed]
 items = []
 for kind, d, x in feed[:10]:
     if kind == 't':
@@ -624,7 +625,7 @@ today_n = len([z for z in feed if z[1] == TODAY])
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', len(json.load(open('assets/prompts.json')))), ('/stats/', 'AI 순위', 10), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
 FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
         '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
@@ -639,6 +640,7 @@ if '<!--FEED-->' in H:
 else:
     a = b = H.find('<div class="vs vsh5">')
 H = H[:a] + FEED + H[b:]
+H = re.sub(r'전체 \d+가지 →', '전체 %d가지 →' % len(TASKS), H)
 H = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지', '<p class="hsub">AI %d개 · 할 일 %d가지' % (len(LIVE), len(TASKS)), H)
 open('index.html', 'w').write(H)
 print('home feed', len(items), 'today', today_n)
