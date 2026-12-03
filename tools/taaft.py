@@ -84,8 +84,8 @@ PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'claude': [('무료', '0원', '가입하면 무료'), ('Pro', '20달러/월', 'Anthropic, 미국 월 결제 기준')],
     'gemini': [('무료', '0원', '구글 계정'), ('AI Pro', '29,000원/월', 'Google 한국 가격')],
     'grok': [('무료', '0원', '사용량 제한'), ('Plus', '8달러/월', 'grok.com 요금표, 2026-12-03 확인'), ('Premium', '30달러/월', '같은 곳'), ('Super', '100달러/월', '같은 곳'), ('Ultra', '200달러/월', '같은 곳')],
-    'midjourney': [('Basic', '10달러/월', '연 결제 시 월 8달러 · 미드저니 공식 도움말, 2026-12-03 확인'), ('Standard', '30달러/월', '연 결제 시 월 24달러'), ('Pro', '60달러/월', '연 결제 시 월 48달러'), ('Mega', '120달러/월', '연 결제 시 월 96달러')],
-    'suno': [('무료', '0원', '하루 50곡 크레딧, 상업 이용·다운로드 불가'), ('Pro', '15,000원/월', '연 결제 시 월 12,000원 · suno.com 한국 요금표, 2026-12-03 확인'), ('Premier', '45,000원/월', '연 결제 시 월 36,000원')],
+    'midjourney': [('Basic', '10달러/월', '연 결제 시 월 8달러 · 미드저니 공식 도움말, 2026-12-03 저녁 재확인'), ('Standard', '30달러/월', '연 결제 시 월 24달러'), ('Pro', '60달러/월', '연 결제 시 월 48달러'), ('Mega', '120달러/월', '연 결제 시 월 96달러')],
+    'suno': [('무료', '0원', '하루 50곡 크레딧, 상업 이용·다운로드 불가'), ('Pro', '15,000원/월', '연 결제 시 월 12,000원 · suno.com 한국 요금표, 2026-12-03 확인'), ('Premier', '45,000원/월', '연 결제 시 월 36,000원'), ('Platinum', '공식 요금표 확인', '새 최상위 요금제 · 웹에서만 가입 (Suno 도움말 2026-11-17 수정)')],
     'miricanvas': [('무료', '0원', '매일 무료 AI 크레딧'), ('Pro', '13,400원/월', '2026-08 확인')],
     'runway': [('무료', '0원', '처음 한 번 125크레딧'), ('Standard', '15달러/월', '연 결제 시 월 12달러 · 월 625크레딧 · runway.com 요금표, 2026-12-03 확인'), ('Pro', '35달러/월', '연 결제 시 월 28달러 · 월 2,250크레딧')],
     'heygen': [('무료', '0원', '월 3개 영상, 1분 이하, 워터마크'), ('Creator', '29달러/월', '월 600크레딧 · 1080p · 워터마크 없음 · heygen.com 요금표, 2026-12-03 확인'), ('Pro', '49달러/월', '월 1,000크레딧 · 4K')],
@@ -469,6 +469,10 @@ DEALS = [  # (제목, 대상, 내용, 마감 ISO 또는 '', 주의, 출처명, �
      '가입할 때 결제 수단을 등록해야 하고, 무료 기간이 끝나기 전에 취소하지 않으면 월 11,000원이 자동 결제돼요. 언제든 취소 가능.', '구글 코리아 공식 블로그', 'https://blog.google/intl/ko-kr/company-news/inside-google/student-offer-google-ai-kr/', '2026-12-03'),
     ('일레븐랩스 첫 달 1달러', '처음 유료로 가입하는 사람', 'AI 목소리 일레븐랩스 Starter 요금제를 첫 달 1달러로 써요(이후 월 6달러). Creator는 첫 달 11달러(이후 월 22달러).', '2026-12-15',
      '첫 달이 지나면 정상 요금이 자동 결제돼요. 필요 없으면 미리 해지하세요. 세금은 별도예요.', '일레븐랩스 공식 요금표', 'https://elevenlabs.io/pricing', '2026-12-03'),
+    ('SKT 수험생 구글 AI 플러스 2개월', '2027학년도 수능 수험생 SKT 고객(선착순 5,000명)', 'T 우주 「구글 AI Plus(400GB)」 2개월 이용 쿠폰을 줘요.', '',
+     '선착순이라 일찍 끝날 수 있어요. 신청 방법·마감은 T 우주·T 멤버십 공식 안내를 확인하세요. 무료 기간 뒤 자동 결제 여부도 확인하세요.', '서울신문(2026-11-20)', 'https://m.seoul.co.kr/news/newsView.php?id=20261120031001', '2026-12-03'),
+    ('KT Y수능 페스타 구글 AI 플러스 1개월 무료', '2006~2008년생 KT 고객', '12월에 구글 AI 플러스 1개월 무료 체험을 지원해요.', '2026-12-31',
+     '정확한 신청 기간은 KT 공식 안내(마이케이티 앱)를 확인하세요. 체험 뒤 자동 결제 여부를 꼭 확인하세요.', '서울신문(2026-11-20)', 'https://m.seoul.co.kr/news/newsView.php?id=20261120031001', '2026-12-03'),
     ('정부 무료 AI 「모두의 AI」 출시 예정', '모든 국민', 'SKT는 전화·문자, 카카오는 카카오톡, KT는 다음·TV로 쓰는 무료 AI가 12월 15일 나올 예정이에요.', '',
      '기본 기능은 무료, 고급 기능 일부는 유료가 될 수 있어요. 출시 전 「먼저 써 보기」를 내세우는 광고·대기 명단은 조심하세요.', '파이낸셜뉴스', 'https://www.fnnews.com/news/202612021113451821', '2026-12-03'),
 ]
@@ -565,7 +569,7 @@ ROLES = [
      ['AI 글을 그대로 올리면 검색에서 손해 볼 수 있어요. 내 경험·생각을 꼭 더하세요.', '사실·숫자는 출처를 확인하세요.']),
     ('researcher', '연구원·대학원생', '🔬', '논문 찾기·읽기·정리, 영어 논문 다듬기를 돕는 AI예요.', ['research', 'summary', 'grammar', 'english', 'excel', 'notes'],
      ['AI가 만든 인용·참고문헌은 반드시 원문으로 확인하세요.', '미발표 연구 자료는 학습에 쓰이지 않는 설정·요금제에서만 쓰세요.']),
-    ('jobseeker', '취준생', '🧳', '자기소개서·이력서·면접 준비·영어 공부·포트폴리오를 돕는 AI예요.', ['resume', 'grammar', 'english', 'ppt', 'web-app', 'ai-detect'],
+    ('jobseeker', '취준생', '🧳', '자기소개서·이력서·면접 준비·영어 공부·포트폴리오를 돕는 AI예요.', ['job', 'resume', 'interview', 'grammar', 'english', 'ppt', 'ai-detect'],
      ['AI가 쓴 자기소개서를 그대로 내면 비슷한 글로 걸릴 수 있어요. 내 경험으로 다시 쓰세요.', '회사 이름·직무는 꼭 내 지원서에 맞게 고치세요.']),
     ('seller', '쇼핑몰 운영자', '🛍️', '상품 사진·상세페이지·광고 영상·상품 설명 글을 만드는 AI예요.', ['photo-edit', 'design', 'ad-video', 'writing', 'translate', 'excel'],
      ['다른 브랜드 사진·로고를 AI로 바꿔 쓰면 문제가 돼요.', '상품 효능·성분 문구는 광고 규정을 지켜야 해요.']),
@@ -601,6 +605,8 @@ ROLES = [
      ['게임·음악 등 남의 저작물이 들어간 영상은 플랫폼 규칙을 확인하세요.', 'AI 목소리로 실존 인물을 흉내 내지 마세요.']),
     ('academy', '학원 강사', '📝', '학습지·문제 만들기, 수업 슬라이드, 암기 카드, 수학 풀이 확인을 도와주는 AI예요.', ['teacher', 'study', 'flashcard', 'math', 'ppt', 'english'],
      ['교재·기출문제를 통째로 넣어 다시 파는 건 저작권 문제가 될 수 있어요.', 'AI가 만든 문제의 정답은 꼭 직접 풀어 보세요.']),
+    ('architect', '인테리어·건축', '🏠', '방 사진으로 인테리어 미리 보기, 3D 모델·도면 설명 자료·고객 제안서를 돕는 AI예요.', ['interior', '3d', 'image', 'design', 'ppt'],
+     ['AI 인테리어 이미지는 실제 치수·구조를 반영하지 않아요. 시공 전 실측은 꼭 따로 하세요.', '고객 집 사진은 허락을 받고 쓰세요.']),
     ('cs', '고객 상담원', '🎧', '상담 챗봇, 답변 메일 초안, 외국어 문의 번역, 통화 기록 요약을 도와주는 AI예요.', ['cs-bot', 'email', 'translate', 'summary', 'transcribe'],
      ['고객 개인정보는 회사가 허락한 AI에만 넣으세요.', '환불·보상처럼 돈이 걸린 답은 사람이 확인하고 보내세요.']),
 ]
@@ -742,7 +748,7 @@ fbody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">�
          + '<p>가입만 하면 <b>돈 안 내고 시작할 수 있는 AI</b>만 분야별로 모았어요. 그중 한국어가 잘 되는 건 %d개예요. 무료 범위(횟수·기능)는 서비스마다 달라서 각 AI 페이지에 적어 뒀어요.</p>' % len(kfree)
          + '<div class="gq" style="background:#f0fbf3;border:1px solid #c6ecd0;border-radius:14px;padding:12px"><b>⚡ 처음이면 이 5개</b><p>' + ' · '.join('<a href="/tool/%s/"><b>%s</b></a>' % (s_, E(n_)) for s_, n_ in [(t['s'], t['n']) for t in T if t['s'] in ('chatgpt', 'gemini', 'notebooklm', 'perplexity', 'papago')]) + '</p></div>'
          + ''.join(fsec)
-         + '<p><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a><a class="cta g" href="/compare/">⚖️ 나란히 비교</a></p>' + NOTE + SAVEJS)
+         + '<p><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a><a class="cta g" href="/price/">💰 가격대별 AI</a><a class="cta g" href="/compare/">⚖️ 나란히 비교</a></p>' + NOTE + SAVEJS)
 page('/free/', '무료 AI 사이트 %d개 모음 (%d) - 분야별 무료로 쓰는 AI 추천 | AI만렙' % (len(FREE_T), TODAY_D.year),
      '돈 안 내고 시작하는 무료 AI %d개를 글쓰기·검색·그림·영상·목소리·업무·코딩 분야별로. 한국어 잘 되는 무료 AI %d개 표시.' % (len(FREE_T), len(kfree)),
      '무료 AI 모음', fbody, [('완전 무료 AI도 있어요?', '가입만 하면 무료로 시작하는 AI가 %d개예요. 대부분 더 많이 쓰거나 고급 기능은 유료예요.' % len(FREE_T)),
@@ -751,6 +757,53 @@ sm = open('sitemap.xml').read()
 if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
+
+# ===== /price/ 가격대별 AI (확인된 요금만) =====
+FXP = 1400
+def _won(v):
+    v = v.replace(',', '')
+    m = re.match(r'([\d.]+)원', v)
+    if m:
+        return float(m.group(1))
+    m = re.match(r'([\d.]+)달러', v)
+    if m:
+        return float(m.group(1)) * FXP
+    return None
+PB = []
+for s_, pl in PRICE.items():
+    t = next((x for x in LIVE if x['s'] == s_), None)
+    if not t:
+        continue
+    free = any(v.startswith('0원') or v == '무료' for _, v, *_ in pl)
+    paid = [(n_, v, _won(v)) for n_, v, *_ in pl if _won(v)]
+    if not paid:
+        continue
+    lo = min(paid, key=lambda x: x[2])
+    PB.append((t, free, lo))
+BANDS = [('u10', '💚 한 달 1만 원 이하', lambda w: w <= 10000), ('u30', '💛 한 달 1만~3만 원', lambda w: 10000 < w <= 30000), ('o30', '🧡 한 달 3만 원 넘음', lambda w: w > 30000)]
+psec = []
+for bk, bn, bf in BANDS:
+    L = sorted([x for x in PB if bf(x[2][2])], key=lambda x: x[2][2])
+    if not L:
+        continue
+    psec.append('<h2 id="%s">%s (%d개)</h2><table class="pt"><tr><th>AI</th><th>가장 싼 유료 요금</th><th>무료 요금제</th></tr>%s</table>' % (bk, bn, len(L), ''.join(
+        '<tr><td><a href="/tool/%s/"><b>%s</b></a></td><td>%s %s%s</td><td>%s</td></tr>' % (t['s'], E(t['n']), E(lo[0]), E(lo[1]), (' <span class="small" style="color:#888">(약 %s원)</span>' % format(int(round(lo[2], -2)), ',') if '달러' in lo[1] else ''), '✅ 있음' if fr else '—') for t, fr, lo in L)))
+nfree = sum(1 for x in PB if x[1])
+pbody = (CSS + '<style>.pt{width:100%;border-collapse:collapse;margin:6px 0 14px}.pt th,.pt td{border-bottom:1px solid #eef0f6;padding:8px 6px;text-align:left;font-size:15px}.pt th{font-size:13px;color:#666}.pnav a{display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border:1px solid #e6e8f2;border-radius:999px;text-decoration:none;background:#fff}</style>'
+         + '<span class="meta" style="color:var(--brand);font-weight:700">💰 가격대별 AI</span><h1>가격대별 AI 고르기 — 한 달 1만 원 이하부터</h1>'
+         + '<p>공식 요금표로 <b>확인한 요금만</b> 넣었어요(%d개). 각 AI의 <b>가장 싼 유료 요금</b> 기준으로 나눴고, 그중 %d개는 무료 요금제도 있어요. 달러 요금은 <b>1달러=%s원 예시 환율</b>로 나눈 거라 실제 결제 금액은 카드 환율·세금에 따라 달라요.</p>' % (len(PB), nfree, format(FXP, ','))
+         + '<p class="pnav"><a href="#u10">💚 1만 원 이하</a><a href="#u30">💛 1만~3만 원</a><a href="#o30">🧡 3만 원 넘음</a><a href="/free/">💚 무료 AI만 보기</a></p>'
+         + ''.join(psec)
+         + '<p class="small" style="color:#888">요금은 각 AI 페이지에 적힌 확인 날짜 기준이에요. 바뀔 수 있으니 결제 전 공식 요금표를 꼭 확인하세요. 요금이 확인되지 않은 AI는 넣지 않았어요.</p>'
+         + '<p><a class="cta g" href="/calc/">🧮 AI 구독료 원화 계산기</a><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a></p>' + NOTE)
+page('/price/', '가격대별 AI 요금 비교 (%d) - 한 달 1만 원 이하 AI·3만 원 이하 AI | AI만렙' % TODAY_D.year,
+     '챗GPT·클로드·제미나이·미드저니·수노 등 %d개 AI를 공식 요금표 기준 가장 싼 유료 요금으로 나눴어요: 1만 원 이하, 1만~3만 원, 3만 원 넘음. 무료 요금제 여부 표시.' % len(PB),
+     '가격대별 AI', pbody, [('한 달 1만 원 이하로 쓸 수 있는 AI는?', ', '.join(x[0]['n'] for x in sorted([x for x in PB if x[2][2] <= 10000], key=lambda x: x[2][2])) + ' 등이 있어요(1달러=1,400원 예시 기준).'),
+                            ('요금은 언제 기준이에요?', '각 AI 페이지에 적힌 공식 요금표 확인 날짜 기준이에요. 결제 전 공식 요금표를 다시 확인하세요.')], '가격대별 AI')
+sm = open('sitemap.xml').read()
+if '/price/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/price/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('price', len(PB))
 
 # ===== /lists/ AI 모음집 (TAAFT Collections) =====
 TLISTS = {}

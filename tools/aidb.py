@@ -454,6 +454,19 @@ TOOLS = [
  ('glean', '글린', 'Glean', '미국', 'N', 'L', 'https://www.glean.com', '회사 안 문서·메일·메신저를 한 번에 찾아 답해 주는 기업용 AI 검색.', '회사 자료 검색', ['search', 'agent'], '2026-12-03', '', ''),
  ('writer-ai', '라이터 (Writer)', 'Writer', '미국', 'N', 'L', 'https://writer.com', '회사 말투·규칙에 맞춰 글을 쓰고 점검하는 기업용 글쓰기 AI.', '회사 문서·마케팅 글', ['writing', 'agent'], '2026-12-03', '', ''),
  ('anyword', '애니워드', 'Anyword', '이스라엘', 'L', 'L', 'https://www.anyword.com', '광고·SNS 문구를 쓰고 반응 예상 점수를 매겨 주는 마케팅 글쓰기 AI.', '광고 문구 점수 매기기', ['writing', 'sns'], '2026-12-03', '', ''),
+ ('kanana', '카나나 (종료)', 'Kakao', '한국', 'N', 'Y', 'https://www.kakaocorp.com/page/detail/11850', '카카오가 따로 냈던 AI 메이트 앱. 독립 앱 서비스는 끝났어요.', '—', ['chat', 'korean'], '2026-12-03', '', '서비스 종료: 카나나 앱·PC 서비스는 2026년 10월 15일 종료(CEO스코어데일리). 카카오의 AI는 이제 카카오톡 안에서 써요.'),
+ ('luckyglide', '럭키글라이드 (마이리얼트립)', 'MyRealTrip', '한국', 'Y', 'Y', 'https://www.myrealtrip.com', '마이리얼트립의 AI 항공권 탐색 서비스. 원하는 조건을 말하면 항공권을 골라 줘요.', '싼 항공권·여행지 찾기', ['travel', 'korean'], '2026-12-03', '', ''),
+ ('tripgenie', '트립지니 (트립닷컴)', 'Trip.com', '중국', 'Y', 'L', 'https://www.trip.com/tripgenie', '트립닷컴 앱 안 AI 여행 비서. 일정 짜기·호텔·항공 검색을 대화로.', '해외여행 일정 짜기', ['travel'], '2026-12-03', '', ''),
+ ('layla', '레일라', 'Layla', '독일', 'L', 'L', 'https://layla.ai', '대화로 여행 일정을 짜고 호텔·동선을 추천해 주는 AI 여행 플래너.', '여행 일정 초안', ['travel'], '2026-12-03', '', ''),
+ ('final-round', '파이널 라운드 AI', 'Final Round AI', '미국', 'L', 'L', 'https://www.finalroundai.com', '모의 면접·면접 답변 연습·이력서 도구를 묶은 취업 준비 AI.', '영어 면접 연습', ['interview', 'resume', 'job'], '2026-12-03', '', '실제 면접 중에 몰래 답을 받는 용도로 쓰면 회사 규칙 위반이 될 수 있어요.'),
+ ('resume-worded', '레주메 워디드', 'Resume Worded', '미국', 'L', 'L', 'https://resumeworded.com', '이력서·링크드인 프로필을 올리면 점수와 고칠 점을 알려 주는 AI.', '영문 이력서 점수 받기', ['resume', 'job'], '2026-12-03', '', ''),
+ ('scholarcy', '스칼라시', 'Scholarcy', '영국', 'L', 'L', 'https://www.scholarcy.com', '긴 논문·보고서를 요점 카드로 정리해 주는 연구용 요약 AI.', '논문 빠르게 훑기', ['summary', 'research', 'paper-summary'], '2026-12-03', '', ''),
+ ('tactiq', '택티크', 'Tactiq', '호주', 'L', 'L', 'https://tactiq.io', '구글 미트·줌·팀즈 회의를 크롬 확장으로 받아 적고 요약하는 AI.', '온라인 회의록', ['meeting', 'transcribe'], '2026-12-03', '', ''),
+ ('collov', '콜로브 AI', 'Collov', '미국', 'L', 'L', 'https://collov.ai', '방 사진을 올리면 가구 배치·인테리어 스타일을 바꿔 보여 주는 AI.', '집 꾸미기 미리 보기', ['interior'], '2026-12-03', '', ''),
+ ('doubao', '더우바오', 'ByteDance', '중국', 'Y', 'L', 'https://www.doubao.com', '바이트댄스가 만든 중국 대표 AI 챗봇. 중국 내 이용자가 많아요.', '중국어 자료·중국 서비스', ['chat'], '2026-12-03', '', ''),
+ ('harvey', '하비', 'Harvey', '미국', 'N', 'L', 'https://www.harvey.ai', '로펌·기업 법무팀용 법률 AI. 계약 검토·법률 조사·문서 작성.', '로펌 업무(기업용)', ['legal'], '2026-12-03', '', ''),
+ ('editup', '에디트업', 'Upstage', '한국', 'L', 'Y', 'https://upstage.ai/apps/editup', '업스테이지가 만든 한글 교열 AI. 맞춤법·띄어쓰기·문장을 다듬어 줘요.', '한글 문서 교정', ['grammar', 'korean', 'writing'], '2026-12-03', '', ''),
+ ('blackbox', '블랙박스 AI', 'Blackbox AI', '미국', 'L', 'L', 'https://www.blackbox.ai', '코드 작성·수정 에이전트를 주는 코딩 AI. 웹·VS Code·터미널에서 써요.', '코드 질문·자동 수정', ['coding'], '2026-12-03', '', '')
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -518,6 +531,9 @@ TASKS = {
     'stem': ('보컬·반주 분리 AI', '목소리·음악', '🎚️', 'MR 만들기 보컬 제거 음원 분리 AI', ''),
     'teacher': ('수업 준비하는 교사용 AI', '공부·검색', '🍎', '교사 AI 수업 자료 만들기 학습지 생성', '/how/teacher-worksheet/'),
     'flashcard': ('암기 카드·퀴즈 AI', '공부·검색', '🃏', '암기 카드 AI 플래시카드 퀴즈 만들기 단어 외우기', '/how/flashcard-make/'),
+    'job': ('취업 준비 AI (이력서·면접·지원 관리)', '글쓰기·대화', '💼', '취업 준비 AI 이력서 면접 취준 AI 추천', ''),
+    'paper-summary': ('논문 요약 AI', '공부·검색', '📑', '논문 요약 AI 논문 읽어 주는 AI PDF 논문 정리', ''),
+    'agent-builder': ('AI 에이전트 만드는 노코드 도구', '업무', '🛠️', 'AI 에이전트 만들기 노코드 AI 직원 만들기', ''),
     'math': ('수학 문제 풀어 주는 AI', '공부·검색', '➗', '수학 문제 풀이 AI 사진 찍으면 풀이 수학 앱', '/how/math-solve/'),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
@@ -536,6 +552,9 @@ EXTRA_TASKS = {
  'stem': ['lalal', 'moises', 'landr', 'bandlab', 'suno'],
  'teacher': ['curipod', 'diffit', 'padlet', 'magicschool', 'brisk', 'khanmigo', 'tooning', 'gamma'],
  'flashcard': ['quizlet', 'knowt', 'remnote'],
+ 'job': ['kickresume', 'rezi', 'yoodli', 'linkedin'],
+ 'paper-summary': ['scispace', 'elicit', 'humata', 'chatpdf', 'notebooklm', 'liner'],
+ 'agent-builder': ['lindy', 'n8n', 'zapier', 'make', 'dify', 'botpress', 'voiceflow'],
  'math': ['qanda', 'photomath', 'gauth', 'mathway', 'symbolab', 'wolfram', 'mathpix'],
 }
 _ix = {t[0]: t for t in TOOLS}
