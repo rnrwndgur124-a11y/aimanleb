@@ -597,6 +597,29 @@ if '/rated/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/rated/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('rated ok')
 
+# ===== /free/ 무료 AI 모음 =====
+FREE_T = [t for t in LIVE if t['fr'] == 'Y']
+fsec = []
+for g in GROUPS:
+    L = [t for t in FREE_T if any(GOF[k] == g for k in tasks_of(t))]
+    L = rank(L)
+    if L:
+        fsec.append('<h2>%s 무료 AI %d개</h2><ul class="tl2">%s</ul>' % (E(g), len(L), ''.join(row(t) for t in L[:12])) + ('<p class="small">더 보기: ' + ', '.join('<a href="/tool/%s/">%s</a>' % (t['s'], E(t['n'])) for t in L[12:]) + '</p>' if len(L) > 12 else ''))
+kfree = [t for t in FREE_T if t['ko'] == 'Y']
+fbody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">💚 무료 AI</span><h1>무료로 쓰는 AI %d개 모음 (%d년 %d월)</h1>' % (len(FREE_T), TODAY_D.year, TODAY_D.month)
+         + '<p>가입만 하면 <b>돈 안 내고 시작할 수 있는 AI</b>만 분야별로 모았어요. 그중 한국어가 잘 되는 건 %d개예요. 무료 범위(횟수·기능)는 서비스마다 달라서 각 AI 페이지에 적어 뒀어요.</p>' % len(kfree)
+         + '<div class="gq" style="background:#f0fbf3;border:1px solid #c6ecd0;border-radius:14px;padding:12px"><b>⚡ 처음이면 이 5개</b><p>' + ' · '.join('<a href="/tool/%s/"><b>%s</b></a>' % (s_, E(n_)) for s_, n_ in [(t['s'], t['n']) for t in T if t['s'] in ('chatgpt', 'gemini', 'notebooklm', 'perplexity', 'papago')]) + '</p></div>'
+         + ''.join(fsec)
+         + '<p><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a><a class="cta g" href="/compare/">⚖️ 나란히 비교</a></p>' + NOTE + SAVEJS)
+page('/free/', '무료 AI 사이트 %d개 모음 (%d) - 분야별 무료로 쓰는 AI 추천 | AI만렙' % (len(FREE_T), TODAY_D.year),
+     '돈 안 내고 시작하는 무료 AI %d개를 글쓰기·검색·그림·영상·목소리·업무·코딩 분야별로. 한국어 잘 되는 무료 AI %d개 표시.' % (len(FREE_T), len(kfree)),
+     '무료 AI 모음', fbody, [('완전 무료 AI도 있어요?', '가입만 하면 무료로 시작하는 AI가 %d개예요. 대부분 더 많이 쓰거나 고급 기능은 유료예요.' % len(FREE_T)),
+                         ('한국어 되는 무료 AI는?', ', '.join(t['n'] for t in rank(kfree)[:10]) + ' 등이 있어요.')], '무료 AI 모음')
+sm = open('sitemap.xml').read()
+if '/free/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('free', len(FREE_T))
+
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
@@ -625,7 +648,7 @@ today_n = len([z for z in feed if z[1] == TODAY])
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', len(json.load(open('assets/prompts.json')))), ('/stats/', 'AI 순위', 10), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', len(json.load(open('assets/prompts.json')))), ('/stats/', 'AI 순위', 10), ('/free/', '💚 무료 AI', len(FREE_T)), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
 FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
         '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
