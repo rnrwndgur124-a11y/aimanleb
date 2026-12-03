@@ -1080,7 +1080,7 @@ def _cli(c):
 _dated = sorted([c for c in CHANGES if c[0]], key=lambda c: c[0], reverse=True)
 _undated = [c for c in CHANGES if not c[0]]
 _nend = len([c for c in CHANGES if c[1] in ('종료', '접속 불가')])
-cbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🪦 AI 서비스 변경 기록 · %s 기준</span>' % TODAY
+cbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🔄 AI 서비스 변경 기록 · %s 기준</span>' % TODAY
          + '<h1>문 닫거나 이름 바뀐 AI 모음 (2026)</h1>'
          + '<p><b>한 줄 요약:</b> 즐겨 쓰던 AI가 갑자기 안 열리면 여기부터 보세요. 서비스 종료 %d곳, 이름·주소 변경·인수 %d곳을 날짜와 공식 출처, 대신 쓸 AI까지 정리했어요. AI만렙에 등록된 AI %d개의 공식 사이트를 12월 3일에 하나씩 열어 확인했어요.</p>' % (_nend, len(CHANGES) - _nend, len(T))
          + '<h2>날짜순</h2><ol class="wl cl">' + ''.join(_cli(c) for c in _dated) + '</ol>'
