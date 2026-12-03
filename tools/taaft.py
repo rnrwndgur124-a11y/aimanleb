@@ -178,7 +178,7 @@ for t in T:
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + '<p style="font-size:17px">%s</p>' % E(t['d'])
-            + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>' % (t['url'], t['s']) if not t['st'].startswith('서비스 종료') else '')
+            + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p><p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a></p>' % (t['url'], t['s'], ','.join([t['s']] + [u['s'] for u in sims[:2]])) if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd></dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
@@ -497,6 +497,35 @@ if add:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
 print('for', len(ROLES))
 
+# ===== /compare/ AI 나란히 비교 =====
+CMP = [{'s': t['s'], 'n': t['n'], 'co': t['co'], 'nat': t['nat'], 'fr': FREE[t['fr']], 'ko': KO.get(t['ko'], '한국어 거의 안 됨'), 'use': t['use'], 'd': t['d'],
+        'tk': [TASKS[k][0] for k in tasks_of(t)][:6], 'p': [' '.join(x[:2]) for x in PRICE.get(t['s'], [])],
+        'g': GUIDE.get(t['s'], {}).get('good', []), 'b': GUIDE.get(t['s'], {}).get('bad', [])} for t in T if not t['st'].startswith('서비스 종료')]
+CMP.sort(key=lambda x: x['n'])
+cbody = (CSS + '<style>.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.cs select{width:100%;padding:11px;border:2px solid #d9dcef;border-radius:12px;font-size:15px;background:#fff}'
+         '.ct{width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed}.ct th,.ct td{border-bottom:1px solid #eef0f6;padding:10px 6px;vertical-align:top;text-align:left;word-break:keep-all}'
+         '.ct th{width:76px;color:#666;font-weight:600}.ct td b{font-size:16px}.ct ul{margin:0;padding-left:16px}.cwrap{overflow-x:auto}@media(max-width:640px){.cs{grid-template-columns:1fr}.ct{font-size:13.5px}.ct th{width:60px}}</style>'
+         '<span class="meta" style="color:var(--brand);font-weight:700">⚖️ 나란히 비교</span><h1>AI 나란히 비교하기</h1><p>AI를 2~3개 고르면 무료 여부·한국어·요금·잘하는 일·이용자 별점을 한 표로 보여 줘요.</p>'
+         '<div class="cs">' + ''.join('<select class="cp" data-i="%d"><option value="">AI %d 고르기</option>%s</select>' % (i, i + 1, ''.join('<option value="%s">%s</option>' % (x['s'], E(x['n'])) for x in CMP)) for i in range(3)) + '</div>'
+         '<p class="small">자주 비교하는 조합: <a href="?a=chatgpt,claude,gemini">챗GPT · 클로드 · 제미나이</a> · <a href="?a=capcut,vrew,clipchamp">캡컷 · 브루 · 클립챔프</a> · <a href="?a=midjourney,firefly,ideogram">미드저니 · 파이어플라이 · 아이디어그램</a> · <a href="?a=papago,deepl,google-translate">파파고 · 딥엘 · 구글 번역</a> · <a href="?a=cursor,github-copilot,claude-code">커서 · 깃허브 코파일럿 · 클로드 코드</a></p>'
+         '<div class="cwrap"><table class="ct" id="ct"></table></div><p class="small" style="color:#777">요금은 AI만렙이 확인한 것만 적었어요. 빈칸은 공식 사이트에서 확인하세요.</p>'
+         '<script>(function(){var D=' + json.dumps({x['s']: x for x in CMP}, ensure_ascii=False) + ',S=[].slice.call(document.querySelectorAll(".cp")),T=document.getElementById("ct"),R={},B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rate/";'
+         'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
+         'function li(a){return a&&a.length?"<ul>"+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>":"<span style=\\"color:#aaa\\">—</span>"}'
+         'function rate(s){if(R[s]!==undefined)return;R[s]=null;fetch(B+s+".json").then(function(r){return r.json()}).then(function(d){var a=d?Object.values(d).filter(function(x){return typeof x==="number"}):[];R[s]=a.length?(a.reduce(function(x,y){return x+y},0)/a.length).toFixed(1)+"점 ("+a.length+"명)":"아직 없음";draw()}).catch(function(){R[s]="—";draw()})}'
+         'function draw(){var L=S.map(function(x){return D[x.value]}).filter(Boolean);try{history.replaceState(null,"",L.length?"?a="+L.map(function(x){return x.s}).join(","):location.pathname)}catch(e){}'
+         'if(!L.length){T.innerHTML="<tr><td style=\\"color:#888\\">위에서 AI를 골라 주세요.</td></tr>";return}L.forEach(function(x){rate(x.s)});'
+         'var rows=[["","",function(x){return "<b><a href=\\"/tool/"+x.s+"/\\">"+esc(x.n)+"</a></b><div class=\\"small\\" style=\\"color:#666\\">"+esc(x.co)+" · "+esc(x.nat)+"</div>"}],["한 줄","",function(x){return esc(x.d)}],["무료","",function(x){return esc(x.fr)}],["한국어","",function(x){return esc(x.ko)}],'
+         '["요금","",function(x){return x.p.length?li(x.p):"<a href=\\"/tool/"+x.s+"/\\">공식 요금 확인</a>"}],["이럴 때","",function(x){return esc(x.use)}],["잘하는 것","",function(x){return li(x.g)}],["알아 둘 점","",function(x){return li(x.b)}],["할 일","",function(x){return esc(x.tk.join(", "))}],["⭐ 별점","",function(x){return R[x.s]||"불러오는 중"}]];'
+         'T.innerHTML=rows.map(function(r){return "<tr><th>"+r[0]+"</th>"+L.map(function(x){return "<td>"+r[2](x)+"</td>"}).join("")+"</tr>"}).join("")}'
+         'S.forEach(function(x){x.onchange=draw});try{var a=(new URLSearchParams(location.search).get("a")||"").split(",");a.slice(0,3).forEach(function(v,i){if(D[v])S[i].value=v})}catch(e){}draw()})();</script>')
+page('/compare/', 'AI 나란히 비교 - 챗GPT·클로드·제미나이 등 무료·요금·한국어 한눈에 | AI만렙', 'AI를 2~3개 골라 무료 여부, 한국어 지원, 확인된 요금, 잘하는 것, 알아 둘 점, 이용자 별점을 한 표로 비교해요.',
+     'AI 나란히 비교', cbody, [('AI 여러 개를 한 번에 비교할 수 있어요?', '네, 최대 3개까지 골라 한 표로 비교할 수 있어요. 주소를 복사하면 같은 비교를 다른 사람에게 보낼 수 있어요.')], 'AI 나란히 비교')
+sm = open('sitemap.xml').read()
+if '/compare/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/compare/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('compare', len(CMP))
+
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
@@ -524,7 +553,7 @@ today_n = len([z for z in feed if z[1] == TODAY])
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/for/', '👥 직업별', len(ROLES)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
 FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
         '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
