@@ -811,3 +811,11 @@ LONG['logo-make'] = dict(
     privacy=['캔바는 AI로 만든 결과물을 약관을 지키는 한 개인·상업 용도로 쓸 수 있다고 안내하면서, 나라에 따라 AI 결과물에 저작권이 인정되지 않을 수 있다고 알려요.', '이미지 AI마다 상업적 이용 조건이 달라요. <a href="/commercial/">AI 상업적 이용 정리</a>에서 확인하세요.'],
     sources=[SRC_CANVA, SRC_KIPRIS],
 )
+
+# 활용법 ↔ 할 일 ↔ AI 도구 양방향 연결
+HOW_TASKS = {'blog': ['blog', 'seo'], 'customer-reply': ['cs-bot', 'sns'], 'detail-page': ['writing', 'sns'], 'email': ['email'], 'english-email': ['email', 'translate'],
+             'excel-formula': ['excel'], 'hard-message': ['writing'], 'image-make': ['image', 'design'], 'interview': ['interview', 'job'], 'logo-make': ['logo'],
+             'meeting-agenda': ['meeting'], 'meeting-notes': ['meeting', 'transcribe'], 'ppt': ['ppt'], 'proposal': ['writing', 'ppt'], 'report-write': ['writing'],
+             'resume': ['resume', 'job'], 'self-intro': ['resume'], 'shorts-script': ['shorts'], 'sns-post': ['sns'], 'song': ['song'], 'spell-check': ['grammar'],
+             'study-plan': ['study'], 'subtitle-make': ['subtitle'], 'summary-pdf': ['summary'], 'thumbnail': ['design'], 'translate': ['translate'],
+             'video-make': ['video', 'photo-to-video'], 'voice-narration': ['tts'], 'youtube-script': ['shorts', 'writing'], 'youtube-summary': ['summary']}

@@ -14,6 +14,11 @@ FREE = {'Y': '무료로 시작', 'L': '무료 맛보기', 'N': '유료'}
 FCLS = {'Y': 'f', 'L': 'l', 'N': 'p'}
 KO = {'Y': '한국어 잘 됨', 'L': '한국어 일부'}
 T = [dict(zip(['s', 'n', 'co', 'nat', 'fr', 'ko', 'url', 'd', 'use', 'tasks', 'add', 'ours', 'st'], x)) for x in TOOLS]
+from howlong import HOW_TASKS as _HT, LONG as _HL
+_HOWBY = {}
+for _hs, _ks in _HT.items():
+    for _k in _ks: _HOWBY.setdefault(_k, []).append(_hs)
+_HOWT = {_hs: re.sub(r' —.*| \(.*| \|.*', '', _HL[_hs]['title']) for _hs in _HT}
 BY = {t['s']: t for t in T}
 ORDER = {t['s']: i for i, t in enumerate(T)}
 COLORS = ['#5b4cf0', '#10a37f', '#d97757', '#4285f4', '#e4405f', '#f59e0b', '#0ea5e9', '#8b5cf6', '#14b8a6', '#ef4444']
@@ -300,6 +305,7 @@ for t in T:
             + (lambda ms: ('<h2>📚 이 AI가 들어간 모음집</h2><p>' + ''.join('<a class="bg t" href="/lists/%s/">%s</a>' % (x[0], E(x[1])) for x in ms) + '</p>') if ms else '')([l for l in LISTS if not t['st'].startswith('서비스 종료') and l[3](t)])
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
+            + (lambda hs: ('<h2>따라 하는 글</h2><ul>' + ''.join('<li><a href="/how/%s/">%s</a></li>' % (h, E(_HOWT[h])) for h in hs) + '</ul>') if hs else '')(list(dict.fromkeys(h for k in tasks_of(t) for h in _HOWBY.get(k, [])))[:3])
             + ('<h2>비슷한 AI</h2><ul class="tl2">' + ''.join(row(u, False) for u in sims) + '</ul>' if sims else '')
             + NOTE + '<p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a></p>' + SAVEJS + GCSS)
     faq = [('%s 무료예요?' % t['n'], {'Y': '네, 가입하면 무료로 시작할 수 있어요. 더 많이 쓰거나 고급 기능은 유료예요.', 'L': '무료로 맛보기(횟수·크레딧 제한)가 있고, 계속 쓰려면 유료예요.', 'N': '아니요, 유료로만 쓸 수 있어요.'}[t['fr']] + ' 요금은 자주 바뀌니 공식 사이트에서 확인하세요.'),
@@ -342,6 +348,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live))
             + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 <b>' + E(', '.join(free[:4])) + '</b>' + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
+            + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
             + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
             + '<ul class="tl2">' + ''.join(row(t) for t in L) + '</ul>' + NOTE
             + '<h2>고르는 법</h2><ul><li><b>돈을 안 쓰고 싶다</b> → <span class="bg f">무료로 시작</span> 표시부터.</li><li><b>한국어가 중요하다</b> → “한국어 잘 됨” 표시.</li><li><b>둘 중 고민</b> → 같은 요청을 둘 다 넣어 보세요. <a href="/vs/">AI 비교</a>에서 한 번에 할 수 있어요.</li><li>☆를 누르면 <a href="/saved/">내 AI 보관함</a>에 모아 둘 수 있어요.</li></ul>'

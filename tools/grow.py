@@ -21,7 +21,10 @@ COPYJS = ('<script>document.addEventListener("click",function(e){var b=e.target.
 
 import hashlib, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from howlong import LONG, PRIV_COMMON, SRC_COMMON, CHECKED
+from howlong import LONG, PRIV_COMMON, SRC_COMMON, CHECKED, HOW_TASKS
+import aidb as _aidb
+_TK = _aidb.TASKS
+_TL = [t for t in _aidb.TOOLS if not str(t[-1]).startswith('서비스 종료')]
 import json as _json, os as _os
 HOWVIDEO = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'howvideo.json')))
 PDF = os.path.join(R, 'tools', 'pagedates.json')
@@ -605,6 +608,14 @@ for slug, name, who, ais, intro, prompts, warns in HOW:
         b += '<p class="small">챗GPT·제미나이·클로드에 넣은 대화가 학습에 쓰이는지와 끄는 법은 <a href="/ai-privacy/">AI 개인정보·학습 설정 비교</a>에 정리해 두었어요(%s 공식 도움말 확인).</p>' % CHECKED
         b += '<h2>출처</h2><ul class="src">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(t)) for t, u in L['sources'] + SRC_COMMON) + '</ul>'
         b += '<p class="small aiw">이 글은 AI만렙이 AI의 도움을 받아 쓰고, 설정·법·함수 설명은 위 공식 출처로 %s에 확인했어요. 예시는 가상의 인물·회사로 만들었어요. 틀린 내용을 발견하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>' % CHECKED
+    if L and slug in HOW_TASKS:
+        _rel = []
+        for k in HOW_TASKS[slug]:
+            if k not in _TK: continue
+            ts = [t for t in _TL if k in t[9]]
+            ts = sorted(ts, key=lambda t: {'Y': 0, 'L': 1, 'N': 2}.get(t[4], 3))[:5]
+            _rel.append('<li><a href="/task/%s/"><b>%s</b></a> — %s</li>' % (k, E(_TK[k][0]), ', '.join('<a href="/tool/%s/">%s</a>' % (t[0], E(t[1])) for t in ts)))
+        if _rel: b += '<h2>이 일에 쓰는 AI 더 보기</h2><ul>' + ''.join(_rel) + '</ul>'
     b += '<p><a class="cta" href="/vs/">⚔️ 같은 질문을 여러 AI에 넣고 비교하기</a><a class="cta g" href="/prompts/">프롬프트 모음 전체 보기</a></p>'
     faq = [('AI로 %s, 어떤 AI가 좋아요?' % name, '%s 많이 써요. 대부분 무료로 시작할 수 있어요.' % (lambda w: w + ('을' if ('가' <= w[-1] <= '힣' and (ord(w[-1]) - 0xAC00) % 28) else '를'))(', '.join(AI[a]['ko'] for a in ais))), ('AI가 만든 결과를 그대로 써도 되나요?', '초안으로만 쓰고 사실 · 숫자 · 말투는 직접 확인하세요. ' + (' '.join(warns) if warns else ''))]
     if L and L.get('faq'): faq = [faq[0]] + L['faq']
