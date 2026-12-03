@@ -12,6 +12,17 @@
  },
  {
   "r": "gl",
+  "url": "https://www.remove.bg",
+  "cat": "서비스 변경",
+  "who": "캔바(remove.bg)",
+  "date": "12월 1일",
+  "title": "배경 지우기 사이트 remove.bg 문 닫아… 이제 캔바에서",
+  "body": "사진 배경을 지워 주던 remove.bg가 12월 1일 단독 사이트를 닫았어요. 지금 주소로 들어가면 캔바의 배경 제거 기능으로 넘어가고, 개발자용 API는 같은 회사의 레오나르도 AI로 옮겨졌어요.",
+  "why": "remove.bg를 즐겨 쓰던 사람은 캔바·포토룸·픽셀컷 같은 대안을 써야 해요. AI만렙 「문 닫은·바뀐 AI」 페이지에 정리했어요.",
+  "src": "remove.bg"
+ },
+ {
+  "r": "gl",
   "url": "https://techcrunch.com/2026/12/01/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
   "cat": "기업용 AI",
   "who": "AWS·Anthropic",
@@ -427,16 +438,5 @@
   "body": "구글 Vids에서 15초짜리 AI 영상을 한 달에 3개까지 무료로 만들 수 있게 됐어요. Gemini에는 손으로 그린 스케치를 앱으로 바꿔 주는 기능이 소개됐어요.",
   "why": "영상 만들기, 앱 만들기 같은 일이 점점 \"무료로 한번 해 보는\" 수준까지 내려오고 있어요.",
   "src": "IT Cares"
- },
- {
-  "r": "kr",
-  "url": "https://www.ceoscoredaily.com/page/view/2026110516163652185",
-  "cat": "서비스",
-  "who": "카카오",
-  "date": "11월 5일",
-  "title": "카카오, 카톡 기반 AI 서비스 연내 줄줄이 출시",
-  "body": "카카오가 카카오톡 안에서 쓰는 AI 비서 \"카나나 스페이스\"를 12월에 시범 운영하고, 누구나 쓰는 \"모두의 AI\"도 연내 내놓는다고 밝혔어요.",
-  "why": "따로 앱을 깔지 않아도 익숙한 카톡 안에서 AI를 쓰는 시대가 오고 있어요.",
-  "src": "CEO스코어데일리"
  }
 ]
