@@ -156,6 +156,24 @@ def iye(w):
     if '가'<=c<='힣': return '이에요' if (ord(c)-0xAC00)%28 else '예요'
     return '이에요'
 
+def _has(t, *ks):
+    return any(k in t['tasks'] for k in ks)
+NOSIGN = {'perplexity', 'papago', 'deepl', 'google-translate', 'copilot', 'craiyon', 'remove-bg', 'quillbot', 'gptzero', 'google-lens'}
+LISTS = [
+    ('korean-made', '🇰🇷 국산 AI 전체', '한국 회사가 만든 AI 서비스만 모았어요.', lambda t: t['nat'] == '한국'),
+    ('free-korean', '💚 무료 + 한국어 잘 되는 AI', '돈 안 내고 시작하고, 한국어로 편하게 쓰는 AI.', lambda t: t['fr'] == 'Y' and t['ko'] == 'Y'),
+    ('no-signup', '🚪 가입 없이 바로 쓰는 AI', '회원 가입 없이 들어가서 바로 써 볼 수 있는 AI.', lambda t: t['s'] in NOSIGN),
+    ('free-image', '🖼️ 무료로 그림 만드는 AI', '무료로 시작하거나 매일 무료 크레딧을 주는 그림 AI.', lambda t: t['fr'] in 'YL' and _has(t, 'image', 'character', 'logo')),
+    ('free-video', '🎬 무료로 써 보는 영상 AI', '무료 맛보기가 있는 영상 만들기·편집 AI.', lambda t: t['fr'] in 'YL' and _has(t, 'video', 'photo-to-video', 'shorts')),
+    ('youtube-kit', '📺 유튜브 시작 세트', '대본·자막·목소리·썸네일·쇼츠 편집까지 유튜브에 필요한 AI.', lambda t: _has(t, 'subtitle', 'shorts', 'tts', 'design') and t['fr'] != 'N'),
+    ('study-kit', '📚 공부·과제 세트', '자료 찾기·요약·문제 풀이·영어 공부 AI.', lambda t: _has(t, 'study', 'homework', 'research', 'summary', 'english') and t['fr'] != 'N'),
+    ('office-kit', '💼 직장인 업무 세트', '메일·회의록·PPT·엑셀·자동화 AI.', lambda t: _has(t, 'email', 'meeting', 'ppt', 'excel', 'automation')),
+    ('coding-free', '💻 무료로 시작하는 코딩 AI', '무료 플랜이 있는 코딩·앱 만들기 AI.', lambda t: t['fr'] in 'YL' and _has(t, 'coding', 'web-app')),
+    ('agents', '🤖 일을 대신 해 주는 AI 에이전트', '조사·예약·코딩처럼 여러 단계를 알아서 하는 AI.', lambda t: _has(t, 'agent', 'browser')),
+    ('china-ai', '🇨🇳 중국 AI 모음 (개인정보 주의)', '중국 회사 AI. 무료가 많지만 개인정보·회사 자료는 넣지 마세요.', lambda t: t['nat'] == '중국'),
+    ('voice-music', '🎵 목소리·음악 AI 모음', '글 읽어 주기·더빙·노래·배경 음악 AI.', lambda t: _has(t, 'tts', 'song', 'dubbing')),
+]
+
 ALT_OK = {t['s'] for t in T if len([u for u in T if u['s'] != t['s'] and not u['st'].startswith('서비스 종료') and set(u['tasks']) & set(t['tasks'])]) >= 4}
 out = []
 # --- 도구 상세
@@ -185,6 +203,7 @@ for t in T:
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
             + guide(t)
             + extra(t)
+            + (lambda ms: ('<h2>📚 이 AI가 들어간 모음집</h2><p>' + ''.join('<a class="bg t" href="/lists/%s/">%s</a>' % (x[0], E(x[1])) for x in ms) + '</p>') if ms else '')([l for l in LISTS if not t['st'].startswith('서비스 종료') and l[3](t)])
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
             + ('<h2>비슷한 AI</h2><ul class="tl2">' + ''.join(row(u, False) for u in sims) + '</ul>' if sims else '')
@@ -624,6 +643,31 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /lists/ AI 모음집 (TAAFT Collections) =====
+TLISTS = {}
+lhub = []
+for ls_, ln, ld, lf in LISTS:
+    L = rank([t for t in LIVE if lf(t)])
+    if len(L) < 3:
+        continue
+    for t in L:
+        TLISTS.setdefault(t['s'], []).append((ls_, ln))
+    body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">📚 AI 모음집</span><h1>%s %d개</h1><p>%s</p>' % (E(ln), len(L), E(ld))
+            + '<ul class="tl2">' + ''.join(row(t) for t in L) + '</ul>'
+            + '<p><a class="cta g" href="/lists/">📚 다른 모음집</a><a class="cta g" href="/compare/?a=%s">⚖️ 위 3개 나란히 비교</a></p>' % ','.join(t['s'] for t in L[:3]) + NOTE + SAVEJS)
+    page('/lists/%s/' % ls_, '%s %d개 - AI 모음집 | AI만렙' % (re.sub(r'^\W+\s*', '', ln), len(L)), ('%s %s' % (ld, ', '.join(t['n'] for t in L[:6])))[:150],
+         '<a href="/lists/">AI 모음집</a> › %s' % E(re.sub(r'^\W+\s*', '', ln)), body, [('%s에는 어떤 게 있어요?' % re.sub(r'^\W+\s*', '', ln), ', '.join(t['n'] for t in L[:8]) + ' 등 %d개예요.' % len(L))], re.sub(r'^\W+\s*', '', ln))
+    lhub.append('<a class="rcard" href="/lists/%s/"><b>%s</b><small>%d개 · %s</small></a>' % (ls_, E(ln), len(L), E(ld[:30])))
+page('/lists/', 'AI 모음집 - 국산 AI·무료 한국어 AI·가입 없이 쓰는 AI 등 | AI만렙', '주제별로 골라 둔 AI 모음집: 국산 AI, 무료+한국어, 가입 없이 쓰는 AI, 무료 그림·영상 AI, 유튜브·공부·업무 세트, AI 에이전트.',
+     'AI 모음집', CSS + '<style>.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.rcard{display:flex;flex-direction:column;gap:6px;border:1px solid #e6e8f2;border-radius:16px;padding:14px;text-decoration:none;color:inherit;background:#fff}.rcard b{font-size:17px}.rcard small{color:#666}.rcard:hover{border-color:#5b4cf0}</style>'
+     '<span class="meta" style="color:var(--brand);font-weight:700">📚 AI 모음집</span><h1>주제별 AI 모음집</h1><p>상황에 맞게 골라 둔 AI 묶음이에요. 매일 새 AI가 들어오면 자동으로 늘어나요.</p><div class="rgrid">' + ''.join(lhub) + '</div>',
+     [], 'AI 모음집')
+sm = open('sitemap.xml').read()
+add = ''.join('<url><loc>https://aimanleb.com/lists/%s</loc><lastmod>%s</lastmod></url>\n' % (x, TODAY) for x in [''] + [l[0] + '/' for l in LISTS] if ('/lists/%s<' % x) not in sm and os.path.isdir('lists/' + x))
+if add:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
+print('lists', len(lhub))
+
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
@@ -652,7 +696,7 @@ today_n = len([z for z in feed if z[1] == TODAY])
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', len(json.load(open('assets/prompts.json')))), ('/stats/', 'AI 순위', 10), ('/free/', '💚 무료 AI', len(FREE_T)), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', len(json.load(open('assets/prompts.json')))), ('/stats/', 'AI 순위', 10), ('/free/', '💚 무료 AI', len(FREE_T)), ('/lists/', '📚 모음집', len(lhub)), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
 FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
         '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
