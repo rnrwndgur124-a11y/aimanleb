@@ -64,6 +64,41 @@ def rank(ts):
     return sorted(ts, key=lambda t: (bool(t['st']), not t['ours'], {'Y': 0, 'L': 1, 'N': 2}[t['fr']], ORDER[t['s']]))
 
 
+from aiguide import G as GUIDE
+
+
+def guide(t):
+    if t['st'].startswith('서비스 종료'):
+        return ''
+    g = GUIDE.get(t['s'])
+    tk = tasks_of(t)
+    tn = TASKS[tk[0]][0] if tk else '내 일'
+    if g:
+        st, q = g['start'], g['q']
+    else:
+        st = ['위 「공식 사이트 열기」로 접속', '구글 계정이나 이메일로 가입(무료 맛보기는 가입 뒤 제공되는 경우가 많아요)', '아래 첫 요청을 넣고 결과 보기']
+        q = '%s 처음 써 봐. %s 할 때 가장 쉽게 시작하는 방법을 순서대로 알려 줘.' % (t['n'], tn)
+    h = '<h2>🚀 처음 써 보기 (3분)</h2><ol class="gst">' + ''.join('<li>%s</li>' % E(x) for x in st) + '</ol>'
+    h += ('<div class="gq"><div class="small" style="color:#666;margin-bottom:6px">📋 첫 요청 — 눌러서 복사</div><pre>%s</pre><button type="button" class="gqc">복사하기</button></div>' % E(q))
+    if g:
+        h += ('<div class="gpc"><div><b>👍 잘하는 것</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['good']) + '</ul></div>'
+              '<div><b>⚠ 알아 둘 점</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['bad']) + '</ul></div></div>')
+    return h
+
+
+GCSS = ('<style>.gst{padding-left:22px;line-height:1.9;font-size:16px}.gq{background:#f6f5ff;border:1px solid #dcd8ff;border-radius:14px;padding:12px;margin:10px 0}'
+        '.gq pre{white-space:pre-wrap;font-family:inherit;font-size:15px;margin:0 0 8px}.gqc{background:#5b4cf0;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:15px;cursor:pointer}'
+        '.gpc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.gpc>div{background:#fff;border:1px solid #eef0f6;border-radius:14px;padding:12px}.gpc ul{margin:6px 0 0;padding-left:18px;line-height:1.7}'
+        '@media(max-width:640px){.gpc{grid-template-columns:1fr}}</style>'
+        '<script>document.addEventListener("click",function(e){var b=e.target.closest(".gqc");if(!b)return;var t=b.parentNode.querySelector("pre").innerText;'
+        '(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="복사하기"},1500)},function(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(r)})});</script>')
+
+
+def iye(w):
+    c=w[-1] if w else 'a'
+    if '가'<=c<='힣': return '이에요' if (ord(c)-0xAC00)%28 else '예요'
+    return '이에요'
+
 out = []
 # --- 도구 상세
 VS = set(os.listdir('vs')) if os.path.isdir('vs') else set()
@@ -89,10 +124,11 @@ for t in T:
             + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>' % (t['url'], t['s']) if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd></dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']))
+            + guide(t)
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
             + ('<h2>비슷한 AI</h2><ul class="tl2">' + ''.join(row(u, False) for u in sims) + '</ul>' if sims else '')
-            + NOTE + '<p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a></p>' + SAVEJS)
+            + NOTE + '<p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a></p>' + SAVEJS + GCSS)
     faq = [('%s 무료예요?' % t['n'], {'Y': '네, 가입하면 무료로 시작할 수 있어요. 더 많이 쓰거나 고급 기능은 유료예요.', 'L': '무료로 맛보기(횟수·크레딧 제한)가 있고, 계속 쓰려면 유료예요.', 'N': '아니요, 유료로만 쓸 수 있어요.'}[t['fr']] + ' 요금은 자주 바뀌니 공식 사이트에서 확인하세요.'),
            ('%s 한국어 돼요?' % t['n'], {'Y': '한국어로 묻고 답하기가 잘 돼요.', 'L': '한국어 입력은 대부분 되지만 화면이나 결과 일부가 영어예요.'}.get(t['ko'], '')),
            ('%s 말고 비슷한 AI는?' % t['n'], (', '.join(u['n'] for u in sims) + ' 등이 비슷한 일을 해요.') if sims else 'AI만렙 할 일별 페이지에서 찾아보세요.')]
@@ -107,7 +143,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
     free = [t['n'] for t in live if t['fr'] == 'Y']
     rel = [(k2, v) for k2, v in TASKS.items() if v[1] == grp and k2 != k]
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live))
-            + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 <b>' + E(', '.join(free[:4])) + '</b>' + (' 등이에요.' if len(free) > 4 else '이에요.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
+            + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 <b>' + E(', '.join(free[:4])) + '</b>' + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
             + '<ul class="tl2">' + ''.join(row(t) for t in L) + '</ul>' + NOTE
             + '<h2>고르는 법</h2><ul><li><b>돈을 안 쓰고 싶다</b> → <span class="bg f">무료로 시작</span> 표시부터.</li><li><b>한국어가 중요하다</b> → “한국어 잘 됨” 표시.</li><li><b>둘 중 고민</b> → 같은 요청을 둘 다 넣어 보세요. <a href="/vs/">AI 비교</a>에서 한 번에 할 수 있어요.</li><li>☆를 누르면 <a href="/saved/">내 AI 보관함</a>에 모아 둘 수 있어요.</li></ul>'
@@ -185,9 +221,14 @@ GICON = {'글쓰기·대화': '💬', '공부·검색': '🔎', '이미지·디�
 LIVE = [t for t in T if not t['st'].startswith('서비스 종료')]
 
 
+ALIAS = {'chatgpt': 'chatgpt 챗지피티 쳇gpt 쳇지피티 지피티 gpt 오픈ai', 'gemini': '재미나이 제미니 gemini 바드', 'claude': '클로드 claude 앤트로픽', 'copilot': 'copilot 코파일럿 빙',
+         'perplexity': '퍼플 perplexity', 'deepseek': '딥씩 deepseek', 'midjourney': '미드저니 mj', 'suno': '수노 suno 작곡', 'canva': '캔바 canva', 'capcut': '캡컷 capcut',
+         'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn'}
+
+
 def drow(t):
     gs = sorted(set(GOF[k] for k in tasks_of(t)))
-    sk = (t['n'] + ' ' + t['co'] + ' ' + t['d'] + ' ' + t['use'] + ' ' + ' '.join(TASKS[k][0] + ' ' + TASKS[k][3] for k in tasks_of(t)) + ' ' + FREE[t['fr']]).lower()
+    sk = (t['n'] + ' ' + t['co'] + ' ' + t['d'] + ' ' + t['use'] + ' ' + ' '.join(TASKS[k][0] + ' ' + TASKS[k][3] for k in tasks_of(t)) + ' ' + FREE[t['fr']] + ' ' + t['s'].replace('-', ' ') + ' ' + ALIAS.get(t['s'], '')).lower()
     return row(t).replace('<li>', '<li data-g="%s" data-f="%s" data-k="%s" data-kr="%d" data-a="%s" data-o="%d" data-s="%s">' % (
         E('|'.join(gs)), t['fr'], t['ko'], 1 if t['nat'] == '한국' else 0, t['add'], ORDER[t['s']], E(sk)), 1)
 
@@ -203,9 +244,9 @@ DIR = ('<!--DIR-->' + CSS + '<style>.fb{position:sticky;top:0;z-index:5;backgrou
        '<select id="ds" aria-label="정렬"><option value="o">추천순</option><option value="a">새로 들어온 순</option><option value="n">이름순</option></select><span><b id="dc"></b>개</span></div></div>'
        '<ul class="tl2" id="dl">' + ''.join(drow(t) for t in rank(LIVE)) + '</ul><p id="d0" hidden>조건에 맞는 AI가 없어요. 조건을 줄이거나 <a href="/tasks/">할 일로 찾기</a>를 써 보세요.</p>'
        '<p class="small" style="color:#777">종료된 서비스(소라 등)는 목록에서 뺐어요. 무료 범위·요금은 자주 바뀌니 공식 사이트에서 확인하세요.</p>'
-       '<script>(function(){var q=document.getElementById("dq"),L=document.getElementById("dl"),it=[].slice.call(L.children),g="",c=document.getElementById("dc");'
+       '<script>(function(){var SYN={"피피티":"ppt","파워포인트":"ppt","발표":"ppt","프레젠테이션":"ppt","이미지":"그림","사진":"사진","짤":"그림","음악":"노래","작곡":"노래","bgm":"노래","동영상":"영상","비디오":"영상","쇼츠":"쇼츠","릴스":"쇼츠","자소서":"자기소개서","이력서":"이력서","보고서":"요약","레포트":"요약","리포트":"요약","통역":"번역","영어":"영어","회의":"회의록","녹취":"받아쓰기","받아쓰기":"받아쓰기","stt":"받아쓰기","tts":"목소리","성우":"목소리","더빙":"더빙","누끼":"배경","코딩":"코딩","개발":"코딩","앱":"앱","홈페이지":"웹사이트","공짜":"무료","프리":"무료"};var q=document.getElementById("dq"),L=document.getElementById("dl"),it=[].slice.call(L.children),g="",c=document.getElementById("dc");'
        'try{var u=new URLSearchParams(location.search).get("q");if(u)q.value=u}catch(e){}'
-       'function run(){var v=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean),f=df.checked,k=dk.checked,kr=dkr.checked,n=0;it.forEach(function(e){var ok=(!g||e.dataset.g.split("|").indexOf(g)>=0)&&(!f||e.dataset.f==="Y")&&(!k||e.dataset.k==="Y")&&(!kr||e.dataset.kr==="1")&&v.every(function(w){return e.dataset.s.indexOf(w)>=0});e.style.display=ok?"":"none";if(ok)n++});c.textContent=n;document.getElementById("d0").hidden=n>0}'
+       'function run(){var v=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean).map(function(w){return SYN[w]||w}),f=df.checked,k=dk.checked,kr=dkr.checked,n=0;it.forEach(function(e){var ok=(!g||e.dataset.g.split("|").indexOf(g)>=0)&&(!f||e.dataset.f==="Y")&&(!k||e.dataset.k==="Y")&&(!kr||e.dataset.kr==="1")&&v.every(function(w){return e.dataset.s.indexOf(w)>=0});e.style.display=ok?"":"none";if(ok)n++});c.textContent=n;document.getElementById("d0").hidden=n>0}'
        'function srt(){var m=ds.value;it.sort(function(a,b){return m==="a"?(b.dataset.a.localeCompare(a.dataset.a)||a.dataset.o-b.dataset.o):m==="n"?a.querySelector(".nm").textContent.localeCompare(b.querySelector(".nm").textContent,"ko"):a.dataset.o-b.dataset.o});'
        'if(m==="o"){it.sort(function(a,b){return (+a.dataset.r||0)-(+b.dataset.r||0)})}it.forEach(function(e){L.appendChild(e)})}'
        'it.forEach(function(e,i){e.dataset.r=i});'
