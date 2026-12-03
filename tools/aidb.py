@@ -230,6 +230,23 @@ TOOLS = [
  ('tripomatic','트리포매틱','Tripomatic','체코','L','L','https://travel.sygic.com','지도에서 여행 일정을 짜고 AI 어시스턴트에게 추천을 받는 여행 플래너.','지도 보며 여행 동선 짜기',['travel'],'2026-12-03','',''),
  ('saramin-ai-interview','사람인 AI 모의면접','사람인','한국','N','Y','https://www.saramin.co.kr','채용 공고 주소를 넣으면 맞춤 질문과 꼬리 질문으로 모의 면접을 보는 유료 서비스.','지원 회사 맞춤 면접 연습',['interview', 'korean'],'2026-12-03','',''),
  ('helplaw24','법률구조 플랫폼','법무부·대한법률구조공단','한국','Y','Y','https://www.helplaw24.go.kr','법률 고민을 AI 검색으로 찾고 35개 기관의 무료 법률구조 서비스로 연결해 주는 정부 플랫폼.','무료 법률 상담 기관 찾기',['legal', 'korean'],'2026-12-03','',''),
+ ('crack','크랙','뤼튼테크놀로지스','한국','Y','Y','https://crack.wrtn.ai','뤼튼이 만든 캐릭터 대화·이야기 서비스. 캐릭터를 만들고 함께 이야기를 이어 가요.','캐릭터 대화, 웹소설 같은 이야기',['character', 'chat', 'korean'],'2026-12-03','',''),
+ ('colossyan','콜로시안','Colossyan','영국','L','L','https://www.colossyan.com','교육용 아바타 영상을 만드는 AI. 여러 언어 더빙.','사내 교육 영상',['avatar', 'video'],'2026-12-03','',''),
+ ('loom','룸','Loom','미국','L','L','https://www.loom.com','화면 녹화 영상을 찍으면 AI가 제목·요약·챕터를 붙여 주는 도구.','업무 설명 영상 공유',['video', 'meeting'],'2026-12-03','',''),
+ ('podcastle','팟캐슬','Podcastle','미국','L','L','https://podcastle.ai','팟캐스트 녹음·편집·잡음 제거·AI 목소리를 한곳에서.','팟캐스트 만들기',['tts', 'transcribe'],'2026-12-03','',''),
+ ('writesonic','라이트소닉','Writesonic','미국','L','L','https://writesonic.com','블로그·광고 글과 검색 노출용 글을 쓰는 AI.','검색용 블로그 글 초안',['writing', 'blog'],'2026-12-03','',''),
+ ('hyperwrite','하이퍼라이트','OthersideAI','미국','L','L','https://www.hyperwriteai.com','글 이어 쓰기와 브라우저 일을 대신하는 AI 비서.','영어 글쓰기 도우미',['writing', 'agent'],'2026-12-03','',''),
+ ('researchrabbit','리서치래빗','ResearchRabbit','미국','Y','L','https://www.researchrabbit.ai','논문 하나에서 관련 논문을 그물처럼 찾아 주는 무료 도구.','관련 논문 찾기',['research'],'2026-12-03','',''),
+ ('connected-papers','커넥티드 페이퍼스','Connected Papers','이스라엘','Y','L','https://www.connectedpapers.com','논문 사이의 관계를 그림으로 보여 주는 도구.','연구 흐름 한눈에 보기',['research', 'diagram'],'2026-12-03','',''),
+ ('paperpal','페이퍼팔','Cactus Communications','인도','L','L','https://paperpal.com','영어 논문 문장 교정·다듬기에 특화된 AI.','영어 논문 교정',['grammar', 'research'],'2026-12-03','',''),
+ ('qodo','코도','Qodo','이스라엘','L','L','https://www.qodo.ai','코드 리뷰와 테스트 코드 작성을 돕는 코딩 AI.','테스트 코드 만들기',['coding'],'2026-12-03','',''),
+ ('zed','제드','Zed Industries','미국','Y','L','https://zed.dev','빠른 코드 편집기. AI 대화·코드 수정 기능 내장.','가볍고 빠른 AI 코드 편집기',['coding'],'2026-12-03','',''),
+ ('rows','로우스','Rows','포르투갈','L','L','https://rows.com','AI가 들어간 온라인 스프레드시트. 표 분석·요약.','표 분석·보고서',['excel'],'2026-12-03','',''),
+ ('lindy','린디','Lindy','미국','L','L','https://www.lindy.ai','메일 정리·일정 잡기 같은 일을 맡기는 AI 비서를 만드는 도구.','메일·일정 자동화',['automation', 'agent'],'2026-12-03','',''),
+ ('relevance-ai','렐러번스 AI','Relevance AI','호주','L','L','https://relevanceai.com','코딩 없이 일하는 AI 에이전트 팀을 만드는 플랫폼.','업무용 AI 에이전트',['agent', 'automation'],'2026-12-03','',''),
+ ('gumloop','검루프','Gumloop','미국','L','L','https://www.gumloop.com','블록을 연결해 AI 자동화 흐름을 만드는 도구.','AI 자동화 흐름',['automation'],'2026-12-03','',''),
+ ('spline','스플라인','Spline','미국','L','L','https://spline.design','웹에서 3D 디자인을 만들고 AI로 3D 모델을 생성하는 도구.','웹사이트용 3D 그래픽',['3d', 'design'],'2026-12-03','',''),
+ ('stitch','스티치','Google','미국','Y','L','https://stitch.withgoogle.com','글이나 그림으로 앱·웹 화면 디자인을 만들어 주는 구글 AI.','앱 화면 디자인 초안',['design', 'web-app'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
