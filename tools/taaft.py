@@ -146,6 +146,11 @@ GCSS = ('<style>.gst{padding-left:22px;line-height:1.9;font-size:16px}.gq{backgr
         '(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="복사하기"},1500)},function(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(r)})});</script>')
 
 
+def ig(w):
+    c = w.rstrip(')')[-1]
+    return ('이' if (ord(c) - 0xAC00) % 28 else '가') if '가' <= c <= '힣' else '이'
+
+
 def iye(w):
     c=w[-1] if w else 'a'
     if '가'<=c<='힣': return '이에요' if (ord(c)-0xAC00)%28 else '예요'
@@ -429,6 +434,69 @@ if '/events/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/events/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('events', len(up), len(past))
 
+# ===== /for/ 직업별 AI =====
+ROLES = [
+    ('office', '직장인', '💼', '메일·보고서·회의록·엑셀처럼 매일 하는 일을 줄여 주는 AI예요.', ['email', 'summary', 'meeting', 'ppt', 'excel', 'translate', 'agent'],
+     ['회사 자료(고객 정보·내부 문서)는 회사가 허락한 AI에만 넣으세요.', '결과는 초안으로 쓰고, 숫자·이름은 꼭 다시 확인하세요.']),
+    ('student', '대학생', '🎓', '과제 조사·논문 찾기·발표 자료·시험 공부를 도와주는 AI예요.', ['research', 'summary', 'study', 'ppt', 'english', 'grammar', 'resume'],
+     ['학교마다 과제에 AI를 써도 되는지 규칙이 달라요. 먼저 확인하세요.', 'AI가 찾은 논문·출처는 실제로 있는지 직접 열어 보세요.']),
+    ('teen', '중고등학생', '📚', '모르는 문제 풀이, 영어 공부, 숙제 정리를 도와주는 AI예요.', ['homework', 'study', 'english', 'translate', 'summary'],
+     ['답만 베끼면 실력이 안 늘어요. 풀이 과정을 따라 써 보세요.', '만 나이 제한이 있는 서비스는 보호자와 함께 쓰세요.']),
+    ('teacher', '선생님', '🧑‍🏫', '수업 자료·문제 만들기·가정통신문·발표 자료를 빠르게 만드는 AI예요.', ['ppt', 'study', 'writing', 'diagram', 'design', 'summary'],
+     ['학생 이름·성적 같은 개인정보는 AI에 넣지 마세요.', 'AI가 만든 문제는 정답을 한 번 더 풀어 확인하세요.']),
+    ('marketer', '마케터', '📣', '광고 문구·카드뉴스·광고 영상·블로그 글을 빠르게 뽑는 AI예요.', ['writing', 'design', 'ad-video', 'blog', 'image', 'shorts'],
+     ['다른 회사 상표·연예인 얼굴이 들어간 AI 이미지는 광고에 쓰지 마세요.', '유료 요금제의 상업 이용 조건을 확인하세요.']),
+    ('youtuber', '유튜버·크리에이터', '🎬', '대본·자막·썸네일·쇼츠 편집·목소리·배경 음악까지 영상 만들기를 돕는 AI예요.', ['subtitle', 'shorts', 'video', 'tts', 'song', 'design', 'dubbing'],
+     ['무료 요금제로 만든 음악·목소리는 수익 창출 영상에 못 쓰는 경우가 많아요.', '남의 영상·음악을 그대로 넣으면 저작권 문제가 생겨요.']),
+    ('designer', '디자이너', '🎨', '시안·이미지·로고·사진 보정·웹사이트 디자인을 돕는 AI예요.', ['image', 'logo', 'photo-edit', 'design', 'character', 'web-app'],
+     ['AI 그림의 상업 이용 조건은 서비스마다 달라요.', '특정 작가 화풍을 그대로 흉내 내는 건 피하세요.']),
+    ('developer', '개발자', '💻', '코드 작성·버그 찾기·앱 만들기·업무 자동화를 돕는 AI예요.', ['coding', 'web-app', 'automation', 'agent', 'learn-code'],
+     ['비밀번호·API 키가 든 코드는 AI에 붙여 넣지 마세요.', 'AI가 고친 코드는 실행해 보고 검토한 뒤 반영하세요.']),
+    ('owner', '자영업자·사장님', '🏪', '가게 홍보물·상품 사진·광고 영상·손님 응대 문구를 만드는 AI예요.', ['design', 'photo-edit', 'ad-video', 'writing', 'excel', 'korean'],
+     ['손님 전화번호 같은 개인정보는 AI에 넣지 마세요.', '할인·가격 문구는 AI가 쓴 걸 그대로 올리기 전에 꼭 확인하세요.']),
+    ('writer', '블로거·작가', '✍️', '글감 찾기·초안·맞춤법·제목·이미지까지 글쓰기를 돕는 AI예요.', ['blog', 'writing', 'grammar', 'search', 'image', 'translate'],
+     ['AI 글을 그대로 올리면 검색에서 손해 볼 수 있어요. 내 경험·생각을 꼭 더하세요.', '사실·숫자는 출처를 확인하세요.']),
+    ('researcher', '연구원·대학원생', '🔬', '논문 찾기·읽기·정리, 영어 논문 다듬기를 돕는 AI예요.', ['research', 'summary', 'grammar', 'english', 'excel', 'notes'],
+     ['AI가 만든 인용·참고문헌은 반드시 원문으로 확인하세요.', '미발표 연구 자료는 학습에 쓰이지 않는 설정·요금제에서만 쓰세요.']),
+    ('senior', '어르신·AI 입문자', '🌱', '어렵지 않게 말로 묻고, 사진·글을 쉽게 다루는 AI예요.', ['chat', 'translate', 'search', 'korean'],
+     ['AI가 돈·투자·병원 이야기를 할 때는 꼭 가족이나 전문가에게 다시 물어보세요.', '모르는 링크·앱 설치를 권하면 따르지 마세요.']),
+]
+fhub = []
+for rs, rn, ri, rd, rtk, rtips in ROLES:
+    secs = []
+    picks = []
+    for k in rtk:
+        if k not in TASKS:
+            continue
+        L = rank([t for t in T if k in t['tasks'] and not t['st'].startswith('서비스 종료')])[:4]
+        if not L:
+            continue
+        picks += [x for x in L[:1] if x not in picks]
+        secs.append('<h2>%s %s</h2><ul class="tl2">%s</ul><p class="small"><a href="/task/%s/">%s 전체 보기 →</a></p>' % (TASKS[k][2], E(TASKS[k][0]), ''.join(row(x) for x in L), k, E(TASKS[k][0])))
+    top3 = picks[:3]
+    body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s 직업별 AI</span><h1>%s에게 필요한 AI 추천</h1><p style="font-size:17px">%s</p>' % (ri, E(rn), E(rd))
+            + '<div class="gq"><b>⚡ 처음이면 이것부터</b><p>' + ' · '.join('<a href="/tool/%s/"><b>%s</b></a>' % (x['s'], E(x['n'])) for x in top3) + '</p></div>'
+            + ''.join(secs)
+            + '<h2>⚠ %s%s 알아 둘 점</h2><ul>' % (E(rn), ig(rn)) + ''.join('<li>%s</li>' % E(x) for x in rtips) + '</ul>'
+            + '<p><a class="cta g" href="/for/">👥 다른 직업 보기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>'
+            + '<style>.gq{background:#f6f5ff;border:1px solid #dcd8ff;border-radius:14px;padding:12px;margin:10px 0}</style>' + SAVEJS)
+    page('/for/%s/' % rs, '%s AI 추천 %d - %s에게 필요한 AI 도구 모음 | AI만렙' % (rn, TODAY_D.year, rn), ('%s에게 맞는 AI: %s 무료·한국어 지원 여부까지.' % (rn, ', '.join(TASKS[k][0] for k in rtk if k in TASKS)))[:150],
+         '<a href="/for/">직업별 AI</a> › %s' % E(rn), body,
+         [('%s에게 가장 먼저 추천하는 AI는?' % rn, ', '.join(x['n'] for x in top3) + '부터 써 보세요. 무료로 시작할 수 있는지는 각 페이지에 적어 뒀어요.'),
+          ('%s%s AI 쓸 때 조심할 점은?' % (rn, ig(rn)), ' '.join(rtips))], '%s AI 추천' % rn)
+    fhub.append('<a class="rcard" href="/for/%s/"><span>%s</span><b>%s</b><small>%s</small></a>' % (rs, ri, E(rn), E(rd[:34]) + '…'))
+hb = (CSS + '<style>.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.rcard{display:flex;flex-direction:column;gap:4px;border:1px solid #e6e8f2;border-radius:16px;padding:14px;text-decoration:none;color:inherit;background:#fff}'
+      '.rcard span{font-size:28px}.rcard b{font-size:17px}.rcard small{color:#666;line-height:1.4}.rcard:hover{border-color:#5b4cf0}</style>'
+      '<span class="meta" style="color:var(--brand);font-weight:700">👥 직업별 AI</span><h1>내 직업에 맞는 AI 찾기</h1><p>직업을 고르면 그 일에 많이 쓰는 AI를 할 일별로 모아 보여 줘요.</p><div class="rgrid">' + ''.join(fhub) + '</div>'
+      '<p style="margin-top:16px"><a class="cta g" href="/find/">🧭 질문 3개로 나에게 맞는 AI 찾기</a></p>')
+page('/for/', '직업별 AI 추천 - 직장인·학생·유튜버·자영업자에게 맞는 AI | AI만렙', '직장인, 대학생, 선생님, 마케터, 유튜버, 디자이너, 개발자, 자영업자, 블로거, 연구원, 어르신까지 직업별로 꼭 필요한 AI를 모았어요.',
+     '직업별 AI', hb, [('직업별로 어떤 AI를 써야 해요?', '직업을 고르면 그 일에 많이 쓰는 할 일(메일·자막·논문 등)별로 무료·한국어 지원 AI를 보여 줘요.')], '직업별 AI 추천')
+sm = open('sitemap.xml').read()
+add = ''.join('<url><loc>https://aimanleb.com/for/%s</loc><lastmod>%s</lastmod></url>\n' % ((r[0] + '/') if r else '', TODAY) for r in [None] + ROLES if ('/for/%s<' % ((r[0] + '/') if r else '')) not in sm)
+if add:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
+print('for', len(ROLES))
+
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
@@ -456,7 +524,7 @@ today_n = len([z for z in feed if z[1] == TODAY])
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/for/', '👥 직업별', len(ROLES)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
 FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
         '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
