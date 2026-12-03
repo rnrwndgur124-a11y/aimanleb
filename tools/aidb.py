@@ -49,7 +49,7 @@ TOOLS = [
  ('runway','런웨이','Runway','미국','L','L','https://runwayml.com','글·사진으로 영상을 만들고 편집하는 AI 영상 도구.','영상 편집·특수효과, 뮤직비디오',['video','photo-to-video','ad-video'],'2026-11-23','',''),
  ('kling','클링','Kuaishou','중국','L','L','https://kling.ai','사실적인 움직임이 강점인 AI 영상 생성기. 12월 3일 공식 사이트 기준 최신은 클링 4.0(소리까지 같이 생성).','사진 움직이게 하기, 짧은 광고 영상',['video','photo-to-video','ad-video'],'2026-11-23','',''),
  ('veo','비오 (구글 Flow)','Google','미국','L','Y','https://labs.google/flow','구글 영상 AI. 대사·효과음까지 함께 만든 영상을 뽑아요.','소리까지 있는 짧은 영상',['video','photo-to-video','ad-video'],'2026-12-03','',''),
- ('hailuo','하이루오','MiniMax','중국','L','L','https://hailuoai.video','움직임이 큰 장면을 잘 만드는 영상 AI.','액션·역동적인 장면',['video','photo-to-video'],'2026-12-03','',''),
+ ('hailuo','하이루오','MiniMax','중국','L','L','https://hailuoai.video','움직임이 큰 장면을 잘 만드는 영상 AI. 12월 3일 공식 사이트 기준 최신 모델은 미니맥스 H3(영상·4K 이미지), 한국어 화면을 지원해요.','액션·역동적인 장면',['video','photo-to-video'],'2026-12-03','',''),
  ('luma','루마 드림 머신','Luma AI','미국','L','L','https://lumalabs.ai','사진 한 장을 움직이는 영상으로 바꿔 줘요.','사진 한 장으로 짧은 영상',['photo-to-video','video'],'2026-11-23','',''),
  ('pika','피카','Pika','미국','L','L','https://pika.art','짧고 재미있는 효과 영상을 쉽게 만드는 AI. 지금은 자체 모델 말고도 클링 4.0·시댄스 2.5 같은 다른 회사 영상·이미지·음악 모델까지 한곳에서 골라 써요(12/3 공식 사이트).','SNS용 재미있는 효과 영상',['video','shorts'],'2026-11-23','',''),
  ('higgsfield','힉스필드','Higgsfield','미국','L','L','https://higgsfield.ai','여러 회사 영상·이미지 AI를 한곳에서 쓰는 서비스. 카메라 움직임 효과가 많아요.','여러 영상 AI를 비교해 쓰고 싶을 때',['video','photo-to-video','ad-video','image'],'2026-12-03','',''),
