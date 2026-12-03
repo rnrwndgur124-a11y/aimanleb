@@ -1120,6 +1120,26 @@ if 'aimanleb.com/commercial/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/commercial/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('commercial ok', len(_cu))
 
+# ===== /ai-privacy/ 챗GPT·제미나이·클로드 개인정보·학습 설정 비교 (howlong.py에 확인한 내용) =====
+from howlong import PRIV_COMMON as _PRIV, SRC_COMMON as _PSRC, SRC_PIPC as _PIPC, CHECKED as _PCK
+_pv = ('<span class="meta" style="color:var(--brand);font-weight:700">🔒 AI 개인정보 · %s 공식 도움말 확인</span><h1>챗GPT·제미나이·클로드, 내 대화가 학습에 쓰일까? 끄는 법 비교</h1>' % _PCK
+       + '<p>무료·개인 계정으로 AI를 쓰면 대화가 서비스 개선(모델 학습)에 쓰이거나 일정 기간 보관될 수 있어요. 회사마다 기본값과 끄는 방법, 보관 기간이 달라요. 아래는 각 회사 공식 도움말을 %s에 확인한 내용이에요.</p>' % _PCK
+       + '<div class="tw"><table class="rt2"><tr><th>AI</th><th>학습·보관 설정</th></tr>'
+       + ''.join('<tr><td><b>%s</b></td><td>%s</td></tr>' % (re_.split('</b>')[0].replace('<b>', ''), re_.split('</b>:', 1)[1].strip()) for re_ in _PRIV)
+       + '</table></div>'
+       + '<h2>어떤 정보는 넣지 말아야 할까?</h2><ul><li>주민등록번호·계좌번호·비밀번호·카드번호는 어떤 AI에도 넣지 마세요.</li><li>다른 사람의 이름·연락처·주소가 든 문서는 가리고 넣으세요.</li><li>회사 기밀·고객 정보는 회사가 허락한 AI(회사 계정)에만 넣으세요. 개인정보보호위원회는 2025년 8월 생성형 AI를 개발·활용하는 기업·기관을 위한 개인정보 처리 안내서를 냈어요.</li><li>일회성 질문은 챗GPT 「임시 채팅」, 클로드 「시크릿 채팅」처럼 기록이 남지 않는 기능을 쓰면 좋아요.</li></ul>'
+       + '<h2>출처</h2><ul class="src">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(n)) for n, u in _PSRC + [_PIPC]) + '</ul>'
+       + '<p><a class="cta" href="/how/">AI 활용법(개인정보 주의 포함)</a><a class="cta g" href="/commercial/">AI 상업적 이용 정리</a></p>'
+       + '<style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:9px 10px;text-align:left;vertical-align:top}.rt2 th{background:#f5f6fb}.rt2 td:first-child{white-space:nowrap}</style>')
+page('/ai-privacy/', '챗GPT 학습 끄기·제미나이 기록·클로드 개인정보 설정 비교 (%d년 %d월 확인) | AI만렙' % (TODAY_D.year, TODAY_D.month),
+     '챗GPT·제미나이·클로드에 넣은 대화가 학습에 쓰이는지, 끄는 방법과 보관 기간(임시 채팅 30일, 제미나이 약 2개월·검토 대화 최대 3년, 클로드 최대 5년)을 공식 도움말로 확인해 비교했어요.',
+     'AI 개인정보', _pv, [('챗GPT 대화가 학습에 안 쓰이게 하려면?', '설정 → 데이터 제어 → 「모두를 위한 모델 개선」을 끄세요. 대화 기록은 남고 학습에는 쓰이지 않아요.'),
+                         ('제미나이 기록을 끄면 바로 지워지나요?', '아니요. 기록을 끄거나 임시 채팅을 써도 약 2개월 계정에 보관되고, 사람이 검토한 대화는 최대 3년 따로 보관돼요.')], 'AI 개인정보·학습 설정 비교')
+_sm = open('sitemap.xml').read()
+if 'aimanleb.com/ai-privacy/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/ai-privacy/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('ai-privacy ok')
+
 # ===== /report/ 한국 AI 도구 분석 리포트 (DB에서 자동 계산, 인용용) =====
 import collections as _co
 _n = len(LIVE)
@@ -1263,7 +1283,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
