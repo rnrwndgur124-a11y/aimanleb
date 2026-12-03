@@ -247,6 +247,17 @@ TOOLS = [
  ('gumloop','검루프','Gumloop','미국','L','L','https://www.gumloop.com','블록을 연결해 AI 자동화 흐름을 만드는 도구.','AI 자동화 흐름',['automation'],'2026-12-03','',''),
  ('spline','스플라인','Spline','미국','L','L','https://spline.design','웹에서 3D 디자인을 만들고 AI로 3D 모델을 생성하는 도구.','웹사이트용 3D 그래픽',['3d', 'design'],'2026-12-03','',''),
  ('stitch','스티치','Google','미국','Y','L','https://stitch.withgoogle.com','글이나 그림으로 앱·웹 화면 디자인을 만들어 주는 구글 AI.','앱 화면 디자인 초안',['design', 'web-app'],'2026-12-03','',''),
+ ('ixio','익시오','LG유플러스','한국','Y','Y','https://www.lguplus.com/ixi-o','통화를 글로 남기고 요약하며 보이스피싱·가짜 목소리를 잡아 주는 AI 통화 앱(주요 기능은 LG유플러스 고객).','통화 요약, 보이스피싱 막기',['transcribe', 'korean'],'2026-12-03','',''),
+ ('jan','잔 (Jan)','Jan','미국','Y','L','https://jan.ai','인터넷 없이 내 컴퓨터에서 공개 AI 모델을 돌리는 무료 프로그램.','개인정보 걱정 없이 내 PC에서 AI',['local', 'chat'],'2026-12-03','',''),
+ ('lm-studio','LM 스튜디오','LM Studio','미국','Y','L','https://lmstudio.ai','공개 AI 모델을 내려받아 내 컴퓨터에서 대화·실험하는 무료 프로그램.','내 PC에서 여러 모델 시험',['local', 'chat', 'coding'],'2026-12-03','',''),
+ ('ollama','올라마','Ollama','미국','Y','L','https://ollama.com','명령어 한 줄로 공개 AI 모델을 내 컴퓨터에서 실행하는 무료 도구.','개발자용 로컬 AI',['local', 'coding'],'2026-12-03','',''),
+ ('lightroom','라이트룸','Adobe','미국','N','Y','https://www.adobe.com/kr/products/photoshop-lightroom.html','사진 보정 프로그램. AI로 사람·물건 지우기, 배경 흐림, 노이즈 제거.','사진 보정·정리',['photo-edit'],'2026-12-03','',''),
+ ('klap','클랩','Klap','프랑스','L','L','https://klap.app','긴 영상을 넣으면 쇼츠·릴스용 짧은 클립으로 잘라 주는 AI.','긴 영상 → 쇼츠',['shorts', 'subtitle'],'2026-12-03','',''),
+ ('craft','크래프트','Craft Docs','헝가리','L','L','https://www.craft.do','예쁜 문서·메모 앱. AI로 요약·번역·글 다듬기.','개인 메모·문서 정리',['notes', 'writing'],'2026-12-03','',''),
+ ('evernote','에버노트','Bending Spoons','이탈리아','L','Y','https://evernote.com','메모·스크랩 앱. AI 검색·정리 기능.','오래 쌓인 메모 정리',['notes'],'2026-12-03','',''),
+ ('goodnotes','굿노트','Goodnotes','영국','L','Y','https://www.goodnotes.com','태블릿 필기 앱. AI로 손글씨 정리·요약·퀴즈.','아이패드 필기 공부',['notes', 'study'],'2026-12-03','',''),
+ ('ms-translator','마이크로소프트 번역','Microsoft','미국','Y','Y','https://translator.microsoft.com','무료 번역 앱. 대화 번역·사진 번역·여러 사람 대화방 번역.','여행 중 대화 번역',['translate'],'2026-12-03','',''),
+ ('reverso','리버소','Reverso','프랑스','Y','L','https://www.reverso.net','번역과 함께 실제 문장 예문을 보여 주는 번역 사전.','영어 표현 예문 찾기',['translate', 'english'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -298,5 +309,6 @@ TASKS = {
     'travel': ('여행 일정 짜는 AI', '공부·검색', '✈️', 'AI 여행 계획 일정 추천 코스 동선', '/how/travel/'),
     'interview': ('면접 연습 AI', '글쓰기·대화', '🎤', 'AI 모의면접 면접 질문 연습 피드백', '/how/interview/'),
     'legal': ('법률 정보 찾는 AI', '공부·검색', '⚖️', '법률 AI 법률 상담 계약서 임대차 법률구조', '/how/contract-read/'),
+    'local': ('내 컴퓨터에서 돌리는 AI', '코딩', '🖥️', '로컬 AI 오프라인 AI 설치형 무료 LLM', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
