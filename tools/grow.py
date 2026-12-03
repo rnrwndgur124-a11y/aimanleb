@@ -40,7 +40,7 @@ def pdates(path, content, pub=None):
     PD[path] = d
     return d
 
-def page(path, title, desc, crumb, body, faq, headline, pub=None):
+def page(path, title, desc, crumb, body, faq, headline, pub=None, noindex=False):
     url = 'https://aimanleb.com' + path
     dd = pdates(path, body + json.dumps(faq, ensure_ascii=False), pub)
     body = body.replace('%%DATES%%', '<p class="pdate">작성 %s · 수정 %s · 글 AI만렙</p>' % (dd['pub'], dd['mod']))
@@ -52,6 +52,8 @@ def page(path, title, desc, crumb, body, faq, headline, pub=None):
     h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + E(desc) + '">', h, 1)
     h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + url + '">', h, 1)
     h = re.sub(r'<meta name="robots" content="[^"]*">\s*', '', h)
+    if noindex:
+        h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1)
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', 'headline': headline, 'description': desc, 'datePublished': dd['pub'], 'dateModified': dd['mod'],
          'author': {'@type': 'Organization', 'name': 'AI만렙'}, 'publisher': {'@type': 'Organization', 'name': 'AI만렙'}, 'mainEntityOfPage': url},
@@ -596,7 +598,7 @@ for slug, name, who, ais, intro, prompts, warns in HOW:
         b += '<p class="small aiw">이 글은 AI만렙이 AI의 도움을 받아 쓰고, 설정·법·함수 설명은 위 공식 출처로 %s에 확인했어요. 예시는 가상의 인물·회사로 만들었어요. 틀린 내용을 발견하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>' % CHECKED
     b += '<p><a class="cta" href="/vs/">⚔️ 같은 질문을 여러 AI에 넣고 비교하기</a><a class="cta g" href="/prompts/">프롬프트 모음 전체 보기</a></p>'
     faq = [('AI로 %s, 어떤 AI가 좋아요?' % name, '%s 많이 써요. 대부분 무료로 시작할 수 있어요.' % (lambda w: w + ('을' if ('가' <= w[-1] <= '힣' and (ord(w[-1]) - 0xAC00) % 28) else '를'))(', '.join(AI[a]['ko'] for a in ais))), ('AI가 만든 결과를 그대로 써도 되나요?', '초안으로만 쓰고 사실 · 숫자 · 말투는 직접 확인하세요. ' + (' '.join(warns) if warns else ''))]
-    how_paths.append(page('/how/%s/' % slug, title, desc, '<a href="/how/">AI 활용법</a> › %s' % E(name), b, faq, 'AI로 %s' % name, L['pub'] if L else None))
+    how_paths.append(page('/how/%s/' % slug, title, desc, '<a href="/how/">AI 활용법</a> › %s' % E(name), b, faq, 'AI로 %s' % name, L['pub'] if L else None, noindex=not L))
 out += how_paths
 
 # how 허브

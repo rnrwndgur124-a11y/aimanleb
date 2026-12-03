@@ -265,7 +265,10 @@ USERS = {'chatgpt': ('2,551만 명', '2026년 10월'), 'gemini': ('914만 명', 
          'copilot': ('196만 명', '2026년 9월'), 'grok': ('129만 명', '2026년 9월'), 'perplexity': ('129만 명', '2026년 9월'),
          'adot': ('110만 명', '2026년 9월'), 'notebooklm': ('54만 명', '2026년 9월'), 'wrtn': ('38만 명', '2026년 9월'), 'genspark': ('32만 명', '2026년 9월')}
 
+# 대안 페이지는 많이 찾는 AI(이용자 통계·요금 확인·AI 소개 페이지가 있는 것)만 검색에 내보낸다
+ALT_INDEX_SEED = {'chatgpt', 'claude', 'gemini', 'perplexity', 'copilot', 'wrtn', 'midjourney', 'suno', 'notebooklm', 'canva', 'grok', 'deepseek', 'cursor', 'gamma', 'capcut', 'vrew', 'typecast', 'elevenlabs', 'runway', 'kling', 'liner', 'lilys', 'miricanvas', 'clovanote', 'daglo', 'deepl', 'papago', 'firefly', 'notion-ai', 'manus', 'genspark', 'ideogram', 'leonardo', 'adot', 'zeta'}
 ALT_OK = {t['s'] for t in T if len([u for u in T if u['s'] != t['s'] and not u['st'].startswith('서비스 종료') and set(u['tasks']) & set(t['tasks'])]) >= 4}
+ALT_INDEX = {s for s in ALT_INDEX_SEED if s in ALT_OK}
 out = []
 # --- 도구 상세
 VS = set(os.listdir('vs')) if os.path.isdir('vs') else set()
@@ -787,7 +790,7 @@ for t in T:
          '<a href="/tool/%s/">%s</a> › 대안' % (t['s'], E(t['n'])), body,
          [('%s 대신 무료로 쓸 수 있는 AI는?' % t['n'], (', '.join(free_a) + ' 등은 무료로 시작할 수 있어요.') if free_a else '비슷한 AI 대부분은 무료 맛보기 뒤 유료예요.'),
           ('%s 비슷한 국산 AI는?' % t['n'], (', '.join(kr_a) + '가 있어요.') if kr_a else '겹치는 기능의 국산 AI는 아직 목록에 없어요. 할 일 페이지에서 「한국 AI」로 찾아보세요.')],
-         '%s 대안' % t['n'])
+         '%s 대안' % t['n'], noindex=t['s'] not in ALT_INDEX)
 sm = open('sitemap.xml').read()
 add = ''.join('<url><loc>https://aimanleb.com/alt/%s/</loc><lastmod>%s</lastmod></url>\n' % (d, TODAY) for d in sorted(os.listdir('alt')) if os.path.isdir('alt/' + d) and '/alt/%s/<' % d not in sm)
 if add:
@@ -1316,3 +1319,18 @@ for _f in ('saved/index.html', 'search/index.html'):
             open(_f, 'w').write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1))
     except Exception:
         pass
+# noindex 페이지는 사이트맵에서 뺀다(검색 제외 페이지가 사이트맵에 남지 않게)
+_sm = open('sitemap.xml').read()
+def _keep(m):
+    p = m.group(1).replace('https://aimanleb.com', '').lstrip('/')
+    f = (p + 'index.html') if (p == '' or p.endswith('/')) else p
+    try:
+        return m.group(0) if 'noindex' not in open(f, encoding='utf-8').read(3000) else ''
+    except Exception:
+        return m.group(0)
+_sm2 = re.sub(r'<url><loc>([^<]+)</loc>.*?</url>\n?', _keep, _sm, flags=re.S)
+if _sm2 != _sm:
+    open('sitemap.xml', 'w').write(_sm2)
+print('sitemap urls', _sm2.count('<url>'))
+# 글 날짜 기록 저장(처음 올린 날 고정, 본문이 바뀐 날만 수정일)
+json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
