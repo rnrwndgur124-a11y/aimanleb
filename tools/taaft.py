@@ -340,6 +340,26 @@ TASK_WARN = {'legal': 'AI 답은 법률 판단이 아니에요. 실제 계약·�
              'ai-detect': 'AI 글 탐지 결과는 확률일 뿐이라 사람이 쓴 글도 AI로 나올 수 있어요. 결과만으로 단정하지 마세요.',
              'local': '내 컴퓨터 사양(메모리·그래픽카드)에 따라 쓸 수 있는 모델 크기가 달라요. 인터넷 없이 돌아가서 개인정보는 밖으로 나가지 않아요.',
              'interview': '없는 경험을 지어낸 답변은 면접에서 바로 드러나요. AI 답변은 내 경험으로 다시 쓰세요.'}
+TASK_PICK = {
+    'video': ['결과물을 수익 영상·광고에 쓸지 먼저 정하세요. 영상 AI마다 무료 결과물의 상업적 이용 조건이 달라요.', '사실적인 사람·장소 영상은 유튜브에 올릴 때 AI 사용 표시가 필요해요.', '몇 초짜리 장면을 이어 붙이는 방식이라, 장면을 나눠 만들기 쉬운지가 중요해요.'],
+    'image': ['그림 속 한글이 필요하면 글자를 잘 쓰는 AI를 고르거나, 글자는 편집기에서 넣으세요.', '무료 플랜 이미지가 다른 사람에게 공개되는지 확인하세요(공개되는 곳이 있어요).', '가게 홍보·판매용이면 상업적 이용 조건부터 보세요.'],
+    'ppt': ['한글 글꼴과 줄바꿈이 깨지지 않는지 1장만 먼저 만들어 확인하세요.', '파워포인트(.pptx)로 내려받아 직접 고칠 수 있는지가 중요해요.', '회사 자료를 올린다면 학습 사용 여부와 보관 기간을 확인하세요.'],
+    'song': ['수익 영상·음원 유통에 쓸 곡은 유료 구독 중에 만들어야 하는 곳이 많아요.', '한국어 가사 발음이 자연스러운지 짧은 곡으로 먼저 들어 보세요.', '다운로드 횟수 제한이 있는지 확인하세요.'],
+    'tts': ['무료 플랜은 상업적 이용이 안 되는 곳이 많아요. 수익 영상이면 유료 요금제를 보세요.', '한국어 숫자·영어 읽기를 첫 문단으로 시험해 보세요.', '내 목소리 복제는 본인 목소리만 쓰세요.'],
+    'coding': ['내 편집기(VS Code 등)에 붙여 쓸지, 대화창에서 쓸지 먼저 정하세요.', '회사 코드라면 코드가 학습에 쓰이는지, 업무용 요금제가 있는지 확인하세요.', 'AI가 고친 코드는 실행해 보고 테스트로 확인하세요.'],
+    'translate': ['문서 서식을 유지한 파일 번역이 필요한지, 문장 번역이면 충분한지 정하세요.', '계약·의료처럼 틀리면 안 되는 글은 사람이 원문과 대조하세요.', '회사 문서는 번역 후 삭제·학습 미사용 여부를 확인하세요.'],
+    'summary': ['긴 PDF는 한 번에 넣을 수 있는 분량(쪽수·파일 크기)이 AI마다 달라요.', '요약에 근거 쪽수·문장을 붙여 주는지 보세요. 확인이 쉬워져요.', '회사·개인 문서는 학습 사용 여부를 확인하세요.'],
+    'subtitle': ['한국어 받아쓰기 정확도는 짧은 영상으로 먼저 시험해 보세요.', '고유명사를 한 번에 바꾸는 「찾아 바꾸기」가 있는지 보세요.', '자막 파일(SRT)로 내보낼 수 있는지 확인하세요.'],
+    'automation': ['내가 쓰는 앱(메일·시트·메신저)과 연결되는지 먼저 확인하세요.', '무료 플랜의 월 실행 횟수 제한을 보세요.', '고객 정보가 지나가는 자동화는 보관 위치와 권한을 확인하세요.'],
+}
+def _pick_tbl(k, live):
+    rows = live[:8]
+    h = '<h2>한눈에 비교 (상위 %d개)</h2><div class="tw"><table class="rt2"><tr><th>AI</th><th>무료</th><th>한국어</th><th>만든 곳</th><th>상업적 이용</th></tr>' % len(rows)
+    for t in rows:
+        cu = CU.get(t['s'])
+        h += '<tr><td><a href="/tool/%s/">%s</a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (t['s'], E(t['n']), FREE[t['fr']], {'Y': '잘 됨', 'L': '일부'}.get(t['ko'], '거의 안 됨'), E(t['nat']),
+             ('<a href="/commercial/#%s">조건 보기</a>' % t['s']) if cu else '<span class="small">확인 전</span>')
+    return h + '</table></div><p class="small">무료·한국어는 AI만렙 분류예요. 상업적 이용 「조건 보기」는 공식 안내로 조건을 확인한 곳이에요(<a href="/commercial/" style="white-space:nowrap">정리 보기</a>).</p><style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:8px 10px;text-align:left}.rt2 th{background:#f5f6fb}.rt2 a{white-space:nowrap}</style>'
 for k, (nm, grp, ic, kw, how) in TASKS.items():
     L = rank([t for t in T if k in t['tasks']])
     live = [t for t in L if not t['st'].startswith('서비스 종료')]
@@ -351,6 +371,8 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
             + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
             + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
             + '<ul class="tl2">' + ''.join(row(t) for t in L) + '</ul>' + NOTE
+            + _pick_tbl(k, live)
+            + (('<h2>이 일에 쓸 AI 고르는 기준</h2><ul>' + ''.join('<li>%s</li>' % E(x) for x in TASK_PICK[k]) + '</ul>') if k in TASK_PICK else '')
             + '<h2>고르는 법</h2><ul><li><b>돈을 안 쓰고 싶다</b> → <span class="bg f">무료로 시작</span> 표시부터.</li><li><b>한국어가 중요하다</b> → “한국어 잘 됨” 표시.</li><li><b>둘 중 고민</b> → 같은 요청을 둘 다 넣어 보세요. <a href="/vs/">AI 비교</a>에서 한 번에 할 수 있어요.</li><li>☆를 누르면 <a href="/saved/">내 AI 보관함</a>에 모아 둘 수 있어요.</li></ul>'
             + ('<h2>같은 분야 다른 일</h2><div class="tgrid">' + ''.join('<a href="/task/%s/"><b>%s %s</b><small>%d</small></a>' % (k2, v[2], E(v[0]), len([t for t in T if k2 in t['tasks']])) for k2, v in rel) + '</div>' if rel else '')
             + '<p><a class="cta g" href="/tasks/">✅ 할 일 전체 보기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a><a class="cta g" href="/submit/">➕ AI 서비스 등록 신청</a></p>' + SAVEJS)
