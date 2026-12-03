@@ -1236,7 +1236,7 @@ rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만�
 page('/report/', 'AI 도구 %d개 분석: 계속 무료로 쓸 수 있는 건 4개 중 1개 — AI만렙 %d년 %d월 리포트 | AI만렙' % (_n, TODAY_D.year, TODAY_D.month),
      'AI 도구 %d개 중 무료로 시작 %s, 한국어 잘 되는 AI %s, 국산 AI %d개. 나라별·쓰임새별 AI 수와 무료로 시작하기 쉬운 분야를 표로 정리한 AI만렙 데이터 리포트(%s 기준).' % (_n, _pc(_fr['Y']), _pc(_ko['Y']), len(_kr), TODAY),
      'AI 리포트', rb, [('이 숫자를 인용해도 되나요?', '네. 출처(AI만렙, aimanleb.com/report/)와 기준일을 밝히면 자유롭게 인용할 수 있어요.'),
-                      ('숫자는 언제 바뀌나요?', 'AI 도구가 추가되거나 상태가 바뀌면 페이지를 다시 만들 때 자동으로 다시 계산해요.')], 'AI만렙 AI 도구 도구 분석 리포트')
+                      ('숫자는 언제 바뀌나요?', 'AI 도구가 추가되거나 상태가 바뀌면 페이지를 다시 만들 때 자동으로 다시 계산해요.')], 'AI만렙 AI 도구 분석 리포트')
 _sm = open('sitemap.xml').read()
 if 'aimanleb.com/report/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/report/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
