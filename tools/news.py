@@ -53,7 +53,7 @@ sm = open('sitemap.xml').read()
 sm = re.sub(r'(<loc>https://aimanleb.com/news/</loc>\s*<lastmod>)[^<]*', r'\g<1>' + now.date().isoformat(), sm)
 open('sitemap.xml', 'w').write(sm)
 print('뉴스', len(items), '국내', nk)
-# 첫 화면 「방금 들어온 AI · 소식」과 숫자(뉴스 개수 등)도 오늘 뉴스로 갱신: taaft.py가 첫 화면을 다시 만든다
-import subprocess
-r = subprocess.run(['python3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'taaft.py')], capture_output=True, text=True)
-print('홈 갱신', r.returncode == 0)
+# 첫 화면 「방금 들어온 AI · 소식」 목록과 뉴스 개수도 오늘 뉴스로 갱신(다른 페이지는 건드리지 않음)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from homefeed import refresh as _home_refresh
+print('홈 갱신', _home_refresh())

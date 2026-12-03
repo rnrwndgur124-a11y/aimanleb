@@ -1100,27 +1100,10 @@ print('changes ok', len(CHANGES))
 # ===== 첫 화면: 방금 들어온 AI·소식 + 모아 보기 (숫자는 전부 실제 개수를 세서 자동으로) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
-def ndate(s):
-    m = re.match(r'(\d+)월 (\d+)일', s or '')
-    if not m: return None
-    y = TODAY_D.year if int(m.group(1)) <= TODAY_D.month else TODAY_D.year - 1
-    return datetime.date(y, int(m.group(1)), int(m.group(2))).isoformat()
-def ago2(d):
-    n = (TODAY_D - datetime.date.fromisoformat(d)).days
-    return '오늘' if n <= 0 else '어제' if n == 1 else '%d일 전' % n
-feed = [('t', t['add'], t, i) for i, t in enumerate(LIVE)] + [('n', ndate(x['date']), x, i) for i, x in enumerate(NEWS) if ndate(x['date'])]
-feed.sort(key=lambda z: (z[1], z[0] == 't', z[3] if z[0] == 't' else -z[3]), reverse=True)
-feed = [z[:3] for z in feed]
-items = []
-for kind, d, x in feed[:8]:
-    if kind == 't':
-        k = tasks_of(x)[0] if tasks_of(x) else ''
-        items.append('<li><span class="fa">%s</span> <span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span><div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="bg %s">%s</span>'
-                     '<p class="ds">%s</p>%s</div></li>' % (ago2(d), color(x['s']), E(x['n'][0]), x['s'], E(x['n']), FCLS[x['fr']], FREE[x['fr']], E(x['d']),
-                                                            ('<a class="bg t ft" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0]))) if k else ''))
-    else:
-        items.append('<li><span class="fa">%s</span> <span class="ic" style="background:#334155" data-l="📰" aria-hidden="true"></span><div class="bd"><a class="nm" href="/news/">%s</a>'
-                     '<p class="ds">%s</p><span class="bg ft">%s</span></div></li>' % (ago2(d), E(x['title']), E(x.get('why', '')), E(x.get('cat', '소식'))))
+import sys as _sys
+_sys.path.insert(0, HERE)
+from homefeed import build_items as _build_items
+items = _build_items(LIVE, TASKS, NEWS, TODAY_D)
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 ALLPR = json.load(open('assets/prompts.json'))
