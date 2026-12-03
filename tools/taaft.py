@@ -73,7 +73,9 @@ PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'chatgpt': [('무료', '0원', '가입하면 무료'), ('Go', '13,000원/월', '한국 앱스토어 표시가, 2026-10 확인'), ('Plus', '20달러/월', 'OpenAI 공식'), ('Pro', '100달러/월부터', 'OpenAI 공식, 2026-10')],
     'claude': [('무료', '0원', '가입하면 무료'), ('Pro', '20달러/월', 'Anthropic, 미국 월 결제 기준')],
     'gemini': [('무료', '0원', '구글 계정'), ('AI Pro', '29,000원/월', 'Google 한국 가격')],
-    'grok': [('무료', '0원', '로그인'), ('SuperGrok', '30달러/월', 'xAI')],
+    'grok': [('무료', '0원', '사용량 제한'), ('Plus', '8달러/월', 'grok.com 요금표, 2026-12-03 확인'), ('Premium', '30달러/월', '같은 곳'), ('Super', '100달러/월', '같은 곳'), ('Ultra', '200달러/월', '같은 곳')],
+    'midjourney': [('Basic', '10달러/월', '연 결제 시 월 8달러 · 미드저니 공식 도움말, 2026-12-03 확인'), ('Standard', '30달러/월', '연 결제 시 월 24달러'), ('Pro', '60달러/월', '연 결제 시 월 48달러'), ('Mega', '120달러/월', '연 결제 시 월 96달러')],
+    'suno': [('무료', '0원', '하루 50곡 크레딧, 상업 이용·다운로드 불가'), ('Pro', '15,000원/월', '연 결제 시 월 12,000원 · suno.com 한국 요금표, 2026-12-03 확인'), ('Premier', '45,000원/월', '연 결제 시 월 36,000원')],
     'miricanvas': [('무료', '0원', '매일 무료 AI 크레딧'), ('Pro', '13,400원/월', '2026-08 확인')],
 }
 try:
@@ -368,7 +370,10 @@ PLANS = [  # (이름, 금액, 통화, 근거)
     ('챗GPT Pro (가장 낮은 단계)', 100, 'USD', 'OpenAI 공식, 2026-10 3단계(100·200·500달러)'),
     ('클로드 Pro', 20, 'USD', 'Anthropic, 미국 월 결제 기준'),
     ('제미나이 AI Pro', 29000, 'KRW', 'Google 한국 가격'),
-    ('그록 SuperGrok', 30, 'USD', 'xAI'),
+    ('그록 Plus', 8, 'USD', 'grok.com 요금표, 2026-12-03 확인'),
+    ('그록 Premium', 30, 'USD', 'grok.com 요금표, 2026-12-03 확인'),
+    ('미드저니 Standard', 30, 'USD', '미드저니 공식, 2026-12-03 확인'),
+    ('수노 Pro', 15000, 'KRW', 'suno.com 한국 요금, 2026-12-03 확인'),
     ('미리캔버스 Pro', 13400, 'KRW', '2026-08 확인'),
 ]
 rows = ''.join('<tr><td><label><input type="checkbox" class="cp" data-v="%s" data-c="%s"> %s</label></td><td class="r">%s</td><td class="small" style="color:#888">%s</td></tr>'
@@ -391,7 +396,7 @@ CALC = (CSS + '<style>.cc table{width:100%;border-collapse:collapse;font-size:15
         'tr.innerHTML="<td><label><input type=\\"checkbox\\" class=\\"cp\\" checked> </label></td><td class=\\"r\\"></td><td class=\\"small\\" style=\\"color:#888\\">직접 입력</td>";var cb=tr.querySelector(".cp");cb.dataset.v=v;cb.dataset.c=c;tr.querySelector("label").appendChild(document.createTextNode(n));'
         'tr.querySelector(".r").textContent=c==="KRW"?v.toLocaleString("ko-KR")+"원":v+"달러";document.querySelector(".cc tbody").appendChild(tr);document.getElementById("cn").value="";document.getElementById("cv").value="";run()};run()})();</script>')
 out_c = page('/calc/', 'AI 구독료 계산기 - 챗GPT·클로드·제미나이 한 달 원화로 얼마? | AI만렙',
-              '챗GPT Plus·Go, 클로드 Pro, 제미나이 AI Pro, SuperGrok 등 AI 구독을 체크하면 한 달·1년 요금을 원화로 계산. 환율 직접 입력, 서비스 추가 가능.',
+              '챗GPT Plus·Go, 클로드 Pro, 제미나이 AI Pro, 그록, 미드저니, 수노 등 AI 구독을 체크하면 한 달·1년 요금을 원화로 계산. 환율 직접 입력, 서비스 추가 가능.',
               'AI 구독료 계산기', CALC, [('챗GPT Plus 원화로 얼마예요?', '미국 가격 월 20달러예요. 환율과 카드 해외 결제 수수료에 따라 원화 금액이 달라지니, 계산기에 내 카드 환율을 넣어 보세요. 한국 앱 결제는 원화 고정 가격이 따로 있어요.')], 'AI 구독료 계산기')
 sm = open('sitemap.xml').read()
 if '/calc/<' not in sm:

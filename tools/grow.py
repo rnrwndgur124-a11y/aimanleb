@@ -52,7 +52,7 @@ AI = {
  'gemini': dict(ko='제미나이', en='Gemini', co='Google', kind='대화', url='https://gemini.google.com', free='구글 계정만 있으면 무료. 무료 한도가 넉넉한 편이에요.',
    price='AI Pro 월 29,000원', good=['지메일 · 드라이브 · 유튜브와 연결', '이미지 만들기 · 사진 편집(나노바나나)', '검색 섞인 최신 정보'], who='구글 서비스를 많이 쓰는 사람'),
  'grok': dict(ko='그록', en='Grok', co='xAI', kind='대화', url='https://grok.com', free='grok.com · 앱 · X 앱에서 무료. 몇 시간마다 횟수 제한이 있어요.',
-   price='SuperGrok 월 30달러', good=['X(트위터)에서 지금 도는 이야기', '짧고 직설적인 답', '이미지 · 짧은 영상(유료)'], who='실시간 화제 · 반응이 궁금한 사람'),
+   price='Plus 월 8달러 · Premium 월 30달러 (2026-12-03 grok.com)', good=['X(트위터)에서 지금 도는 이야기', '짧고 직설적인 답', '이미지 · 짧은 영상(유료)'], who='실시간 화제 · 반응이 궁금한 사람'),
  'deepseek': dict(ko='딥시크', en='DeepSeek', co='DeepSeek (중국)', kind='대화', url='https://chat.deepseek.com', free='웹 · 앱 채팅은 무료예요.',
    price='채팅 무료 · 개발자 API만 유료', good=['수학 · 논리 풀이 과정', '코딩 도움', '무료로 쓰는 추론 모델'], who='돈 안 들이고 풀이 과정을 보고 싶은 사람'),
  'perplexity': dict(ko='퍼플렉시티', en='Perplexity', co='Perplexity AI (미국)', kind='검색', url='https://www.perplexity.ai',
