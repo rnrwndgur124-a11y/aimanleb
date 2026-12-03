@@ -522,6 +522,16 @@ TOOLS = [
 ('cake','케이크','케이크','한국','L','Y','https://cake.day','짧은 영상 표현으로 영어를 배우고 AI와 말하기 연습을 하는 앱.','영어 말하기 습관',['english', 'korean'],'2026-12-03','',''),
 ('askup','아숙업 (AskUp)','업스테이지','한국','Y','Y','https://pf.kakao.com/_BhxkWxj/chat','카카오톡 채널로 추가해 바로 묻는 업스테이지의 AI. 사진 속 글자 읽기·요약도 해요.','카톡에서 바로 AI 질문',['chat', 'ocr', 'korean'],'2026-12-03','',''),
 ('varco','바르코','엔씨소프트','한국','L','Y','https://www.varco.ai/home/ko','게임사 엔씨의 AI 플랫폼. 글·그림으로 3D 모델과 효과음·사운드를 만들어요.','3D 모델·게임 사운드 만들기',['3d', 'song', 'korean'],'2026-12-03','',''),
+('google-flow-music','구글 플로우 뮤직','Google','미국','L','L','https://www.flowmusic.app','대화하듯 지시하면 노래·반주·뮤직비디오까지 만드는 구글의 음악 AI. 옛 리퓨전·프로듀서AI가 2026년 4월 이름을 바꿨어요.','노래 만들고 고치기',['song', 'stem'],'2026-12-03','',''),
+('flowith','플로위스','Flowith','싱가포르','L','Y','https://flowith.io','하나의 넓은 캔버스에서 글쓰기·디자인·영상·개발을 AI 에이전트에게 맡기는 도구.','여러 단계 작업 맡기기',['agent', 'research', 'writing'],'2026-12-03','',''),
+('lovart','러바트','Lovart','미국','L','Y','https://www.lovart.ai','말로 부탁하면 포스터·브랜드 디자인·이미지를 한 번에 만드는 AI 디자인 에이전트.','브랜드 디자인 한 번에',['design', 'logo', 'image'],'2026-12-03','',''),
+('circleback','서클백','Circleback','미국','L','L','https://circleback.ai','회의를 기록·요약하고 할 일을 다른 앱으로 자동으로 보내는 AI 회의 비서.','회의록·후속 작업 자동화',['meeting', 'transcribe'],'2026-12-03','',''),
+('jamie','제이미','Jamie','독일','L','L','https://www.meetjamie.ai','회의에 봇을 들이지 않고 내 컴퓨터에서 녹음·요약하는 AI 회의록.','봇 없이 회의록',['meeting', 'transcribe'],'2026-12-03','',''),
+('bluedot','블루닷','Bluedot','미국','L','L','https://www.bluedothq.com','봇 없이 크롬·앱에서 회의를 녹음하고 요약하는 AI 노트.','봇 없는 회의 녹음',['meeting', 'transcribe'],'2026-12-03','',''),
+('arcade','아케이드','Arcade','미국','L','L','https://www.arcade.software','제품 화면을 녹화해 클릭해 볼 수 있는 데모와 마케팅 영상으로 바꾸는 AI.','제품 소개 데모·영상',['video', 'design'],'2026-12-03','',''),
+('sider','사이더','Sider','미국','L','Y','https://sider.ai/ko','브라우저 옆에 띄워 웹페이지 요약·번역·글쓰기를 하는 AI 사이드바.','웹 보면서 바로 요약·번역',['browser', 'summary', 'translate'],'2026-12-03','',''),
+('maxai','맥스AI','MaxAI','미국','L','L','https://www.maxai.me','어떤 웹페이지든 옆에서 묻고 요약하고 답장을 쓰는 브라우저 AI.','웹페이지 요약·답장',['browser', 'summary', 'email'],'2026-12-03','',''),
+('harpa','하르파 AI','HARPA AI','미국','L','L','https://harpa.ai','웹페이지를 읽고 요약하고 반복 작업까지 해 주는 브라우저 AI 에이전트.','웹 작업 자동화',['browser', 'automation', 'agent'],'2026-12-03','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)

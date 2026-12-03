@@ -115,7 +115,7 @@ except Exception:
 
 ALIAS = {'chatgpt': 'chatgpt 챗지피티 쳇gpt 쳇지피티 지피티 gpt 오픈ai', 'gemini': '재미나이 제미니 gemini 바드', 'claude': '클로드 claude 앤트로픽', 'copilot': 'copilot 코파일럿 빙',
          'perplexity': '퍼플 perplexity', 'deepseek': '딥씩 deepseek', 'midjourney': '미드저니 mj', 'suno': '수노 suno 작곡', 'canva': '캔바 canva', 'capcut': '캡컷 capcut',
-         'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn', 'notebooklm': '노트북lm 노트북엘엠 제미나이 노트북 gemini notebook', 'le-chat': '르샤 르 샤 미스트랄 바이브 vibe', 'windsurf': '윈드서프 데빈 데스크톱 devin', 'lilys': '릴리스 릴리스ai 리드레이 readray', 'podcastle': '팟캐슬 어싱크 async', 'lmarena': 'lm아레나 엘엠아레나 아레나', 'zoom-ai': '줌 ai 컴패니언 줌메이트 zoommate', 'remove-bg': '리무브비지 리무브bg 누끼', 'triple': '트리플 놀 nol 야놀자'}
+         'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn', 'notebooklm': '노트북lm 노트북엘엠 제미나이 노트북 gemini notebook', 'le-chat': '르샤 르 샤 미스트랄 바이브 vibe', 'windsurf': '윈드서프 데빈 데스크톱 devin', 'lilys': '릴리스 릴리스ai 리드레이 readray', 'podcastle': '팟캐슬 어싱크 async', 'lmarena': 'lm아레나 엘엠아레나 아레나', 'zoom-ai': '줌 ai 컴패니언 줌메이트 zoommate', 'remove-bg': '리무브비지 리무브bg 누끼', 'triple': '트리플 놀 nol 야놀자', 'google-flow-music': '프로듀서ai 프로듀서 리퓨전 riffusion producer 플로우 뮤직'}
 
 
 def extra(t):
@@ -1039,6 +1039,7 @@ CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 s
     ('2026-06', '이름 변경', '줌 AI 컴패니언 → 줌 AI · 줌메이트', 'zoom-ai', '「AI 컴패니언」 이름은 없어지고 기능은 줌 유료 요금제에 기본으로 들어갔어요. 할 일까지 처리하는 줌메이트는 따로 파는 상품이에요.', [], 'Zoom 블로그', 'https://www.zoom.com/en/blog/zoom-ai-companion-zoommate/'),
     ('2026-05-28', '이름 변경', '르 샤 → 미스트랄 바이브', 'le-chat', '미스트랄의 챗봇이 「바이브」로 바뀌고 일 맡기기·코딩·대화 모드로 나뉘었어요. 대화·요금제는 그대로 옮겨져요.', [], 'Mistral 공식 발표', 'https://mistral.ai/news/vibe-agent/'),
     ('2026-05-15', '종료', '루 코드 (Roo Code)', 'roo-code', 'VS Code 코딩 에이전트 개발이 끝났어요. 팀은 클라우드 에이전트 「루모트」로 옮겼어요.', ['cline', 'kilo-code'], 'The New Stack 보도', 'https://thenewstack.io/roo-code-cloud-ides-ai-coding/'),
+    ('2026-04-20', '이름 변경', '프로듀서AI(옛 리퓨전) → 구글 플로우 뮤직', 'google-flow-music', '구글이 인수한 음악 AI 프로듀서AI가 「구글 플로우 뮤직」으로 바뀌었어요. producer.ai·riffusion.com은 flowmusic.app으로 연결돼요.', ['suno', 'udio'], '9to5Google 보도', 'https://9to5google.com/2026/04/20/producerai-becomes-google-flow-music/'),
     ('2026-04-30', '종료', '위스크 (구글)', 'whisk', '그림 섞기 실험 도구가 끝나고 기능이 구글 플로우로 옮겨졌어요.', ['google-flow'], 'Google Workspace 업데이트', 'https://workspaceupdates.googleblog.com/2026/03/whisk-is-moving-to-flow-on-april-30-2026.html'),
     ('2026-04-26', '종료', '소라 웹·앱 (OpenAI)', 'sora', 'OpenAI 영상 앱 소라가 문을 닫았어요.', ['veo', 'kling', 'runway'], 'OpenAI 도움말 센터', 'https://help.openai.com/en/articles/20001152'),
     ('2023-07-24', '종료', '온글잎 폰트 제작', 'ownglyph', '손글씨로 폰트를 만들어 주던 기능이 끝났어요. 이미 만든 무료 폰트만 받을 수 있어요.', [], '온글잎 공지', 'https://ownglyph.com/notice'),
