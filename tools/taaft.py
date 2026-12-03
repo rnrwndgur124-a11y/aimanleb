@@ -386,6 +386,49 @@ if '/deals/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/deals/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('deals ok')
 
+# ===== /events/ AI 행사 일정 =====
+exec(open(os.path.join(HERE, 'events.py'), encoding='utf-8').read())
+KIND = {'kr': '🇰🇷 국내', 'world': '🌏 해외', 'launch': '🚀 출시'}
+def ev_li(e, past=False):
+    st, en, nm, pl, ds, cost, sn, su, kd = e
+    a, b = datetime.date.fromisoformat(st), datetime.date.fromisoformat(en)
+    wd = '월화수목금토일'
+    when = '%d월 %d일(%s)' % (a.month, a.day, wd[a.weekday()]) + ('' if a == b else ' ~ %d월 %d일(%s)' % (b.month, b.day, wd[b.weekday()]))
+    if a.year != TODAY_D.year:
+        when = '%d년 ' % a.year + when
+    n = (a - TODAY_D).days
+    badge = '' if past else ('<span class="dd">진행 중</span>' if a <= TODAY_D <= b else '<span class="dd">D-%d</span>' % n)
+    ics = ''
+    if not past:
+        ics_txt = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//aimanleb//KO\r\nBEGIN:VEVENT\r\nUID:%s@aimanleb.com\r\nDTSTART;VALUE=DATE:%s\r\nDTEND;VALUE=DATE:%s\r\nSUMMARY:%s\r\nLOCATION:%s\r\nURL:%s\r\nEND:VEVENT\r\nEND:VCALENDAR' % (
+            st + nm[:6].encode().hex(), a.strftime('%Y%m%d'), (b + datetime.timedelta(days=1)).strftime('%Y%m%d'), nm.replace(',', ' '), pl.replace(',', ' '), su)
+        import urllib.parse as _up
+        ics = ' <a class="bg t" download="%s.ics" href="data:text/calendar;charset=utf-8,%s">📅 내 캘린더에 추가</a>' % (E(re.sub(r'[^0-9A-Za-z가-힣]+', '_', nm)[:30]), _up.quote(ics_txt))
+    return ('<li class="ev %s"><div class="small" style="color:#5b4cf0;font-weight:700">%s · %s%s</div><h3>%s</h3><div class="small" style="color:#666">📍 %s · 💳 %s</div><p>%s</p>'
+            '<p class="small">출처: <a href="%s" target="_blank" rel="nofollow noopener">%s</a>%s</p></li>') % (kd, when, KIND[kd], badge, E(nm), E(pl), E(cost), E(ds), su, E(sn), ics)
+up = sorted([e for e in EVENTS if e[1] >= TODAY], key=lambda e: e[0])
+past = sorted([e for e in EVENTS if e[1] < TODAY], key=lambda e: e[0], reverse=True)
+ebody = (CSS + '<style>.evl{list-style:none;padding:0}.evl li{border:1px solid #eef0f6;border-radius:16px;padding:14px;margin:10px 0;background:#fff}.evl h3{margin:4px 0;font-size:18px}'
+         '.dd{background:#ff4d4f;color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;margin-left:6px}.evf button{border:1px solid #d9dcef;background:#fff;border-radius:99px;padding:7px 13px;margin:0 4px 6px 0;font-size:14px;cursor:pointer}.evf button.on{background:#5b4cf0;color:#fff;border-color:#5b4cf0}'
+         '.evp li{opacity:.75}</style>'
+         '<span class="meta" style="color:var(--brand);font-weight:700">📅 AI 행사</span><h1>AI 행사·컨퍼런스 일정 %d</h1>' % TODAY_D.year
+         + '<p>국내외 AI 전시회·컨퍼런스·축제·서비스 출시일을 날짜순으로 모았어요. 공식 페이지나 기사로 <b>확인된 일정만</b> 올려요. 📅 버튼을 누르면 휴대폰 캘린더에 바로 추가돼요. (마지막 확인 %s)</p>' % TODAY
+         + '<div class="evf"><button class="on" data-k="">전체</button><button data-k="kr">🇰🇷 국내</button><button data-k="world">🌏 해외</button><button data-k="launch">🚀 출시</button></div>'
+         + '<h2>⏰ 다가오는 행사 %d개</h2><ul class="evl">' % len(up) + ''.join(ev_li(e) for e in up) + '</ul>'
+         + '<details><summary><b>지난 행사 %d개</b></summary><ul class="evl evp">' % len(past) + ''.join(ev_li(e, True) for e in past) + '</ul></details>'
+         + '<p class="small" style="color:#777">일정·장소는 주최 측 사정으로 바뀔 수 있어요. 가기 전에 공식 페이지를 꼭 확인하세요. 빠진 행사는 <a href="/contact/">알려 주세요</a>.</p>'
+         + '<p><a class="cta g" href="/news/">📰 AI 뉴스</a><a class="cta g" href="/deals/">🎁 AI 혜택</a></p>'
+         + '<script>document.querySelector(".evf").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});'
+           'document.querySelectorAll("li.ev").forEach(function(l){l.style.display=!b.dataset.k||l.classList.contains(b.dataset.k)?"":"none"})}</script>')
+page('/events/', 'AI 행사 일정 2026·2027 - AI 컨퍼런스·전시회·페스티벌 모음 | AI만렙',
+     'AI 행사 일정 한눈에: 전국민 AI 페스티벌(12/11~13 DDP), NeurIPS 2026, 모두의 AI 출시(12/15), CES 2027 등 국내외 AI 컨퍼런스·전시회 날짜·장소·비용. 캘린더 추가 가능.',
+     'AI 행사', ebody, [('이번 달 AI 행사는?', ', '.join('%s(%s)' % (e[2], e[0][5:].replace('-', '/')) for e in up[:4]) + ' 등이 있어요.' if up else '곧 업데이트해요.'),
+                       ('무료로 갈 수 있는 AI 행사는?', ', '.join(e[2] for e in up if '무료' in e[5]) + '는 무료예요.' if any('무료' in e[5] for e in up) else '페이지에서 비용을 확인하세요.')], 'AI 행사 일정')
+sm = open('sitemap.xml').read()
+if '/events/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/events/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('events', len(up), len(past))
+
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
@@ -413,7 +456,7 @@ today_n = len([z for z in feed if z[1] == TODAY])
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
 FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
         '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
