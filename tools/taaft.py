@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TAAFT식 구조: /tool/<도구>/ 상세, /task/<할 일>/, /tasks/ 허브, /saved/ 보관함, /submit/ 등록 신청, /new/ 새로 들어온 AI.
+"""AI 디렉토리 구조: /tool/<도구>/ 상세, /task/<할 일>/, /tasks/ 허브, /saved/ 보관함, /submit/ 등록 신청, /new/ 새로 들어온 AI.
 데이터는 tools/aidb.py. python3 tools/taaft.py"""
 import os, json, re, datetime, html
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -66,7 +66,7 @@ def row(t, show_tasks=True):
     _tk = tasks_of(t)
     tk = (''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:2]) + ('<a class="bg t more" href="/tool/%s/">+%d</a>' % (t['s'], len(_tk) - 2) if len(_tk) > 2 else '')) if show_tasks else ''
     a = ago(t['add'])
-    return ('<li><span class="ic" style="background:%s">%s</span><div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
+    return ('<li><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
             '<p class="ds">%s</p>%s%s</div><button class="sv" data-sv="%s" aria-label="보관함">☆</button></li>'
             % (color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk, t['s']))
 
@@ -79,6 +79,7 @@ import json as _json
 # 제휴(수수료) 링크: 회장님이 제휴 프로그램에 가입해 받은 링크만 넣는다. 비어 있으면 공식 주소로 보낸다.
 AFF = {}
 AFFNOTE = '<p class="small" style="margin-top:-4px">🔗 <b>제휴 링크</b>예요. 이 링크로 가입·결제하면 AI만렙이 수수료를 받을 수 있지만, 내는 돈은 같아요. 추천 순서·별점에는 영향이 없어요.</p>'
+AFFGEN = '<p class="affn">ⓘ 이 페이지의 일부 링크(「공식 사이트 열기」 등)는 제휴 링크일 수 있으며, 이를 통해 가입·결제하면 AI만렙이 수수료를 받을 수 있습니다. 이용자가 내는 돈은 같고, 제휴 여부는 추천 순서·평가에 영향을 주지 않아요. <a href="/advertise/#rule">광고·제휴 원칙</a></p>'
 PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'chatgpt': [('무료', '0원', '사용량 제한'), ('Go', '13,000원/월', '광고가 붙을 수 있음 · chatgpt.com 한국 요금표, 2026-12-03 확인'), ('Plus', '29,000원/월', '고급 추론 모델 · 심층 리서치 확장'), ('Pro', '159,000원/월부터', '3가지 사용량 등급')],
     'claude': [('무료', '0원', '5시간·주간 사용량 제한'), ('Pro', '22달러/월', '연 구독 시 월 19달러 · 부가세 10% 포함 · claude.com 한국 요금표, 2026-12-03 확인'), ('Max', '110달러/월', 'Pro 사용량의 5배'), ('Ultra', '220달러/월', 'Pro 사용량의 10배')],
@@ -250,11 +251,11 @@ for t in T:
     hows = [TASKS[k][4] for k in tasks_of(t) if TASKS[k][4]]
     hows = list(dict.fromkeys(hows))[:4]
     hown = {v: next(TASKS[k][0] for k in TASKS if TASKS[k][4] == v) for v in hows}
-    body = (CSS + '<div class="th2"><span class="ic" style="background:%s">%s</span><div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
+    body = (CSS + '<div class="th2"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + '<p style="font-size:17px">%s</p>' % E(t['d'])
-            + ('<p><a class="cta" href="/go/%s/" target="_blank" rel="nofollow noopener%s">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'], AFFNOTE if AFF.get(t['s']) else '', ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
+            + ('<p><a class="cta" href="/go/%s/" target="_blank" rel="nofollow noopener%s">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'], AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
@@ -428,6 +429,7 @@ else:
 s = s[:a] + DIR + s[b:]
 s = re.sub(r'AI 도구 모음 <span class="grad">\d+개</span>', 'AI 도구 모음 <span class="grad">%d개</span>' % len(LIVE), s)
 s = re.sub(r'<title>AI 도구 모음 \d+개', '<title>AI 도구 모음 %d개' % len(LIVE), s)
+s = re.sub(r'(og:title" content="|twitter:title" content=")AI 도구 모음 \d+개', lambda m: m.group(1) + 'AI 도구 모음 %d개' % len(LIVE), s)
 s = re.sub(r'할 일로 AI 찾기 \(\d+가지 · AI \d+개\)', '할 일로 AI 찾기 (%d가지 · AI %d개)' % (len(TASKS), len(LIVE)), s)
 s = s.replace('뭘 써야 할지 모르겠다면 여기서 골라 보세요. 이름이나 하고 싶은 일로 검색해도 돼요.', '하고 싶은 일로 검색하고, 무료·한국어로 걸러 보세요. ☆를 누르면 내 보관함에 모여요.')
 open(P, 'w').write(s)
@@ -523,9 +525,10 @@ dbody = (CSS + '<style>.dl2{list-style:none;padding:0}.dl2 li{border:1px solid #
          '.dd{background:#ff4d4f;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;margin-left:6px;vertical-align:middle}.dw{background:#fff7e6;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px}</style>'
          '<span class="meta" style="color:var(--brand);font-weight:700">🎁 AI 혜택</span><h1>지금 받을 수 있는 AI 무료·할인 혜택</h1>'
          '<p>공식 발표나 기사로 <b>확인된 혜택만</b> 모았어요. 마감이 지나면 내리고, 새 혜택이 나오면 바로 올려요. (마지막 확인 %s)</p>' % TODAY
+         + '<p class="affn">ⓘ 이 페이지의 일부 링크는 제휴 링크일 수 있으며, 이를 통해 가입·결제하면 AI만렙이 수수료를 받을 수 있습니다. 지금 이 페이지의 혜택 링크는 모두 공식 페이지로 바로 가는 일반 링크이고, 제휴 여부는 혜택 소개 순서에 영향을 주지 않아요. <a href="/advertise/#rule">광고·제휴 원칙</a></p>'
          + '<h2>⏰ 기간 한정</h2><ul class="dl2">' + ''.join('<li><h3>%s%s</h3><div class="small" style="color:#666">대상: %s%s</div><p>%s</p><div class="dw">⚠ %s</div><p class="small">출처: <a href="%s" target="_blank" rel="nofollow noopener">%s</a> · %s 확인</p></li>'
                                                             % (E(a), dday(d), E(b), (' · 마감 %s' % d) if d else '', E(c), E(w), u, E(sn), ck) for a, b, c, d, w, sn, u, ck in DEALS if not d or d >= TODAY) + '</ul>'
-         + '<h2>💚 언제나 무료로 쓰는 AI</h2><ul class="tl2">' + ''.join('<li><span class="ic" style="background:%s">%s</span><div class="bd"><a class="nm" href="/tool/%s/">%s</a><p class="ds">%s</p></div></li>' % (color(s_), E(n_[0]), s_, E(n_), E(m_))
+         + '<h2>💚 언제나 무료로 쓰는 AI</h2><ul class="tl2">' + ''.join('<li><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a><p class="ds">%s</p></div></li>' % (color(s_), E(n_[0]), s_, E(n_), E(m_))
                                                                 for s_, m_ in ALWAYS for n_ in [next((t['n'] for t in T if t['s'] == s_), s_)]) + '</ul>'
          + '<p class="small" style="color:#777">혜택 조건은 회사 사정으로 바뀔 수 있어요. 신청 전 공식 페이지 조건을 꼭 확인하세요. AI만렙은 혜택 회사에서 돈을 받지 않아요.</p>'
          + '<p><a class="cta g" href="/calc/">💰 구독료 계산기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>')
@@ -763,8 +766,8 @@ rbody = (CSS + '<style>.rk{list-style:none;padding:0;counter-reset:r}.rk li{disp
          '.rk .nm{font-weight:700;font-size:16px}.rk .st{margin-left:auto;text-align:right;white-space:nowrap}.rk .st b{font-size:20px}.rk .st small{display:block;color:#888}.rtab button{border:1px solid #d9dcef;background:#fff;border-radius:99px;padding:7px 13px;margin:0 4px 6px 0;font-size:14px;cursor:pointer}.rtab button.on{background:#5b4cf0;color:#fff}</style>'
          '<span class="meta" style="color:var(--brand);font-weight:700">⭐ 이용자 별점</span><h1>이용자 별점 AI 순위</h1>'
          '<p>AI만렙 이용자가 직접 준 별점으로만 매긴 순위예요. 평가가 <b>3개 이상</b> 모인 AI만 순위에 올라가고, 숫자는 실시간으로 바뀌어요. 써 본 AI가 있으면 각 AI 페이지에서 별점을 남겨 주세요.</p>'
-         '<div class="rtab"><button class="on" data-m="avg">별점 높은 순</button><button data-m="cnt">평가 많은 순</button></div><p class="small" id="rs" style="color:#666">불러오는 중…</p><ol class="rk" id="rk"></ol>'
-         '<p><a class="cta g" href="/tools/">AI 도구 전체 보기</a><a class="cta g" href="/rank/">AI 순위(이용자 수 기준)</a></p>'
+         '<div class="rtab"><button class="on" data-m="avg">별점 높은 순</button><button data-m="cnt">평가 많은 순</button></div><p class="small" id="rs" style="color:#666">%%RS%%</p><ol class="rk" id="rk"></ol>'
+         '<p><a class="cta g" href="/tools/">AI 도구 전체 보기</a><a class="cta g" href="/stats/">AI 순위(이용자 수 기준)</a><a class="cta g" href="/rank/">한국인이 뽑은 AI 순위(투표)</a></p>'
          '<script>(function(){var N=' + json.dumps(RN, ensure_ascii=False) + ',M="avg",A=[];'
          'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
          'function draw(){var L=A.filter(function(x){return x.c>=3});L.sort(M==="avg"?function(a,b){return b.a-a.a||b.c-a.c}:function(a,b){return b.c-a.c||b.a-a.a});'
@@ -772,12 +775,28 @@ rbody = (CSS + '<style>.rk{list-style:none;padding:0;counter-reset:r}.rk li{disp
          'document.getElementById("rk").innerHTML=L.length?L.slice(0,50).map(function(x,i){var n=N[x.s];return "<li><span class=\\"no\\">"+(i+1)+"</span><div><a class=\\"nm\\" href=\\"/tool/"+x.s+"/\\">"+esc(n[0])+"</a><div class=\\"small\\" style=\\"color:#888\\">"+esc(n[1])+" · "+esc(n[2])+"</div></div><div class=\\"st\\"><b>★ "+x.a.toFixed(1)+"</b><small>"+x.c+"명</small></div></li>"}).join(""):"<li>아직 평가가 3개 이상 모인 AI가 없어요. 써 본 AI 페이지에서 첫 별점을 남겨 주세요!</li>"}'
          'document.querySelector(".rtab").onclick=function(e){var b=e.target.closest("button");if(!b)return;M=b.dataset.m;[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});draw()};'
          'fetch("https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rate.json").then(function(r){return r.json()}).then(function(d){d=d||{};A=Object.keys(d).filter(function(s){return N[s]}).map(function(s){var v=Object.values(d[s]).filter(function(x){return typeof x==="number"});return{s:s,c:v.length,a:v.length?v.reduce(function(p,q){return p+q},0)/v.length:0}});draw()}).catch(function(){document.getElementById("rs").textContent="잠시 후 다시 열어 주세요."})})();</script>')
+try:
+    SNAP = json.load(open('assets/vote-snapshot.json'))
+except Exception:
+    SNAP = {'ratings': 0, 'checked': ''}
+NRATE = int(SNAP.get('ratings', 0))
+try:
+    _d = datetime.datetime.fromisoformat(SNAP['checked']); _ck = '%d월 %d일 %d시 %d분' % (_d.month, _d.day, _d.hour, _d.minute)
+except Exception:
+    _ck = ''
+rbody = rbody.replace('%%RS%%', '지금까지 모인 실제 별점: <b>%d개</b> (%s 확인). 평가가 3개 이상 모인 AI가 생기면 여기에 순위가 나타나요. 페이지를 열면 최신 별점으로 바뀌어요.' % (NRATE, _ck))
 page('/rated/', '이용자 별점 AI 순위 - 직접 써 본 사람들이 매긴 AI 평점 | AI만렙', 'AI만렙 이용자가 직접 준 별점으로만 매긴 AI 순위. 평가 3개 이상인 AI만, 실시간 반영.',
      '이용자 별점 순위', rbody, [('별점은 누가 매겨요?', 'AI만렙을 쓰는 사람들이 각 AI 페이지에서 익명으로 1~5점을 줘요. 한 사람이 한 AI에 한 번만 줄 수 있어요.')], '이용자 별점 AI 순위')
 sm = open('sitemap.xml').read()
-if '/rated/<' not in sm:
+if NRATE < 10:  # 별점이 적은 동안은 얇은 페이지로 보이지 않게 검색 제외
+    _h = open('rated/index.html').read()
+    if 'name="robots"' not in _h:
+        open('rated/index.html', 'w').write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1))
+    sm = re.sub(r'<url><loc>https://aimanleb.com/rated/</loc>.*?</url>\n?', '', sm, flags=re.S)
+    open('sitemap.xml', 'w').write(sm)
+elif '/rated/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/rated/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
-print('rated ok')
+print('rated ok', NRATE)
 
 # ===== /free/ 무료 AI 모음 =====
 FREE_T = [t for t in LIVE if t['fr'] == 'Y']
@@ -849,7 +868,7 @@ if '/price/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/price/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('price', len(PB))
 
-# ===== /lists/ AI 모음집 (TAAFT Collections) =====
+# ===== /lists/ AI 모음집 =====
 TLISTS = {}
 lhub = []
 for ls_, ln, ld, lf in LISTS:
@@ -882,60 +901,13 @@ abody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">�
          '<tr><td><b>추천 자리</b></td><td>할 일 페이지 맨 위 · 첫 화면 소개 자리 (항상 「광고」 표시)</td><td class="r">준비 중</td></tr>'
          '<tr><td><b>뉴스레터 스폰서</b></td><td>주간 「이번 주 AI 소식」 한 칸 소개</td><td class="r">준비 중</td></tr>'
          '<tr><td><b>제휴(가입 수수료)</b></td><td>AI 상세 페이지 「공식 사이트 열기」에 제휴 링크 연결 (「제휴 링크」 표시)</td><td class="r">수수료</td></tr><tr><td><b>회사 도입 연결</b></td><td>도입 상담 회사를 교육·도입 업체에 연결 (<a href="/business/">회사 AI 도입 상담</a>)</td><td class="r">소개비</td></tr><tr><td><b>행사 알림</b></td><td>AI 행사 일정 페이지 소개 (공식 확인되는 행사)</td><td class="r">무료</td></tr></table>'
-         + '<h2>원칙</h2><ul><li>돈을 받은 자리에는 항상 <b>「광고」</b>를 표시해요.</li><li>가입 수수료를 받는 링크에는 <b>「제휴 링크」</b>를 표시해요. 이용자가 내는 금액은 같아요.</li><li>무료 등록 순위·이용자 별점·순위 페이지는 돈으로 바꾸지 않아요.</li><li>사실과 다른 문구, 과장된 효능 문구는 싣지 않아요.</li></ul>'
+         + '<h2 id="rule">원칙</h2><ul><li>돈을 받은 자리에는 항상 <b>「광고」</b>를 표시해요.</li><li>가입 수수료를 받는 링크에는 <b>「제휴 링크」</b>를 표시해요. 이용자가 내는 금액은 같아요.</li><li>무료 등록 순위·이용자 별점·순위 페이지는 돈으로 바꾸지 않아요.</li><li>사실과 다른 문구, 과장된 효능 문구는 싣지 않아요.</li></ul>'
          + '<p><a class="cta" href="mailto:rnrwndgur124@naver.com?subject=%5BAI%EB%A7%8C%EB%A0%99%20%EA%B4%91%EA%B3%A0%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98%5D">✉️ 광고·제휴 문의 메일</a><a class="cta g" href="/submit/">➕ 무료 등록 신청</a></p>'
          + '<style>.ptb{width:100%;border-collapse:collapse;font-size:15px}.ptb td{padding:10px 6px;border-bottom:1px solid #eef0f6;vertical-align:top}.ptb .r{text-align:right;font-weight:700;white-space:nowrap}</style>')
 page('/advertise/', 'AI만렙 광고·제휴 안내 - 한국 AI 사용자에게 AI 서비스 알리기', 'AI만렙 광고·제휴: AI 서비스 무료 등록, 추천 자리, 뉴스레터 스폰서, AI 행사 알림. 광고에는 항상 「광고」 표시.',
      '광고·제휴', abody, [('AI 서비스를 소개받으려면 돈을 내야 하나요?', '아니요. 무료 등록 신청으로 검토 후 소개해요. 돈을 받은 추천 자리에는 항상 「광고」를 표시해요.')], 'AI만렙 광고·제휴')
 print('advertise ok')
 
-# ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
-NEWS = json.load(open('news/items.json'))
-NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
-def ndate(s):
-    m = re.match(r'(\d+)월 (\d+)일', s or '')
-    if not m: return None
-    y = TODAY_D.year if int(m.group(1)) <= TODAY_D.month else TODAY_D.year - 1
-    return datetime.date(y, int(m.group(1)), int(m.group(2))).isoformat()
-def ago2(d):
-    n = (TODAY_D - datetime.date.fromisoformat(d)).days
-    return '오늘' if n <= 0 else '어제' if n == 1 else '%d일 전' % n
-feed = [('t', t['add'], t, i) for i, t in enumerate(LIVE)] + [('n', ndate(x['date']), x, i) for i, x in enumerate(NEWS) if ndate(x['date'])]
-feed.sort(key=lambda z: (z[1], z[0] == 't', z[3] if z[0] == 't' else -z[3]), reverse=True)
-feed = [z[:3] for z in feed]
-items = []
-for kind, d, x in feed[:10]:
-    if kind == 't':
-        k = tasks_of(x)[0] if tasks_of(x) else ''
-        items.append('<li><span class="fa">%s</span><span class="ic" style="background:%s">%s</span><div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="bg %s">%s</span>'
-                     '<p class="ds">%s</p></div>%s</li>' % (ago2(d), color(x['s']), E(x['n'][0]), x['s'], E(x['n']), FCLS[x['fr']], FREE[x['fr']], E(x['d']),
-                                                            ('<a class="bg t ft" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0]))) if k else ''))
-    else:
-        items.append('<li><span class="fa">%s</span><span class="ic" style="background:#334155">📰</span><div class="bd"><a class="nm" href="/news/">%s</a>'
-                     '<p class="ds">%s</p></div><span class="bg ft">%s</span></li>' % (ago2(d), E(x['title']), E(x.get('why', '')), E(x.get('cat', '소식'))))
-today_n = len([z for z in feed if z[1] == TODAY])
-def cnt(path):
-    return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
-TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', len(json.load(open('assets/prompts.json')))), ('/stats/', 'AI 순위', 10), ('/free/', '💚 무료 AI', len(FREE_T)), ('/lists/', '📚 모음집', len(lhub)), ('/for/', '👥 직업별', len(ROLES)), ('/compare/', '⚖️ 나란히 비교', len(CMP)), ('/events/', '📅 AI 행사', len([1 for e in EVENTS if e[1] >= TODAY])), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY])), ('/models/', '🧠 모델 가격', 12), ('/weekly/', '📰 이번 주 소식', None), ('/changes/', '🔄 문 닫은·바뀐 AI', None), ('/business/', '🏢 회사 도입 상담', None)]
-FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
-        '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
-        '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
-        '.hfeed{max-width:1000px;margin:0 auto 26px;padding:0 12px}.hfeed h2{font-size:19px;margin:6px 0 8px}.hfeed .fa{flex:none;width:46px;font-size:12px;color:#888;padding-top:12px}'
-        '.hfeed .ft{flex:none;align-self:center}.hfeed .tl2 .bd{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}.hfeed .tl2 li{padding:11px 12px}.hfeed .ds{margin:2px 0 0}@media(max-width:600px){.hfeed .ft{display:none}.hfeed .fa{width:34px;font-size:11px}}</style>'
-        '<nav class="ftb" aria-label="모아 보기">' + ''.join(('<a href="%s">%s <small>%s</small></a>' % (u, n, format(c, ','))) if c is not None else ('<a href="%s">%s</a>' % (u, n)) for u, n, c in TABS) + '</nav></div>'
-        '<section class="hfeed">' + CSS + '<h2>⚡ 방금 들어온 AI · 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
-        '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section><!--/FEED-->')
-H = open('index.html').read()
-if '<!--FEED-->' in H:
-    a = H.find('<!--FEED-->'); b = H.find('<!--/FEED-->') + len('<!--/FEED-->')
-else:
-    a = b = H.find('<div class="vs vsh5">')
-H = H[:a] + FEED + H[b:]
-H = re.sub(r'전체 \d+가지 →', '전체 %d가지 →' % len(TASKS), H)
-H = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지', '<p class="hsub">AI %d개 · 할 일 %d가지' % (len(LIVE), len(TASKS)), H)
-open('index.html', 'w').write(H)
-print('home feed', len(items), 'today', today_n)
 
 # ===== /go/<slug>/ 바깥 링크 한 곳 관리 (제휴 링크로 바꿔 끼우기 쉽게, 검색 제외) =====
 for t in T:
@@ -1082,7 +1054,7 @@ _undated = [c for c in CHANGES if not c[0]]
 _nend = len([c for c in CHANGES if c[1] in ('종료', '접속 불가')])
 cbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🔄 AI 서비스 변경 기록 · %s 기준</span>' % TODAY
          + '<h1>문 닫거나 이름 바뀐 AI 모음 (2026)</h1>'
-         + '<p><b>한 줄 요약:</b> 즐겨 쓰던 AI가 갑자기 안 열리면 여기부터 보세요. 서비스 종료 %d곳, 이름·주소 변경·인수 %d곳을 날짜와 공식 출처, 대신 쓸 AI까지 정리했어요. AI만렙에 등록된 AI %d개의 공식 사이트를 12월 3일에 하나씩 열어 확인했어요.</p>' % (_nend, len(CHANGES) - _nend, len(T))
+         + '<p><b>한 줄 요약:</b> 즐겨 쓰던 AI가 갑자기 안 열리면 여기부터 보세요. 서비스 종료 %d곳, 이름·주소 변경·인수 %d곳을 날짜와 공식 출처, 대신 쓸 AI까지 정리했어요. 2026년 12월 3일, 그날까지 등록된 AI 535개의 공식 사이트를 차례로 열어 확인했어요. 봇 차단으로 열리지 않은 몇 곳은 이 목록에 넣지 않았어요.</p>' % (_nend, len(CHANGES) - _nend)
          + '<h2>날짜순</h2><ol class="wl cl">' + ''.join(_cli(c) for c in _dated) + '</ol>'
          + '<h2>날짜는 안 나왔지만 바뀐 것 (12/3 공식 사이트 확인)</h2><ol class="wl cl">' + ''.join(_cli(c) for c in _undated) + '</ol>'
          + '<p>더 아는 소식이 있으면 <a href="mailto:rnrwndgur124@naver.com">메일</a>로 알려 주세요. 공식 출처를 확인한 뒤 올려요.</p>'
@@ -1094,6 +1066,145 @@ if 'aimanleb.com/changes/<' not in sm:
     sm = sm.replace('</urlset>', '<url><loc>https://aimanleb.com/changes/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY)
 open('sitemap.xml', 'w').write(sm)
 print('changes ok', len(CHANGES))
+
+# ===== 첫 화면: 방금 들어온 AI·소식 + 모아 보기 (숫자는 전부 실제 개수를 세서 자동으로) =====
+NEWS = json.load(open('news/items.json'))
+NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
+def ndate(s):
+    m = re.match(r'(\d+)월 (\d+)일', s or '')
+    if not m: return None
+    y = TODAY_D.year if int(m.group(1)) <= TODAY_D.month else TODAY_D.year - 1
+    return datetime.date(y, int(m.group(1)), int(m.group(2))).isoformat()
+def ago2(d):
+    n = (TODAY_D - datetime.date.fromisoformat(d)).days
+    return '오늘' if n <= 0 else '어제' if n == 1 else '%d일 전' % n
+feed = [('t', t['add'], t, i) for i, t in enumerate(LIVE)] + [('n', ndate(x['date']), x, i) for i, x in enumerate(NEWS) if ndate(x['date'])]
+feed.sort(key=lambda z: (z[1], z[0] == 't', z[3] if z[0] == 't' else -z[3]), reverse=True)
+feed = [z[:3] for z in feed]
+items = []
+for kind, d, x in feed[:8]:
+    if kind == 't':
+        k = tasks_of(x)[0] if tasks_of(x) else ''
+        items.append('<li><span class="fa">%s</span> <span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span><div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="bg %s">%s</span>'
+                     '<p class="ds">%s</p>%s</div></li>' % (ago2(d), color(x['s']), E(x['n'][0]), x['s'], E(x['n']), FCLS[x['fr']], FREE[x['fr']], E(x['d']),
+                                                            ('<a class="bg t ft" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0]))) if k else ''))
+    else:
+        items.append('<li><span class="fa">%s</span> <span class="ic" style="background:#334155" data-l="📰" aria-hidden="true"></span><div class="bd"><a class="nm" href="/news/">%s</a>'
+                     '<p class="ds">%s</p><span class="bg ft">%s</span></div></li>' % (ago2(d), E(x['title']), E(x.get('why', '')), E(x.get('cat', '소식'))))
+def cnt(path):
+    return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
+ALLPR = json.load(open('assets/prompts.json'))
+NPROMPT = len(ALLPR)
+NWORDS = open('words/index.html', encoding='utf-8').read().count('class="wd"')
+NDEAL = len([1 for z in DEALS if not z[3] or z[3] >= TODAY])
+NEVT = len([1 for e in EVENTS if e[1] >= TODAY])
+NWEEK = len([t for t in LIVE if t['add'] and t['add'] >= (TODAY_D - datetime.timedelta(days=6)).isoformat()])
+COUNTS = {'ai': len(LIVE), 'ai_all': len(T), 'tasks': len(TASKS), 'how': cnt('how'), 'prompts': NPROMPT, 'vs': cnt('vs'), 'what': cnt('what'), 'words': NWORDS,
+          'models': len(MODELS), 'free': len(FREE_T), 'roles': len(ROLES), 'lists': len(LISTS), 'news': len(NEWS), 'deals': NDEAL, 'events': NEVT,
+          'alt': cnt('alt'), 'changes': len(CHANGES), 'new_week': NWEEK, 'updated': TODAY}
+json.dump(COUNTS, open('assets/stats.json', 'w'), ensure_ascii=False)
+C = COUNTS
+HUBL = [('/tools/', '🧰', 'AI 도구 전체', '%d개' % C['ai'], '무료·한국어·국산으로 걸러 보기'),
+        ('/tasks/', '✅', '할 일로 AI 찾기', '%d가지' % C['tasks'], 'PPT·자막·번역·그림·노래…'),
+        ('/vs/', '⚔️', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'),
+        ('/compare/', '⚖️', '나란히 비교', None, '무료·요금·한국어를 한 표로'),
+        ('/what/', '🤖', 'AI 종류·요금', '%d종' % C['what'], '무료 범위와 유료 요금 정리'),
+        ('/how/', '🛠', 'AI 활용법', '%d가지' % C['how'], '상황별로 따라 하기'),
+        ('/prompts/', '📋', '프롬프트 모음', '%d개' % C['prompts'], '복사해서 바로 쓰기'),
+        ('/free/', '💚', '무료 AI', '%d개' % C['free'], '가입만 하면 무료로 시작'),
+        ('/for/', '👥', '직업별 AI', '%d개 직업' % C['roles'], '교사·마케터·개발자·사장님…'),
+        ('/lists/', '📚', 'AI 모음집', '%d개' % C['lists'], '주제별로 묶어 보기'),
+        ('/new/', '🆕', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], '추가된 날짜순'),
+        ('/news/', '📰', 'AI 뉴스', '%d개' % C['news'], '쉬운 말 요약 + 원문 링크'),
+        ('/deals/', '🎁', 'AI 혜택', '%d개' % C['deals'], '할인·무료 체험·학생 혜택'),
+        ('/events/', '📅', 'AI 행사', '%d개' % C['events'], '다가오는 행사 일정'),
+        ('/calc/', '💰', '구독료 계산기', None, '내 AI 구독, 한 달에 얼마?'),
+        ('/models/', '🧠', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 100만 토큰당 요금'),
+        ('/stats/', '📊', 'AI 순위·통계', None, '한국 이용자 수로 본 순위'),
+        ('/words/', '📖', 'AI 용어 사전', '%d개' % C['words'], 'LLM·토큰·에이전트 뜻'),
+        ('/playground/', '🎡', 'AI 놀이터', None, '운세·사주·타로·삼행시'),
+        ('/changes/', '🔄', '문 닫은·바뀐 AI', '%d곳' % C['changes'], '서비스 종료·이름 변경 기록'),
+        ('/business/', '🏢', '회사 AI 도입 상담', None, '맞는 도구 조합 무료 추천')]
+FCSS = ('<style>.hfeed{max-width:1100px;margin:30px auto 0;padding:0 16px}.hfeed h2{font-size:21px;margin:0 0 8px}.hfeed .fa{flex:none;width:46px;font-size:12px;color:#888;padding-top:12px}'
+        '.hfeed .ft{display:inline-block;margin-top:6px}.hfeed .tl2 .bd{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}.hfeed .tl2 li{padding:11px 12px}'
+        '.hfeed .tl2 .ds{margin:2px 0 0}</style>')
+HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>⚡ 방금 들어온 AI · 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
+       '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section>'
+       '<section class="hub"><h2>📂 AI만렙 모아 보기</h2><p class="hubs">숫자는 %d월 %d일 기준 실제 개수예요(페이지를 만들 때 자동으로 셉니다). 모든 메뉴는 <a href="/menu/">☰ 전체 메뉴</a>에 있어요.</p><div class="hg">' % (TODAY_D.month, TODAY_D.day)
+       + ''.join('<a href="%s"><b>%s %s%s</b><span>%s</span></a>' % (u, ic, E(n), (' <small>%s</small>' % E(c)) if c else '', E(dsc)) for u, ic, n, c, dsc in HUBL)
+       + '</div></section><!--/HUB-->')
+FEED = '<!--FEED--></div><!--/FEED-->'
+H = open('index.html').read()
+a = H.find('<!--FEED-->'); b = H.find('<!--/FEED-->') + len('<!--/FEED-->')
+H = H[:a] + FEED + H[b:]
+a = H.find('<!--HUB-->'); b = H.find('<!--/HUB-->') + len('<!--/HUB-->')
+if a >= 0 and b > a:
+    H = H[:a] + HUB + H[b:]
+H = re.sub(r'전체 \d+가지 →', '전체 %d가지 →' % C['tasks'], H)
+# 오늘의 프롬프트(첫 화면): 전체 프롬프트로 돌리고, 자바스크립트 없이도 오늘 것이 보이게
+_kk = (TODAY_D - datetime.date(1970, 1, 1)).days % len(ALLPR)
+_p = ALLPR[_kk]
+_tp = '<div class="tpt">%s · %s</div><div class="tpx">%s</div><a class="tpa" href="/how/%s/">이 활용법 자세히 →</a>' % (E(_p[0]), E(_p[2]), E(_p[3]), _p[1])
+a = H.find('<!--TP-->'); b = H.find('<!--/TP-->')
+if a >= 0 and b > a:
+    H = H[:a] + '<!--TP-->' + _tp + H[b:]
+_s = H.find('<script>(function(){var L='); _e = H.find(';var k=Math.floor((Date.now()', _s)
+if _s >= 0 and _e > _s:
+    H = H[:_s + len('<script>(function(){var L=')] + json.dumps(ALLPR, ensure_ascii=False).replace('</', '<\\/') + H[_e:]
+if 'var el=document.getElementById("tpH");el.textContent="";' not in H:
+    H = H.replace('var el=document.getElementById("tpH");', 'var el=document.getElementById("tpH");el.textContent="";', 1)
+H = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지', '<p class="hsub">AI %d개 · 할 일 %d가지' % (C['ai'], C['tasks']), H)
+HDESC = ('PPT·자막·번역·그림·노래… 하고 싶은 일로 AI %d개를 찾고, 무료·한국어 지원·원화 요금을 비교하고, 같은 질문을 AI 여러 개에 한 번에 물어보세요. '
+         '활용법 %d가지·프롬프트 %d개·AI 뉴스까지.' % (C['ai'], C['how'], C['prompts']))
+for pat in (r'(<meta name="description" content=")[^"]*(">)', r'(<meta property="og:description" content=")[^"]*(">)', r'(<meta name="twitter:description" content=")[^"]*(">)'):
+    H = re.sub(pat, lambda m: m.group(1) + E(HDESC) + m.group(2), H, count=1)
+if '"@type": "WebSite"' not in H and '"@type":"WebSite"' not in H:
+    LDH = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebSite', 'name': 'AI만렙', 'url': 'https://aimanleb.com/', 'inLanguage': 'ko-KR', 'description': HDESC,
+         'potentialAction': {'@type': 'SearchAction', 'target': 'https://aimanleb.com/search/?q={search_term_string}', 'query-input': 'required name=search_term_string'}},
+        {'@type': 'Organization', 'name': 'AI만렙', 'url': 'https://aimanleb.com/', 'logo': 'https://aimanleb.com/assets/logo.svg', 'email': 'rnrwndgur124@naver.com'}]}
+    H = H.replace('</head>', '<script type="application/ld+json">' + json.dumps(LDH, ensure_ascii=False) + '</script></head>', 1)
+open('index.html', 'w').write(H)
+print('home', len(items), C)
+
+# /tools/ 설명 문구 숫자도 실제 개수로
+s = open('tools/index.html').read()
+TDESC = '챗GPT·제미나이·클로드·캔바·수노 등 공부·업무·디자인·영상·음악·코딩·자동화에 쓰는 AI 도구 %d개를 하고 싶은 일·무료·한국어·국산으로 걸러 볼 수 있어요.' % C['ai']
+for pat in (r'(<meta name="description" content=")[^"]*(">)', r'(<meta property="og:description" content=")[^"]*(">)'):
+    s = re.sub(pat, lambda m: m.group(1) + E(TDESC) + m.group(2), s, count=1)
+open('tools/index.html', 'w').write(s)
+
+# ===== /menu/ 전체 메뉴 (자바스크립트 없이 모든 곳으로) =====
+DIRN = {'chat': '채팅·글쓰기', 'search': '검색·공부', 'image': '이미지', 'video': '영상', 'voice': '목소리·음악', 'work': '문서·PPT·회의', 'code': '코딩·앱', 'kr': '한국 AI 서비스'}
+def dcnt(d):
+    m = re.search(r'추천 (\d+)가지', open('tools/%s/index.html' % d, encoding='utf-8').read())
+    return ('%s가지' % m.group(1)) if m else None
+MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·뉴스·행사를 한 번에'), ('/tasks/', '할 일로 AI 찾기', '%d가지' % C['tasks'], ''), ('/tools/', 'AI 도구 전체', '%d개' % C['ai'], ''),
+                      ('/for/', '직업별 AI', '%d개 직업' % C['roles'], ''), ('/free/', '무료 AI', '%d개' % C['free'], ''), ('/lists/', 'AI 모음집', '%d개' % C['lists'], ''),
+                      ('/new/', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], ''), ('/find/', '나한테 맞는 AI 찾기', None, '30초 테스트'), ('/saved/', '내 AI 보관함', None, '☆ 누른 AI 모아 보기')]
+                      + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
+        ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
+                       ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+        ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
+                     ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
+        ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
+                    ('/events/', 'AI 행사', '%d개' % C['events'], ''), ('/deals/', 'AI 혜택', '%d개' % C['deals'], '')]),
+        ('🎡 놀이·체험', [('/playground/', 'AI 놀이터', None, '운세·사주·궁합·타로·삼행시'), ('/#chat', 'AI 채팅', None, '공개 채팅방')]),
+        ('🏢 AI만렙', [('/about/', '소개', None, ''), ('/submit/', 'AI 등록 신청', None, '무료'), ('/business/', '회사 AI 도입 상담', None, ''), ('/advertise/', '광고·제휴', None, ''),
+                      ('/contact/', '문의하기', None, ''), ('/privacy/', '개인정보처리방침', None, ''), ('/terms/', '이용약관', None, '')])]
+mbody = ('<span class="meta" style="color:var(--brand);font-weight:700">☰ 전체 메뉴</span><h1>AI만렙 전체 메뉴</h1>'
+         '<p>AI만렙의 모든 페이지로 가는 길을 한곳에 모았어요. 숫자는 %s 기준 실제 개수예요.</p>' % TODAY
+         + ''.join('<section class="mgrp"><h2>%s</h2><div class="hg">%s</div></section>' % (g, ''.join(
+             '<a href="%s"><b>%s%s</b>%s</a>' % (u, E(n), (' <i>%s</i>' % E(c)) if c else '', ('<small>%s</small>' % E(dsc)) if dsc else '') for u, n, c, dsc in L)) for g, L in MENU))
+page('/menu/', 'AI만렙 전체 메뉴 - AI 찾기·비교·활용법·뉴스·혜택 한눈에', 'AI만렙의 모든 메뉴: 할 일로 AI 찾기(%d가지), AI 도구 %d개, AI 비교, 활용법 %d가지, 프롬프트 %d개, AI 뉴스·행사·혜택, AI 놀이터.' % (C['tasks'], C['ai'], C['how'], C['prompts']),
+     '전체 메뉴', mbody, [], 'AI만렙 전체 메뉴')
+sm = open('sitemap.xml').read()
+if 'aimanleb.com/menu/<' not in sm:
+    sm = sm.replace('</urlset>', '<url><loc>https://aimanleb.com/menu/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY)
+open('sitemap.xml', 'w').write(sm)
+print('menu ok')
+
 
 # 마지막: 통합 검색 색인·공유 이미지 자동 갱신 (따로 실행하지 않아도 됨)
 import subprocess as _sp

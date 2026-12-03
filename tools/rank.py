@@ -12,10 +12,19 @@ grow.page, grow.TODAY = _g['page'], _g['TODAY']
 BODY = r'''
 <h1>한국인이 뽑은 AI 순위</h1>
 <p class="lead">AI만렙 <a href="/vs/">AI 비교</a>에서 같은 질문을 여러 AI에 동시에 보내고, 이용자가 <b>가장 좋은 답 하나</b>에 투표한 결과를 그대로 모았습니다. 가짜 숫자나 회사 광고 없이, 실제 투표만 셉니다.</p>
-<div class="box" id="rkSum">투표를 불러오는 중…</div>
+<div class="box" id="rkSum">%%SUM%%</div>
 <div class="chips" id="rkTabs" role="tablist"></div>
 <p class="small" style="margin:6px 0"><label><input type="checkbox" id="rkBlind"> 이름 가리고 한 투표(블라인드)만 보기</label> · <label><select id="rkDays"><option value="0">전체 기간</option><option value="30">최근 30일</option><option value="7">최근 7일</option></select></label></p>
-<div class="tw"><table id="rkTbl"><thead><tr><th>순위</th><th>AI</th><th>승률</th><th>이긴 판 / 나온 판</th></tr></thead><tbody></tbody></table></div>
+<div class="tw"><table id="rkTbl"><thead><tr><th>순위</th><th>AI</th><th>승률</th><th>이긴 판 / 나온 판</th></tr></thead><tbody>%%ROWS%%</tbody></table></div>
+<h2>대결에 나오는 AI</h2>
+<ul>
+<li><b>💬 글</b>: ChatGPT · Claude · Gemini · Grok · DeepSeek</li>
+<li><b>🖼️ 이미지</b>: GPT 이미지 · 나노바나나 · Grok Imagine · Seedream · FLUX</li>
+<li><b>🎬 영상</b>: Kling · Seedance · Veo · Wan · Hailuo</li>
+<li><b>🔊 목소리</b>: ElevenLabs · OpenAI 음성 · Gemini 음성 · Grok 음성 · Amazon Polly</li>
+<li><b>🎵 노래</b>: Lyria 3 클립 · Lyria 3.5</li>
+</ul>
+<p class="small">대결에 넣는 AI는 <a href="/vs/">AI 비교</a> 화면의 목록과 같아요. 모델이 바뀌면 이 목록도 함께 바꿔요.</p>
 <p><a class="cta" href="/vs/">🏆 나도 투표하러 가기</a><a class="cta g" href="/stats/">📊 사용자 수로 본 AI 순위</a><a class="cta g" href="/tools/">🧰 분야별 AI 도구</a></p>
 <h2>이렇게 셉니다</h2>
 <ul>
@@ -64,11 +73,36 @@ FAQ = [
 ]
 
 if __name__ == '__main__':
-    p = grow.page('/rank/', '한국인이 뽑은 AI 순위 - ChatGPT·Claude·Gemini 실제 투표 승률 | AI만렙',
-                  '같은 질문에 AI 여러 개가 답하고 한국 이용자가 직접 고른 결과. ChatGPT, Claude, Gemini, Grok, DeepSeek 글·이미지·영상·목소리·노래 AI 승률 순위를 실시간으로 봅니다.',
+    import json, datetime
+    try:
+        SNAP = json.load(open('assets/vote-snapshot.json'))
+    except Exception:
+        SNAP = {'votes': 0, 'checked': ''}
+    ck = SNAP.get('checked', '')[:16].replace('T', ' ')
+    try:
+        d = datetime.datetime.fromisoformat(SNAP['checked'])
+        ckk = '%d월 %d일 %d시 %d분' % (d.month, d.day, d.hour, d.minute)
+    except Exception:
+        ckk = ck
+    nv = int(SNAP.get('votes', 0))
+    SUM = ('지금까지 모인 표: <b>%s표</b> (%s 확인). ' % (format(nv, ','), ckk)
+           + ('아직 표가 적어 순위를 매기지 않았어요. 표가 30표 이상 모이면 승률 순위를 보여 드려요.' if nv < 30 else '이 페이지를 열면 최신 투표로 다시 계산해요.')
+           + '<br><span class="small">페이지를 열면 실시간 투표 수로 바뀌어요.</span>')
+    ROWS = '<tr><td colspan="4">아직 순위를 매길 만큼 표가 모이지 않았어요. <a href="/vs/">AI 비교</a>에서 첫 투표를 남겨 주세요.</td></tr>' if nv < 30 else ''
+    BODY = BODY.replace('%%SUM%%', SUM).replace('%%ROWS%%', ROWS)
+    p = grow.page('/rank/', '한국인이 뽑은 AI 순위 - ChatGPT·Claude·Gemini 투표 승률 (표 수 공개) | AI만렙',
+                  '같은 질문에 AI 여러 개가 답하고 이용자가 가장 좋은 답에 투표한 결과로 매기는 AI 순위. 표 수와 판 수를 그대로 공개하고, 표가 적을 때는 순위를 매기지 않아요.',
                   '<a href="/vs/">AI 비교</a> › AI 순위', BODY, FAQ, '한국인이 뽑은 AI 순위')
+    if nv < 30:  # 표가 적은 동안은 얇은 페이지로 보이지 않게 검색 제외(링크는 따라가게)
+        f = 'rank/index.html'; h = open(f).read()
+        if 'name="robots"' not in h:
+            h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1)
+            open(f, 'w').write(h)
+        sm = open('sitemap.xml').read()
+        sm2 = re.sub(r'<url><loc>https://aimanleb.com/rank/</loc>.*?</url>\n?', '', sm, flags=re.S)
+        if sm2 != sm: open('sitemap.xml', 'w').write(sm2)
     sm = open('sitemap.xml').read()
-    if '/rank/' not in sm:
+    if nv >= 30 and '/rank/' not in sm:
         sm = sm.replace('</urlset>', '<url><loc>https://aimanleb.com/rank/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n</urlset>' % grow.TODAY)
         open('sitemap.xml', 'w').write(sm)
     print('ok', p)

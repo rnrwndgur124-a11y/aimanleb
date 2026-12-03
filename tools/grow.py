@@ -587,10 +587,20 @@ json.dump(ALLP, open('assets/prompts.json', 'w'), ensure_ascii=False)
 
 # what 허브에 새 AI 링크 추가
 w = open('what/index.html').read()
-if 'id="moreai"' not in w:
-    add = '<h2 id="moreai">다른 AI도 많이 써요</h2><p class="chips">' + ''.join('<a href="/what/%s/">%s — %s</a>' % (s, AI[s]['ko'], AI[s]['kind']) for s in AI if s not in OLD) + '</p>'
+_more = [s for s in AI if s not in OLD]
+add = ('<h2 id="moreai">다른 AI도 많이 써요 (%d종)</h2><p class="chips">' % len(_more)) + ''.join('<a href="/what/%s/">%s — %s</a>' % (s, AI[s]['ko'], AI[s]['kind']) for s in _more) + '</p>'
+if 'id="moreai"' in w:
+    a_ = w.find('<h2 id="moreai">'); b_ = w.find('</p>', a_) + 4
+    w = w[:a_] + add + w[b_:]
+else:
     w = w.replace('<h2>자주 묻는 질문</h2>', add + '<h2>자주 묻는 질문</h2>', 1)
-    open('what/index.html', 'w').write(w)
+_wd = '많이 쓰는 AI 5개(챗GPT·클로드·제미나이·그록·딥시크)의 무료 범위와 유료 요금, 잘하는 일을 표로 비교하고, 다른 AI %d종도 하나씩 정리했어요. 같은 질문을 여러 AI에 한 번에 물어볼 수도 있어요.' % len(_more)
+w = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + _wd + m.group(2), w, count=1)
+w = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + _wd + m.group(2), w, count=1)
+w = re.sub(r'("headline": "AI 종류 총정리: 뭐가 다르고 얼마일까\?", "description": ")[^"]*(")', lambda m: m.group(1) + _wd + m.group(2), w, count=1)
+w = w.replace('🤖 AI 종류 · 2026년 11월 기준', '🤖 AI 종류 · 요금 2026년 12월 3일 확인').replace('<h2>한눈에 비교 (2026년 11월 기준)</h2>', '<h2>한눈에 비교 (2026년 12월 3일 요금 확인)</h2>')
+w = w.replace('유료는 대부분 <b>월 20달러(약 2만 9천 원) 안팎</b>부터고, 그록만 월 30달러로 비싼 편이에요.', '유료는 대부분 <b>월 20달러(약 2만 9천 원) 안팎</b>부터예요. 그록은 월 8달러짜리 요금제도 있지만 상위 요금제는 월 30달러예요.')
+open('what/index.html', 'w').write(w)
 # vs 허브에 새 비교 링크
 v = open('vs/index.html').read()
 if 'id="morevs"' not in v:

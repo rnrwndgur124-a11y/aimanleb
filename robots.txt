@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /go/
+Disallow: /tools/*.py
+Disallow: /tools/_tpl.html
+Disallow: /tools/__pycache__/
+Disallow: /README.md
 Sitemap: https://aimanleb.com/sitemap.xml
