@@ -102,6 +102,20 @@ def extra(t):
         h += '<h2>🏢 %s의 다른 AI</h2><p>' % E(t['co']) + ''.join('<a class="bg t" href="/tool/%s/">%s</a>' % (u['s'], E(u['n'])) for u in same) + '</p>'
     return h
 
+
+RATE = ('<div class="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div class="rtv"><b class="rta">–</b><span class="rts">☆☆☆☆☆</span><span class="small rtn" style="color:#888">아직 평가 없음</span></div>'
+        '<p class="small" style="margin:8px 0 4px">써 보셨어요? 별을 눌러 평가해 주세요 (익명 · 한 번만)</p><div class="rtb">' + ''.join('<button type="button" data-v="%d" aria-label="%d점">★</button>' % (i, i) for i in range(1, 6)) + '</div><p class="small rtm" style="color:#5b4cf0"></p></div>'
+        '<style>.rt{background:#fffaf0;border:1px solid #ffe2a8;border-radius:16px;padding:12px 14px;margin:14px 0}.rt h2{margin:0 0 6px}.rtv{display:flex;align-items:center;gap:10px}.rta{font-size:28px}.rts{color:#f5a623;font-size:20px;letter-spacing:2px}'
+        '.rtb button{font-size:34px;background:none;border:0;color:#d6d6e0;cursor:pointer;padding:0 3px}.rtb button.on{color:#f5a623}</style>'
+        '<script>(function(){var R=document.querySelector(".rt");if(!R)return;var s=R.dataset.s,B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rate/"+s,K="am_rt_"+s,bs=R.querySelectorAll(".rtb button");'
+        'function uid(){var u;try{u=localStorage.getItem("tw_uid");if(!u){u="u"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("tw_uid",u)}}catch(e){u="u"+Math.random().toString(36).slice(2,14)}return u}'
+        'function mark(v){bs.forEach(function(b){b.classList.toggle("on",+b.dataset.v<=v)})}'
+        'function load(){fetch(B+".json").then(function(r){return r.json()}).then(function(d){var a=d?Object.values(d).filter(function(x){return typeof x==="number"}):[];if(!a.length)return;var m=a.reduce(function(x,y){return x+y},0)/a.length;'
+        'R.querySelector(".rta").textContent=m.toFixed(1);var f=Math.round(m);R.querySelector(".rts").textContent="★★★★★".slice(0,f)+"☆☆☆☆☆".slice(0,5-f);R.querySelector(".rtn").textContent=a.length+"명 평가"}).catch(function(){})}'
+        'var mine=0;try{mine=+localStorage.getItem(K)||0}catch(e){}if(mine){mark(mine);R.querySelector(".rtm").textContent="내 평가: "+mine+"점 — 고마워요!"}'
+        'bs.forEach(function(b){b.onmouseenter=function(){if(!mine)mark(+b.dataset.v)};b.onclick=function(){if(mine)return;var v=+b.dataset.v;fetch(B+"/"+uid()+".json",{method:"PUT",body:String(v)}).then(function(r){'
+        'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>')
+
 from aiguide import G as GUIDE
 
 
@@ -162,6 +176,7 @@ for t in T:
             + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>' % (t['url'], t['s']) if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd></dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']))
+            + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
             + guide(t)
             + extra(t)
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
