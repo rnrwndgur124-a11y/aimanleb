@@ -1,0 +1,819 @@
+{
+"/how/": {
+"h": "1c630788e8a8",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/bg-remove/": {
+"h": "064ede31c45c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/blog/": {
+"h": "7d9a14e2521e",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/business-plan/": {
+"h": "cd04c895f2ca",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/card-news/": {
+"h": "e67dacdaa453",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/certificate-study/": {
+"h": "fad69af8d96d",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/code-beginner/": {
+"h": "d3fe41260819",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/contract-read/": {
+"h": "fdf613a4361d",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/cs-reply/": {
+"h": "a0084e2d1ff5",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/customer-cs/": {
+"h": "9f5d9385aabb",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/customer-reply/": {
+"h": "7c7dcfbe859a",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/data-chart/": {
+"h": "13b73e370a1c",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/detail-page/": {
+"h": "9b3e469fdd35",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/email/": {
+"h": "12c3004f6a1f",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/english-email/": {
+"h": "eced4424837e",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/english/": {
+"h": "669def241f60",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/event-plan/": {
+"h": "b3b0b5752d42",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/excel-formula/": {
+"h": "07e5e42ef988",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/excel-macro/": {
+"h": "81684da69f0a",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/flashcard-make/": {
+"h": "116da8c234ce",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/gift-pick/": {
+"h": "f7476a8cbe11",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/gov-support/": {
+"h": "de0efab98bc3",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/hard-message/": {
+"h": "ee60c5431a32",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/health-info/": {
+"h": "49e4f61f9495",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/image-make/": {
+"h": "a08ba5fc591f",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/instagram-caption/": {
+"h": "b47dee7cabf3",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/interview/": {
+"h": "699844ebec8c",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/job-match/": {
+"h": "103c0a80df99",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/job-posting/": {
+"h": "24b63d225a85",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/kids-homework/": {
+"h": "ac9f9f8ec708",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/kids-story/": {
+"h": "2940c64533af",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/lecture-notes/": {
+"h": "23590fdad002",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/logo-make/": {
+"h": "cc1cec17b707",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/math-solve/": {
+"h": "fc99967cdd3f",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/meeting-agenda/": {
+"h": "642ffd84d23a",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/meeting-notes/": {
+"h": "95505211053e",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/menu-description/": {
+"h": "7876f9f62c1e",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/mindmap-idea/": {
+"h": "fad19f0f0785",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/money-plan/": {
+"h": "466f0ace055a",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/moving/": {
+"h": "73a336fa2d8a",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/naming/": {
+"h": "bfbd53066dca",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/news-check/": {
+"h": "3caeea668389",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/notice-message/": {
+"h": "5edab17a17f2",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/novel-idea/": {
+"h": "352ff149ff2f",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/paper-find/": {
+"h": "a1caf6766e48",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/parent-letter/": {
+"h": "7753a03313cd",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/pdf-translate/": {
+"h": "a240f9fb797f",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/photo-restore/": {
+"h": "9693f3cc1f5c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/podcast-plan/": {
+"h": "c456c58ae96b",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/ppt/": {
+"h": "56925c4f1934",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/presentation-voice/": {
+"h": "19d30fb8f4ae",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/profile-photo/": {
+"h": "3e62a2fdf38c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/proposal/": {
+"h": "ce647b05169e",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/recipe/": {
+"h": "0a0c69457797",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/report-write/": {
+"h": "ea7d76f6c188",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/resignation/": {
+"h": "2425211c0e5e",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/resume/": {
+"h": "c4a76b0d374b",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/self-intro/": {
+"h": "dbc329b6617b",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/seo-blog/": {
+"h": "9f6d94f3b12c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/shopping/": {
+"h": "d9c01d6ab60d",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/shorts-script/": {
+"h": "113d48aa624f",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/sns-post/": {
+"h": "b552e5d13839",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/song/": {
+"h": "e7fb8d2281b6",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/spell-check/": {
+"h": "327b5bc81e65",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/sql-query/": {
+"h": "94cfb229cb52",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/study-plan/": {
+"h": "f892766c0f5f",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/study-quiz/": {
+"h": "9fba1fac6009",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/subtitle-make/": {
+"h": "086c1aa61de8",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/summary-pdf/": {
+"h": "e9231cbebda5",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/teacher-worksheet/": {
+"h": "5bfb7a3f7251",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/thumbnail/": {
+"h": "8b5c3679ca8c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/translate/": {
+"h": "fe32785afd7c",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/travel/": {
+"h": "8f18b102b9c8",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/video-make/": {
+"h": "1a732d02370f",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/voice-narration/": {
+"h": "5000a07ce345",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/website-make/": {
+"h": "6a83c98e511c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/wedding-speech/": {
+"h": "7cad44dad3cd",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/how/youtube-script/": {
+"h": "67ae9e2dbdff",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/how/youtube-summary/": {
+"h": "5df5c824adfd",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/prompts/": {
+"h": "ee5f97adf395",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/": {
+"pub": "2026-12-01"
+},
+"/vs/canva-vs-gamma/": {
+"h": "bc63c853759b",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/canva-vs-miricanvas/": {
+"h": "ec08b8462eda",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/capcut-vs-descript/": {
+"h": "d21ec99a4954",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/capcut-vs-vrew/": {
+"h": "c1bdb598109b",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/chatgpt-vs-claude/": {
+"h": "5b9260ab38ac",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/chatgpt-vs-copilot/": {
+"h": "10738bdb1b30",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/chatgpt-vs-deepseek/": {
+"h": "416c3f425f20",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/chatgpt-vs-gemini/": {
+"h": "c5a50b059b06",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/chatgpt-vs-grok/": {
+"h": "be36305a47d3",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/chatgpt-vs-perplexity/": {
+"h": "71064e1fdc3d",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/chatgpt-vs-wrtn/": {
+"h": "7ff5563095e7",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/claude-vs-copilot/": {
+"h": "ae6ae45f5e3e",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/claude-vs-deepseek/": {
+"h": "338fdb7212b1",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/claude-vs-grok/": {
+"h": "6bce93146d4f",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/claude-vs-perplexity/": {
+"h": "b78c37db6fe1",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/claude-vs-wrtn/": {
+"h": "877426e47b39",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/copilot-vs-wrtn/": {
+"h": "e411d55b5783",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/daglo-vs-notebooklm/": {
+"h": "5f9ad9ed60e9",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/deepseek-vs-copilot/": {
+"h": "48c022769633",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/deepseek-vs-perplexity/": {
+"h": "ed4375a35b31",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/deepseek-vs-wrtn/": {
+"h": "8160bc5cb10c",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/descript-vs-vrew/": {
+"h": "fac3b99f42fe",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/elevenlabs-vs-typecast/": {
+"h": "43a46ec1fba7",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/gamma-vs-copilot/": {
+"h": "73bc95248af0",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/gamma-vs-miricanvas/": {
+"h": "a89e5ca90b5b",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/gemini-vs-claude/": {
+"h": "e574caeb93f4",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/gemini-vs-copilot/": {
+"h": "a45b1433025d",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/gemini-vs-deepseek/": {
+"h": "cc8715fa6289",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/gemini-vs-grok/": {
+"h": "49c60141e43e",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/gemini-vs-perplexity/": {
+"h": "653b46c2dcb2",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/gemini-vs-wrtn/": {
+"h": "27bdc81d5fd6",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/grok-vs-copilot/": {
+"h": "1e1e40ac1ade",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/grok-vs-deepseek/": {
+"h": "a142d9b79060",
+"mod": "2026-12-04",
+"pub": "2026-12-01"
+},
+"/vs/grok-vs-perplexity/": {
+"h": "09b792f8bb74",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/grok-vs-wrtn/": {
+"h": "51856ba04c52",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/heygen-vs-synthesia/": {
+"h": "34b3534408bb",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/lilys-vs-liner/": {
+"h": "96cce1764863",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/lilys-vs-notebooklm/": {
+"h": "ffd1f691ee5a",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/liner-vs-notebooklm/": {
+"h": "d90d150321ee",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/liner-vs-perplexity/": {
+"h": "5f20c1d5c778",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/manus-vs-chatgpt/": {
+"h": "49a6397c90fc",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/manus-vs-perplexity/": {
+"h": "fc1751874b48",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/midjourney-vs-chatgpt/": {
+"h": "06d58a7197ce",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/midjourney-vs-gemini/": {
+"h": "74d77d64315e",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/midjourney-vs-ideogram/": {
+"h": "d315a88c9f71",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/notebooklm-vs-chatgpt/": {
+"h": "7543fef55887",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/notebooklm-vs-claude/": {
+"h": "70fbc01d0c01",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/notion-ai-vs-chatgpt/": {
+"pub": "2026-12-03"
+},
+"/vs/notion-ai-vs-notebooklm/": {
+"pub": "2026-12-03"
+},
+"/vs/perplexity-vs-copilot/": {
+"h": "ef5ae46c78ad",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/perplexity-vs-notebooklm/": {
+"h": "bd8ccb20d582",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/perplexity-vs-wrtn/": {
+"h": "df604a6c7d6b",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/runway-vs-heygen/": {
+"h": "e11c94f285bf",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/suno-vs-gemini/": {
+"h": "225fcadca1bc",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/vs/suno-vs-udio/": {
+"h": "5ffdf2c87a1a",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/vs/wrtn-vs-liner/": {
+"h": "6ac5b984e55c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/": {
+"pub": "2026-12-01"
+},
+"/what/canva/": {
+"h": "afd8737ab1d0",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/capcut/": {
+"h": "f8165ac7df27",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/chatgpt/": {
+"pub": "2026-12-01"
+},
+"/what/claude/": {
+"pub": "2026-12-01"
+},
+"/what/copilot/": {
+"h": "e3c5f16aa4c7",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/what/daglo/": {
+"h": "4e72e38eda34",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/deepseek/": {
+"pub": "2026-12-01"
+},
+"/what/descript/": {
+"h": "ae0166d872ab",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/elevenlabs/": {
+"h": "39fbd413ad8a",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/gamma/": {
+"h": "8a5801f1b0c5",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/gemini/": {
+"pub": "2026-12-01"
+},
+"/what/grok/": {
+"pub": "2026-12-01"
+},
+"/what/heygen/": {
+"h": "6b97d07348a4",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/ideogram/": {
+"h": "140f0b47a907",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/lilys/": {
+"h": "bf9738405c62",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/liner/": {
+"h": "e743f1bad900",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/manus/": {
+"h": "0bf9bb8ad490",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/midjourney/": {
+"h": "b2107c8420d6",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/what/miricanvas/": {
+"h": "d33e00aaa8e9",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/notebooklm/": {
+"h": "328b26e4b239",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/what/notion-ai/": {
+"h": "ec3eb4138890",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/perplexity/": {
+"h": "5726764060d0",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/what/runway/": {
+"h": "265602747306",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/suno/": {
+"h": "06763c5d3205",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+},
+"/what/synthesia/": {
+"h": "f09b116c178c",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/typecast/": {
+"h": "a0cf6b32bc50",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/udio/": {
+"h": "108304726878",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/vrew/": {
+"h": "9a4a7b2cfb3e",
+"mod": "2026-12-04",
+"pub": "2026-12-03"
+},
+"/what/wrtn/": {
+"h": "a8d77148837d",
+"mod": "2026-12-04",
+"pub": "2026-12-02"
+}
+}

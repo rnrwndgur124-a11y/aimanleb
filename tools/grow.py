@@ -19,8 +19,31 @@ CSS = ('<style>.what table{width:100%;border-collapse:collapse;font-size:15px;ma
 COPYJS = ('<script>document.addEventListener("click",function(e){var b=e.target.closest(".pr button");if(!b)return;var t=b.parentNode.querySelector(".tx").innerText;'
           'try{navigator.clipboard.writeText(t);b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="복사"},1500)}catch(x){}});</script>')
 
-def page(path, title, desc, crumb, body, faq, headline):
+import hashlib, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from howlong import LONG, PRIV_COMMON, SRC_COMMON, CHECKED
+PDF = os.path.join(R, 'tools', 'pagedates.json')
+try:
+    PD = json.load(open(PDF))
+except Exception:
+    PD = {}
+def pdates(path, content, pub=None):
+    """처음 올린 날(pub)은 고정, 고친 날(mod)은 본문이 실제로 바뀐 날만 바꾼다."""
+    hsh = hashlib.md5(content.encode('utf-8')).hexdigest()[:12]
+    d = PD.get(path) or {}
+    if pub and (not d.get('pub') or pub < d['pub']):
+        d['pub'] = pub
+    d.setdefault('pub', TODAY)
+    if d.get('h') != hsh:
+        d['h'] = hsh; d['mod'] = TODAY
+    d.setdefault('mod', TODAY)
+    PD[path] = d
+    return d
+
+def page(path, title, desc, crumb, body, faq, headline, pub=None):
     url = 'https://aimanleb.com' + path
+    dd = pdates(path, body + json.dumps(faq, ensure_ascii=False), pub)
+    body = body.replace('%%DATES%%', '<p class="pdate">작성 %s · 수정 %s · 글 AI만렙</p>' % (dd['pub'], dd['mod']))
     h = HEAD
     h = re.sub(r'<title>.*?</title>', '<title>' + E(title) + '</title>', h, count=1)
     h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(desc) + '">', h, 1)
@@ -30,7 +53,7 @@ def page(path, title, desc, crumb, body, faq, headline):
     h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + url + '">', h, 1)
     h = re.sub(r'<meta name="robots" content="[^"]*">\s*', '', h)
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Article', 'headline': headline, 'description': desc, 'datePublished': TODAY, 'dateModified': TODAY,
+        {'@type': 'Article', 'headline': headline, 'description': desc, 'datePublished': dd['pub'], 'dateModified': dd['mod'],
          'author': {'@type': 'Organization', 'name': 'AI만렙'}, 'publisher': {'@type': 'Organization', 'name': 'AI만렙'}, 'mainEntityOfPage': url},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}]}
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', h, 1, flags=re.S)
@@ -330,10 +353,10 @@ HOW = [
  ('youtube-script', '유튜브 대본 쓰기', '부업', ['claude', 'chatgpt', 'gemini'], '영상 길이와 첫 10초에 무엇을 보여 줄지 정하면 대본이 살아나요.',
   [('대본', '(주제)로 5분짜리 유튜브 대본을 써 줘. 첫 10초는 결론을 숨기는 질문으로 시작하고, 중간에 숫자 근거 2개, 끝은 댓글 질문으로 마무리.'),
    ('썸네일 문구', '이 영상의 썸네일 문구를 7글자 이내로 10개 만들어 줘.\n(영상 내용)')], ['숫자 · 사실은 원문 출처로 확인 후 쓰기']),
- ('image-make', 'AI로 그림 · 이미지 만들기', '누구나', ['gemini', 'chatgpt', 'midjourney'], '무엇을 · 어떤 분위기로 · 어떤 구도로 그릴지 순서대로 쓰면 원하는 그림에 가까워져요.',
+ ('image-make', '그림 · 이미지 만들기', '누구나', ['gemini', 'chatgpt', 'midjourney'], '무엇을 · 어떤 분위기로 · 어떤 구도로 그릴지 순서대로 쓰면 원하는 그림에 가까워져요.',
   [('그림 프롬프트', '밤의 바닷가 마을, 따뜻한 가로등 불빛, 수채화 느낌, 위에서 내려다보는 구도, 사람은 작게 한 명.'),
    ('사진 고치기', '이 사진에서 배경의 전깃줄만 지워 주고 나머지는 그대로 둬.')], ['실존 인물 · 유명 캐릭터 · 로고 그림은 저작권 · 초상권 문제가 생길 수 있어요']),
- ('song', 'AI로 노래 만들기', '누구나', ['suno', 'chatgpt', 'claude'], '가사는 대화형 AI로 쓰고, 노래는 수노로 만드는 조합이 많이 쓰여요.',
+ ('song', '노래 만들기', '누구나', ['suno', 'chatgpt', 'claude'], '가사는 대화형 AI로 쓰고, 노래는 수노로 만드는 조합이 많이 쓰여요.',
   [('가사 쓰기', '(주제)로 노래 가사를 써 줘. 1절 · 후렴 · 2절 · 후렴 구조, 후렴은 따라 부르기 쉬운 한 줄 반복.'),
    ('수노 스타일', 'k-pop, bright synth, female vocal, 120bpm, catchy chorus')], ['무료로 만든 곡은 상업적으로 쓸 수 없어요(수노 기준)']),
  ('code-beginner', '코딩 처음 배우기', '학생 · 직장인', ['claude', 'chatgpt', 'deepseek'], '만들고 싶은 걸 말하면 코드와 함께 한 줄씩 설명해 달라고 하세요.',
@@ -518,19 +541,19 @@ HOW = [
  ('novel-idea', '소설·웹소설 아이디어 짜기', '작가 지망생', ['claude', 'chatgpt', 'grok'], '장르와 좋아하는 설정을 주면 줄거리·인물·회차 구성을 같이 짜 줘요. 문장은 내가 쓰는 게 실력이 늘어요.',
   [('줄거리', '(장르) 웹소설 아이디어 5개를 로그라인 한 줄씩 줘. 그중 가장 독특한 걸로 주인공·악역·1~10화 줄거리를 짜 줘.'),
    ('막힐 때', '(지금까지 줄거리) 다음 화에 넣을 반전 아이디어 3개를 줘. 앞 설정과 모순 없게.')], ['다른 작품을 그대로 베끼는 설정은 피하세요', '공모전마다 AI 사용 규정이 달라요']),
- ('profile-photo', 'AI 프로필 사진 만들기', '누구나', ['gemini', 'chatgpt', 'canva'], '내 사진 한두 장을 올리고 원하는 분위기를 말하면 증명사진·SNS 프로필 느낌으로 바꿔 줘요. 얼굴이 달라 보이면 다시 요청하세요.',
+ ('profile-photo', '프로필 사진 만들기', '누구나', ['gemini', 'chatgpt', 'canva'], '내 사진 한두 장을 올리고 원하는 분위기를 말하면 증명사진·SNS 프로필 느낌으로 바꿔 줘요. 얼굴이 달라 보이면 다시 요청하세요.',
   [('SNS 프로필', '이 사진 속 사람 얼굴은 그대로 두고, 밝은 자연광 카페 배경의 SNS 프로필 사진으로 바꿔 줘. 옷은 (흰 셔츠), 정사각형.'),
    ('증명사진 느낌', '이 사진을 흰 배경 반명함 증명사진 느낌으로 정리해 줘. 얼굴 모양·피부는 바꾸지 말고 조명과 배경만 정리.')], ['공공기관 제출용 증명사진은 AI 합성을 받지 않는 곳이 많아요. 제출처 규정을 먼저 보세요', '다른 사람 사진은 허락 없이 올리지 마세요']),
- ('voice-narration', 'AI 목소리로 내레이션 만들기', '크리에이터', ['typecast', 'elevenlabs', 'vrew'], '대본을 넣고 목소리를 고르면 유튜브·강의용 내레이션 음성 파일을 만들어 줘요. 대본은 챗GPT·클로드로 먼저 다듬으면 훨씬 자연스러워요.',
+ ('voice-narration', '내레이션 목소리 만들기', '크리에이터', ['typecast', 'elevenlabs', 'vrew'], '대본을 넣고 목소리를 고르면 유튜브·강의용 내레이션 음성 파일을 만들어 줘요. 대본은 챗GPT·클로드로 먼저 다듬으면 훨씬 자연스러워요.',
   [('대본 다듬기', '아래 글을 소리 내 읽기 좋은 내레이션 대본으로 바꿔 줘. 문장은 짧게, 숫자는 한글로 풀어서, 쉼표로 숨 쉴 곳 표시.\n(글)'),
    ('톤 정하기', '(주제) 유튜브 영상 내레이션이야. 차분한 다큐 톤 / 밝은 예능 톤 두 가지 버전으로 첫 30초 대본을 써 줘.')], ['무료 목소리는 상업 이용·출처 표기 조건이 있어요. 수익 영상이면 요금제 조건을 확인하세요', '실존 인물 목소리를 흉내 내면 안 돼요']),
- ('video-make', 'AI로 짧은 영상 만들기', '크리에이터', ['runway', 'gemini', 'heygen'], '장면을 글로 설명하거나 사진 한 장을 넣으면 몇 초짜리 영상을 만들어 줘요. 장면을 짧게 여러 개 만들어 이어 붙이는 게 요령이에요.',
+ ('video-make', '짧은 영상 만들기', '크리에이터', ['runway', 'gemini', 'heygen'], '장면을 글로 설명하거나 사진 한 장을 넣으면 몇 초짜리 영상을 만들어 줘요. 장면을 짧게 여러 개 만들어 이어 붙이는 게 요령이에요.',
   [('장면 설명', '비 오는 밤 서울 골목, 우산 쓴 사람이 천천히 걸어가고 카메라는 뒤에서 따라감. 네온사인 반사, 영화 느낌, 5초.'),
    ('콘티 먼저', '(주제) 30초 광고 영상 콘티를 6장면으로 나눠 줘. 장면마다 영상 AI에 넣을 영어·한국어 설명 한 줄씩.')], ['실존 인물·유명 캐릭터·브랜드 로고는 넣지 마세요', '영상 AI는 크레딧이 빨리 닳아요. 무료 크레딧으로 짧게 먼저 시험하세요']),
  ('bg-remove', '사진 배경 지우기(누끼)', '사장님·누구나', ['canva', 'gemini', 'chatgpt'], '상품·인물 사진 배경을 지우거나 원하는 배경으로 바꿔 줘요. remove.bg가 2026년 12월 1일 문을 닫아 지금은 캔바 배경 제거를 가장 많이 써요.',
   [('배경 바꾸기', '이 상품 사진의 배경을 지우고 밝은 회색 스튜디오 배경에 부드러운 그림자를 넣어 줘. 상품 모양·글자는 그대로.'),
    ('여러 장 한 번에', '쇼핑몰 상품 사진 10장을 같은 흰 배경·같은 크기(1000×1000)로 맞추려면 캔바에서 어떤 순서로 하면 돼? 단계별로.')], ['상품 글자·로고가 뭉개지지 않았는지 꼭 확대해서 보세요', '남이 찍은 사진은 허락 없이 쓰지 마세요']),
- ('website-make', 'AI로 홈페이지 만들기', '사장님·창업', ['chatgpt', 'claude', 'gemini'], '가게·회사 소개를 말하면 홈페이지 문구와 화면 구성을 짜 주고, 코딩 AI나 홈페이지 빌더로 바로 만들 수 있어요.',
+ ('website-make', '홈페이지 만들기', '사장님·창업', ['chatgpt', 'claude', 'gemini'], '가게·회사 소개를 말하면 홈페이지 문구와 화면 구성을 짜 주고, 코딩 AI나 홈페이지 빌더로 바로 만들 수 있어요.',
   [('구성 짜기', '(가게 이름) 홈페이지를 만들 거야. 업종 (업종), 손님 (주 고객). 첫 화면·메뉴·소개·오시는 길 페이지 구성과 각 페이지 문구 초안을 써 줘.'),
    ('한 페이지 만들기', '위 내용으로 휴대폰에서 보기 좋은 한 페이지짜리 HTML을 만들어 줘. 전화 걸기·지도 버튼 포함, 색은 (색) 계열.')], ['영업시간·가격·주소는 AI가 지어낼 수 있어요. 직접 확인한 정보만 넣으세요', '도메인·호스팅 비용은 따로 들 수 있어요']),
  ('subtitle-make', '영상 자막 자동으로 달기', '크리에이터', ['vrew', 'descript', 'gemini'], '영상을 올리면 말소리를 받아써 자막을 자동으로 달아 줘요. 고유명사·숫자만 고치면 끝이에요.',
@@ -545,18 +568,35 @@ HOW = [
 how_paths = []
 ALLP = []
 for slug, name, who, ais, intro, prompts, warns in HOW:
-    title = 'AI로 %s — 따라 하는 방법 · 복사해서 쓰는 프롬프트 (%s) | AI만렙' % (name, AT)
-    desc = 'AI로 %s 하는 법을 순서대로 정리하고, 바로 복사해서 쓰는 프롬프트를 담았어요. 추천 AI: %s.' % (name, ', '.join(AI[a]['ko'] for a in ais))
-    b = '<span class="meta" style="color:var(--brand);font-weight:700">🛠 AI 활용 · %s</span><h1>AI로 %s</h1>' % (who, name)
+    L = LONG.get(slug)
+    if L: prompts = list(prompts) + L.get('prompts', [])
+    title = L['title'] if L else 'AI로 %s — 따라 하는 방법 · 복사해서 쓰는 프롬프트 (%s) | AI만렙' % (name, AT)
+    desc = L['desc'] if L else 'AI로 %s 하는 법을 순서대로 정리하고, 바로 복사해서 쓰는 프롬프트를 담았어요. 추천 AI: %s.' % (name, ', '.join(AI[a]['ko'] for a in ais))
+    b = '<span class="meta" style="color:var(--brand);font-weight:700">🛠 AI 활용 · %s</span><h1>AI로 %s</h1>%%%%DATES%%%%' % (who, name)
     b += '<div class="box"><b>요점</b>: %s</div>' % intro
+    if L: b += ''.join('<p>%s</p>' % x for x in L['lead'])
     b += '<h2>추천 AI</h2><p class="chips">' + ''.join('<a href="/what/%s/">%s</a>' % (a, AI[a]['ko']) for a in ais) + '</p>'
-    b += '<h2>따라 하기</h2><ol><li>추천 AI 중 하나에 들어가 로그인해요(대부분 무료).</li><li>아래 프롬프트의 「복사」를 눌러 붙여 넣고, (괄호) 부분을 내 상황으로 바꿔요.</li><li>마음에 안 들면 「더 짧게」, 「예시를 넣어서」, 「표로」처럼 한 줄로 다시 부탁해요.</li><li>결과는 그대로 쓰지 말고 사실 · 숫자 · 말투를 내가 한 번 확인해요.</li></ol>'
+    if L:
+        b += '<h2>따라 하기</h2><ol class="steps">' + ''.join('<li><b>%s</b><div class="sd">%s</div></li>' % (E(t), x) for t, x in L['steps']) + '</ol>'
+    else:
+        b += '<h2>따라 하기</h2><ol><li>추천 AI 중 하나에 들어가 로그인해요(대부분 무료).</li><li>아래 프롬프트의 「복사」를 눌러 붙여 넣고, (괄호) 부분을 내 상황으로 바꿔요.</li><li>마음에 안 들면 「더 짧게」, 「예시를 넣어서」, 「표로」처럼 한 줄로 다시 부탁해요.</li><li>결과는 그대로 쓰지 말고 사실 · 숫자 · 말투를 내가 한 번 확인해요.</li></ol>'
     b += '<h2>복사해서 쓰는 프롬프트</h2>' + ''.join(prompt_box(t, p) for t, p in prompts)
     for t, p in prompts: ALLP.append((name, slug, t, p))
+    if L:
+        X = L['example']
+        b += ('<h2>실제 예시</h2><p class="small">%s</p><div class="exin"><b>넣은 요청</b><div class="ext">%s</div></div>'
+              '<div class="exout"><b>받은 결과</b> <span class="small">AI만렙이 Claude로 만든 예시 · %s · 가상의 인물·회사</span><div class="ext">%s</div></div><p>%s</p>'
+              % (E(X['title']), E(X['input']), CHECKED, E(X['output']), X['after']))
+        if L.get('tips'): b += '<h2>더 잘 쓰는 요령</h2><ul>' + ''.join('<li>%s</li>' % x for x in L['tips']) + '</ul>'
     if warns: b += '<h2>주의할 점</h2><ul>' + ''.join('<li>%s</li>' % w for w in warns) + '</ul>'
+    if L:
+        b += '<h2>개인정보·보안 체크</h2><ul>' + ''.join('<li>%s</li>' % x for x in L['privacy']) + '</ul>'
+        b += '<p class="small"><b>AI별 기록·학습 설정</b> (각 회사 공식 도움말로 %s 확인)</p><ul class="small">' % CHECKED + ''.join('<li>%s</li>' % x for x in PRIV_COMMON) + '</ul>'
+        b += '<h2>출처</h2><ul class="src">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(t)) for t, u in L['sources'] + SRC_COMMON) + '</ul>'
+        b += '<p class="small aiw">이 글은 AI만렙이 AI의 도움을 받아 쓰고, 설정·법·함수 설명은 위 공식 출처로 %s에 확인했어요. 예시는 가상의 인물·회사로 만들었어요. 틀린 내용을 발견하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>' % CHECKED
     b += '<p><a class="cta" href="/vs/">⚔️ 같은 질문을 여러 AI에 넣고 비교하기</a><a class="cta g" href="/prompts/">프롬프트 모음 전체 보기</a></p>'
     faq = [('AI로 %s, 어떤 AI가 좋아요?' % name, '%s 많이 써요. 대부분 무료로 시작할 수 있어요.' % (lambda w: w + ('을' if ('가' <= w[-1] <= '힣' and (ord(w[-1]) - 0xAC00) % 28) else '를'))(', '.join(AI[a]['ko'] for a in ais))), ('AI가 만든 결과를 그대로 써도 되나요?', '초안으로만 쓰고 사실 · 숫자 · 말투는 직접 확인하세요. ' + (' '.join(warns) if warns else ''))]
-    how_paths.append(page('/how/%s/' % slug, title, desc, '<a href="/how/">AI 활용법</a> › %s' % E(name), b, faq, 'AI로 %s' % name))
+    how_paths.append(page('/how/%s/' % slug, title, desc, '<a href="/how/">AI 활용법</a> › %s' % E(name), b, faq, 'AI로 %s' % name, L['pub'] if L else None))
 out += how_paths
 
 # how 허브
@@ -614,5 +654,6 @@ have = set(re.findall(r'<loc>([^<]+)</loc>', sm))
 new = ['https://aimanleb.com' + p for p in out if 'https://aimanleb.com' + p not in have]
 sm = sm.replace('</urlset>', ''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, TODAY) for u in new) + '</urlset>')
 open('sitemap.xml', 'w').write(sm)
+json.dump(PD, open(PDF, 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 print('pages', len(out), 'new in sitemap', len(new), 'vs new', len(pairs), 'how', len(HOW), 'prompts', len(ALLP))
 open('/tmp/newurls.txt', 'w').write('\n'.join('https://aimanleb.com' + p for p in out))
