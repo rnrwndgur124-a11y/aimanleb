@@ -46,11 +46,11 @@ def prompt_box(t, p):
 # k: 슬러그, ko, en, co, kind(chat/search/image/music/note/office), free(한 줄), price(대표 유료), good(잘하는 것 3), who(이런 사람)
 AI = {
  'chatgpt': dict(ko='챗GPT', en='ChatGPT', co='OpenAI', kind='대화', url='https://chatgpt.com', free='가입만 하면 무료. 짧은 시간에 쓸 수 있는 횟수가 정해져 있고, 넘으면 가벼운 모델로 바뀌어요.',
-   price='Plus 월 20달러(앱스토어 29,000원)', good=['글쓰기 · 요약 · 번역 두루두루', '이미지 만들기 · 사진 속 글자 읽기', '엑셀 · PDF 올려서 분석'], who='무엇이든 한 곳에서 해결하고 싶은 사람'),
+   price='Go 월 13,000원 · Plus 월 29,000원 · Pro 월 159,000원부터 (12/3 한국 요금표)', good=['글쓰기 · 요약 · 번역 두루두루', '이미지 만들기 · 사진 속 글자 읽기', '엑셀 · PDF 올려서 분석'], who='무엇이든 한 곳에서 해결하고 싶은 사람'),
  'claude': dict(ko='클로드', en='Claude', co='Anthropic', kind='대화', url='https://claude.ai', free='가입하면 무료. 몇 시간 단위로 쓸 수 있는 양이 정해져 있어요.',
-   price='Pro 월 20달러 안팎', good=['긴 문서 읽고 정리', '자연스러운 한국어 글', '코딩 · 문서 · 표 만들기'], who='보고서 · 긴 글을 많이 다루는 사람'),
+   price='Pro 월 22달러(연 구독 월 19달러, 부가세 포함) · Max 월 110달러 · Ultra 월 220달러', good=['긴 문서 읽고 정리', '자연스러운 한국어 글', '코딩 · 문서 · 표 만들기'], who='보고서 · 긴 글을 많이 다루는 사람'),
  'gemini': dict(ko='제미나이', en='Gemini', co='Google', kind='대화', url='https://gemini.google.com', free='구글 계정만 있으면 무료. 무료 한도가 넉넉한 편이에요.',
-   price='AI Pro 월 29,000원', good=['지메일 · 드라이브 · 유튜브와 연결', '이미지 만들기 · 사진 편집(나노바나나)', '검색 섞인 최신 정보'], who='구글 서비스를 많이 쓰는 사람'),
+   price='AI Plus 월 7,500원 · AI Pro 월 29,000원 · Ultra 월 119,000원부터', good=['지메일 · 드라이브 · 유튜브와 연결', '이미지 만들기 · 사진 편집(나노바나나)', '검색 섞인 최신 정보'], who='구글 서비스를 많이 쓰는 사람'),
  'grok': dict(ko='그록', en='Grok', co='SpaceXAI (옛 xAI, 미국)', kind='대화', url='https://grok.com', free='grok.com · 앱 · X 앱에서 무료. 몇 시간마다 횟수 제한이 있어요.',
    price='Plus 월 8달러 · Premium 월 30달러 (2026-12-03 grok.com)', good=['X(트위터)에서 지금 도는 이야기', '짧고 직설적인 답', '이미지 · 짧은 영상(유료)'], who='실시간 화제 · 반응이 궁금한 사람'),
  'deepseek': dict(ko='딥시크', en='DeepSeek', co='DeepSeek (중국)', kind='대화', url='https://chat.deepseek.com', free='웹 · 앱 채팅은 무료예요.',
