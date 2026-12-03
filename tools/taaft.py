@@ -221,6 +221,12 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
+SEOK = {'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+        'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
+        'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
+        'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',
+        'search': 'AI 검색 엔진', 'research': '논문 검색 AI', 'character': 'AI 캐릭터 만들기', 'photo-to-video': '사진 움직이게', 'avatar': 'AI 아바타 영상',
+        'dubbing': 'AI 더빙', 'ai-detect': 'GPT 탐지기', 'ocr': '사진 글자 추출', 'interior': 'AI 인테리어 시뮬레이션', 'travel': 'AI 여행 플래너', 'interview': 'AI 모의면접'}
 TASK_WARN = {'legal': 'AI 답은 법률 판단이 아니에요. 실제 계약·소송은 변호사나 대한법률구조공단(국번 없이 132) 상담을 받으세요. AI가 말한 판례·조문은 꼭 원문으로 확인하세요.',
              'ai-detect': 'AI 글 탐지 결과는 확률일 뿐이라 사람이 쓴 글도 AI로 나올 수 있어요. 결과만으로 단정하지 마세요.',
              'local': '내 컴퓨터 사양(메모리·그래픽카드)에 따라 쓸 수 있는 모델 크기가 달라요. 인터넷 없이 돌아가서 개인정보는 밖으로 나가지 않아요.',
@@ -240,7 +246,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
             + '<p><a class="cta g" href="/tasks/">✅ 할 일 전체 보기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a><a class="cta g" href="/submit/">➕ AI 서비스 등록 신청</a></p>' + SAVEJS)
     faq = [('%s 중 무료는?' % nm, ('무료로 시작할 수 있는 것: ' + ', '.join(free) + '.') if free else '대부분 무료 맛보기 뒤 유료예요.'),
            ('%s 뭘 써야 해요?' % nm, '한국어가 편하면 “한국어 잘 됨”, 돈을 안 쓰려면 “무료로 시작” 표시를 보고 2~3개를 직접 써 보세요. 같은 요청을 넣어 비교하면 바로 차이가 보여요.')]
-    out.append(page('/task/%s/' % k, '%s 추천 %d가지 - 무료·한국어 비교 (2026) | AI만렙' % (nm, len(live)),
+    out.append(page('/task/%s/' % k, '%s 추천 %d가지 - %s무료·한국어 비교 (2026) | AI만렙' % (nm, len(live), (SEOK[k] + ' · ') if k in SEOK else ''),
                     ('%s %d가지를 무료 여부·한국어 지원·쓰임새로 비교. %s' % (nm, len(live), kw))[:150],
                     '<a href="/tasks/">할 일로 AI 찾기</a> › ' + E(nm), body, faq, '%s 추천' % nm))
 
