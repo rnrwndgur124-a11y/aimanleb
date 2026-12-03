@@ -1215,6 +1215,7 @@ _rh = ('<h2 id="monthly">월별 기록</h2><p class="small">매달 같은 기준
        + '<script type="application/ld+json">%s</script>' % _js.dumps(_ds, ensure_ascii=False))
 rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만렙 리포트 · %s 기준</span><h1>AI만렙 %d년 %d월 AI 도구 동향 리포트 — 등록 AI %d개 분석</h1>' % (TODAY, TODAY_D.year, TODAY_D.month, _n)
       + '<p>AI만렙에 등록된 AI 도구 %d개를 무료 여부·한국어 지원·만든 나라·쓰임새로 나눠 셌어요. 숫자는 AI만렙 데이터베이스에서 이 페이지를 만들 때 자동으로 계산해요.</p>' % _n
+      + '<p style="font-size:19px;font-weight:800;margin:14px 0 6px">AI 도구 %d개를 나눠 보니, 돈 안 내고 계속 쓸 수 있는 건 %d개(%s) — 4개 중 1개 꼴이었어요.</p><p class="small">나머지는 횟수·크레딧이 정해진 무료 맛보기(%s)이거나 유료만(%s)이에요. AI만렙 등록 도구 기준이며, 국내 이용률 조사가 아니에요.</p>' % (_n, _fr['Y'], _pc(_fr['Y']), _pc(_fr['L']), _pc(_fr['N']))
       + '<div class="box"><b>한눈에</b><ul>'
       + '<li>가입만 하면 <b>무료로 시작</b>할 수 있는 AI: %d개(%s). 무료는 횟수·크레딧 제한이 있는 <b>맛보기</b>: %d개(%s). <b>유료만</b>: %d개(%s).</li>' % (_fr['Y'], _pc(_fr['Y']), _fr['L'], _pc(_fr['L']), _fr['N'], _pc(_fr['N']))
       + '<li><b>한국어가 잘 되는</b> AI: %d개(%s). 나머지 %d개는 한국어 입력은 되지만 화면이나 결과 일부가 영어예요.</li>' % (_ko['Y'], _pc(_ko['Y']), _ko['L'])
@@ -1232,10 +1233,10 @@ rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만�
       + '<p class="small aiw">이 리포트의 숫자는 출처(AI만렙, https://aimanleb.com/report/)와 기준일을 밝히면 기사·블로그·발표 자료에 자유롭게 인용할 수 있어요. 틀린 분류를 발견하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>'
       + '<p><a class="cta" href="/tools/">AI 도구 전체 보기</a><a class="cta g" href="/stats/">한국 AI 이용자 순위</a><a class="cta g" href="/free/">무료 AI 모아 보기</a></p>'
       + '<style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:8px 10px;text-align:left}.rt2 th{background:#f5f6fb}</style>')
-page('/report/', '한국에서 쓰는 AI 도구 %d개 분석 리포트 (%d년 %d월) — 무료·한국어·국산 비율 | AI만렙' % (_n, TODAY_D.year, TODAY_D.month),
+page('/report/', 'AI 도구 %d개 분석: 계속 무료로 쓸 수 있는 건 4개 중 1개 — AI만렙 %d년 %d월 리포트 | AI만렙' % (_n, TODAY_D.year, TODAY_D.month),
      'AI 도구 %d개 중 무료로 시작 %s, 한국어 잘 되는 AI %s, 국산 AI %d개. 나라별·쓰임새별 AI 수와 무료로 시작하기 쉬운 분야를 표로 정리한 AI만렙 데이터 리포트(%s 기준).' % (_n, _pc(_fr['Y']), _pc(_ko['Y']), len(_kr), TODAY),
      'AI 리포트', rb, [('이 숫자를 인용해도 되나요?', '네. 출처(AI만렙, aimanleb.com/report/)와 기준일을 밝히면 자유롭게 인용할 수 있어요.'),
-                      ('숫자는 언제 바뀌나요?', 'AI 도구가 추가되거나 상태가 바뀌면 페이지를 다시 만들 때 자동으로 다시 계산해요.')], '한국에서 쓰는 AI 도구 분석 리포트')
+                      ('숫자는 언제 바뀌나요?', 'AI 도구가 추가되거나 상태가 바뀌면 페이지를 다시 만들 때 자동으로 다시 계산해요.')], 'AI만렙 AI 도구 도구 분석 리포트')
 _sm = open('sitemap.xml').read()
 if 'aimanleb.com/report/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/report/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
