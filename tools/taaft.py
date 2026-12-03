@@ -1097,6 +1097,48 @@ if 'aimanleb.com/changes/<' not in sm:
 open('sitemap.xml', 'w').write(sm)
 print('changes ok', len(CHANGES))
 
+# ===== /report/ 한국 AI 도구 분석 리포트 (DB에서 자동 계산, 인용용) =====
+import collections as _co
+_n = len(LIVE)
+_pc = lambda a: '%.1f%%' % (a * 100.0 / _n)
+_fr = _co.Counter(t['fr'] for t in LIVE); _ko = _co.Counter(t['ko'] for t in LIVE)
+_nat = _co.Counter(t['nat'] for t in LIVE).most_common(10)
+_kr = [t for t in LIVE if t['nat'] == '한국']; _krf = _co.Counter(t['fr'] for t in _kr)
+_tc = _co.Counter(k for t in LIVE for k in tasks_of(t)).most_common(12)
+_tf = []
+for k, c in _co.Counter(k for t in LIVE for k in tasks_of(t)).most_common(40):
+    ts = [t for t in LIVE if k in tasks_of(t)]
+    if len(ts) >= 15:
+        _tf.append((k, len(ts), sum(t['fr'] == 'Y' for t in ts), sum(t['ko'] == 'Y' for t in ts)))
+_tf = sorted(_tf, key=lambda z: -z[2] / z[1])[:12]
+rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만렙 리포트 · %s 기준</span><h1>한국에서 쓰는 AI 도구 %d개 분석 리포트</h1>' % (TODAY, _n)
+      + '<p>AI만렙에 등록된 AI 도구 %d개를 무료 여부·한국어 지원·만든 나라·쓰임새로 나눠 셌어요. 숫자는 AI만렙 데이터베이스에서 이 페이지를 만들 때 자동으로 계산해요.</p>' % _n
+      + '<div class="box"><b>한눈에</b><ul>'
+      + '<li>가입만 하면 <b>무료로 시작</b>할 수 있는 AI: %d개(%s). 무료는 횟수·크레딧 제한이 있는 <b>맛보기</b>: %d개(%s). <b>유료만</b>: %d개(%s).</li>' % (_fr['Y'], _pc(_fr['Y']), _fr['L'], _pc(_fr['L']), _fr['N'], _pc(_fr['N']))
+      + '<li><b>한국어가 잘 되는</b> AI: %d개(%s). 나머지 %d개는 한국어 입력은 되지만 화면이나 결과 일부가 영어예요.</li>' % (_ko['Y'], _pc(_ko['Y']), _ko['L'])
+      + '<li>만든 나라: 미국 %d개(%s), <b>한국 %d개</b>(%s).</li>' % (dict(_nat).get('미국', 0), _pc(dict(_nat).get('미국', 0)), len(_kr), _pc(len(_kr)))
+      + '<li>국산 AI %d개 중 무료로 시작 %d개, 무료 맛보기 %d개, 유료만 %d개.</li>' % (len(_kr), _krf['Y'], _krf['L'], _krf['N'])
+      + '<li>문을 닫았거나 이름이 바뀐 AI 기록: %d곳(<a href="/changes/">기록 보기</a>).</li></ul></div>' % len(CHANGES)
+      + '<h2>만든 나라별 AI 수 (상위 10)</h2><div class="tw"><table class="rt2"><tr><th>나라</th><th>AI 수</th><th>비율</th></tr>' + ''.join('<tr><td>%s</td><td>%d</td><td>%s</td></tr>' % (E(a), b, _pc(b)) for a, b in _nat) + '</table></div>'
+      + '<h2>쓰임새별 AI 수 (상위 12)</h2><div class="tw"><table class="rt2"><tr><th>할 일</th><th>AI 수</th></tr>' + ''.join('<tr><td><a href="/task/%s/">%s</a></td><td>%d</td></tr>' % (k, E(TASKS[k][0]), c) for k, c in _tc) + '</table></div>'
+      + '<h2>무료로 시작하기 쉬운 분야</h2><p class="small">AI가 15개 이상인 할 일만, 「무료로 시작」 비율이 높은 순서예요.</p><div class="tw"><table class="rt2"><tr><th>할 일</th><th>AI 수</th><th>무료로 시작</th><th>한국어 잘 됨</th></tr>'
+      + ''.join('<tr><td><a href="/task/%s/">%s</a></td><td>%d</td><td>%d개 (%d%%)</td><td>%d개 (%d%%)</td></tr>' % (k, E(TASKS[k][0]), n, f, f * 100 // n, ko, ko * 100 // n) for k, n, f, ko in _tf) + '</table></div>'
+      + '<h2>조사 방법과 한계</h2><ul><li>대상: AI만렙에 등록된 AI 도구 중 서비스 중인 %d개(서비스 종료 표시된 것 제외). 등록 범위는 한국 사람이 실제로 쓸 만한 서비스 위주라 전체 AI 시장을 대표하지는 않아요.</li>' % _n
+      + '<li>「무료로 시작」은 가입 후 돈을 내지 않고 계속 쓸 수 있는 무료 요금제가 있는 경우, 「무료 맛보기」는 횟수·크레딧·기간 제한이 있는 경우예요. 각 서비스 공식 사이트·요금표를 기준으로 분류했고, 요금은 자주 바뀌어요.</li>'
+      + '<li>「한국어 잘 됨」은 한국어로 묻고 답하기가 자연스럽게 되는 경우예요.</li>'
+      + '<li>한 AI가 여러 할 일에 들어갈 수 있어 쓰임새별 합계는 전체 수보다 커요.</li></ul>'
+      + '<p class="small aiw">이 리포트의 숫자는 출처(AI만렙, https://aimanleb.com/report/)와 기준일을 밝히면 기사·블로그·발표 자료에 자유롭게 인용할 수 있어요. 틀린 분류를 발견하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>'
+      + '<p><a class="cta" href="/tools/">AI 도구 전체 보기</a><a class="cta g" href="/stats/">한국 AI 이용자 순위</a><a class="cta g" href="/free/">무료 AI 모아 보기</a></p>'
+      + '<style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:8px 10px;text-align:left}.rt2 th{background:#f5f6fb}</style>')
+page('/report/', '한국에서 쓰는 AI 도구 %d개 분석 리포트 (%d년 %d월) — 무료·한국어·국산 비율 | AI만렙' % (_n, TODAY_D.year, TODAY_D.month),
+     'AI 도구 %d개 중 무료로 시작 %s, 한국어 잘 되는 AI %s, 국산 AI %d개. 나라별·쓰임새별 AI 수와 무료로 시작하기 쉬운 분야를 표로 정리한 AI만렙 데이터 리포트(%s 기준).' % (_n, _pc(_fr['Y']), _pc(_ko['Y']), len(_kr), TODAY),
+     'AI 리포트', rb, [('이 숫자를 인용해도 되나요?', '네. 출처(AI만렙, aimanleb.com/report/)와 기준일을 밝히면 자유롭게 인용할 수 있어요.'),
+                      ('숫자는 언제 바뀌나요?', 'AI 도구가 추가되거나 상태가 바뀌면 페이지를 다시 만들 때 자동으로 다시 계산해요.')], '한국에서 쓰는 AI 도구 분석 리포트')
+_sm = open('sitemap.xml').read()
+if 'aimanleb.com/report/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/report/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('report ok', _n)
+
 # ===== 첫 화면: 방금 들어온 AI·소식 + 모아 보기 (숫자는 전부 실제 개수를 세서 자동으로) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
@@ -1198,7 +1240,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),

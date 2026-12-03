@@ -160,7 +160,7 @@ ST = CSS2 + '''<span class="meta" style="color:var(--brand);font-weight:700">�
 </ul>
 <h2>그래서 나는 뭘 쓰면 될까?</h2>
 <p>많이 쓰는 AI가 나한테 맞는 AI는 아니에요. 사용자 수는 챗GPT가 압도적이지만, 업무용으로는 클로드가 가장 빨리 늘고 있어요. 제일 확실한 방법은 같은 질문을 직접 던져 보는 거예요.</p>
-<p><a class="cta" href="/vs/">⚔️ 같은 질문, AI 여러 개에 동시에</a><a class="cta g" href="/rank/">🇰🇷 AI만렙 이용자가 뽑은 순위</a><a class="cta g" href="/tools/">📚 분야별 AI 도구 모음</a></p>
+<p><a class="cta" href="/vs/">⚔️ 같은 질문, AI 여러 개에 동시에</a><a class="cta g" href="/rank/">🇰🇷 AI만렙 이용자가 뽑은 순위</a><a class="cta g" href="/tools/">📚 분야별 AI 도구 모음</a><a class="cta g" href="/report/">📊 AI 도구 533개 분석 리포트</a></p>
 <p class="chips"><a href="/vs/chatgpt-vs-gemini/">챗GPT vs 제미나이</a><a href="/vs/chatgpt-vs-claude/">챗GPT vs 클로드</a><a href="/vs/gemini-vs-claude/">제미나이 vs 클로드</a><a href="/what/">AI 종류 총정리</a></p>
 <p class="small" style="color:#777">새 조사가 나오면 이 페이지를 고쳐요. 숫자는 각 기관 발표를 그대로 옮겼고, 기관마다 조사 방법이 달라 서로 직접 비교하지는 않아요.</p>'''
 SFAQ = [('한국에서 가장 많이 쓰는 AI는?', '챗GPT예요. 와이즈앱·리테일 조사에서 2026년 10월 한국 스마트폰 월간 사용자 2,551만 명으로 1위였고, 제미나이 914만 명, 클로드 500만 명이 뒤를 이었어요.'),
