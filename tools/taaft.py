@@ -104,7 +104,7 @@ def extra(t):
 
 
 RATE = ('<div class="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div class="rtv"><b class="rta">–</b><span class="rts">☆☆☆☆☆</span><span class="small rtn" style="color:#888">아직 평가 없음</span></div>'
-        '<p class="small" style="margin:8px 0 4px">써 보셨어요? 별을 눌러 평가해 주세요 (익명 · 한 번만)</p><div class="rtb">' + ''.join('<button type="button" data-v="%d" aria-label="%d점">★</button>' % (i, i) for i in range(1, 6)) + '</div><p class="small rtm" style="color:#5b4cf0"></p></div>'
+        '<p class="small" style="margin:8px 0 4px">써 보셨어요? 별을 눌러 평가해 주세요 (익명 · 한 번만)</p><div class="rtb">' + ''.join('<button type="button" data-v="%d" aria-label="%d점">★</button>' % (i, i) for i in range(1, 6)) + '</div><p class="small rtm" style="color:#5b4cf0"></p><p class="small"><a href="/rated/">⭐ 이용자 별점 순위 보기 →</a></p></div>'
         '<style>.rt{background:#fffaf0;border:1px solid #ffe2a8;border-radius:16px;padding:12px 14px;margin:14px 0}.rt h2{margin:0 0 6px}.rtv{display:flex;align-items:center;gap:10px}.rta{font-size:28px}.rts{color:#f5a623;font-size:20px;letter-spacing:2px}'
         '.rtb button{font-size:34px;background:none;border:0;color:#d6d6e0;cursor:pointer;padding:0 3px}.rtb button.on{color:#f5a623}</style>'
         '<script>(function(){var R=document.querySelector(".rt");if(!R)return;var s=R.dataset.s,B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rate/"+s,K="am_rt_"+s,bs=R.querySelectorAll(".rtb button");'
@@ -574,6 +574,28 @@ add = ''.join('<url><loc>https://aimanleb.com/alt/%s/</loc><lastmod>%s</lastmod>
 if add:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
 print('alt', ALT_N)
+
+# ===== /rated/ 이용자 별점 순위 (실제 평가만) =====
+RN = {t['s']: [t['n'], t['co'], FREE[t['fr']]] for t in T}
+rbody = (CSS + '<style>.rk{list-style:none;padding:0;counter-reset:r}.rk li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eef0f6;padding:12px 4px}.rk .no{width:30px;font-weight:800;color:#5b4cf0;font-size:18px}'
+         '.rk .nm{font-weight:700;font-size:16px}.rk .st{margin-left:auto;text-align:right;white-space:nowrap}.rk .st b{font-size:20px}.rk .st small{display:block;color:#888}.rtab button{border:1px solid #d9dcef;background:#fff;border-radius:99px;padding:7px 13px;margin:0 4px 6px 0;font-size:14px;cursor:pointer}.rtab button.on{background:#5b4cf0;color:#fff}</style>'
+         '<span class="meta" style="color:var(--brand);font-weight:700">⭐ 이용자 별점</span><h1>이용자 별점 AI 순위</h1>'
+         '<p>AI만렙 이용자가 직접 준 별점으로만 매긴 순위예요. 평가가 <b>3개 이상</b> 모인 AI만 순위에 올라가고, 숫자는 실시간으로 바뀌어요. 써 본 AI가 있으면 각 AI 페이지에서 별점을 남겨 주세요.</p>'
+         '<div class="rtab"><button class="on" data-m="avg">별점 높은 순</button><button data-m="cnt">평가 많은 순</button></div><p class="small" id="rs" style="color:#666">불러오는 중…</p><ol class="rk" id="rk"></ol>'
+         '<p><a class="cta g" href="/tools/">AI 도구 전체 보기</a><a class="cta g" href="/rank/">AI 순위(이용자 수 기준)</a></p>'
+         '<script>(function(){var N=' + json.dumps(RN, ensure_ascii=False) + ',M="avg",A=[];'
+         'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
+         'function draw(){var L=A.filter(function(x){return x.c>=3});L.sort(M==="avg"?function(a,b){return b.a-a.a||b.c-a.c}:function(a,b){return b.c-a.c||b.a-a.a});'
+         'var tot=A.reduce(function(s,x){return s+x.c},0);document.getElementById("rs").textContent="지금까지 "+tot+"개 평가 · AI "+A.length+"개 평가됨 · 순위 "+L.length+"개";'
+         'document.getElementById("rk").innerHTML=L.length?L.slice(0,50).map(function(x,i){var n=N[x.s];return "<li><span class=\\"no\\">"+(i+1)+"</span><div><a class=\\"nm\\" href=\\"/tool/"+x.s+"/\\">"+esc(n[0])+"</a><div class=\\"small\\" style=\\"color:#888\\">"+esc(n[1])+" · "+esc(n[2])+"</div></div><div class=\\"st\\"><b>★ "+x.a.toFixed(1)+"</b><small>"+x.c+"명</small></div></li>"}).join(""):"<li>아직 평가가 3개 이상 모인 AI가 없어요. 써 본 AI 페이지에서 첫 별점을 남겨 주세요!</li>"}'
+         'document.querySelector(".rtab").onclick=function(e){var b=e.target.closest("button");if(!b)return;M=b.dataset.m;[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});draw()};'
+         'fetch("https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rate.json").then(function(r){return r.json()}).then(function(d){d=d||{};A=Object.keys(d).filter(function(s){return N[s]}).map(function(s){var v=Object.values(d[s]).filter(function(x){return typeof x==="number"});return{s:s,c:v.length,a:v.length?v.reduce(function(p,q){return p+q},0)/v.length:0}});draw()}).catch(function(){document.getElementById("rs").textContent="잠시 후 다시 열어 주세요."})})();</script>')
+page('/rated/', '이용자 별점 AI 순위 - 직접 써 본 사람들이 매긴 AI 평점 | AI만렙', 'AI만렙 이용자가 직접 준 별점으로만 매긴 AI 순위. 평가 3개 이상인 AI만, 실시간 반영.',
+     '이용자 별점 순위', rbody, [('별점은 누가 매겨요?', 'AI만렙을 쓰는 사람들이 각 AI 페이지에서 익명으로 1~5점을 줘요. 한 사람이 한 AI에 한 번만 줄 수 있어요.')], '이용자 별점 AI 순위')
+sm = open('sitemap.xml').read()
+if '/rated/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/rated/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('rated ok')
 
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
