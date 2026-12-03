@@ -202,7 +202,7 @@ for x, y in itertools.combinations(CHAT, 2):
     slug = '%s-vs-%s' % (x, y)
     if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
     pairs.append((x, y, slug))
-pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm'), ('lilys', 'notebooklm'), ('lilys', 'liner')] if '%s-vs-%s' % (a_, b_) not in existing]
+pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm'), ('lilys', 'notebooklm'), ('lilys', 'liner'), ('notion-ai', 'chatgpt'), ('gamma', 'miricanvas'), ('manus', 'perplexity'), ('wrtn', 'liner')] if '%s-vs-%s' % (a_, b_) not in existing]
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
@@ -221,6 +221,10 @@ SPECIAL = {
  ('daglo', 'notebooklm'): '녹음을 한국어로 받아쓰고 말한 사람을 나누는 건 다글로, 받아쓴 글 · 자료를 여러 개 모아 묻고 공부하는 건 제미나이 노트북(노트북LM)이 잘 맞아요. 다글로로 받아쓰고 노트북LM에 넣어 정리하는 사람이 많아요.',
  ('lilys', 'notebooklm'): '유튜브 · 녹음 · 한글 문서를 넣고 한국어 요약 노트를 바로 받는 건 리드레이, 자료를 여러 개 모아 묻고 공부하는 건 제미나이 노트북(노트북LM)이 편해요. 노트북LM은 무료로 넉넉해요.',
  ('lilys', 'liner'): '내가 가진 영상 · 문서를 요약하는 건 리드레이, 모르는 걸 출처 달린 검색으로 찾아오는 건 라이너예요. 둘 다 한국 회사예요.',
+ ('notion-ai', 'chatgpt'): '내 노션 문서 · 할 일 안에서 바로 쓰고 찾는 건 노션 AI, 아무 주제나 묻고 글 · 이미지 · 분석까지 두루 하는 건 챗GPT가 편해요. 노션을 이미 쓰면 노션 AI부터 시험해 보세요.',
+ ('gamma', 'miricanvas'): '주제만 넣고 발표 자료 여러 장을 한 번에 뽑는 건 감마, 한국어 글꼴 · 한국형 템플릿으로 하나하나 손보는 건 미리캔버스가 편해요. 감마로 뼈대를 만들고 미리캔버스로 다듬는 사람도 있어요.',
+ ('manus', 'perplexity'): '출처 달린 답을 빨리 받는 검색은 퍼플렉시티, 조사부터 표 · 보고서 · 슬라이드까지 결과물을 통째로 맡기는 건 마누스예요. 마누스는 크레딧이 닳는 속도를 먼저 보세요.',
+ ('wrtn', 'liner'): '한국어 대화 · 글쓰기를 무료로 두루 쓰는 건 뤼튼, 논문 · 웹 자료를 출처와 함께 찾는 건 라이너예요. 둘 다 한국 회사예요.',
  ('gamma', 'copilot'): '처음부터 예쁜 발표 자료를 빨리 뽑는 건 감마, 회사 파워포인트 안에서 바로 고치는 건 코파일럿(Microsoft 365)이 편해요.',
  ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
  ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
