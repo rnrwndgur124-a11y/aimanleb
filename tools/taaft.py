@@ -353,6 +353,39 @@ if '/calc/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/calc/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('calc ok')
 
+# ===== /deals/ AI 혜택 (공식 확인된 것만) =====
+DEALS = [  # (제목, 대상, 내용, 마감 ISO 또는 '', 주의, 출처명, 출처 URL, 확인일)
+    ('구글 AI 플러스 1년 무료', '만 18세 이상 한국 대학(원)생', '제미나이 유료 요금제(구글 AI 플러스)를 가입일부터 12개월 무료로 써요.', '2026-12-31',
+     '가입할 때 결제 수단을 등록해야 하고, 무료 기간이 끝나기 전에 취소하지 않으면 월 11,000원이 자동 결제돼요. 언제든 취소 가능.', '구글 코리아 공식 블로그', 'https://blog.google/intl/ko-kr/company-news/inside-google/student-offer-google-ai-kr/', '2026-12-03'),
+    ('정부 무료 AI 「모두의 AI」 출시 예정', '모든 국민', 'SKT는 전화·문자, 카카오는 카카오톡, KT는 다음·TV로 쓰는 무료 AI가 12월 15일 나올 예정이에요.', '',
+     '기본 기능은 무료, 고급 기능 일부는 유료가 될 수 있어요. 출시 전 「먼저 써 보기」를 내세우는 광고·대기 명단은 조심하세요.', '파이낸셜뉴스', 'https://www.fnnews.com/news/202612021113451821', '2026-12-03'),
+]
+ALWAYS = [('notebooklm', '구글 계정만 있으면 무료 — 내 자료로 공부·정리'), ('ai-studio', '구글 최신 모델을 무료로 시험'), ('perplexity', '가입 없이 출처 달린 검색'),
+          ('papago', '가입 없이 번역·사진 번역'), ('copilot', '가입 없이 대화·그림 만들기'), ('clovanote', '네이버 아이디로 한국어 받아쓰기(월 한도 안)'), ('miricanvas', '매일 무료 AI 크레딧')]
+def dday(iso):
+    if not iso:
+        return ''
+    n = (datetime.date.fromisoformat(iso) - TODAY_D).days
+    return '<span class="dd">%s</span>' % ('D-%d' % n if n > 0 else ('오늘 마감' if n == 0 else '마감'))
+dbody = (CSS + '<style>.dl2{list-style:none;padding:0}.dl2 li{border:1px solid #eef0f6;border-radius:16px;padding:14px;margin:10px 0;background:#fff}.dl2 h3{margin:0 0 4px;font-size:18px}'
+         '.dd{background:#ff4d4f;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;margin-left:6px;vertical-align:middle}.dw{background:#fff7e6;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px}</style>'
+         '<span class="meta" style="color:var(--brand);font-weight:700">🎁 AI 혜택</span><h1>지금 받을 수 있는 AI 무료·할인 혜택</h1>'
+         '<p>공식 발표나 기사로 <b>확인된 혜택만</b> 모았어요. 마감이 지나면 내리고, 새 혜택이 나오면 바로 올려요. (마지막 확인 %s)</p>' % TODAY
+         + '<h2>⏰ 기간 한정</h2><ul class="dl2">' + ''.join('<li><h3>%s%s</h3><div class="small" style="color:#666">대상: %s%s</div><p>%s</p><div class="dw">⚠ %s</div><p class="small">출처: <a href="%s" target="_blank" rel="nofollow noopener">%s</a> · %s 확인</p></li>'
+                                                            % (E(a), dday(d), E(b), (' · 마감 %s' % d) if d else '', E(c), E(w), u, E(sn), ck) for a, b, c, d, w, sn, u, ck in DEALS if not d or d >= TODAY) + '</ul>'
+         + '<h2>💚 언제나 무료로 쓰는 AI</h2><ul class="tl2">' + ''.join('<li><span class="ic" style="background:%s">%s</span><div class="bd"><a class="nm" href="/tool/%s/">%s</a><p class="ds">%s</p></div></li>' % (color(s_), E(n_[0]), s_, E(n_), E(m_))
+                                                                for s_, m_ in ALWAYS for n_ in [next((t['n'] for t in T if t['s'] == s_), s_)]) + '</ul>'
+         + '<p class="small" style="color:#777">혜택 조건은 회사 사정으로 바뀔 수 있어요. 신청 전 공식 페이지 조건을 꼭 확인하세요. AI만렙은 혜택 회사에서 돈을 받지 않아요.</p>'
+         + '<p><a class="cta g" href="/calc/">💰 구독료 계산기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>')
+page('/deals/', 'AI 무료·할인 혜택 모음 - 대학생 제미나이 1년 무료, 모두의 AI | AI만렙',
+     '지금 받을 수 있는 AI 무료·할인 혜택: 대학생 구글 AI 플러스 1년 무료(12/31 마감), 정부 무료 AI 모두의 AI, 언제나 무료로 쓰는 AI. 공식 확인된 것만.',
+     'AI 혜택', dbody, [('대학생 제미나이 무료 아직 돼요?', '구글 공식 안내로 2026년 12월 31일까지 신청할 수 있어요. 결제 수단 등록이 필요하고, 1년 뒤 취소하지 않으면 월 11,000원이 자동 결제돼요.'),
+                       ('모두의 AI는 언제부터 써요?', '보도 기준 12월 15일 출시 예정이에요. 출시되면 이 페이지에 쓰는 법을 올릴게요.')], 'AI 무료·할인 혜택')
+sm = open('sitemap.xml').read()
+if '/deals/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/deals/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('deals ok')
+
 # ===== 첫 화면 피드(TAAFT식: 숫자 탭 + 방금 들어온 AI·소식) =====
 NEWS = json.load(open('news/items.json'))
 NEWS = NEWS if isinstance(NEWS, list) else NEWS.get('items', [])
@@ -380,7 +413,7 @@ today_n = len([z for z in feed if z[1] == TODAY])
 def cnt(path):
     return len([d for d in os.listdir(path) if os.path.isdir(os.path.join(path, d))]) if os.path.isdir(path) else 0
 TABS = [('/new/', '🟢 오늘', today_n), ('/tools/', 'AI 도구', len(LIVE)), ('/tasks/', '할 일', len(TASKS)), ('/news/', '뉴스', len(NEWS)),
-        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10)]
+        ('/vs/', '1:1 비교', cnt('vs')), ('/how/', '활용법', cnt('how')), ('/prompts/', '프롬프트', 42), ('/stats/', 'AI 순위', 10), ('/deals/', '🎁 AI 혜택', len([1 for z in DEALS if not z[3] or z[3] >= TODAY]))]
 FEED = ('<!--FEED--><style>.ftb{display:flex;gap:6px;overflow-x:auto;max-width:1000px;margin:4px auto 10px;padding:0 12px;scrollbar-width:none}'
         '.ftb a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #e1e3ee;border-radius:99px;padding:8px 13px;text-decoration:none;color:inherit;background:#fff;font-size:14.5px;font-weight:700}'
         '.ftb a small{background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 7px;font-size:12px}.ftb a:first-child{background:#e9fbe9;border-color:#bfe8c0}'
