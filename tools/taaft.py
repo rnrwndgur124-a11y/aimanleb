@@ -66,6 +66,9 @@ def rank(ts):
 
 
 import json as _json
+# 제휴(수수료) 링크: 회장님이 제휴 프로그램에 가입해 받은 링크만 넣는다. 비어 있으면 공식 주소로 보낸다.
+AFF = {}
+AFFNOTE = '<p class="small" style="margin-top:-4px">🔗 <b>제휴 링크</b>예요. 이 링크로 가입·결제하면 AI만렙이 수수료를 받을 수 있지만, 내는 돈은 같아요. 추천 순서·별점에는 영향이 없어요.</p>'
 PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'chatgpt': [('무료', '0원', '가입하면 무료'), ('Go', '13,000원/월', '한국 앱스토어 표시가, 2026-10 확인'), ('Plus', '20달러/월', 'OpenAI 공식'), ('Pro', '100달러/월부터', 'OpenAI 공식, 2026-10')],
     'claude': [('무료', '0원', '가입하면 무료'), ('Pro', '20달러/월', 'Anthropic, 미국 월 결제 기준')],
@@ -203,7 +206,7 @@ for t in T:
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + '<p style="font-size:17px">%s</p>' % E(t['d'])
-            + ('<p><a class="cta" href="%s" target="_blank" rel="nofollow noopener">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p><p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['url'], t['s'], ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
+            + ('<p><a class="cta" href="/go/%s/" target="_blank" rel="nofollow noopener%s">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'], AFFNOTE if AFF.get(t['s']) else '', ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
@@ -688,8 +691,8 @@ abody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">�
          + '<h2>상품</h2><table class="ptb"><tr><td><b>무료 등록</b></td><td>AI 상세 페이지·할 일 페이지에 소개 (검토 후)</td><td class="r">무료</td></tr>'
          '<tr><td><b>추천 자리</b></td><td>할 일 페이지 맨 위 · 첫 화면 소개 자리 (항상 「광고」 표시)</td><td class="r">준비 중</td></tr>'
          '<tr><td><b>뉴스레터 스폰서</b></td><td>주간 「이번 주 AI 소식」 한 칸 소개</td><td class="r">준비 중</td></tr>'
-         '<tr><td><b>행사 알림</b></td><td>AI 행사 일정 페이지 소개 (공식 확인되는 행사)</td><td class="r">무료</td></tr></table>'
-         + '<h2>원칙</h2><ul><li>돈을 받은 자리에는 항상 <b>「광고」</b>를 표시해요.</li><li>무료 등록 순위·이용자 별점·순위 페이지는 돈으로 바꾸지 않아요.</li><li>사실과 다른 문구, 과장된 효능 문구는 싣지 않아요.</li></ul>'
+         '<tr><td><b>제휴(가입 수수료)</b></td><td>AI 상세 페이지 「공식 사이트 열기」에 제휴 링크 연결 (「제휴 링크」 표시)</td><td class="r">수수료</td></tr><tr><td><b>회사 도입 연결</b></td><td>도입 상담 회사를 교육·도입 업체에 연결 (<a href="/business/">회사 AI 도입 상담</a>)</td><td class="r">소개비</td></tr><tr><td><b>행사 알림</b></td><td>AI 행사 일정 페이지 소개 (공식 확인되는 행사)</td><td class="r">무료</td></tr></table>'
+         + '<h2>원칙</h2><ul><li>돈을 받은 자리에는 항상 <b>「광고」</b>를 표시해요.</li><li>가입 수수료를 받는 링크에는 <b>「제휴 링크」</b>를 표시해요. 이용자가 내는 금액은 같아요.</li><li>무료 등록 순위·이용자 별점·순위 페이지는 돈으로 바꾸지 않아요.</li><li>사실과 다른 문구, 과장된 효능 문구는 싣지 않아요.</li></ul>'
          + '<p><a class="cta" href="mailto:rnrwndgur124@naver.com?subject=%5BAI%EB%A7%8C%EB%A0%99%20%EA%B4%91%EA%B3%A0%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98%5D">✉️ 광고·제휴 문의 메일</a><a class="cta g" href="/submit/">➕ 무료 등록 신청</a></p>'
          + '<style>.ptb{width:100%;border-collapse:collapse;font-size:15px}.ptb td{padding:10px 6px;border-bottom:1px solid #eef0f6;vertical-align:top}.ptb .r{text-align:right;font-weight:700;white-space:nowrap}</style>')
 page('/advertise/', 'AI만렙 광고·제휴 안내 - 한국 AI 사용자에게 AI 서비스 알리기', 'AI만렙 광고·제휴: AI 서비스 무료 등록, 추천 자리, 뉴스레터 스폰서, AI 행사 알림. 광고에는 항상 「광고」 표시.',
@@ -743,6 +746,40 @@ H = re.sub(r'전체 \d+가지 →', '전체 %d가지 →' % len(TASKS), H)
 H = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지', '<p class="hsub">AI %d개 · 할 일 %d가지' % (len(LIVE), len(TASKS)), H)
 open('index.html', 'w').write(H)
 print('home feed', len(items), 'today', today_n)
+
+# ===== /go/<slug>/ 바깥 링크 한 곳 관리 (제휴 링크로 바꿔 끼우기 쉽게, 검색 제외) =====
+for t in T:
+    dest = AFF.get(t['s']) or t['url']
+    os.makedirs('go/' + t['s'], exist_ok=True)
+    open('go/%s/index.html' % t['s'], 'w').write(
+        '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
+        '<meta name="referrer" content="origin"><meta http-equiv="refresh" content="0;url=%s"><title>%s 공식 사이트로 이동</title>'
+        '<script>location.replace(%s)</script></head><body style="font-family:sans-serif;padding:24px">'
+        '<p>%s 공식 사이트로 이동하고 있어요… <a href="%s" rel="nofollow%s">바로 가기</a></p></body></html>'
+        % (E(dest), E(t['n']), json.dumps(dest), E(t['n']), E(dest), ' sponsored' if AFF.get(t['s']) else ''))
+rb = open('robots.txt').read()
+if 'Disallow: /go/' not in rb:
+    open('robots.txt', 'w').write(rb.replace('Allow: /\n', 'Allow: /\nDisallow: /go/\n'))
+print('go', len(T), 'aff', len(AFF))
+
+# ===== /business/ 회사 AI 도입 상담 (소개비 사업의 입구) =====
+MAILB = 'mailto:rnrwndgur124@naver.com?subject=' + '%5BAI%EB%A7%8C%EB%A0%99%20%ED%9A%8C%EC%82%AC%20AI%20%EB%8F%84%EC%9E%85%20%EC%83%81%EB%8B%B4%5D'
+MAILP = 'mailto:rnrwndgur124@naver.com?subject=' + '%5BAI%EB%A7%8C%EB%A0%99%20%EA%B5%90%EC%9C%A1%C2%B7%EB%8F%84%EC%9E%85%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EC%8B%A0%EC%B2%AD%5D'
+bbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🏢 회사 AI 도입</span><h1>우리 회사 AI 도입, 어디서부터? 무료 상담</h1>'
+         + '<p><b>한 줄 요약:</b> 회사 업무를 알려 주시면 AI만렙에 정리된 AI %d개 중에서 <b>맞는 도구 조합과 예상 월 비용</b>을 무료로 추천해 드려요. 직원 교육이나 도입 대행이 필요하면 맞는 업체 연결도 도와드려요.</p>' % len(LIVE)
+         + '<h2>이런 회사에 맞아요</h2><ul><li>직원 10~300명, AI를 쓰라는데 무엇부터 해야 할지 모르는 곳</li><li>챗GPT·클로드·제미나이 중 회사 계정으로 무엇을 살지 고민인 곳</li><li>회의록·보고서·고객 응대·홍보물 만들기에 시간을 많이 쓰는 곳</li><li>개인정보·회사 자료 보안 때문에 망설이는 곳</li></ul>'
+         + '<h2>상담 순서</h2><ol><li><b>메일로 신청</b>: 회사 업종, 인원, 가장 시간이 많이 드는 업무 3가지</li><li><b>무료 추천</b>: 업무별 AI 도구, 요금제, 예상 월 비용, 주의할 점을 정리해 보내 드려요</li><li><b>필요하면 연결</b>: 직원 교육·도입 대행 업체를 소개해 드려요(업체와 직접 계약)</li></ol>'
+         + '<div class="box">ℹ️ 업체를 소개해 드릴 때 AI만렙이 업체로부터 <b>소개 수수료</b>를 받을 수 있어요. 회사가 내는 금액이 늘어나지는 않고, 추천은 회사 상황을 기준으로 해요.</div>'
+         + '<p><a class="cta" href="%s">✉️ 무료 도입 상담 신청</a><a class="cta g" href="/for/">👥 직업별 AI 먼저 보기</a></p>' % MAILB
+         + '<h2>AI 교육·도입 업체이신가요?</h2><p>AI 교육, 업무 자동화 구축, AI 도입 컨설팅을 하는 업체를 <b>파트너로 모집</b>해요. 상담 신청 회사와 맞으면 연결해 드려요.</p><p><a class="cta g" href="%s">🤝 파트너 신청 메일</a></p>' % MAILP
+         + '<h2>미리 보면 좋은 페이지</h2><ul><li><a href="/calc/">AI 구독료 계산기</a> — 인원수 × 요금제로 월 비용 계산</li><li><a href="/models/">AI 모델 가격 비교</a> — 사내 시스템에 AI를 붙일 때(API)</li><li><a href="/compare/">AI 나란히 비교</a> — 후보 3개를 한 표로</li><li><a href="/tasks/">할 일로 AI 찾기</a> — 업무별 추천</li></ul>')
+page('/business/', '회사 AI 도입 무료 상담 - 업무별 AI 도구·요금 추천, 교육·도입 업체 연결', '회사 업무를 알려 주시면 맞는 AI 도구 조합과 예상 월 비용을 무료로 추천해 드려요. 직원 AI 교육·도입 대행 업체 연결, 파트너 모집.',
+     '회사 AI 도입 상담', bbody, [('상담은 정말 무료인가요?', '네. 도구 추천과 예상 비용 정리는 무료예요. 교육·도입 업체와 계약할 때만 그 업체에 비용을 내요.'),
+                           ('회사 자료를 보내야 하나요?', '아니요. 업종·인원·시간이 많이 드는 업무만 알려 주시면 돼요. 회사 기밀 자료는 보내지 마세요.')], '회사 AI 도입 무료 상담')
+sm = open('sitemap.xml').read()
+if 'aimanleb.com/business/<' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/business/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('business ok')
 
 # ===== /models/ AI 모델(언어 모델) 비교 — 공식 가격표에서 확인한 값만 =====
 MCHK = '2026년 12월 3일'
