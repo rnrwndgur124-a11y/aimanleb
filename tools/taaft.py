@@ -1106,12 +1106,19 @@ print('changes ok', len(CHANGES))
 
 # ===== /commercial/ AI 결과물 상업적 이용 정리 (CU = 공식 안내로 확인한 것만) =====
 _cu = [(BY[s], v) for s, v in CU.items() if s in BY]
+CU_FREE = {'suno': ('불가', '비상업만'), 'midjourney': ('-', '유료 구독자 기준 안내'), 'typecast': ('불가', '비상업만·출처 표기'), 'elevenlabs': ('불가', '상업 라이선스 없음'),
+           'canva': ('허용', '약관 준수 조건'), 'chatgpt': ('허용', '권리는 이용자'), 'vrew': ('조건부', '법인·기관은 비즈니스 플랜'), 'firefly': ('조건부', '베타 기능 제외'),
+           'runway': ('허용', '모든 요금제'), 'ideogram': ('조건부', '무료 이미지는 공개됨'), 'recraft': ('불가', '소유권 리크래프트')}
+CU_AFTER = {'suno': '구독 중 만든 곡은 유지', 'elevenlabs': '구독 중 만든 음성은 계속 사용', 'suno_free': ''}
+_fc = {'허용': '#0a7d33', '조건부': '#a15c00', '불가': '#c0262d', '-': '#666'}
 _cub = ('<span class="meta" style="color:var(--brand);font-weight:700">⚖️ 상업적 이용 · %s 확인</span><h1>AI로 만든 그림·영상·노래·목소리, 돈 버는 데 써도 될까?</h1>' % TODAY
         + '<p>유튜브 수익 영상, 광고, 판매용 디자인에 AI 결과물을 쓰려면 <b>그 AI의 요금제가 상업적 이용을 허락하는지</b>부터 봐야 해요. 아래는 AI만렙이 각 회사 공식 도움말·약관으로 직접 확인한 %d곳이에요. 확인한 곳은 계속 늘려요.</p>' % len(_cu)
         + '<div class="box"><b>먼저 알아 둘 3가지</b><ul><li>무료 플랜은 비상업 용도만 허락하는 곳이 많아요(수노·일레븐랩스·타입캐스트·리크래프트 등).</li><li>무료로 만든 결과물은 나중에 유료로 바꿔도 소급되지 않는 경우가 있어요.</li><li>상업적 이용이 허락돼도 다른 사람의 저작권·초상권·상표를 침해하는 결과물은 쓸 수 없고, 나라에 따라 AI 결과물에 저작권이 인정되지 않을 수 있어요.</li></ul></div>'
-        + '<div class="tw"><table class="rt2"><tr><th>AI</th><th>상업적 이용 조건</th><th>출처</th></tr>'
-        + ''.join('<tr><td><a href="/tool/%s/"><b>%s</b></a></td><td>%s</td><td class="small"><a href="%s" target="_blank" rel="noopener">%s</a><br>%s 확인</td></tr>' % (x['s'], E(x['n']), E(v[0]), v[2], E(v[1]), v[3]) for x, v in _cu)
-        + '</table></div><p class="small">표에 없는 AI는 아직 확인 전이에요. 각 AI 상세 페이지의 「상업적 이용」 칸에서 확인 여부를 볼 수 있어요.</p>'
+        + '<div class="tw"><table class="rt2" id="table"><tr><th>AI</th><th>무료 플랜으로 상업적 이용</th><th>상업적 이용 조건</th><th>출처</th></tr>'
+        + ''.join('<tr id="%s"><td><a href="/tool/%s/"><b>%s</b></a></td><td><b style="color:%s">%s</b><br><span class="small">%s</span></td><td>%s%s</td><td class="small"><a href="%s" target="_blank" rel="noopener">%s</a><br>%s 확인</td></tr>' % (
+            x['s'], x['s'], E(x['n']), _fc[CU_FREE.get(x['s'], ('-', ''))[0]], CU_FREE.get(x['s'], ('-', ''))[0], E(CU_FREE.get(x['s'], ('-', ''))[1]), E(v[0]),
+            ('<br><span class="small">구독 끝난 뒤: %s</span>' % E(CU_AFTER[x['s']])) if CU_AFTER.get(x['s']) else '', v[2], E(v[1]), v[3]) for x, v in _cu)
+        + '</table></div><p class="small">「무료 플랜으로 상업적 이용」은 위 공식 안내 문장만으로 나눈 것이에요. 「허용」이어도 남의 저작권·초상권·상표를 침해하면 안 되고, 유튜브 수익 창출 승인은 유튜브 정책(<a href="https://support.google.com/youtube/answer/1311392" target="_blank" rel="noopener">반복적·대량 생산 콘텐츠</a>)을 따로 따라요. 매달 같은 기준으로 다시 확인하고 바뀐 내용을 표시해요. 표에 없는 AI는 아직 확인 전이에요. 각 AI 상세 페이지의 「상업적 이용」 칸에서 확인 여부를 볼 수 있어요.</p>'
         + '<p><a class="cta" href="/how/voice-narration/">AI 목소리로 내레이션 만들기</a><a class="cta g" href="/how/song/">AI로 노래 만들기</a><a class="cta g" href="/how/image-make/">AI로 그림 만들기</a></p>'
         + '<style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:9px 10px;text-align:left;vertical-align:top}.rt2 th{background:#f5f6fb}</style>')
 page('/commercial/', 'AI 상업적 이용 정리 — 수노·미드저니·캔바·타입캐스트 등 유튜브 수익화 가능 여부 (%d년 %d월 확인) | AI만렙' % (TODAY_D.year, TODAY_D.month),
