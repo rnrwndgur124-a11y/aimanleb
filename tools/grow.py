@@ -170,6 +170,11 @@ AI = {
    price='스타터 월 7,920원 · 베이직 월 15,920원 · 프로 월 51,120원 (요금표 표시가)', good=['유튜브 · PDF · 녹음 · 웹 글을 한국어 요약 노트로', '자료 여러 개 한 번에 분석 · 채팅', '한글(HWP) 문서도 읽음'], who='긴 강의 · 영상 · 자료를 빨리 훑어야 하는 학생 · 직장인',
    since='2026년 「릴리스AI」에서 「리드레이」로 이름 변경', plans=[('무료', '0원', '가입 500크레딧 + 매일 출석 100크레딧'), ('스타터', '월 7,920원', '월 5,000크레딧 · 여러 모델 선택'), ('베이직', '월 15,920원', '월 15,000크레딧 · 저장 60GB'), ('프로', '월 51,120원', '월 60,000크레딧 · 저장 200GB')],
    warn=['요금표 금액이 연 결제(20% 할인) 기준인지 결제 화면에서 확인하세요', '예전 주소 lilys.ai는 readray.ai로 넘어가요'], src=('리드레이 요금', 'https://readray.ai/ko/pricing')),
+ 'capcut': dict(ko='캡컷', en='CapCut', co='ByteDance (중국)', kind='영상 편집', url='https://www.capcut.com/ko-kr/',
+   free='무료로 기본 편집과 무료 템플릿을 써요. 가입하면 AI 영상 생성 체험 크레딧을 줘요.',
+   price='Pro 월 25,000원 · Ultra 월 112,000원 (요금표 참고 가격)', good=['쇼츠 · 릴스 편집과 자막 자동 생성', '템플릿 · 효과 · 음악이 많음', 'AI 영상 생성(시댄스) · 배경 제거'], who='폰·PC로 짧은 영상을 자주 만드는 크리에이터',
+   since='틱톡을 만든 바이트댄스의 영상 편집 앱', plans=[('무료', '0원', '기본 편집 · 무료 템플릿'), ('Pro', '월 25,000원', '월 AI 크레딧 700 · 프리미엄 템플릿 · 저장 1TB'), ('Ultra', '월 112,000원', '월 AI 크레딧 8,645 · 전용 AI 기능'), ('Teams', '시트당 월 11,950원', '팀 공간 · 브랜드 키트')],
+   warn=['요금표 금액은 참고용이에요. 로그인 후 결제 화면 금액이 정답이에요', '자동 갱신돼요. 필요 없으면 미리 해지하세요'], src=('캡컷 요금', 'https://www.capcut.com/ko-kr/pricing')),
 }
 OLD = {'chatgpt', 'claude', 'gemini', 'grok', 'deepseek'}
 out = []
@@ -202,7 +207,7 @@ for x, y in itertools.combinations(CHAT, 2):
     slug = '%s-vs-%s' % (x, y)
     if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
     pairs.append((x, y, slug))
-pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm'), ('lilys', 'notebooklm'), ('lilys', 'liner'), ('notion-ai', 'chatgpt'), ('gamma', 'miricanvas'), ('manus', 'perplexity'), ('wrtn', 'liner')] if '%s-vs-%s' % (a_, b_) not in existing]
+pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm'), ('lilys', 'notebooklm'), ('lilys', 'liner'), ('notion-ai', 'chatgpt'), ('gamma', 'miricanvas'), ('manus', 'perplexity'), ('wrtn', 'liner'), ('capcut', 'vrew'), ('capcut', 'descript')] if '%s-vs-%s' % (a_, b_) not in existing]
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
@@ -225,6 +230,8 @@ SPECIAL = {
  ('gamma', 'miricanvas'): '주제만 넣고 발표 자료 여러 장을 한 번에 뽑는 건 감마, 한국어 글꼴 · 한국형 템플릿으로 하나하나 손보는 건 미리캔버스가 편해요. 감마로 뼈대를 만들고 미리캔버스로 다듬는 사람도 있어요.',
  ('manus', 'perplexity'): '출처 달린 답을 빨리 받는 검색은 퍼플렉시티, 조사부터 표 · 보고서 · 슬라이드까지 결과물을 통째로 맡기는 건 마누스예요. 마누스는 크레딧이 닳는 속도를 먼저 보세요.',
  ('wrtn', 'liner'): '한국어 대화 · 글쓰기를 무료로 두루 쓰는 건 뤼튼, 논문 · 웹 자료를 출처와 함께 찾는 건 라이너예요. 둘 다 한국 회사예요.',
+ ('capcut', 'vrew'): '쇼츠 · 릴스를 템플릿 · 효과로 화려하게 만드는 건 캡컷, 말 많은 영상의 자막 · 컷 편집을 한국어로 빠르게 하는 건 브루가 편해요. 브루로 자막을 다듬고 캡컷으로 효과를 넣는 사람도 많아요.',
+ ('capcut', 'descript'): '폰으로 짧은 영상을 꾸미는 건 캡컷, 대본 글을 지우면 영상이 잘리는 방식으로 팟캐스트 · 인터뷰를 편집하는 건 디스크립트예요. 디스크립트는 메뉴가 영어예요.',
  ('gamma', 'copilot'): '처음부터 예쁜 발표 자료를 빨리 뽑는 건 감마, 회사 파워포인트 안에서 바로 고치는 건 코파일럿(Microsoft 365)이 편해요.',
  ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
  ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
