@@ -1143,7 +1143,7 @@ if 'aimanleb.com/ai-privacy/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/ai-privacy/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('ai-privacy ok')
 
-# ===== /business/ 기업·소상공인 AI 실무 교육 (초안: 가격은 회장님 확정 전이라 noindex·메뉴 미연결) =====
+# ===== /training/ 기업·소상공인 AI 실무 교육 (초안: 가격은 회장님 확정 전이라 noindex·메뉴 미연결) =====
 BIZ_PRICE = {}  # 예: {'starter': '29만 원'} — 회장님이 확정하면 채우고 noindex 해제
 _BIZ = [('starter', '소상공인 입문', '90분 · 5명 이하', ['가게 홍보 문구·전단 문구 만들기', '리뷰 답글을 상황별로 쓰기', 'SNS 게시물 한 달 치 기획', '홍보 이미지 만들기와 상업적 이용 조건 확인'],
          ['/how/image-make/', '/commercial/']),
@@ -1159,10 +1159,10 @@ _bz = ('<span class="meta" style="color:var(--brand);font-weight:700">🏢 기�
        + '<h2>이런 건 하지 않아요</h2><ul><li>「AI 시대가 온다」 같은 막연한 강의</li><li>검증되지 않은 매출 효과 약속</li><li>회원 정보·고객 정보를 AI에 그대로 넣는 실습</li></ul>'
        + '<h2>문의</h2><p>업종·인원·원하는 날짜를 적어 <a href="mailto:rnrwndgur124@naver.com?subject=%5BAI%EB%A7%8C%EB%A0%99%20%EA%B5%90%EC%9C%A1%20%EB%AC%B8%EC%9D%98%5D">메일로 보내 주세요</a>. 15분 무료 상담으로 어떤 업무를 실습할지 먼저 정해요.</p>'
        + '<style>.bzc{border:1px solid #e6e8f0;border-radius:14px;padding:14px 16px;margin:12px 0}.bzc h2{margin:0 0 4px}</style>')
-page('/business/', '기업·소상공인 AI 실무 교육 — 반복 업무를 AI로 줄이는 실습 | AI만렙',
+page('/training/', '기업·소상공인 AI 실무 교육 — 반복 업무를 AI로 줄이는 실습 | AI만렙',
      '소상공인·직장인·팀을 위한 AI 실무 교육. 홍보 문구, 리뷰 답글, 회의록, 엑셀, 보고서처럼 지금 하는 반복 업무로 실습해요.',
      'AI 교육', _bz, [('어떤 AI를 쓰나요?', '업무에 맞는 무료로 시작할 수 있는 AI를 먼저 써요. 유료 구독이 필요한 경우 미리 알려 드려요.')], 'AI 실무 교육', noindex=not BIZ_PRICE)
-print('business ok')
+print('training ok')
 
 # ===== /report/ 한국 AI 도구 분석 리포트 (DB에서 자동 계산, 인용용) =====
 import collections as _co
