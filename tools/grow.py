@@ -51,7 +51,7 @@ AI = {
    price='Pro 월 20달러 안팎', good=['긴 문서 읽고 정리', '자연스러운 한국어 글', '코딩 · 문서 · 표 만들기'], who='보고서 · 긴 글을 많이 다루는 사람'),
  'gemini': dict(ko='제미나이', en='Gemini', co='Google', kind='대화', url='https://gemini.google.com', free='구글 계정만 있으면 무료. 무료 한도가 넉넉한 편이에요.',
    price='AI Pro 월 29,000원', good=['지메일 · 드라이브 · 유튜브와 연결', '이미지 만들기 · 사진 편집(나노바나나)', '검색 섞인 최신 정보'], who='구글 서비스를 많이 쓰는 사람'),
- 'grok': dict(ko='그록', en='Grok', co='xAI', kind='대화', url='https://grok.com', free='grok.com · 앱 · X 앱에서 무료. 몇 시간마다 횟수 제한이 있어요.',
+ 'grok': dict(ko='그록', en='Grok', co='SpaceXAI (옛 xAI, 미국)', kind='대화', url='https://grok.com', free='grok.com · 앱 · X 앱에서 무료. 몇 시간마다 횟수 제한이 있어요.',
    price='Plus 월 8달러 · Premium 월 30달러 (2026-12-03 grok.com)', good=['X(트위터)에서 지금 도는 이야기', '짧고 직설적인 답', '이미지 · 짧은 영상(유료)'], who='실시간 화제 · 반응이 궁금한 사람'),
  'deepseek': dict(ko='딥시크', en='DeepSeek', co='DeepSeek (중국)', kind='대화', url='https://chat.deepseek.com', free='웹 · 앱 채팅은 무료예요.',
    price='채팅 무료 · 개발자 API만 유료', good=['수학 · 논리 풀이 과정', '코딩 도움', '무료로 쓰는 추론 모델'], who='돈 안 들이고 풀이 과정을 보고 싶은 사람'),
@@ -141,6 +141,23 @@ def vs_page(x, y, slug):
     h += '<tr><th>이런 사람에게</th><td>%s</td><td>%s</td></tr></tbody></table></div>' % (a['who'], b2['who'])
     h += '<h2>이럴 땐 %s</h2><ul>' % ka + ''.join('<li>%s</li>' % g for g in a['good']) + '</ul>'
     h += '<h2>이럴 땐 %s</h2><ul>' % kb + ''.join('<li>%s</li>' % g for g in b2['good']) + '</ul>'
+    # 플랜 표 (있는 쪽만)
+    for k0, d0 in ((ka, a), (kb, b2)):
+        if d0.get('plans'):
+            h += '<h2>%s 요금제 한눈에</h2><div class="tw"><table><thead><tr><th>요금제</th><th>가격</th><th>내용</th></tr></thead><tbody>' % E(k0) + ''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % (E(p[0]), E(p[1]), E(p[2])) for p in d0['plans']) + '</tbody></table></div>'
+    # 직접 비교해 볼 질문 (복사해서 둘 다에 넣기)
+    TEST = {'대화': ['이번 주 회의 내용을 5줄로 요약하고, 누가 무엇을 할지 표로 정리해 줘: (회의 내용 붙여 넣기)', '부모님 생신 축하 메시지를 따뜻한 말투로 3가지 버전으로 써 줘', '엑셀에서 날짜별 매출 합계를 구하는 방법을 처음 쓰는 사람에게 설명해 줘'],
+            '검색': ['2026년 청년 월세 지원 신청 조건과 신청 방법을 출처와 함께 정리해 줘', '전기차와 하이브리드 5년 유지비를 비교한 최근 자료를 찾아 줘', '오늘 나온 AI 관련 뉴스 3개를 요약해 줘'],
+            '이미지': ['따뜻한 조명의 작은 동네 빵집 내부, 아침 햇살, 사진처럼', '「겨울 세일 30%」 글자가 들어간 깔끔한 인스타 포스터', '귀여운 고양이 캐릭터가 노트북으로 일하는 일러스트, 파스텔 톤'],
+            '음악': ['비 오는 날 카페에 어울리는 잔잔한 한국어 발라드, 피아노 중심', '유튜브 브이로그 배경음악, 밝은 어쿠스틱 기타, 가사 없음', '친구 생일 축하 노래, 신나는 케이팝 스타일, 가사: (이름) 생일 축하해'],
+            '노트': ['(내 PDF·자료를 올리고) 이 자료의 핵심 내용 5가지와 시험에 나올 만한 질문 3개를 만들어 줘', '(자료 여러 개) 서로 다른 주장을 비교해서 표로 정리해 줘', '(강의 녹음·자료) 10분짜리 복습 요약 만들어 줘']}
+    tq = TEST.get(a['kind']) or TEST.get(b2['kind']) or TEST['대화']
+    h += '<h2>직접 비교해 보기: 둘 다에 이 질문을 넣어 보세요</h2><p>광고나 순위보다 <b>내 일에 넣어 본 결과</b>가 가장 정확해요. 아래 질문을 복사해 %s와 %s에 똑같이 넣고 답을 비교해 보세요.</p>' % (E(ka), E(kb)) + ''.join(prompt_box('질문 %d' % (i + 1), q) for i, q in enumerate(tq))
+    h += '<h2>둘 다 쓰는 사람이 많아요</h2><p>하나만 고를 필요는 없어요. 무료 범위에서 <b>%s</b>는 「%s」에, <b>%s</b>는 「%s」에 쓰는 식으로 나눠 쓰면 유료 결제 없이도 꽤 많은 일을 할 수 있어요. 한쪽을 많이 쓰게 되면 그쪽만 유료로 올리면 돼요.</p>' % (E(ka), E(a['good'][0]), E(kb), E(b2['good'][0]))
+    h += '<h2>고르기 전에 확인할 것</h2><ul><li><b>한국어</b>: 둘 다 한국어로 물어볼 수 있어요. 답의 말투가 자연스러운지는 위 질문으로 직접 비교해 보세요.</li><li><b>개인정보</b>: 회사 자료·주민번호·계좌 같은 민감한 정보는 넣지 마세요. 무료 요금제는 대화가 서비스 개선에 쓰일 수 있어요(설정에서 끌 수 있는 곳이 많아요).</li><li><b>결제</b>: 앱스토어로 결제하면 웹보다 비쌀 수 있어요. 월 구독료를 원화로 비교하려면 <a href="/calc/">AI 구독료 계산기</a>를 쓰세요.</li></ul>'
+    others = [(p, q, sl) for p, q, sl in pairs if sl != slug and (x in (p, q) or y in (p, q))][:6]
+    if others:
+        h += '<h2>다른 비교도 보기</h2><p class="chips">' + ''.join('<a href="/vs/%s/">%s vs %s</a>' % (sl, AI[p]['ko'], AI[q]['ko']) for p, q, sl in others) + '</p>'
     if x in SHORT or y in SHORT or a['kind'] == '대화':
         h += '<p><a class="cta" href="/vs/">⚔️ 같은 질문을 여러 AI에 한 번에 물어보기</a></p>'
     h += '<h2>각 AI 자세히</h2><p class="chips"><a href="/what/%s/">%s 무료 사용법 · 요금</a><a href="/what/%s/">%s 무료 사용법 · 요금</a><a href="/what/">AI 종류 전체</a></p>' % (x, ka, y, kb)
@@ -150,6 +167,11 @@ def vs_page(x, y, slug):
            ('유료 요금은 얼마예요?' , '%s: %s / %s: %s (%s 기준)' % (ka, a['price'], kb, b2['price'], AT))]
     return page('/vs/%s/' % slug, title, desc, '<a href="/vs/">AI 비교</a> › %s vs %s' % (E(ka), E(kb)), h, faq, '%s vs %s 차이 비교' % (ka, kb))
 VSLINKS = {}
+_have = {sl for _, _, sl in pairs}
+for _sl in sorted(existing):
+    _m = re.match(r'([a-z]+)-vs-([a-z]+)$', _sl)
+    if _m and _sl not in _have and _m.group(1) in AI and _m.group(2) in AI:
+        pairs.append((_m.group(1), _m.group(2), _sl))
 for x, y, slug in pairs:
     out.append(vs_page(x, y, slug))
 for slug in sorted(set(os.listdir('vs'))):
