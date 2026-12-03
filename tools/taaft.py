@@ -237,6 +237,10 @@ CU = {
     'canva': ('AI로 만든 결과물은 약관(AI Product Terms)을 지키는 한 개인·상업 용도로 쓸 수 있고, 캔바와의 관계에서는 만든 사람이 소유해요. 다만 나라에 따라 AI 결과물에 저작권이 인정되지 않을 수 있어요.', '캔바 도움말', 'https://www.canva.com/help/using-magic-studio-safely-and-legally/', '2026-12-04'),
     'chatgpt': ('오픈AI 약관상 결과물(Output)의 권리는 이용자에게 있어요. 다만 다른 사람도 비슷한 결과를 받을 수 있고, 남의 권리를 침해하는 결과물은 쓰면 안 돼요.', '오픈AI 이용약관', 'https://openai.com/policies/row-terms-of-use/', '2026-12-04'),
     'vrew': ('제공하는 무료 이미지·영상·배경음악은 영상에 넣어 상업적으로 써도 되지만, 원본만 따로 배포·판매할 수는 없어요. 법인·기업·기관·학교는 규모와 관계없이 비즈니스 플랜을 써야 해요.', '브루 도움말', 'https://docs.channel.io/vrew-kr/ko/articles/2d4dab07', '2026-12-04'),
+    'firefly': ('베타 표시가 없는 기능으로 만든 결과물은 상업용 작업에 쓸 수 있어요(어도비 안내). 베타 기능 결과물은 따로 표시된 조건을 따라요. 무료 플랜은 하루 생성 횟수가 제한돼요.', '어도비 파이어플라이 FAQ', 'https://helpx.adobe.com/firefly/faq.html', '2026-12-04'),
+    'runway': ('무료를 포함한 모든 요금제에서, 만든 결과물의 권리는 이용자에게 있고 런웨이가 비상업 제한을 두지 않는다고 안내해요.', '런웨이 도움말', 'https://help.runwayml.com/hc/en-us/articles/21668707517587', '2026-12-04'),
+    'ideogram': ('만든 이미지의 소유권을 주장하지 않고 상업적 이용을 포함해 자유롭게 쓸 수 있다고 안내해요. 다만 무료 플랜에서 만든 이미지는 다른 사람에게 공개돼요.', '아이디어그램 요금 안내', 'https://ideogram.ai/pricing', '2026-12-04'),
+    'recraft': ('무료 플랜 이미지는 공개되고 소유권이 리크래프트에 있어 상업적으로 쓸 수 없어요. 유료 구독 중에 만든 이미지는 소유권과 상업적 이용 권리가 이용자에게 있어요.', '리크래프트 소유권 안내', 'https://recraft.ai/docs/trust-and-security/ownership', '2026-12-04'),
 }
 LASTSWEEP = '2026-12-03'  # 등록된 AI 공식 사이트를 차례로 열어 본 정기 점검(열리지 않은 일부 제외)
 def price_date(s):
@@ -246,7 +250,7 @@ def meta_rows(t):
     s = t['s']; dom = re.sub(r'^https?://(www\.)?', '', t['url']).split('/')[0]
     cu = CU.get(s)
     r = '<dt>상업적 이용</dt><dd>' + (('%s <span class="small" style="color:#888">(<a href="%s" target="_blank" rel="noopener">%s</a>, %s 확인)</span>' % (E(cu[0]), cu[2], E(cu[1]), cu[3])) if cu
-         else '<span class="small" style="color:#666">AI만렙이 아직 확인하지 않았어요. 수익 영상·판매·광고에 쓰려면 공식 이용약관과 요금제의 상업적 이용 조건을 먼저 보세요.</span>') + '</dd>'
+         else '<span class="small" style="color:#666">AI만렙이 아직 확인하지 않았어요. 수익 영상·판매·광고에 쓰려면 공식 이용약관과 요금제의 상업적 이용 조건을 먼저 보세요.</span>') + ' <a class="small" href="/commercial/">확인된 AI 정리 →</a></dd>'
     src = ['공식 사이트 <a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (E(t['url']), E(dom))]
     pd = price_date(s)
     if pd: src.append('요금: 공식 요금표(%s 확인)' % pd)
@@ -1097,6 +1101,25 @@ if 'aimanleb.com/changes/<' not in sm:
 open('sitemap.xml', 'w').write(sm)
 print('changes ok', len(CHANGES))
 
+# ===== /commercial/ AI 결과물 상업적 이용 정리 (CU = 공식 안내로 확인한 것만) =====
+_cu = [(BY[s], v) for s, v in CU.items() if s in BY]
+_cub = ('<span class="meta" style="color:var(--brand);font-weight:700">⚖️ 상업적 이용 · %s 확인</span><h1>AI로 만든 그림·영상·노래·목소리, 돈 버는 데 써도 될까?</h1>' % TODAY
+        + '<p>유튜브 수익 영상, 광고, 판매용 디자인에 AI 결과물을 쓰려면 <b>그 AI의 요금제가 상업적 이용을 허락하는지</b>부터 봐야 해요. 아래는 AI만렙이 각 회사 공식 도움말·약관으로 직접 확인한 %d곳이에요. 확인한 곳은 계속 늘려요.</p>' % len(_cu)
+        + '<div class="box"><b>먼저 알아 둘 3가지</b><ul><li>무료 플랜은 비상업 용도만 허락하는 곳이 많아요(수노·일레븐랩스·타입캐스트·리크래프트 등).</li><li>무료로 만든 결과물은 나중에 유료로 바꿔도 소급되지 않는 경우가 있어요.</li><li>상업적 이용이 허락돼도 다른 사람의 저작권·초상권·상표를 침해하는 결과물은 쓸 수 없고, 나라에 따라 AI 결과물에 저작권이 인정되지 않을 수 있어요.</li></ul></div>'
+        + '<div class="tw"><table class="rt2"><tr><th>AI</th><th>상업적 이용 조건</th><th>출처</th></tr>'
+        + ''.join('<tr><td><a href="/tool/%s/"><b>%s</b></a></td><td>%s</td><td class="small"><a href="%s" target="_blank" rel="noopener">%s</a><br>%s 확인</td></tr>' % (x['s'], E(x['n']), E(v[0]), v[2], E(v[1]), v[3]) for x, v in _cu)
+        + '</table></div><p class="small">표에 없는 AI는 아직 확인 전이에요. 각 AI 상세 페이지의 「상업적 이용」 칸에서 확인 여부를 볼 수 있어요.</p>'
+        + '<p><a class="cta" href="/how/voice-narration/">AI 목소리로 내레이션 만들기</a><a class="cta g" href="/how/song/">AI로 노래 만들기</a><a class="cta g" href="/how/image-make/">AI로 그림 만들기</a></p>'
+        + '<style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:9px 10px;text-align:left;vertical-align:top}.rt2 th{background:#f5f6fb}</style>')
+page('/commercial/', 'AI 상업적 이용 정리 — 수노·미드저니·캔바·타입캐스트 등 유튜브 수익화 가능 여부 (%d년 %d월 확인) | AI만렙' % (TODAY_D.year, TODAY_D.month),
+     'AI로 만든 그림·영상·노래·목소리를 유튜브 수익 영상·광고·판매에 써도 될까? 수노, 미드저니, 캔바, 타입캐스트, 일레븐랩스, 런웨이 등 %d곳의 상업적 이용 조건을 공식 안내로 확인해 정리했어요.' % len(_cu),
+     '상업적 이용', _cub, [('무료로 만든 AI 노래를 유튜브 수익 영상에 써도 되나요?', '수노는 무료(Basic)로 만든 곡을 비상업 용도로만 허락해요. 수익 영상에는 Pro·Premier 구독 중에 만든 곡을 쓰세요.'),
+                         ('AI 목소리 무료 플랜으로 수익 영상을 만들어도 되나요?', '타입캐스트·일레븐랩스 모두 무료 플랜은 상업 이용이 안 돼요. 유료 요금제부터 가능해요.')], 'AI 결과물 상업적 이용 정리')
+_sm = open('sitemap.xml').read()
+if 'aimanleb.com/commercial/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/commercial/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('commercial ok', len(_cu))
+
 # ===== /report/ 한국 AI 도구 분석 리포트 (DB에서 자동 계산, 인용용) =====
 import collections as _co
 _n = len(LIVE)
@@ -1240,7 +1263,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
