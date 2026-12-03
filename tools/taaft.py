@@ -1121,7 +1121,7 @@ print('changes ok', len(CHANGES))
 _cu = [(BY[s], v) for s, v in CU.items() if s in BY]
 CU_FREE = {'suno': ('불가', '비상업만'), 'midjourney': ('-', '유료 구독자 기준 안내'), 'typecast': ('불가', '비상업만·출처 표기'), 'elevenlabs': ('불가', '상업 라이선스 없음'),
            'canva': ('허용', '약관 준수 조건'), 'chatgpt': ('허용', '권리는 이용자'), 'vrew': ('조건부', '법인·기관은 비즈니스 플랜'), 'firefly': ('조건부', '베타 기능 제외'),
-           'runway': ('허용', '모든 요금제'), 'ideogram': ('조건부', '무료 이미지는 공개됨'), 'recraft': ('불가', '소유권 리크래프트')}
+           'runway': ('허용', '모든 요금제'), 'ideogram': ('허용', '단, 무료 이미지는 공개됨'), 'recraft': ('불가', '소유권 리크래프트')}
 CU_AFTER = {'suno': '구독 중 만든 곡은 유지', 'elevenlabs': '구독 중 만든 음성은 계속 사용', 'suno_free': ''}
 _fc = {'허용': '#0a7d33', '조건부': '#a15c00', '불가': '#c0262d', '-': '#666'}
 _cub = ('<span class="meta" style="color:var(--brand);font-weight:700">⚖️ 상업적 이용 · %s 확인</span><h1>AI로 만든 그림·영상·노래·목소리, 돈 버는 데 써도 될까?</h1>' % TODAY
@@ -1213,7 +1213,7 @@ def _dl(k):
     d = _snap[k] - _prev.get(k, 0); return ('+%d' % d) if d > 0 else ('%d' % d if d else '0')
 os.makedirs('report', exist_ok=True)
 with open('report/aimanleb-ai-tools.csv', 'w', newline='', encoding='utf-8-sig') as _f:
-    _w = _csv.writer(_f); _w.writerow(['slug', '이름', '만든 곳', '나라', '무료', '한국어', '할 일', '공식 주소', 'AI만렙 주소', '기준일'])
+    _w = _csv.writer(_f); _w.writerow(['slug', '이름', '만든 곳', '나라', '무료(AI만렙 분류)', '한국어(AI만렙 자체 평가)', '할 일', '공식 주소', 'AI만렙 주소', '기준일'])
     for t in LIVE: _w.writerow([t['s'], t['n'], t['co'], t['nat'], FREE[t['fr']], KO.get(t['ko'], '한국어 거의 안 됨'), ' / '.join(TASKS[k][0] for k in tasks_of(t)), t['url'], 'https://aimanleb.com/tool/%s/' % t['s'], TODAY])
 _cite = 'AI만렙, 「AI만렙 %d년 %d월 AI 도구 동향 리포트」(AI만렙 등록 AI %d개 기준, %s 집계), https://aimanleb.com/report/' % (TODAY_D.year, TODAY_D.month, _n, TODAY)
 _ds = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'AI만렙 AI 도구 데이터 (%s)' % _ym, 'description': 'AI만렙에 등록된 서비스 중인 AI 도구 %d개의 만든 나라·무료 여부·한국어 지원·쓰임새 분류. 월별 집계.' % _n,
@@ -1228,7 +1228,7 @@ _rh = ('<h2 id="monthly">월별 기록</h2><p class="small">매달 같은 기준
        + '<script type="application/ld+json">%s</script>' % _js.dumps(_ds, ensure_ascii=False))
 rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만렙 리포트 · %s 기준</span><h1>AI만렙 %d년 %d월 AI 도구 동향 리포트 — 등록 AI %d개 분석</h1>' % (TODAY, TODAY_D.year, TODAY_D.month, _n)
       + '<p>AI만렙에 등록된 AI 도구 %d개를 무료 여부·한국어 지원·만든 나라·쓰임새로 나눠 셌어요. 숫자는 AI만렙 데이터베이스에서 이 페이지를 만들 때 자동으로 계산해요.</p>' % _n
-      + '<p style="font-size:19px;font-weight:800;margin:14px 0 6px">AI 도구 %d개를 나눠 보니, 돈 안 내고 계속 쓸 수 있는 건 %d개(%s) — 4개 중 1개 꼴이었어요.</p><p class="small">나머지는 횟수·크레딧이 정해진 무료 맛보기(%s)이거나 유료만(%s)이에요. AI만렙 등록 도구 기준이며, 국내 이용률 조사가 아니에요.</p>' % (_n, _fr['Y'], _pc(_fr['Y']), _pc(_fr['L']), _pc(_fr['N']))
+      + '<p style="font-size:19px;font-weight:800;margin:14px 0 6px">AI 도구 %d개 중 %s는 무료로 써 볼 수 있어요. 하지만 %s는 크레딧·횟수 제한이 있는 무료예요.</p><p class="small">유료로만 쓸 수 있는 곳은 %d개(%s)뿐이었어요. 「넉넉한 무료」와 「제한 있는 무료」의 경계는 AI만렙 편집 기준이라(아래 조사 방법), 두 숫자를 합친 「무료로 써 볼 수 있음」이 가장 단단한 숫자예요. AI만렙 등록 도구 기준이며 국내 이용률 조사가 아니에요.</p>' % (_n, _pc(_fr['Y'] + _fr['L']), _pc(_fr['L']), _fr['N'], _pc(_fr['N']))
       + '<div class="box"><b>한눈에</b><ul>'
       + '<li>가입만 하면 <b>무료로 시작</b>할 수 있는 AI: %d개(%s). 무료는 횟수·크레딧 제한이 있는 <b>맛보기</b>: %d개(%s). <b>유료만</b>: %d개(%s).</li>' % (_fr['Y'], _pc(_fr['Y']), _fr['L'], _pc(_fr['L']), _fr['N'], _pc(_fr['N']))
       + '<li><b>한국어가 잘 되는</b> AI: %d개(%s). 나머지 %d개는 한국어 입력은 되지만 화면이나 결과 일부가 영어예요.</li>' % (_ko['Y'], _pc(_ko['Y']), _ko['L'])
@@ -1240,13 +1240,13 @@ rb = ('<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만�
       + '<h2>무료로 시작하기 쉬운 분야</h2><p class="small">AI가 15개 이상인 할 일만, 「무료로 시작」 비율이 높은 순서예요.</p><div class="tw"><table class="rt2"><tr><th>할 일</th><th>AI 수</th><th>무료로 시작</th><th>한국어 잘 됨</th></tr>'
       + ''.join('<tr><td><a href="/task/%s/">%s</a></td><td>%d</td><td>%d개 (%d%%)</td><td>%d개 (%d%%)</td></tr>' % (k, E(TASKS[k][0]), n, f, f * 100 // n, ko, ko * 100 // n) for k, n, f, ko in _tf) + '</table></div>'
       + _rh + '<h2 id="method">조사 방법과 한계</h2><ul><li>대상: AI만렙에 등록된 AI 도구 중 서비스 중인 %d개(서비스 종료 표시된 것 제외). 등록 범위는 한국 사람이 실제로 쓸 만한 서비스 위주라 전체 AI 시장을 대표하지는 않아요.</li>' % _n
-      + '<li>「무료로 시작」은 가입 후 돈을 내지 않고 계속 쓸 수 있는 무료 요금제가 있는 경우, 「무료 맛보기」는 횟수·크레딧·기간 제한이 있는 경우예요. 각 서비스 공식 사이트·요금표를 기준으로 분류했고, 요금은 자주 바뀌어요.</li>'
-      + '<li>「한국어 잘 됨」은 한국어로 묻고 답하기가 자연스럽게 되는 경우예요.</li>'
+      + '<li><b>무료 분류</b>: 「무료로 시작」은 주요 기능을 무료 요금제로 넉넉히 계속 쓸 수 있다고 AI만렙이 판단한 경우, 「무료 맛보기」는 무료 사용이 크레딧·횟수로 작게 제한되거나(매일·매월 충전되는 경우 포함) 기간 체험만 있는 경우, 「유료」는 무료 사용이 없는 경우예요. 「무료로 시작」과 「무료 맛보기」의 경계는 AI만렙 편집 판단이라, 다른 기준으로 세면 비율이 달라질 수 있어요. 각 서비스 공식 사이트·요금표를 보고 분류했고, 요금제는 자주 바뀌어요.</li>'
+      + '<li><b>한국어 분류</b>: 「한국어 잘 됨」은 AI만렙이 서비스 화면·공식 안내·직접 사용으로 한국어 질문과 답이 자연스럽다고 본 경우예요. 외부 시험이 아닌 <b>자체 평가</b>예요.</li><li>도구별 분류는 아래 CSV에서 모두 볼 수 있어요. 틀린 분류를 알려 주시면 고치고 월별 기록에 반영해요.</li>'
       + '<li>한 AI가 여러 할 일에 들어갈 수 있어 쓰임새별 합계는 전체 수보다 커요.</li></ul>'
       + '<p class="small aiw">이 리포트의 숫자는 출처(AI만렙, https://aimanleb.com/report/)와 기준일을 밝히면 기사·블로그·발표 자료에 자유롭게 인용할 수 있어요. 틀린 분류를 발견하면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>'
       + '<p><a class="cta" href="/tools/">AI 도구 전체 보기</a><a class="cta g" href="/stats/">한국 AI 이용자 순위</a><a class="cta g" href="/free/">무료 AI 모아 보기</a></p>'
       + '<style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:8px 10px;text-align:left}.rt2 th{background:#f5f6fb}</style>')
-page('/report/', 'AI 도구 %d개 분석: 계속 무료로 쓸 수 있는 건 4개 중 1개 — AI만렙 %d년 %d월 리포트 | AI만렙' % (_n, TODAY_D.year, TODAY_D.month),
+page('/report/', 'AI 도구 %d개 분석: 10개 중 9개는 무료로 써 볼 수 있지만 3분의 2는 크레딧 제한 — AI만렙 %d년 %d월 리포트 | AI만렙' % (_n, TODAY_D.year, TODAY_D.month),
      'AI 도구 %d개 중 무료로 시작 %s, 한국어 잘 되는 AI %s, 국산 AI %d개. 나라별·쓰임새별 AI 수와 무료로 시작하기 쉬운 분야를 표로 정리한 AI만렙 데이터 리포트(%s 기준).' % (_n, _pc(_fr['Y']), _pc(_ko['Y']), len(_kr), TODAY),
      'AI 리포트', rb, [('이 숫자를 인용해도 되나요?', '네. 출처(AI만렙, aimanleb.com/report/)와 기준일을 밝히면 자유롭게 인용할 수 있어요.'),
                       ('숫자는 언제 바뀌나요?', 'AI 도구가 추가되거나 상태가 바뀌면 페이지를 다시 만들 때 자동으로 다시 계산해요.')], 'AI만렙 AI 도구 분석 리포트')
