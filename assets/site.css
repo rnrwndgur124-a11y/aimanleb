@@ -327,3 +327,6 @@ header.top nav a.mall{border:1px solid rgba(255,255,255,.22);margin-left:4px}
 .lesson .aiw{background:#f7f7fb;border-radius:10px;padding:10px 12px;margin-top:14px}
 .lesson ul.small li{font-size:14px;line-height:1.65;margin:0 0 6px}
 .lesson ol.steps li .sd{margin-top:3px}
+
+.srch input{min-width:0}
+@media(max-width:400px){.srch{gap:8px}.srch input{padding:12px 14px}}

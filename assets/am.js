@@ -163,7 +163,14 @@
     if (a === h && h.nextElementSibling && /meta|ag/.test(h.nextElementSibling.className || '')) a = h.nextElementSibling;
     a.parentNode.insertBefore(bar, a.nextSibling);
   }
+  // 짧은 낱말(8자 이하)이 줄 끝에서 둘로 쪼개지지 않게
+  function keepShort() {
+    [].forEach.call(document.querySelectorAll('main p a, main p b, main li b, main td b, .mw'), function (e) {
+      if (!e.children.length && e.textContent.trim().length <= 8) e.style.whiteSpace = 'nowrap';
+    });
+  }
   function init() {
+    keepShort();
     sideNav();
     headSearch();
     since();
