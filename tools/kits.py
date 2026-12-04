@@ -74,3 +74,80 @@ KITS['detail-page'] = dict(
            ('자주 묻는 질문 예시', 'Q. 언제 만든 두부인가요? A. 주문 마감 후 당일 만들어 보내요.\nQ. 얼마나 보관할 수 있나요? A. 냉장 [ ]일이에요. 받은 날 표기된 날짜를 확인해 주세요.\nQ. 배송은 어떻게 오나요? A. 아이스팩과 함께 냉장 포장해서 보내요.', '')],
     ready_title='상세페이지 틀과 예시 문구',
 )
+
+KITS['instagram-caption'] = dict(
+    fields=[('biz', '업종·가게', '동네 베이커리 「행복빵집」'),
+            ('what', '알릴 것', '주말 한정 밤식빵'),
+            ('when', '기간·시간', '토·일 오전 11시부터, 하루 30개'),
+            ('tone', '말투', ['친근하게', '정중하게', '유쾌하게', '감성적으로']),
+            ('area', '지역', '수원 인계동')],
+    tpl='{biz} 인스타그램 게시물 글을 써 줘. 알릴 것: {what}. 기간·시간: {when}. 지역: {area}. 말투는 {tone}. 첫 줄은 스크롤을 멈추게 짧게, 본문 4~6줄, 마지막 줄에 위치·시간, 해시태그 8개(지역 2 · 업종 3 · 메뉴 3). 내가 준 사실 외의 가격·후기·수상은 만들지 말고, 최고·1등 같은 표현은 빼. 3가지 버전.',
+    ready=[('신메뉴', '새로 나왔어요 🍞\n[메뉴]가 오늘부터 진열대에 올라가요.\n[한 줄 특징 — 사실만]\n처음엔 하루 [N]개만 만들어요.\n📍[지역] [가게 이름] · [영업시간]\n#[지역]빵집 #[지역]맛집 #신메뉴 #[메뉴]', ''),
+           ('한정 수량', '오늘 [N]개만 만들었어요.\n[메뉴] 찾으시던 분들, 오전에 오시면 만날 수 있어요.\n다 떨어지면 스토리로 바로 알려 드릴게요.\n📍[가게 이름] · [시간]부터', ''),
+           ('할인 행사', '[기간]만, [할인 내용].\n[대상 메뉴]를 조금 더 가볍게 드셔 보세요.\n행사 중에도 맛과 양은 그대로예요.\n📍[가게 이름] · 행사 [기간]', ''),
+           ('휴무 안내', '[날짜]는 하루 쉬어 갑니다.\n[사유 — 예: 재료 준비·가족 행사]로 문을 닫아요. 헛걸음하지 않게 미리 알려 드려요.\n[다음 영업일]에 더 좋은 모습으로 뵐게요.', ''),
+           ('비 오는 날', '비 오는 날엔 [메뉴]죠 ☔\n따뜻하게 준비해 둘게요.\n우산 들고 오시는 분들 감사한 마음으로 [작은 서비스 — 있을 때만].\n📍[가게 이름]', ''),
+           ('후기 소개(허락받은 것만)', '손님이 남겨 주신 한마디 💬\n「[후기 원문]」\n이런 말씀 덕분에 매일 아침 반죽해요. 감사합니다!\n(후기는 손님 허락을 받고 올렸어요)', ''),
+           ('재료 이야기', '[재료]는 [산지·거래처]에서 받아요.\n[왜 이 재료를 쓰는지 — 사실만]\n그래서 [메뉴] 맛이 [특징]이에요.\n📍[가게 이름]', ''),
+           ('만드는 과정', '새벽 [시간]의 [가게 이름] 🌙\n[과정 1] → [과정 2] → [과정 3]\n이렇게 만든 [메뉴]가 [시간]에 나와요.', ''),
+           ('채용', '[가게 이름]에서 함께할 분을 찾아요.\n· 근무: [요일·시간]\n· 하는 일: [업무]\n· 시급: [금액](최저임금 이상)\nDM이나 매장으로 편하게 연락 주세요.', ''),
+           ('단골 감사', '[N]년 동안 찾아 주셔서 감사합니다.\n처음 문 열던 날 와 주신 분들, 지금도 가끔 뵈면 정말 반가워요.\n앞으로도 같은 자리에서 같은 마음으로 굽겠습니다.', '')],
+    ready_title='상황별 인스타 글 10개 ([ ]만 바꿔 쓰세요)',
+)
+
+KITS['self-intro'] = dict(
+    fields=[('co', '지원 회사·직무', '중견 식품회사 영업관리 신입'),
+            ('q', '문항', '지원 동기와 입사 후 포부(500자)'),
+            ('exp', '내 실제 경험(사실만)', '카페 아르바이트 2년, 발주 엑셀 표를 만들어 재고 폐기 줄임'),
+            ('skill', '보여 줄 역량', '숫자로 문제를 찾는 힘, 꼼꼼함')],
+    tpl='{co} 자기소개서의 「{q}」 문항 초안을 써 줘. 내 실제 경험: {exp}. 보여 줄 역량: {skill}. 내가 준 경험만 쓰고 없는 경력·숫자·자격증은 절대 만들지 마. 필요한 숫자가 없으면 [숫자 확인]으로 비워 둬. 구성: 결론 한 문장 → 경험(상황·행동·결과) → 회사·직무와 연결 → 입사 후 할 일. 흔한 표현(열정, 성실함만 나열) 대신 구체적인 행동으로.',
+    ready=[('경험 정리 양식(쓰기 전에 채우기)', '경험 이름: \n언제·어디서: \n상황(문제가 뭐였나): \n내가 한 행동(구체적으로): \n결과(숫자가 있으면 숫자): \n배운 점: \n이 경험이 맞는 문항: 지원 동기 / 성장 과정 / 협업 / 문제 해결', ''),
+           ('문제 해결 문항 틀', '[결론 한 문장: 나는 ○○로 문제를 해결하는 사람]\n[상황] ~에서 ~한 문제가 있었습니다.\n[행동] 저는 ~을 했습니다. (내가 한 일만)\n[결과] 그 결과 ~가 [숫자]만큼 줄었습니다/늘었습니다.\n[연결] 이 경험을 ○○ 직무의 ~ 업무에서 살리겠습니다.', ''),
+           ('협업 문항 틀', '[결론] 의견이 다를 때 ~로 합의를 이끈 경험이 있습니다.\n[상황] 팀에서 ~로 의견이 갈렸습니다.\n[행동] 저는 ~ 자료를 만들어 ~ 했습니다.\n[결과] ~로 마감을 지켰고, ~\n[배운 점] ~', ''),
+           ('지원 동기 틀', '[결론] ○○에서 ~을 하고 싶어 지원했습니다.\n[계기] 제가 ~하며 ~을 알게 되었고,\n[회사와 연결] ○○의 [사실로 확인한 사업·제품]이 ~와 맞닿아 있습니다.\n[입사 후] 첫해에는 ~을 익혀 ~에 기여하겠습니다.', ''),
+           ('마지막 점검 목록', '□ 회사 이름이 다른 회사로 남아 있지 않은가\n□ 글자 수 제한(공백 포함 여부) 확인\n□ AI가 넣은 과장 표현·없는 경험이 없는가\n□ 문단마다 숫자나 구체적인 행동이 하나 이상 있는가\n□ 소리 내 읽었을 때 내 말투인가', '')],
+    ready_title='자기소개서 틀 5개 (없는 경험은 넣지 마세요)',
+)
+
+KITS['meeting-notes'] = dict(
+    fields=[('name', '회의 이름', '12월 판촉 회의'),
+            ('who', '참석자(역할)', '팀장, 마케팅 2명, 영업 1명'),
+            ('memo', '받아 적은 메모', '연말 할인 15% vs 10% 논의, 예산 300만 원 한도, 포스터는 다음 주 월요일까지'),
+            ('fmt', '형식', ['결정·할 일 중심 요약', '시간순 상세 기록', '임원 보고용 5줄'])],
+    tpl='아래 메모로 「{name}」 회의록을 {fmt}으로 정리해 줘. 참석자: {who}. 형식: 결정된 것 / 결정 못 한 것 / 할 일(담당 · 내용 · 기한) / 다음 회의. 메모에 없는 결정·담당·날짜는 만들지 말고 [확인 필요]로 표시해. 말한 사람 이름 대신 역할로 써.\n\n메모: {memo}',
+    ready=[('결정·할 일 중심 양식', '회의: \n일시 · 참석: \n\n✅ 결정된 것\n1. \n2. \n\n⏸ 결정 못 한 것(다음 회의)\n- \n\n📋 할 일\n| 담당 | 내용 | 기한 |\n|  |  |  |\n\n다음 회의: ', ''),
+           ('임원 보고용 5줄', '1. 회의 목적: \n2. 결론: \n3. 근거(숫자): \n4. 남은 쟁점: \n5. 요청(결정 필요): ', ''),
+           ('공유 메시지(단톡·메일)', '[회의 공유] ○○ 회의(○월 ○일)\n결정: ~\n할 일: ○○ — ~ (~까지), ○○ — ~ (~까지)\n다음 회의: ○월 ○일 ○시\n빠진 내용 있으면 오늘 안에 말씀 주세요.', '')],
+    ready_title='회의록 양식 3개',
+)
+
+
+KITS['blog'] = dict(
+    fields=[('topic', '글 주제', '처음 가는 제주 3박 4일 코스'),
+            ('reader', '읽을 사람', '아이 둘 데리고 가는 가족'),
+            ('kw', '검색 키워드', '제주 가족여행 코스'),
+            ('mine', '내가 직접 겪은 것(사실만)', '렌터카 대신 택시 투어, 비 오는 날 실내 박물관 2곳')],
+    tpl='「{topic}」 블로그 글 초안을 써 줘. 읽을 사람은 {reader}, 검색 키워드는 「{kw}」. 내가 직접 겪은 것: {mine} — 이건 1인칭으로 살리고, 겪지 않은 일을 겪은 것처럼 쓰지 마. 구성: 제목 후보 5개 → 첫 문단에 결론 → 소제목 4~6개 → 마지막에 요약 표. 가격·운영 시간처럼 바뀌는 정보는 [확인 필요]로 비워 둬.',
+    ready=[('제목 틀 5개', '「[키워드]」 [N]가지, 직접 해 보고 고른 것만\n[대상]이 [키워드] 할 때 꼭 알아야 할 [N]가지\n[키워드] 실패 줄이는 법 — 제가 틀렸던 [N]가지\n[키워드] 총정리 (2026년 [월] 기준)\n[A] vs [B], [대상]에게 맞는 건?', ''),
+           ('글 구조 틀', '첫 문단: 결론 2문장 + 이 글이 누구에게 맞는지\n소제목 1: 준비(무엇이 필요한가)\n소제목 2~4: 본론 — 내 경험 + 사진 + 팁 1개씩\n소제목 5: 아쉬웠던 점(신뢰를 만드는 부분)\n마무리: 요약 표 + 바뀔 수 있는 정보 확인 날짜', ''),
+           ('글 끝 확인 문구', '※ 가격·운영 시간은 [날짜] 기준이에요. 가기 전에 공식 안내에서 한 번 더 확인하세요.', '')],
+    ready_title='블로그 제목·구조 틀',
+)
+
+KITS['english-email'] = dict(
+    fields=[('to', '받는 사람', 'overseas supplier (Mr. Lee)'),
+            ('sit', '상황(한국어로)', '샘플 배송 일정 확인 요청, 다음 주 금요일까지 받아야 함'),
+            ('tone', '말투', ['정중하게(formal)', '부드럽게(friendly)', '짧고 분명하게(brief)'])],
+    tpl='Write a business email in English to {to}. Situation (in Korean): {sit}. Tone: {tone}. Subject line + 5~7 short sentences. Put the request in the first two sentences. Do not invent dates, prices or facts I did not give; leave [ ] for missing details. 영어 이메일 아래에 한국어 번역도 붙여 줘.',
+    ready=[('일정 확인', 'Subject: Checking the sample shipping date\n\nHi [Name],\nCould you let me know when the samples will be shipped? We need them by [date] for our internal review.\nIf there is any delay, please tell me as early as possible.\nThank you,\n[Your name]', '샘플 배송일 확인'),
+           ('자료 요청', 'Subject: Request for the product spec sheet\n\nHi [Name],\nCould you send us the latest spec sheet for [product]? We would like to review it before our meeting on [date].\nThanks in advance,\n[Your name]', '자료 요청'),
+           ('회의 일정 잡기', 'Subject: Scheduling a 30-minute call\n\nHi [Name],\nWould you be available for a 30-minute call next week? [Day 1] or [Day 2] at [time, time zone] works for us.\nPlease let me know what suits you best.\nBest regards,\n[Your name]', '회의 제안'),
+           ('독촉(부드럽게)', 'Subject: Following up on my previous email\n\nHi [Name],\nI just wanted to follow up on my email from [date] about [topic].\nCould you share an update when you have a moment?\nThank you,\n[Your name]', '회신 독촉'),
+           ('일정 지연 사과', 'Subject: Update on delivery schedule\n\nHi [Name],\nI am sorry to let you know that our delivery will be delayed until [new date] due to [reason].\nWe are doing our best to minimize the impact. Please let me know if this causes any issues.\nSincerely,\n[Your name]', '지연 안내'),
+           ('견적 요청', 'Subject: Request for a quotation\n\nHi [Name],\nWe are interested in ordering [quantity] units of [product]. Could you send us a quotation including unit price, lead time and shipping cost?\nBest regards,\n[Your name]', '견적 요청'),
+           ('정중한 거절', 'Subject: Re: Partnership proposal\n\nHi [Name],\nThank you for your proposal. After careful review, we have decided not to move forward at this time.\nWe appreciate your interest and hope to stay in touch.\nBest regards,\n[Your name]', '거절'),
+           ('감사 인사', 'Subject: Thank you for your support\n\nHi [Name],\nThank you for your quick help with [issue]. It made a big difference to our schedule.\nI look forward to working with you again.\nBest,\n[Your name]', '감사'),
+           ('결제 확인', 'Subject: Payment confirmation for invoice [number]\n\nHi [Name],\nWe have made the payment for invoice [number] on [date]. Please find the remittance slip attached.\nKindly confirm once you receive it.\nThank you,\n[Your name]', '송금 확인'),
+           ('부재 자동 회신', 'Subject: Out of office until [date]\n\nThank you for your email. I am out of the office until [date] with limited access to email.\nFor urgent matters, please contact [colleague] at [email].\nBest regards,\n[Your name]', '자동 회신')],
+    ready_title='상황별 영어 이메일 10개',
+)
