@@ -260,6 +260,7 @@ CU = {
     'recraft': ('무료 플랜 이미지는 공개되고 소유권이 리크래프트에 있어 상업적으로 쓸 수 없어요. 유료 구독 중에 만든 이미지는 소유권과 상업적 이용 권리가 이용자에게 있어요.', '리크래프트 소유권 안내', 'https://recraft.ai/docs/trust-and-security/ownership', '2026-12-04'),
 }
 LASTSWEEP = '2026-12-03'  # 등록된 AI 공식 사이트를 차례로 열어 본 정기 점검(열리지 않은 일부 제외)
+PRICE_LOGIN = {'genspark': '2026-12-04', 'kling': '2026-12-04'}  # 요금표가 로그인 뒤에만 보이는 곳(확인 건수에 안 넣음)
 def price_date(s):
     m = re.findall(r'(\d{4}-\d{2}-\d{2})[^·,)0-9]{0,8}확인', ' '.join(' '.join(r) for r in PRICE.get(s, [])))
     return max(m) if m else ''
@@ -279,7 +280,7 @@ def meta_rows(t):
         try: return (TODAY_D - datetime.date.fromisoformat(d)).days
         except Exception: return None
     _pa = _st(pd)
-    _ps = ('✅ 요금 공식 확인 %s' % pd) if _pa is not None and _pa <= 30 else (('⚠ 요금 재확인 필요(마지막 확인 %s)' % pd) if pd else '⏳ 요금은 아직 공식 요금표로 확인 전이에요 — 결제 전 공식 사이트에서 확인하세요')
+    _ps = ('⏳ 공식 요금이 로그인한 뒤에만 보여서 AI만렙은 아직 확인 전이에요 — 결제 전 로그인해서 확인하세요(%s 시도)' % PRICE_LOGIN[s]) if (s in PRICE_LOGIN and not pd) else ('✅ 요금 공식 확인 %s' % pd) if _pa is not None and _pa <= 30 else (('⚠ 요금 재확인 필요(마지막 확인 %s)' % pd) if pd else '⏳ 요금은 아직 공식 요금표로 확인 전이에요 — 결제 전 공식 사이트에서 확인하세요')
     _cs = ('✅ 상업적 이용 조건 확인 %s' % cu[3]) if cu else '⏳ 상업적 이용 조건 확인 전'
     r += '<dt>AI만렙 확인 상태</dt><dd class="small">%s<br>%s<br><span style="color:#888">AI만렙 등록 %s · %s · 30일 지나면 재확인 표시</span></dd>' % (_ps, _cs, t['add'] or '-', ('공식 사이트 정기 점검 %s' % LASTSWEEP) if (t['add'] or '') <= LASTSWEEP else '다음 정기 점검 때 공식 사이트 확인')
     return r
