@@ -1309,6 +1309,11 @@ for _i in _BF:
     _bp += '<div class="box" style="margin:10px 0"><span class="meta">%s</span><h3 style="margin:4px 0">%s</h3><pre style="white-space:pre-wrap;font-size:14px;background:var(--bg2,#f6f6f8);padding:10px;border-radius:8px">%s</pre><button class="cta g" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent=\'복사됐어요 ✓\'">복사</button></div>' % (_h.escape(_c), _h.escape(_t), _h.escape(_b))
 _bp += ('<h2 id="all">전체 100개 목록</h2><p>' + ' · '.join('%s %d개' % (k, v) for k, v in _cnt.items()) + '</p><ul class="small">'
         + ''.join('<li>%s — %s%s</li>' % (_h.escape(c), _h.escape(t), ' <b>(무료 공개)</b>' if i in _BF else '') for i, (c, t, b) in enumerate(_BR)) + '</ul>'
+        + '<h2 id="diff">무료 10개와 전체 100개, 뭐가 달라요?</h2><div class="tw"><table class="rt2"><tr><th></th><th>무료(이 페이지)</th><th>전체 묶음</th></tr>'
+        + '<tr><td>리뷰 답글</td><td>좋은 2 · 아쉬운 2 · 불만 2</td><td>좋은 15 · 아쉬운 10 · 불만 15 (이물질 · 위생 · 환불 · 사실과 다른 리뷰 · 악성 리뷰 포함)</td></tr>'
+        + '<tr><td>SNS 홍보</td><td>2개</td><td>30개 (할인 · 휴무 · 가격 인상 · 채용 · 네이버 플레이스 · 당근 · 카카오톡 채널)</td></tr>'
+        + '<tr><td>고객 응대</td><td>2개</td><td>30개 (예약 · 노쇼 · 환불 · 교환 · 무례한 손님 · 거래처 · 직원 공지)</td></tr>'
+        + '<tr><td>받는 방법</td><td>복사 버튼</td><td>한 파일(PDF) — 인쇄해 계산대 옆에 두고 써요</td></tr></table></div>'
         + '<div class="box"><b>100개 전체를 한 파일로 받고 싶으세요?</b><p>업종별로 다듬은 전체 묶음(PDF)을 준비하고 있어요. 먼저 받아 보고 싶으면 업종을 적어 메일 주세요. 준비되는 대로 알려 드려요.</p><p><a class="cta" href="mailto:rnrwndgur124@naver.com?subject=%5B%EC%82%AC%EC%9E%A5%EB%8B%98%20AI%20%ED%85%9C%ED%94%8C%EB%A6%BF%5D%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%97%85%EC%A2%85%3A%20">메일로 신청하기</a></p></div>'
         + '<p><a class="cta g" href="/for/">직업별 AI</a> <a class="cta g" href="/prompts/">프롬프트 모음</a> <a class="cta g" href="/free/">무료 AI</a></p>')
 page('/biz-ai-templates/', '사장님 AI 템플릿 — 리뷰 답글·인스타 홍보·고객 응대 요청문 (무료 10개) | AI만렙',
