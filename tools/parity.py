@@ -882,7 +882,7 @@ for _k in TASKS:
     _anc = '<h2>자주 묻는 질문</h2>' if '<h2>자주 묻는 질문</h2>' in _h else None
     if not _anc:
         continue
-    _blk = ('<!--FLW--><h2>🧩 이 일이 들어간 AI 조합 레시피</h2><ul>' + ''.join('<li><a href="/flow/%s/">%s AI로 %s</a> <span class="small" style="color:#888">— %d단계</span></li>' % (g['s'], g['e'], E(g['n']), len(g['_st'])) for g in _fl[:4]) + '</ul><!--/FLW-->')
+    _blk = ('<!--FLW--><h2>🧩 이 일이 들어간 AI 조합 레시피</h2><ul>' + ''.join('<li><a href="/flow/%s/">%s AI로 %s</a> <span class="small" style="color:#888;white-space:nowrap">— %d단계</span></li>' % (g['s'], g['e'], E(g['n']), len(g['_st'])) for g in _fl[:4]) + '</ul><!--/FLW-->')
     _h = _h.replace(_anc, _blk + _anc, 1)
     open(_fp, 'w', encoding='utf-8').write(_h); _ntk += 1
 print('flows', _nfl, 'tool links', _nfx, 'task links', _ntk)
