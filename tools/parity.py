@@ -1064,7 +1064,7 @@ if '<h2>자주 묻는 질문</h2>' in _lh:
 # ── /quiz/ 오늘의 AI 상식 퀴즈 (용어 사전으로 매일 5문제, 연속 기록은 이 기기에만) ──
 import html as _html
 _W = []
-for _m in re.finditer(r'<div class="wd" data-g="([^"]*)" data-k="[^"]*"><em>[^<]*</em><b>([^<]*)</b><span>([^<]*)</span>', open('words/index.html', encoding='utf-8').read()):
+for _m in re.finditer(r'<div class="wd" data-g="([^"]*)" data-k="[^"]*"><em>[^<]*</em><b>([^<]*)</b><span>([^<]*)</span>', re.sub(r' ?<a class="wln"[^>]*>[^<]*</a>', '', open('words/index.html', encoding='utf-8').read())):
     _g, _t, _d = (_html.unescape(x) for x in _m.groups())
     _base = _t.split(' (')[0].strip()
     if _base and _base.lower() not in _d.lower():
@@ -1288,3 +1288,54 @@ for _fp in ('for/senior/index.html', 'for/parent/index.html', 'explain/index.htm
         _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--ASC--><div class="box" style="margin:14px 0">🛡 가족 목소리를 흉내 내는 AI 사기가 늘고 있어요 → <a href="/ai-scam/"><b>AI 목소리·딥페이크 사기 막는 법</b></a></div><!--/ASC--><h2>자주 묻는 질문</h2>', 1)
     open(_fp, 'w', encoding='utf-8').write(_h)
 print('ai scam ok')
+# 용어 사전 카드 → 관련 해설 페이지 연결
+_WL = {'AI 기본법': '/ai-basic-law/', '워터마크 (AI 표시)': '/ai-basic-law/', '저작권과 AI': '/ai-copyright/', '딥페이크': '/ai-scam/', '벤치마크': '/ai-ranking/', 'AI 에이전트': '/flow/'}
+_wh = open('words/index.html', encoding='utf-8').read()
+_wh = re.sub(r' ?<a class="wln"[^>]*>[^<]*</a>', '', _wh)
+_nwl = 0
+for _t, _u in _WL.items():
+    _pat = '<b>%s</b><span>' % _t
+    _i = _wh.find(_pat)
+    if _i < 0:
+        continue
+    _j = _wh.find('</span>', _i + len(_pat))
+    _wh = _wh[:_j] + ' <a class="wln" href="%s" style="white-space:nowrap;font-weight:700">자세히 →</a>' % _u + _wh[_j:]
+    _nwl += 1
+open('words/index.html', 'w', encoding='utf-8').write(_wh)
+print('word links', _nwl)
+
+# ── /ai-homework-rules/ 과제·시험에 AI 써도 될까? ──
+_hw = (CSS + PCSS + '<style>.src{font-size:13px;color:#777}.hwr{counter-reset:h;list-style:none;padding:0}.hwr li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid #eef0f6;line-height:1.6}.hwr li:before{counter-increment:h;content:counter(h);position:absolute;left:4px;top:10px;width:26px;height:26px;border-radius:50%;background:#5b4cf0;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">🎓 학생 AI 사용</span><h1>과제·시험에 AI 써도 될까? — 학생이 꼭 알아야 할 기준 6가지</h1>' + '%%DATES%%'
+       + '<div class="box"><b>결론</b><ul><li>AI 사용 규칙은 <b>학교·수업마다 달라요.</b> 대학들이 가이드라인을 만들고 있고, 교육부와 한국대학교육협의회는 2026년 2월 「대학 AI 활용 윤리 가이드라인」 시안을 공개했어요.</li>'
+       + '<li>기본은 <b>「허락된 범위에서 쓰고, 쓴 곳을 밝히고, 결과는 내가 책임진다」</b>예요.</li><li>시험에서 허락 없이 AI를 쓰면 부정행위예요. 실제로 대학 시험에서 AI 부정행위가 적발된 일이 있었어요.</li></ul></div>'
+       + '<h2>기준 6가지</h2><ol class="hwr">'
+       + '<li><b>수업 안내부터 확인</b> — 강의계획서·과제 공지에 AI 사용 가능 여부가 있는지 먼저 봐요. 없으면 선생님·교수님께 물어보는 게 가장 안전해요.</li>'
+       + '<li><b>쓴 곳을 밝히기</b> — 아이디어 정리·맞춤법·번역 등 어디에 썼는지 과제 끝에 적어요. 요청문과 답을 저장해 두면 나중에 설명하기 쉬워요.</li>'
+       + '<li><b>시험엔 허락 없이 쓰지 않기</b> — 온라인 시험이라도 AI 사용은 대부분 금지예요. 친구와 답을 공유하는 것과 똑같이 봐요.</li>'
+       + '<li><b>사실·출처는 직접 확인</b> — AI는 없는 논문·통계를 지어낼 수 있어요. 참고문헌은 하나하나 찾아봐요.</li>'
+       + '<li><b>내 생각이 중심</b> — AI가 쓴 문장을 그대로 내면 다른 사람과 비슷해지고, 배우는 것도 없어요. 뼈대와 결론은 내가 잡아요.</li>'
+       + '<li><b>나이·개인정보 확인</b> — AI 서비스마다 쓸 수 있는 나이가 약관에 정해져 있어요. 이름·학번·연락처 같은 개인정보는 넣지 마세요.</li></ol>'
+       + '<p class="src">출처: <a href="https://www.kcue.or.kr/_upload/news/2026/02/27/application_98622bfb32070167ba2133387f8b8f1d.pdf" rel="nofollow noopener" target="_blank">한국대학교육협의회·교육부 보도자료 — 대학 AI 활용 윤리 가이드라인 시안 간담회(2026.2.26)</a> · <a href="https://v.daum.net/v/20260116050307421" rel="nofollow noopener" target="_blank">노컷뉴스 — 고려대 AI 활용 가이드라인 배포(2026.1)</a> · <a href="https://www.newsis.com/view/NISX20251112_0003399781" rel="nofollow noopener" target="_blank">뉴시스 — 대학 시험 AI 부정행위·교육청 지침(2025.11)</a></p>'
+       + '<h2>이렇게 쓰면 공부가 돼요</h2><ul><li>모르는 개념을 「쉬운 예시로 설명해 줘」라고 묻기 → <a href="/task/homework/">숙제 도와주는 AI</a></li><li>내가 쓴 글의 논리 빈틈만 짚어 달라고 하기 → <a href="/flow/paper-research/">논문·과제 자료 조사부터 점검까지</a></li>'
+       + '<li>시험 범위로 예상 문제 만들어 풀기 → <a href="/flow/exam-study-pack/">시험 자료로 요약·퀴즈·암기 카드</a></li><li>제출 전 인용 표시 점검 → <a href="/task/plagiarism/">표절 검사 AI</a> · <a href="/task/ai-detect/">AI 글 탐지</a></li></ul>'
+       + '<p class="small" style="color:#777">※ AI 글 탐지기는 틀릴 수 있어요. 탐지 결과만으로 판단하기보다, 내가 쓴 과정을 보여 줄 수 있게 초안·기록을 남겨 두세요.</p>' + GCSS)
+page('/ai-homework-rules/', '과제·시험에 AI 써도 될까? 학생이 알아야 할 기준 6가지 (2026 대학 가이드라인) | AI만렙',
+     'AI 사용 규칙은 학교·수업마다 달라요. 교육부·대교협 대학 AI 윤리 가이드라인 시안(2026.2), 대학 시험 AI 부정행위 사례, 허락된 범위·사용 표시·출처 확인 등 기준 6가지.',
+     '학생 AI 사용', _hw, [('과제에 챗GPT 써도 돼요?', '학교·수업마다 달라요. 강의계획서나 과제 공지를 먼저 확인하고, 허락된 범위에서 쓴 뒤 어디에 썼는지 밝히는 게 기본이에요.'),
+                          ('AI 탐지기에 걸리면 어떡해요?', 'AI 글 탐지기는 틀릴 수 있어요. 직접 쓴 초안·수정 기록·AI와 나눈 대화를 남겨 두면 내가 쓴 과정을 설명할 수 있어요.')],
+     '과제·시험에 AI 써도 될까?')
+_put_ld('ai-homework-rules/index.html', [_crumb([('홈', '/'), ('학생 AI 사용', '/ai-homework-rules/')])])
+_addsm('/ai-homework-rules/')
+for _fp in ('for/student/index.html', 'for/teen/index.html', 'task/homework/index.html', 'task/ai-detect/index.html', 'explain/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--AHR-->.*?<!--/AHR-->', '', _h, flags=re.S)
+    if _fp.startswith('explain'):
+        _h = _h.replace('<h2>⚖️ 법·정책·돈</h2><div class="exg">', '<h2>⚖️ 법·정책·돈</h2><div class="exg"><!--AHR--><a href="/ai-homework-rules/">과제·시험에 AI 써도 될까?</a><!--/AHR-->', 1)
+    elif '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--AHR--><div class="box" style="margin:14px 0">🎓 과제·시험에 AI 써도 될까? → <a href="/ai-homework-rules/"><b>학생이 알아야 할 기준 6가지</b></a></div><!--/AHR--><h2>자주 묻는 질문</h2>', 1)
+    open(_fp, 'w', encoding='utf-8').write(_h)
+print('homework rules ok')
