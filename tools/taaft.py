@@ -295,7 +295,7 @@ for t in T:
     _NOTE = {'chatgpt': '<a href="/chatgpt-voice-live/">⏰ 12월 11일 고급·표준 음성 종료 → Live로 자동 전환</a>',
              'gemini': '<a href="/gemini-gems-skills/">⏰ 12월 17일 Gem 삭제 — 파일을 미리 내려받으세요</a>',
              'adot': '<a href="/modu-ai/">🇰🇷 12월 15일 정부 무료 AI 「모두의 AI」 — SKT 에이닷올 출시</a>',
-             'kanana': '<a href="/modu-ai/">🇰🇷 12월 15일 정부 무료 AI 「모두의 AI」 — 카카오 톡톡박사 출시</a>'}
+             'cursor': '🔄 11월 30일 이름이 「그록 빌드(Grok Build)」로 바뀌었어요 — <a href="/changes/">바뀐 AI 기록</a>'}
     body = (CSS + '<div class="th2"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
             + (('<div class="box" style="margin:8px 0">%s</div>' % _NOTE[t['s']]) if t['s'] in _NOTE and TODAY <= '2026-12-20' else '')
@@ -1104,6 +1104,7 @@ print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
 
 # ===== /changes/ 문 닫거나 이름 바뀐 AI (확인된 것만) =====
 CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 slug들, 출처명, 출처 URL)
+    ('2026-11-30', '이름 변경', '커서 → 그록 빌드(Grok Build)', 'cursor', '스페이스X가 인수한 AI 코드 편집기 커서의 데스크톱 앱 이름이 그록 빌드로 바뀌었어요. 기존 기능은 그대로이고, 깃허브 · 슬랙 호출 이름은 12월 7일부터 @Build예요.', ['github-copilot', 'claude-code', 'windsurf'], 'The Next Web(스페이스XSI 블로그 인용)', 'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window'),
     ('2026-12-01', '종료', 'remove.bg (리무브비지)', 'remove-bg', '배경 지우기 단독 사이트를 닫고 캔바로 합쳤어요. 개발자 API는 레오나르도 AI로 옮겨졌어요.', ['canva', 'photoroom', 'pixelcut'], 'remove.bg 안내(12/3 접속 시 캔바로 연결)', 'https://www.remove.bg'),
     ('2026-10-15', '종료', '카나나 (카카오)', 'kanana', '카카오가 따로 냈던 AI 메이트 앱·PC 서비스가 끝났어요. 카카오 AI는 카카오톡 안에서 써요.', ['chatgpt-kakao'], '카카오 AI 소식', 'https://www.kakaocorp.com/page/detail/11850'),
     ('2026-09', '통합', '젯브레인스 AI → 젯브레인스 에어', 'jetbrains-ai', '여러 코딩 에이전트를 함께 부리는 「에어(Air)」로 묶였어요. 기존 AI 어시스턴트도 계속 쓸 수 있어요.', ['github-copilot', 'claude-code'], 'JetBrains 블로그', 'https://blog.jetbrains.com/blog/2026/09/22/introducing-jetbrains-air/'),
@@ -1191,6 +1192,7 @@ _pv = ('<span class="meta" style="color:var(--brand);font-weight:700">🔒 AI �
        + '<div class="tw"><table class="rt2"><tr><th>AI</th><th>학습·보관 설정</th></tr>'
        + ''.join('<tr><td><b>%s</b></td><td>%s</td></tr>' % (re_.split('</b>')[0].replace('<b>', ''), re_.split('</b>:', 1)[1].strip()) for re_ in _PRIV)
        + '</table></div>'
+       + '<h2 id="google-search">구글 검색 기록도 AI 학습에서 뺄 수 있어요 (새 설정)</h2><p>구글은 2026년 11월 30일, <b>검색 서비스 기록(Search Services History)은 켜 둔 채로</b> 앞으로의 검색 · 지도 · 쇼핑 활동이 <b>생성형 AI 학습에 쓰이지 않게</b> 하는 설정을 발표했어요. 전에는 기록 자체를 꺼야만 학습에서 뺄 수 있었어요. 이 설정은 앞으로 몇 달에 걸쳐 전 세계에 차례로 적용돼서 아직 내 계정에 안 보일 수 있어요. 구글 계정의 「검색 서비스 기록」 설정에서 확인하세요.</p><p class="small">출처: <a href="https://www.bleepingcomputer.com/news/google/google-lets-users-opt-out-of-ai-training-on-search-activity-without-disabling-search-history/" target="_blank" rel="noopener">BleepingComputer(12/1)</a> · <a href="https://www.techrepublic.com/article/news-google-ai-training-opt-out-search-history/" target="_blank" rel="noopener">TechRepublic(12/1)</a> — 구글 공식 발표 인용</p>'
        + '<h2>어떤 정보는 넣지 말아야 할까?</h2><ul><li>주민등록번호·계좌번호·비밀번호·카드번호는 어떤 AI에도 넣지 마세요.</li><li>다른 사람의 이름·연락처·주소가 든 문서는 가리고 넣으세요.</li><li>회사 기밀·고객 정보는 회사가 허락한 AI(회사 계정)에만 넣으세요. 개인정보보호위원회는 2025년 8월 생성형 AI를 개발·활용하는 기업·기관을 위한 개인정보 처리 안내서를 냈어요.</li><li>일회성 질문은 챗GPT 「임시 채팅」, 클로드 「시크릿 채팅」처럼 기록이 남지 않는 기능을 쓰면 좋아요.</li></ul>'
        + '<h2>출처</h2><ul class="src">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(n)) for n, u in _PSRC + [_PIPC]) + '</ul>'
        + '<p><a class="cta" href="/how/">AI 활용법(개인정보 주의 포함)</a><a class="cta g" href="/commercial/">AI 상업적 이용 정리</a></p>'
