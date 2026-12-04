@@ -1161,3 +1161,39 @@ for _fp in ('flow/youtube-shorts/index.html', 'flow/long-to-shorts/index.html', 
         _h = _h.replace(_a, '<!--YMN--><div class="box" style="margin:14px 0">📺 AI로 만든 영상, 수익 창출 될까? → <a href="/youtube-ai-monetization/"><b>2026 유튜브 정책 정리와 올리기 전 체크리스트</b></a></div><!--/YMN-->' + _a, 1)
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('yt monetization ok')
+
+# ── /ai-basic-law/ AI 기본법 쉽게: 이용자·크리에이터·사장님은 뭘 해야 하나 ──
+_ab = (CSS + PCSS + '<style>.abt{width:100%;border-collapse:collapse;margin:8px 0}.abq{display:grid;gap:10px;margin:10px 0 16px}.abq div{border:1px solid #e3e5f0;border-radius:14px;padding:12px 14px;background:#fff}.abq b{display:block;margin-bottom:4px}.src{font-size:13px;color:#777}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">⚖️ AI 기본법</span><h1>AI 기본법 쉽게 정리 — 내 영상·그림에 「AI 표시」 해야 하나?</h1>' + '%%DATES%%'
+       + '<div class="box"><b>결론 3줄</b><ul><li>한국 「AI 기본법」(인공지능 발전과 신뢰 기반 조성 등에 관한 기본법)이 <b>2026년 1월 22일</b>부터 시행됐어요.</li>'
+       + '<li>「AI로 만든 결과물」 표시 의무는 <b>AI 서비스를 제공하는 사업자</b>에게 있어요. AI를 창작 도구로 쓰는 <b>일반 이용자·크리에이터에게 직접 지운 의무는 아니에요.</b></li>'
+       + '<li>다만 <b>진짜처럼 보이는 딥페이크</b>는 더 엄격하게 표시해야 하고, 유튜브 같은 플랫폼은 따로 AI 표시 규칙이 있어요.</li></ul></div>'
+       + '<h2>누가 무엇을 해야 하나</h2><div class="abq">'
+       + '<div><b>🏢 AI 서비스를 제공하는 회사(AI 사업자)</b>생성형 AI로 돌아가는 서비스라는 사실을 이용자에게 미리 알리고, 그 AI로 만든 결과물이 밖으로 나갈 때 AI로 만들었다는 표시(워터마크 등)를 해야 해요. 진짜와 구분하기 어려운 딥페이크는 사람이 바로 알아볼 수 있게 표시해야 해요.</div>'
+       + '<div><b>🎨 AI를 도구로 쓰는 이용자·크리에이터</b>웹툰 작가처럼 AI를 창작 도구로 쓰는 이용자는 법이 정한 표시 의무 대상이 아니라고 정부가 설명했어요. 하지만 유튜브·인스타 같은 플랫폼 규칙과 광고 표시 규칙은 따로 지켜야 해요.</div>'
+       + '<div><b>🏪 AI 챗봇·AI 상담을 붙인 가게·회사</b>내가 AI 기능을 넣은 서비스를 손님에게 제공한다면 「AI로 응대한다」는 사실을 알리는 쪽이 안전해요. 해당 여부가 애매하면 과기정통부 「AI기본법 지원데스크」 안내를 확인하세요.</div></div>'
+       + '<h2>어기면?</h2><p>의무를 어기면 시정 명령과 <b>최대 3,000만 원 과태료</b>를 받을 수 있어요. 다만 정부는 시행 초기 혼란을 줄이려고 과태료와 사실조사를 <b>최소 1년 이상 미루는 계도 기간</b>을 두기로 했어요. 「처벌을 미룬 것」이지 의무가 없어진 건 아니에요.</p>'
+       + '<p class="src">출처: <a href="https://mobile.newsis.com/view/NISX20260121_0003484769" rel="nofollow noopener" target="_blank">뉴시스(2026.1.21)</a> · <a href="https://www.newsis.com/view/NISX20260121_0003485509" rel="nofollow noopener" target="_blank">뉴시스 — 누가, 언제, 어떻게 붙이나</a> · <a href="https://biz.sbs.co.kr/amp/article/20000286450" rel="nofollow noopener" target="_blank">SBS Biz — 웹툰작가 AI 표시 의무 없다…딥페이크는 필수</a> · <a href="https://www.heraldk.com/article/2026012118293709444" rel="nofollow noopener" target="_blank">헤럴드경제</a></p>'
+       + '<h2>크리에이터라면 이렇게</h2><ul><li>유튜브: 실제처럼 보이는 AI 장면·목소리는 업로드 때 「변경되거나 합성된 콘텐츠」 표시 → <a href="/youtube-ai-monetization/">AI 영상 수익 창출 정리</a></li>'
+       + '<li>실존 인물 얼굴·목소리를 흉내 낸 딥페이크는 만들지 마세요. 표시와 별개로 명예훼손·초상권 문제가 생길 수 있어요.</li>'
+       + '<li>AI로 만든 그림·음악을 판매·광고에 쓸 땐 그 AI 서비스의 상업적 이용 조건을 확인하세요 → <a href="/commercial/">AI별 상업적 이용 정리</a></li>'
+       + '<li>광고·협찬 콘텐츠는 AI 사용과 상관없이 「광고」 표시를 해야 해요.</li></ul>'
+       + '<p class="small" style="color:#777">※ 법률 자문이 아닌 쉬운 요약이에요. 내 사업이 대상인지 애매하면 과기정통부 안내나 전문가 상담을 받으세요.</p>' + GCSS)
+page('/ai-basic-law/', 'AI 기본법 쉽게 정리 - AI 생성물 표시 누가 해야 하나? 크리에이터·사장님 체크 (2026) | AI만렙',
+     '2026년 1월 22일 시행된 AI 기본법: AI 생성물 표시 의무는 AI 사업자에게, 창작 도구로 쓰는 이용자는 대상 아님(딥페이크는 엄격). 과태료 최대 3천만 원, 최소 1년 계도 기간. 크리에이터·사장님이 챙길 것.',
+     'AI 기본법', _ab, [('AI로 만든 그림을 올릴 때 꼭 「AI 생성」 표시를 해야 해요?', 'AI 기본법의 표시 의무는 AI 서비스를 제공하는 사업자에게 있어서, 창작 도구로 쓰는 일반 이용자에게 직접 지운 의무는 아니라고 정부가 설명했어요. 다만 유튜브 등 플랫폼의 AI 표시 규칙과 딥페이크 관련 규칙은 따로 지켜야 해요.'),
+                        ('위반하면 바로 과태료를 내요?', '최대 3,000만 원 과태료 규정이 있지만, 정부는 최소 1년 이상 과태료·사실조사를 미루는 계도 기간을 두기로 했어요.')],
+     'AI 기본법 쉽게 정리')
+_put_ld('ai-basic-law/index.html', [_crumb([('홈', '/'), ('AI 기본법', '/ai-basic-law/')])])
+_addsm('/ai-basic-law/')
+for _fp in ('youtube-ai-monetization/index.html', 'commercial/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--ABL-->.*?<!--/ABL-->', '', _h, flags=re.S)
+    _a = '<h2>자주 묻는 질문</h2>'
+    if _a in _h:
+        _h = _h.replace(_a, '<!--ABL--><div class="box" style="margin:14px 0">⚖️ 한국 AI 기본법 — 내가 「AI 표시」를 해야 할까? → <a href="/ai-basic-law/"><b>AI 기본법 쉽게 정리</b></a></div><!--/ABL-->' + _a, 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('ai basic law ok')
