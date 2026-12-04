@@ -1384,7 +1384,7 @@ _gt = ('<span class="meta" style="color:var(--brand);font-weight:700">🆕 제�
            '[상품]을 [금액] 이하로 찾아서 3개만 비교해 줘. 배송일 · 반품 조건도 같이. 결제는 내가 확인한 다음에만 해.',
            '지메일에서 최근 6개월 [공과금 이름] 고지서를 찾아서 달마다 금액을 표로 만들고, 많이 오른 달이 있으면 이유를 짐작할 만한 내용을 알려 줘.',
            '이 메일에 있는 일정을 캘린더에 넣어 줘. 다른 일정이랑 겹치면 먼저 알려 줘.'])
-       + '<p><a class="cta g" href="/tool/gemini/">제미나이 자세히</a> <a class="cta g" href="/gemini-gems-skills/">12월 17일 Gem 삭제 안내</a> <a class="cta g" href="/vs/chatgpt-vs-gemini/">챗GPT vs 제미나이</a></p>'
+       + '<p><a class="cta g" href="/tool/gemini/">제미나이 자세히</a> <a class="cta g" href="/ai-assistant-compare/">AI 비서 비교(피클·카나나·시리)</a> <a class="cta g" href="/gemini-gems-skills/">12월 17일 Gem 삭제 안내</a> <a class="cta g" href="/vs/chatgpt-vs-gemini/">챗GPT vs 제미나이</a></p>'
        + '<h2>출처</h2><ul class="small"><li><a href="https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/" target="_blank" rel="noopener">구글 코리아 블로그 — 제미나이에게 업무를 맡겨보세요(2026년 11월 18일)</a> (%s 확인)</li></ul>' % TODAY)
 page('/gemini-tasks/', '제미나이 작업(Task) 모드 — 전화·결제 기능과 한국 적용 범위, 켜는 법 | AI만렙',
      '제미나이가 직접 전화를 걸고 결제까지 하는 「작업」 기능(2026년 11월 18일 발표, 제미나이 4 하이드로젠). 한국 포함 6개국 무료 순차 적용, 켜는 법, 지출 한도·확인 설정, 맡길 일 예시.',
@@ -1415,7 +1415,7 @@ _ks = ('<span class="meta" style="color:var(--brand);font-weight:700">🟡 카�
        + '<tr><td>카나나 스페이스</td><td>카카오 자체 AI 비서(라이언)</td><td>12월 일부 시범</td></tr>'
        + '<tr><td><a href="/modu-ai/">톡톡박사(모두의 AI)</a></td><td>정부 무료 AI 「모두의 AI」의 카카오 서비스</td><td>12월 15일 출시 목표</td></tr></table></div>'
        + '<h2 id="care">쓰기 전에 알아 둘 것</h2><ul><li>대화 맥락을 읽고 먼저 도와주는 방식이라, <b>어떤 대화를 AI가 볼 수 있는지</b> 설정을 꼭 확인하세요.</li><li>송금 · 주문이 열리면 결제 전 확인 단계를 끄지 마세요.</li><li>시범 서비스는 기능 · 조건이 바뀔 수 있어요. 정식 출시 때 이 페이지를 고칠게요.</li></ul>'
-       + '<p><a class="cta g" href="/modu-ai/">모두의 AI 총정리</a> <a class="cta g" href="/gemini-tasks/">제미나이 작업 모드(비슷한 기능)</a> <a class="cta g" href="/ai-privacy/">AI 개인정보 설정</a></p>'
+       + '<p><a class="cta g" href="/modu-ai/">모두의 AI 총정리</a> <a class="cta g" href="/gemini-tasks/">제미나이 작업 모드(비슷한 기능)</a> <a class="cta g" href="/ai-assistant-compare/">AI 비서 비교</a> <a class="cta g" href="/ai-privacy/">AI 개인정보 설정</a></p>'
        + '<h2>출처</h2><ul class="small"><li><a href="https://sateconomy.co.kr/news/view/1065579005319279" target="_blank" rel="noopener">토요경제 — 카나나 스페이스 12월 CBT, 카나나 앱 10월 15일 종료(2026년 10월 13일)</a></li><li><a href="https://dealsite.co.kr/articles/170521" target="_blank" rel="noopener">딜사이트 — 이프카카오26 카나나 스페이스 · 칸바스 공개(2026년 10월 13일)</a></li><li><a href="https://news.mtn.co.kr/article/2026110516005111988" target="_blank" rel="noopener">머니투데이방송 — 3분기 실적발표 「12월 파일럿 시작」(2026년 11월 5일)</a></li></ul>')
 page('/kanana-space/', '카나나 스페이스란? 카카오톡 AI 비서 시범 일정·기능, 톡톡박사와 차이 | AI만렙',
      '카카오 카나나 스페이스: 카톡 화면을 두 손가락으로 쓸면 라이언 AI 비서가 메시지·일정을 처리. 12월 사전 신청자 일부 비공개 시범, PC용 칸바스, 챗GPT 포 카카오·톡톡박사와 차이 정리.',
@@ -1426,6 +1426,52 @@ page('/kanana-space/', '카나나 스페이스란? 카카오톡 AI 비서 시범
      '카나나 스페이스')
 _addsm('/kanana-space/')
 print('kanana space ok')
+
+# ===== /ai-assistant-compare/ 일을 대신 해 주는 AI 비서 비교 =====
+_AC = [  # 이름, 링크, 한국 이용, 쓰는 곳, 대신 하는 일, 무료 범위, 안전 장치
+ ('피클', '/tool/pickle/', '<b>쓸 수 있음</b>(10월 한국 베타 → 앱 공개)', '따로 앱(아이폰 iOS 17 이상 · 안드로이드)', '전화 문의 · 예약 · 쇼핑 결제 · KTX 예매 · 정부24 서류', '한국 계정 무료 · 하루 사용량 한도(보도 기준)', '결제 · 예약은 마지막에 본인 승인. 10월 일본에서 승인 없이 전화한 일 뒤로 「전화 전 확인 · AI 고지」를 원칙으로 했다고 밝힘. 계정 연결 해제가 최근까지 탈퇴 없이 어려웠다는 지적(11/27 보도)'),
+ ('제미나이 작업 모드', '/gemini-tasks/', '<b>순차 적용 중</b>(한국 포함 6개국, 일부 기능은 미국 먼저)', '제미나이 앱(「채팅 → 작업」)', '가게에 전화 · 상품 비교와 결제 · 요금 분석 · 메일 → 일정', '무료(구글 발표)', '구매 같은 중요한 단계 앞에서 멈추고 확인 · 지출 한도 설정 · 통화 시작 때 AI라고 밝힘'),
+ ('카나나 스페이스', '/kanana-space/', '<b>12월 일부 시범</b>(사전 신청자 중 일부)', '카카오톡 안(두 손가락으로 쓸기)', '메시지 보내기 · 일정 관리 · 카톡 설정 · 앞으로 주문 · 송금(계획)', '발표 없음', '시범 단계 — 정식 출시 때 확인 필요'),
+ ('시리 AI', '/tool/siri-ai/', '<b>쓸 수 있음</b>(10월 26일부터 한국어 베타)', '아이폰 · 아이패드 · 맥(Apple Intelligence 지원 기기)', '메시지 · 메일 · 사진 속 정보 찾기 · 화면 이해 · 앱 동작 실행', '기기에 포함 · 서버 기능은 하루 사용량 제한', '만 13세 미만 사용 불가 · 개인정보 보호 설계(애플 발표)'),
+ ('챗GPT 닷츠', '/tool/chatgpt-dots/', '<b>상위 요금제만</b>', '챗GPT · 슬랙 · 팀즈', '24시간 목표를 따라 업무 진행 · 앱 4,000개 이상 연결', '없음(Pro · Business Premium)', '연결 앱 · 권한을 사용자가 정함'),
+ ('모두의 AI', '/modu-ai/', '<b>12월 15일 출시 예정</b>', '전화 · 문자(SKT) · 카카오톡(카카오) · TV(KT)', '처음엔 대화형 AI, 예약 · 신청은 단계적으로(기차표 예매 연동은 개발 예정)', '무료(정부 사업)', '출시 때 공식 안내로 확인 필요'),
+]
+_ab = ('<span class="meta" style="color:var(--brand);font-weight:700">🤖 AI 비서 비교 · 2026년 12월</span><h1>AI 비서 비교 — 피클 · 제미나이 작업 모드 · 카나나 스페이스 · 시리 AI, 내 대신 어디까지 해 주나</h1>%%DATES%%'
+       + '<p>요즘 AI는 대답만 하지 않고 <b>전화를 걸고, 예약하고, 결제까지</b> 해요. 이 표는 「얼마나 똑똑한가」가 아니라 <b>지금 한국에서 내 대신 무엇을 어디까지 해 주는가</b>를 비교해요. 발표만 된 기능과 지금 쓸 수 있는 기능을 나눠 적었어요.</p>'
+       + '<div class="tw"><table class="rt2"><tr><th>AI 비서</th><th>한국에서 지금</th><th>쓰는 곳</th><th>대신 하는 일</th><th>무료 범위</th><th>안전 장치</th></tr>'
+       + ''.join('<tr><td style="white-space:nowrap"><a href="%s"><b>%s</b></a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class="small">%s</td></tr>' % (u, E(n), k, E(w), E(d), E(f), E(sf)) for n, u, k, w, d, f, sf in _AC)
+       + '</table></div><p class="small">%s 기준 · 각 회사 발표와 보도로 확인한 내용이에요. 기능과 무료 범위는 자주 바뀌어요.</p>' % TODAY
+       + '<h2 id="pick">나한테 맞는 건?</h2><ul>'
+       + '<li><b>카카오톡을 하루 종일 쓴다</b> → 카나나 스페이스(시범 신청) · 12월 15일 톡톡박사(모두의 AI)</li>'
+       + '<li><b>아이폰을 쓴다</b> → 시리 AI부터. 설정에서 바로 켤 수 있어요</li>'
+       + '<li><b>안드로이드 · 구글 계정 중심</b> → 제미나이 작업 모드(차례대로 열리는 중)</li>'
+       + '<li><b>전화 · KTX · 정부24처럼 한국 서비스 일을 통째로 맡기고 싶다</b> → 피클. 다만 계정 연결 범위를 꼭 확인</li>'
+       + '<li><b>회사 업무를 하루 종일 맡기고 싶다</b> → 챗GPT 닷츠(상위 요금제)</li></ul>'
+       + '<h2 id="safe">어떤 AI 비서든 맡기기 전에</h2><ol>'
+       + '<li><b>지출 한도부터</b> 정하고, 결제 · 송금 확인은 「항상 허용」으로 두지 마세요.</li>'
+       + '<li>전화를 대신 걸게 할 땐 <b>걸기 전에 나에게 확인</b>하는지, 상대에게 <b>AI라고 밝히는지</b> 보세요.</li>'
+       + '<li>연결한 계정(네이버 · 카카오 · 구글 등)은 <b>쓰고 나면 끊어 두세요</b>. 앱 안에서 바로 끊을 수 있는지도 확인하세요.</li>'
+       + '<li>주민등록번호 · 공동인증서 비밀번호는 AI에게 말로 알려 주지 마세요. 본인 인증은 직접 하세요.</li>'
+       + '<li>처음 몇 번은 결과를 직접 확인하세요. 예약 날짜 · 금액이 틀리는 일이 있어요.</li></ol>'
+       + '<p><a class="cta g" href="/task/agent/">AI 비서 · 에이전트 전체 목록</a> <a class="cta g" href="/events/">12월 AI 일정</a> <a class="cta g" href="/ai-privacy/">AI 개인정보 설정</a></p>'
+       + '<h2>출처</h2><ul class="small">'
+       + '<li><a href="https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/" target="_blank" rel="noopener">구글 코리아 블로그 — 제미나이 작업(2026년 11월 18일)</a></li>'
+       + '<li><a href="https://www.apple.com/kr/newsroom/2026/10/siri-ai-is-available-today-in-more-languages/" target="_blank" rel="noopener">Apple 뉴스룸 — Siri AI 한국어(2026년 10월 26일)</a></li>'
+       + '<li><a href="https://openai.com/ko-KR/index/introducing-dots/" target="_blank" rel="noopener">OpenAI — dots 소개</a></li>'
+       + '<li><a href="https://www.koreadaily.com/article/20261110070256365" target="_blank" rel="noopener">중앙일보 — 피클 앱스토어 생산성 1위(2026년 11월 10일)</a></li>'
+       + '<li><a href="https://byline.network/2026/11/27_2918273/" target="_blank" rel="noopener">바이라인네트워크 — 피클 한 달 40만 명 · 보안 우려(2026년 11월 27일)</a></li>'
+       + '<li><a href="https://mbiz.heraldcorp.com/article/10911808" target="_blank" rel="noopener">코리아헤럴드 — 피클 결제 · 예약 최종 승인(2026년 10월 22일)</a></li>'
+       + '<li><a href="https://news.mtn.co.kr/article/2026110516005111988" target="_blank" rel="noopener">머니투데이방송 — 카나나 스페이스 12월 파일럿(2026년 11월 5일)</a></li>'
+       + '<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977036" target="_blank" rel="noopener">정책브리핑 — 모두의 AI 15일 출시(2026년 12월 2일)</a></li></ul>')
+page('/ai-assistant-compare/', 'AI 비서 비교 2026 — 피클·제미나이 작업 모드·카나나 스페이스·시리 AI, 내 대신 어디까지? | AI만렙',
+     '전화·예약·결제를 대신 해 주는 AI 비서 비교: 피클, 제미나이 작업 모드, 카나나 스페이스, 시리 AI, 챗GPT 닷츠, 모두의 AI. 한국에서 지금 되는 것, 무료 범위, 안전 장치를 한 표로.',
+     'AI 비서 비교', _ab,
+     [('전화를 대신 걸어 주는 AI는 뭐가 있어요?', '피클과 제미나이 작업 모드가 가게에 전화를 대신 걸어 예약 · 문의를 해요. 제미나이는 한국 포함 6개국에 차례대로 열리는 중이에요.'),
+      ('카카오톡에서 쓰는 AI 비서는요?', '카카오 자체 AI 비서 「카나나 스페이스」가 12월 일부 시범을 하고, 정부 무료 AI 「모두의 AI」의 카카오 서비스 톡톡박사가 12월 15일 나올 예정이에요. 카톡 안 챗GPT(챗GPT 포 카카오)도 있어요.'),
+      ('AI 비서에게 결제를 맡겨도 안전해요?', '지출 한도를 먼저 정하고, 결제 확인은 「항상 허용」으로 두지 마세요. 연결한 계정은 쓰고 나면 끊어 두는 게 안전해요.')],
+     'AI 비서 비교')
+_addsm('/ai-assistant-compare/')
+print('assistant compare ok')
 
 # ===== 사장님 리뷰 답글 검색 입구 5쪽 =====
 import reviewpages as _RV
@@ -1727,7 +1773,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/gemini-tasks/', '제미나이 작업 모드', None, '전화·결제 맡기기'), ('/kanana-space/', '카나나 스페이스', None, '카톡 AI 비서 12월 시범'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/gemini-tasks/', '제미나이 작업 모드', None, '전화·결제 맡기기'), ('/kanana-space/', '카나나 스페이스', None, '카톡 AI 비서 12월 시범'), ('/ai-assistant-compare/', 'AI 비서 비교', None, '피클·제미나이·카나나·시리'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
