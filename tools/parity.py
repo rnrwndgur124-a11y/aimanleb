@@ -248,3 +248,59 @@ page('/install/', 'AI만렙 앱 설치 - 휴대폰·PC 홈 화면에 추가하�
                      ('설치하면 알림이 와요?', '아니요. 지금은 알림을 보내지 않아요.')], 'AI만렙 앱 설치')
 _addsm('/install/')
 print('newsletter + install')
+
+# ---------- AI 상세: 「바로 쓰는 요청문」 · 「업데이트 기록」 (큰 디렉토리의 Prompts·Releases처럼) ----------
+_PRBY = _col.defaultdict(list)
+for _p in ALLPR:
+    _PRBY[_p[1]].append(_p)
+_CHBY = _col.defaultdict(list)
+for _c in CHANGES:
+    _CHBY[_c[3]].append(_c)
+_PRCSS = ('<style>.pr{position:relative;border:1px solid #e3e5f0;border-radius:12px;padding:10px 12px 10px;margin:8px 0;background:#fafbff}.pr .t{display:block;font-size:13px;color:#5b4cf0;margin-bottom:3px}'
+          '.pr .tx{display:block;white-space:pre-wrap;font-size:14.5px;line-height:1.6}.pr button{position:static;float:none;margin-top:6px;border:1px solid #ccd;background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;font-weight:700}'
+          '.rel3{list-style:none;padding:0;margin:6px 0 16px;border-left:3px solid #e3e5f0}.rel3 li{padding:4px 0 8px 12px;font-size:14.5px}.rel3 b{color:#5b4cf0}</style>')
+_ins = 0
+for _t in T:
+    _f = 'tool/%s/index.html' % _t['s']
+    try:
+        _h = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    if '<!--XTRA-->' in _h:
+        _h = re.sub(r'<!--XTRA-->.*?<!--/XTRA-->', '', _h, flags=re.S)
+    _hs = []
+    for _k in tasks_of(_t):
+        if _k in ('agent', 'automation', 'agent-builder', 'browser', 'local', 'korean'):
+            continue
+        for _hw in _HOWBY.get(_k, []):
+            if _hw not in _hs: _hs.append(_hw)
+        _u = TASKS[_k][4]
+        if _u and _u.startswith('/how/'):
+            _x = _u.strip('/').split('/')[-1]
+            if _x not in _hs: _hs.append(_x)
+    _ps = []
+    for _hw in _hs:
+        for _p in _PRBY.get(_hw, [])[:1]:
+            _ps.append(_p)
+        if len(_ps) >= 3: break
+    _blk = ''
+    if _ps and not _t['st'].startswith('서비스 종료'):
+        _blk += ('<h2>📎 %s에 바로 붙여 쓰는 요청문</h2><p class="small" style="color:#666">복사해서 %s 입력창에 붙여 넣고, 괄호 안만 내 상황으로 바꾸세요.</p>' % (E(_t['n']), E(_t['n']))
+                 + ''.join('<div class="pr"><b class="t">%s · %s</b><span class="tx">%s</span><button type="button">복사</button> <a class="small" href="/how/%s/">활용법 보기 →</a></div>' % (E(_p[0]), E(_p[2]), E(_p[3]), _p[1]) for _p in _ps))
+    _rel = []
+    for _c in _CHBY.get(_t['s'], []):
+        _rel.append((_c[0] or '9999', '<li><b>%s</b> %s · %s <span class="small" style="color:#888">(출처: <a href="%s" target="_blank" rel="noopener">%s</a>)</span></li>' % (E(_c[0] or '최근'), E(_c[1]), E(_c[4]), _c[7], E(_c[6]))))
+    _pd = price_date(_t['s'])
+    if _pd:
+        _rel.append((_pd, '<li><b>%s</b> AI만렙이 공식 요금표 확인</li>' % _pd))
+    if _t['s'] in CU:
+        _rel.append((CU[_t['s']][3], '<li><b>%s</b> AI만렙이 상업적 이용 조건 확인</li>' % CU[_t['s']][3]))
+    if _t['add']:
+        _rel.append((_t['add'], '<li><b>%s</b> AI만렙에 등록</li>' % _t['add']))
+    _rel = [x[1] for x in sorted(_rel, key=lambda x: x[0], reverse=True)]
+    if _rel:
+        _blk += '<h2>🗓 업데이트 기록</h2><ul class="rel3">%s</ul>' % ''.join(_rel)
+    if _blk and '<h2>이런 일에 써요</h2>' in _h:
+        _h = _h.replace('<h2>이런 일에 써요</h2>', '<!--XTRA-->' + _PRCSS + _blk + '<!--/XTRA--><h2>이런 일에 써요</h2>', 1)
+        open(_f, 'w', encoding='utf-8').write(_h); _ins += 1
+print('tool extras', _ins)
