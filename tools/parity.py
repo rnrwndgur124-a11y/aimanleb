@@ -1070,26 +1070,39 @@ for _m in re.finditer(r'<div class="wd" data-g="([^"]*)" data-k="[^"]*"><em>[^<]
     _base = _t.split(' (')[0].strip()
     if _base and _base.lower() not in _d.lower():
         _W.append([_t, _d, _g])
+_nWq = len(_W)
+# 「이 설명에 맞는 AI는?」 문제: 처음 들어온 대표 AI 중 설명에 이름이 안 나오는 것만
+for _t in LIVE:
+    if (_t['add'] or '9') > '2026-11-26':
+        continue
+    _nm = _t['n'].split(' (')[0].split(' →')[0].strip()
+    _dd2 = _t['d'].strip()
+    if not (15 <= len(_dd2) <= 110) or _nm.lower() in _dd2.lower() or _t['co'].split(' (')[0].lower() in _dd2.lower():
+        continue
+    _W.append([_nm, _dd2, 'AI 도구', '/tool/%s/' % _t['s']])
+_nTq = len(_W) - _nWq
+print('quiz words', _nWq, 'tools', _nTq)
 _qzj = _js.dumps(_W, ensure_ascii=False)
 _qb = (CSS + PCSS + '<style>.qz2{border:1px solid #e3e5f0;border-radius:16px;padding:14px;background:#fff;margin:10px 0 16px}.qz2 .bar{height:6px;background:#eef0f6;border-radius:99px;overflow:hidden;margin-bottom:10px}.qz2 .bar i{display:block;height:100%;background:#5b4cf0}'
        '.qz2 .df{font-size:17px;line-height:1.6;margin:6px 0 12px;font-weight:700}.qz2 .op{display:grid;gap:8px}.qz2 .op button{text-align:left;border:1px solid #d9dcef;background:#fafaff;border-radius:12px;padding:11px 12px;font-size:16px;cursor:pointer;font-family:inherit}'
        '.qz2 .op button.ok{background:#e8f7ee;border-color:#1e9e6a;font-weight:800}.qz2 .op button.no{background:#fff0ee;border-color:#e5484d}.qz2 .ex{margin:10px 0 0;font-size:14.5px;color:#444}.qz2 .nx{margin-top:12px;border:0;background:#5b4cf0;color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}'
        '.qz2 .big{font-size:34px;font-weight:900;color:#5b4cf0;margin:4px 0}.qz2 .em{font-size:26px;letter-spacing:2px}.qz2 .st{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.qz2 .st span{background:#eef0ff;color:#3b2fd0;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}</style>'
        '<span class="meta" style="color:var(--brand);font-weight:700">🧠 오늘의 퀴즈</span><h1>오늘의 AI 상식 퀴즈 — 하루 5문제, 1분이면 끝</h1>' + '%%DATES%%'
-       + '<p>AI 뉴스에 자주 나오는 말(LLM, 토큰, 할루시네이션…)을 매일 5문제로 익혀요. 문제는 <b>매일 자정에 바뀌고</b>, 연속 기록은 이 기기에만 저장돼요. 가입 없이 바로 풀어요.</p>'
+       + '<p>AI 뉴스에 자주 나오는 말(LLM, 토큰, 할루시네이션…) 3문제와 「이 설명에 맞는 AI는?」 2문제, 매일 5문제로 익혀요. 문제는 <b>매일 자정에 바뀌고</b>, 연속 기록은 이 기기에만 저장돼요. 가입 없이 바로 풀어요.</p>'
        + '<div class="qz2" id="qz2"><p>불러오는 중…</p></div>'
-       + '<p class="small" style="color:#777">문제는 <a href="/words/">AI 용어 사전 %d개</a>에서 나와요. 틀린 용어는 사전에서 다시 보면 오래 기억돼요.</p>' % len(_W)
+       + '<p class="small" style="color:#777">문제는 <a href="/words/">AI 용어 사전 %d개</a>와 <a href="/tools/">AI 도구 %d개</a>에서 나와요. 틀린 말은 사전에서 다시 보면 오래 기억돼요.</p>' % (_nWq, _nTq)
        + '<script>(function(){var W=' + _qzj + ',B=document.getElementById("qz2");'
        'function day(){var d=new Date(Date.now()+324e5);return d.toISOString().slice(0,10)}var D=day(),N=Math.floor((Date.now()+324e5)/864e5);'
        'function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}var R=rng(N*7919+13);'
        'function pick(n,ex){var o=[];var g=0;while(o.length<n&&g<500){g++;var i=Math.floor(R()*W.length);if(o.indexOf(i)<0&&ex.indexOf(i)<0)o.push(i)}return o}'
-       'var Qs=pick(5,[]).map(function(i){var same=W.map(function(w,j){return j}).filter(function(j){return j!==i&&W[j][2]===W[i][2]});var ds=[];var g=0;while(ds.length<3&&g<300){g++;var pool=(same.length>=3&&R()<0.7)?same:W.map(function(w,j){return j});var j=pool[Math.floor(R()*pool.length)];if(j!==i&&ds.indexOf(j)<0)ds.push(j)}'
+       'var WI=[],TI=[];W.forEach(function(w,j){(w[2]==="AI 도구"?TI:WI).push(j)});function pk(L,n){var o=[],g=0;while(o.length<n&&g<500){g++;var i=L[Math.floor(R()*L.length)];if(o.indexOf(i)<0)o.push(i)}return o}var PW=pk(WI,3),PT=pk(TI,TI.length>=8?2:0);var ORD=PT.length?[PW[0],PT[0],PW[1],PT[1],PW[2]]:pk(WI,5);'
+       'var Qs=ORD.map(function(i){var same=W.map(function(w,j){return j}).filter(function(j){return j!==i&&W[j][2]===W[i][2]});var ds=[];var g=0;while(ds.length<3&&g<300){g++;var pool=(same.length>=3&&(W[i][2]==="AI 도구"||R()<0.7))?same:WI;var j=pool[Math.floor(R()*pool.length)];if(j!==i&&ds.indexOf(j)<0)ds.push(j)}'
        'var op=ds.concat([i]);for(var k=op.length-1;k>0;k--){var r=Math.floor(R()*(k+1));var t=op[k];op[k]=op[r];op[r]=t}return{a:i,op:op}});'
        'var S={};try{S=JSON.parse(localStorage.getItem("am_qz")||"{}")||{}}catch(e){}var res=[],q=0;'
        'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
-       'function show(){var Q=Qs[q];B.innerHTML="<div class=\\"bar\\"><i style=\\"width:"+(q/5*100)+"%\\"></i></div><div class=\\"small\\" style=\\"color:#888\\">"+(q+1)+" / 5 · "+esc(W[Q.a][2])+"</div><div class=\\"df\\">"+esc(W[Q.a][1])+"</div><p class=\\"small\\" style=\\"margin:0 0 8px;color:#666\\">이 뜻에 맞는 말은?</p><div class=\\"op\\">"+Q.op.map(function(j){return"<button type=\\"button\\" data-j=\\""+j+"\\">"+esc(W[j][0])+"</button>"}).join("")+"</div><div class=\\"ex\\"></div>";'
+       'function show(){var Q=Qs[q];B.innerHTML="<div class=\\"bar\\"><i style=\\"width:"+(q/5*100)+"%\\"></i></div><div class=\\"small\\" style=\\"color:#888\\">"+(q+1)+" / 5 · "+esc(W[Q.a][2])+"</div><div class=\\"df\\">"+esc(W[Q.a][1])+"</div><p class=\\"small\\" style=\\"margin:0 0 8px;color:#666\\">"+(W[Q.a][2]==="AI 도구"?"이 설명에 맞는 AI는?":"이 뜻에 맞는 말은?")+"</p><div class=\\"op\\">"+Q.op.map(function(j){return"<button type=\\"button\\" data-j=\\""+j+"\\">"+esc(W[j][0])+"</button>"}).join("")+"</div><div class=\\"ex\\"></div>";'
        'B.querySelectorAll(".op button").forEach(function(b){b.onclick=function(){if(B.querySelector(".op .ok"))return;var j=+b.dataset.j,ok=j===Q.a;res.push(ok?1:0);B.querySelectorAll(".op button").forEach(function(x){if(+x.dataset.j===Q.a)x.className="ok";else if(x===b)x.className="no"});'
-       'B.querySelector(".ex").innerHTML=(ok?"⭕ 맞았어요!":"❌ 정답은 「"+esc(W[Q.a][0])+"」예요.")+" <button type=\\"button\\" class=\\"nx\\">"+(q<4?"다음 문제 →":"결과 보기")+"</button>";B.querySelector(".nx").onclick=function(){q++;q<5?show():done()}}})}'
+       'B.querySelector(".ex").innerHTML=(ok?"⭕ 맞았어요!":"❌ 정답은 「"+esc(W[Q.a][0])+"」예요.")+(W[Q.a][3]?" <a href=\\""+W[Q.a][3]+"\\" target=\\"_blank\\">"+esc(W[Q.a][0])+" 자세히 보기</a>":"")+" <button type=\\"button\\" class=\\"nx\\">"+(q<4?"다음 문제 →":"결과 보기")+"</button>";B.querySelector(".nx").onclick=function(){q++;q<5?show():done()}}})}'
        'function done(){var sc=res.reduce(function(a,b){return a+b},0),y=new Date((N-1)*864e5).toISOString().slice(0,10);if(S.last!==D){S.streak=(S.last===y?(S.streak||0):0)+1;S.last=D;S.best=Math.max(S.best||0,S.streak);S.total=(S.total||0)+1}S[D]=sc;try{localStorage.setItem("am_qz",JSON.stringify(S))}catch(e){}'
        'var em=res.map(function(x){return x?"🟩":"🟥"}).join(""),txt="AI만렙 오늘의 AI 퀴즈 "+D.slice(5).replace("-","/")+"\\n"+em+" "+sc+"/5 · 연속 "+S.streak+"일\\nhttps://aimanleb.com/quiz/";'
        'var wrong=Qs.filter(function(Q,i){return!res[i]});B.innerHTML="<div class=\\"small\\" style=\\"color:#888\\">오늘의 결과</div><div class=\\"big\\">"+sc+" / 5</div><div class=\\"em\\">"+em+"</div><div class=\\"st\\"><span>🔥 연속 "+S.streak+"일</span><span>🏆 최고 "+S.best+"일</span><span>📅 푼 날 "+S.total+"일</span></div>"'
