@@ -716,7 +716,7 @@ _RV_JS = ('<script>(function(){var W=document.getElementById("rvw");if(!W)return
           'function uid(){var u;try{u=localStorage.getItem("tw_uid");if(!u){u="u"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("tw_uid",u)}}catch(e){u="u"+Math.random().toString(36).slice(2,14)}return u}'
           'function load(){fetch(B+".json").then(function(r){return r.json()}).then(function(d){var a=d?Object.keys(d).map(function(k){return d[k]}).filter(function(x){return x&&x.x&&x.s}):[];a.sort(function(p,q){return(q.t||0)-(p.t||0)});'
           'L.innerHTML=a.length?a.slice(0,8).map(function(x){return"<li><b>"+"★★★★★".slice(0,x.s)+"</b>"+esc(clean(x.x))+"<span>"+dt(x.t)+"</span></li>"}).join(""):"<li class=\\"em\\">아직 한마디가 없어요. 써 보셨다면 첫 번째로 남겨 주세요.</li>";'
-          'W.querySelector(".rvn").textContent=a.length?" "+a.length+"개":""}).catch(function(){L.innerHTML="<li class=\\"em\\">한마디를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>"})}'
+          'var N=document.querySelector(".rvn");if(N)N.textContent=a.length?" "+a.length+"개":""}).catch(function(){L.innerHTML="<li class=\\"em\\">한마디를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>"})}'
           'var done=false;try{done=!!localStorage.getItem(K)}catch(e){}if(done){F.style.display="none";M.textContent="한마디를 남겨 주셔서 고마워요!"}'
           'F.onsubmit=function(e){e.preventDefault();var x=F.querySelector("textarea").value.trim(),s=+F.querySelector("select").value;'
           'if(x.length<5||x.length>150){M.textContent="5~150자로 써 주세요.";return}if(/https?:|www\\.|\\d{3,4}-?\\d{4}/.test(x)){M.textContent="링크·전화번호는 쓸 수 없어요.";return}'
