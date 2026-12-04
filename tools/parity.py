@@ -630,3 +630,48 @@ page('/criteria/', 'AI만렙 소개 기준 - 공식 요금표·약관으로 확�
                        ('광고를 받으면 순위가 올라가요?', '아니요. 추천 순서는 돈과 관계없이 정해요.')], 'AI만렙 소개 기준')
 _addsm('/criteria/')
 print('counters', _CNT[:3], 'criteria ok')
+
+# ── AI 상세: 이런 분께 맞아요 / 안 맞아요 + 다른 AI와 비교 ──
+_FIT_CSS = ('<style>.fit2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}@media(max-width:560px){.fit2{grid-template-columns:1fr}}.fit2>div{border-radius:14px;padding:10px 14px}'
+            '.fit2 .y{background:#effaf3;border:1px solid #bfe6cc}.fit2 .n{background:#fff5f3;border:1px solid #f3cdc4}.fit2 b{display:block;margin-bottom:4px}.fit2 ul{margin:0;padding-left:18px}.fit2 li{font-size:14.5px;line-height:1.55;margin:2px 0}'
+            '.cmpx{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 18px}.cmpx select{font-size:15px;padding:7px 8px;border-radius:10px;border:1px solid #ccd;max-width:100%}.cmpx a{border:1px solid #5b4cf0;border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:700}</style>')
+_nfit = 0
+for _t in LIVE:
+    _f = 'tool/%s/index.html' % _t['s']
+    try:
+        _h = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--FIT-->.*?<!--/FIT-->', '', _h, flags=re.S)
+    if '<h2>⭐ 이용자 별점</h2>' not in _h:
+        continue
+    _tk = [k for k in tasks_of(_t) if k in TASKS and k not in ('korean', 'local', 'open-source')]
+    _y, _n = [], []
+    if _tk:
+        _y.append('%s이 필요한 분' % ' · '.join(TASKS[k][0].replace(' AI', '').replace('하는', '하기').strip() for k in _tk[:2]) if False else '「%s」가 필요한 분' % TASKS[_tk[0]][0])
+    if _t['fr'] == 'Y': _y.append('돈 안 내고 주요 기능을 써 보고 싶은 분')
+    if _t['ko'] == 'Y': _y.append('한국어로 묻고 답 받는 게 편한 분')
+    if _t['nat'] == '한국': _y.append('국내 회사 서비스가 편한 분(한국 고객센터·원화)')
+    _cf = CU_FREE.get(_t['s'], ('', ''))[0]
+    if _cf == '허용': _y.append('무료로 만든 결과물도 상업적으로 쓰려는 분(공식 안내 기준)')
+    if _t['fr'] == 'N': _n.append('무료로만 쓰려는 분 — 사실상 유료예요')
+    elif _t['fr'] == 'L': _n.append('많이 쓸 분 — 무료는 맛보기 수준이에요')
+    if _t['ko'] != 'Y': _n.append('한국어 화면·한국어 답이 꼭 필요한 분')
+    if _cf == '불가': _n.append('무료로 만든 걸 수익 영상·판매에 쓰려는 분(무료 플랜은 상업적 이용 불가)')
+    if _t['nat'] == '중국': _n.append('회사 자료·개인정보를 넣어야 하는 일(중국 회사 서비스)')
+    if not _n: _n.append('딱 맞는 AI인지 모르겠다면 아래 「비슷한 AI」와 비교해 보세요')
+    # 비교 후보: 같은 첫 할 일의 다른 AI 상위 6개
+    _peers = []
+    if _tk:
+        for _o in rank([x for x in LIVE if _tk[0] in tasks_of(x) and x['s'] != _t['s']])[:6]:
+            _peers.append(_o)
+    _cmp = ''
+    if _peers:
+        _cmp = ('<div class="cmpx"><b>⚖️ 다른 AI와 비교:</b> <select id="cmpsel" aria-label="비교할 AI">%s</select> <a id="cmpgo" href="/compare/?a=%s,%s">나란히 보기 →</a></div>'
+                % (''.join('<option value="%s">%s</option>' % (o['s'], E(o['n'])) for o in _peers), _t['s'], _peers[0]['s'])
+                + '<script>(function(){var s=document.getElementById("cmpsel"),a=document.getElementById("cmpgo");s.onchange=function(){a.href="/compare/?a=%s,"+s.value}})();</script>' % _t['s'])
+    _blk = ('<!--FIT-->' + _FIT_CSS + '<h2>🎯 이런 분께 맞아요 / 안 맞아요</h2><div class="fit2"><div class="y"><b>👍 맞아요</b><ul>%s</ul></div><div class="n"><b>🤔 안 맞을 수 있어요</b><ul>%s</ul></div></div>%s<!--/FIT-->'
+            % (''.join('<li>%s</li>' % E(x) for x in _y[:4]), ''.join('<li>%s</li>' % E(x) for x in _n[:3]), _cmp))
+    _h = _h.replace('<h2>⭐ 이용자 별점</h2>', _blk + '<h2>⭐ 이용자 별점</h2>', 1)
+    open(_f, 'w', encoding='utf-8').write(_h); _nfit += 1
+print('fit blocks', _nfit)
