@@ -479,6 +479,7 @@ TOOLS = [
 ('uvr','얼티밋 보컬 리무버','Ultimate Vocal Remover','오픈소스','Y','L','https://ultimatevocalremover.com','노래에서 목소리와 반주를 나누는 무료 오픈소스 프로그램.','MR 만들기·목소리만 뽑기',['stem'],'2026-12-03','',''),
 ('fadr','패더','Fadr','미국','L','L','https://fadr.com','노래를 악기별로 나누고 코드·BPM을 찾아 주는 음악 도구.','반주 분리·리믹스',['stem', 'song'],'2026-12-03','',''),
 ('superwhisper','슈퍼위스퍼','superwhisper','미국','L','Y','https://superwhisper.com','말하면 어느 앱에든 글로 받아 적어 주는 받아쓰기 앱. 맥·윈도·아이폰·안드로이드에서 써요.','말로 글 쓰기',['transcribe'],'2026-12-03','',''),
+('plaud','플라우드 (Plaud) AI 녹음기','Plaud','미국','N','Y','https://www.plaud.ai','폰 뒤에 붙이거나 몸에 다는 작은 AI 녹음기. 대면 대화·통화·회의를 녹음하면 앱에서 받아쓰고 요약해 줘요. 노트·노트 프로·노트핀 등 기기를 사서 써요.','대면 회의·강의·통화를 기기로 녹음해 요약 받기',['meeting', 'transcribe'],'2026-12-04','',''),
 ('macwhisper','맥위스퍼','MacWhisper','네덜란드','L','Y','https://goodsnooze.gumroad.com/l/macwhisper','녹음 파일을 맥에서 바로 받아쓰는 앱. 파일이 밖으로 나가지 않음.','녹음 받아쓰기(맥)',['transcribe', 'subtitle'],'2026-12-03','',''),
 ('vapi','바피','Vapi','미국','L','L','https://vapi.ai','전화 받고 대화하는 음성 AI 상담원을 만드는 개발자 플랫폼.','AI 전화 상담원 만들기',['cs-bot', 'agent-builder'],'2026-12-03','',''),
 ('gong','공','Gong','미국','N','L','https://www.gong.io','영업 통화·회의를 분석해 다음 할 일을 알려 주는 영업 AI.','영업팀 통화 분석',['meeting'],'2026-12-03','',''),
@@ -629,6 +630,7 @@ TASKS = {
     'bgm': ('배경음악 만드는 AI', '목소리·음악', '🎼', '배경음악 AI BGM 만들기 저작권 걱정 적은 음악', '/how/song/'),
     'novel': ('소설 쓰는 AI', '글쓰기·대화', '📖', '소설 쓰는 AI 웹소설 AI 작가 이야기 이어 쓰기', ''),
     'thumbnail': ('유튜브 썸네일 만드는 AI', '이미지·디자인', '🖼️', '유튜브 썸네일 만들기 AI 썸네일 디자인', ''),
+    'ai-recorder': ('AI 녹음기·녹음 요약 AI', '업무', '🎙️', 'AI 녹음기 플라우드 녹음 요약 회의 녹음 기기', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -664,6 +666,7 @@ EXTRA_TASKS = {
  'bgm': ['soundraw', 'aiva', 'beatoven', 'mubert', 'loudly', 'soundful', 'stable-audio', 'suno'],
  'novel': ['sudowrite', 'novelcrafter', 'novelai', 'claude', 'chatgpt'],
  'thumbnail': ['canva', 'miricanvas', 'adobe-express', 'ideogram', 'microsoft-designer', 'tubebuddy'],
+ 'ai-recorder': ['plaud', 'clovanote', 'daglo', 'notta', 'otter'],
  'open-source': ['ollama', 'open-webui', 'jan', 'gpt4all', 'anythingllm', 'whisper', 'stability', 'comfyui', 'llama', 'gemma', 'gpt-oss', 'exaone', 'midm', 'n8n', 'cline', 'gemini-cli', 'opencode', 'continue', 'kilo-code', 'upscayl', 'uvr'],
 }
 _ix = {t[0]: t for t in TOOLS}
