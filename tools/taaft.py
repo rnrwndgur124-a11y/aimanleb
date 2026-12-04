@@ -322,7 +322,8 @@ for t in T:
     hows = list(dict.fromkeys(hows))[:4]
     hown = {v: next(TASKS[k][0] for k in TASKS if TASKS[k][4] == v) for v in hows}
     _NOTE = {'chatgpt': '<a href="/chatgpt-voice-live/">⏰ 12월 11일 고급·표준 음성 종료 → Live로 자동 전환</a>',
-             'gemini': '<a href="/gemini-gems-skills/">⏰ 12월 17일 Gem 삭제 — 파일을 미리 내려받으세요</a> · <a href="/gemini-tasks/">🆕 전화·결제 맡기는 「작업」 모드</a>',
+             'google-translate': '🆕 12월 2일 구글 발표: 실시간 번역 모델 「제미나이 4 라이브 트랜스레이트」(70개 이상 언어)가 구글 번역 · 구글 미트에 차례로 들어가요 — <a href="https://blog.google/intl/ko-kr/company-news/technology/gemini-4-live-gemini-4-live-translate-kr/" target="_blank" rel="noopener">구글코리아 블로그</a>',
+             'gemini': '<a href="/gemini-gems-skills/">⏰ 12월 17일 Gem 삭제 — 파일을 미리 내려받으세요</a> · <a href="/gemini-tasks/">🆕 전화·결제 맡기는 「작업」 모드</a> · 🆕 12/2 더 빨라진 음성 대화 「제미나이 4 라이브」',
              'adot': '<a href="/modu-ai/">🇰🇷 12월 15일 정부 무료 AI 「모두의 AI」 — SKT 에이닷올 출시</a>',
              'kanana': '<a href="/kanana-space/">카나나 앱은 10월 15일 종료 → 카카오톡 안 AI 비서 「카나나 스페이스」 12월 시범</a>',
          'apple-intelligence': '<a href="/tool/siri-ai/">🆕 시리 AI 한국어 베타(10월 26일 · 27.2 업데이트) — 켜는 조건 보기</a>',
@@ -1151,6 +1152,7 @@ print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
 
 # ===== /changes/ 문 닫거나 이름 바뀐 AI (확인된 것만) =====
 CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 slug들, 출처명, 출처 URL)
+    ('2026-12-02', '새 모델', '제미나이 4 라이브 · 라이브 트랜스레이트', 'gemini', '음성 대화가 더 빨라진 제미나이 4 라이브는 제미나이 앱에서 바로 쓸 수 있고 구글 검색에 순차 도입돼요. 실시간 번역 모델(70개 이상 언어)은 구글 번역 · 구글 미트에 순차 적용돼요.', ['google-translate', 'chatgpt'], '구글코리아 블로그(2026-12-02)', 'https://blog.google/intl/ko-kr/company-news/technology/gemini-4-live-gemini-4-live-translate-kr/'),
     ('2026-12-02', '대상 확대', '챗GPT 닷(dot) → Plus에서도', 'chatgpt-dots', '먼저 나서서 일을 챙기는 개인 비서 dot을 전 세계 Plus 사용자도 써요. Pro · Business도 전 세계, Enterprise는 기본으로 켜짐. 무료 요금제는 대상 아님.', ['pickle', 'gemini'], 'OpenAI 공지(2026-12-02)', 'https://openai.com/ko-KR/index/bringing-dots-to-more-people-in-chatgpt/'),
     ('2026-11-18', '새 기능', '제미나이 작업 모드 발표', 'gemini', '전화 걸기 · 결제까지 맡기는 기능. 제미나이 4 하이드로젠 기반, 한국 포함 6개국 무료 순차 적용(일부 기능은 미국 먼저).', ['chatgpt', 'claude'], '구글 코리아 블로그', 'https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/'),
     ('2026-11-30', '이름 변경', '커서 → 그록 빌드(Grok Build)', 'cursor', '스페이스X가 인수한 AI 코드 편집기 커서의 데스크톱 앱 이름이 그록 빌드로 바뀌었어요. 기존 기능은 그대로이고, 깃허브 · 슬랙 호출 이름은 12월 7일부터 @Build예요.', ['github-copilot', 'claude-code', 'windsurf'], 'The Next Web(스페이스XSI 블로그 인용)', 'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window'),
