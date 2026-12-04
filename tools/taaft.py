@@ -263,6 +263,7 @@ def _has(t, *ks):
 NOSIGN = {'perplexity', 'papago', 'deepl', 'google-translate', 'copilot', 'craiyon', 'remove-bg', 'quillbot', 'gptzero', 'google-lens'}
 LISTS = [
     ('korean-made', '🇰🇷 국산 AI 전체', '한국 회사가 만든 AI 서비스만 모았어요.', lambda t: t['nat'] == '한국'),
+    ('krw-price', '💳 요금표에 원화(₩) 가격이 나오는 AI', '공식 요금표에 원화 가격이 표시되는 AI만 모았어요. 달러 환율·해외 결제 수수료를 따로 계산할 필요가 적어요. AI만렙이 요금표를 직접 열어 확인한 것만 넣고, 확인 날짜는 AI 상세 페이지 「요금」에 있어요.', lambda t: any(re.match(r'[0-9,]+원/', p) for _, p, _ in PRICE.get(t['s'], []))),
     ('korean-ok', '🗣️ 한국어 잘 되는 AI 전체', '한국어로 묻고 답을 받는 게 자연스러운 AI만 모았어요(국산·해외 모두).', lambda t: t['ko'] == 'Y'),
     ('free-korean', '💚 무료 + 한국어 잘 되는 AI', '돈 안 내고 시작하고, 한국어로 편하게 쓰는 AI.', lambda t: t['fr'] == 'Y' and t['ko'] == 'Y'),
     ('no-signup', '🚪 가입 없이 바로 쓰는 AI', '회원 가입 없이 들어가서 바로 써 볼 수 있는 AI.', lambda t: t['s'] in NOSIGN),

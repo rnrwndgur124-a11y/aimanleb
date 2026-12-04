@@ -601,7 +601,7 @@ _n_cu = len([s for s in CU if any(t['s'] == s for t in LIVE)])
 _n_gd = len([t for t in LIVE if t['s'] in GUIDE])
 _n_free = sum(1 for t in LIVE if t['fr'] in ('Y', 'L'))
 _CNT = [('/tools/', len(LIVE), '소개한 AI'), ('/lists/korean-ok/', _n_ko, '한국어 잘 되는 AI'), ('/lists/korean-made/', _n_kr, '국산 AI'),
-        ('/free/', _n_free, '무료로 시작'), ('/calc/#compare', _n_pr, '공식 요금 확인'), ('/commercial/', _n_cu, '상업적 이용 확인'), ('/tasks/', _n_gd, 'AI별 쓰는 법')]
+        ('/free/', _n_free, '무료로 시작'), ('/calc/#compare', _n_pr, '공식 요금 확인'), ('/lists/krw-price/', sum(1 for t in LIVE if any(re.match(r'[0-9,]+원/', p) for _, p, _ in PRICE.get(t['s'], []))), '원화 요금 확인'), ('/commercial/', _n_cu, '상업적 이용 확인'), ('/tasks/', _n_gd, 'AI별 쓰는 법')]
 _CB = ('<!--CNT--><section class="amcnt" aria-label="AI만렙이 확인한 숫자"><style>.amcnt{max-width:980px;margin:0 auto 16px;padding:0 2px}.amcnt .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}'
        '.amcnt a{display:block;border:1px solid #e3e5f0;border-radius:14px;padding:10px 12px;background:#fff;text-decoration:none;color:#1d1d2b;text-align:left}.amcnt a:hover{border-color:#5b4cf0}'
        '.amcnt b{display:block;font-size:22px;font-weight:900;color:#5b4cf0}.amcnt span{font-size:13px;color:#555;word-break:keep-all;display:block;line-height:1.35}.amcnt p{margin:6px 2px 0;font-size:12.5px;color:#777;text-align:left}@media(max-width:520px){.amcnt .g{grid-template-columns:repeat(3,1fr)}.amcnt b{font-size:19px}}</style>'
