@@ -176,6 +176,7 @@ MINI = [
     ('🧮 계산·비교', [('/level/', '🎮', '내 AI 레벨 진단', '10문제 1분, Lv.1 AI 첫걸음 ~ Lv.10 AI 만렙과 레벨 올리는 법'),
                      ('/calc/', '💰', 'AI 구독료 계산기', '쓰는 AI를 체크하면 한 달·1년 요금을 원화로. 공식 요금 비교표 포함'),
                      ('/youtube-monetization-check/', '📺', '유튜브 수익 창출 계산기', '구독자·시청 시간·쇼츠 조회수로 남은 숫자, 2027년 2월 새 기준 D-day'),
+                     ('/thumbnail-preview/', '🖼', '썸네일 글자 미리보기', '휴대폰·작은 칸 크기에서 글자가 읽히는지 확인, PNG 저장'),
                      ('/compare/', '⚖️', 'AI 나란히 비교', 'AI 2~3개의 무료·요금·한국어를 한 표로'),
                      ('/vs/', '🥊', 'AI 삼자대면', '같은 질문을 AI 여러 개에 한 번에 보내고 답 비교·투표'),
                      ('/models/', '🧠', 'AI 모델 가격표', '개발자용 API 요금 비교')]),
@@ -1477,7 +1478,7 @@ _YTS = [
      [('/flow/youtube-shorts/', '쇼츠 한 편 만들기 5단계'), ('/flow/long-to-shorts/', '긴 영상을 쇼츠 여러 개로'), ('/task/subtitle/', '자막 다는 AI'), ('/task/tts/', 'AI 목소리'), ('/task/video-edit/', '영상 편집 AI'), ('/task/bgm/', '배경음악 AI'), ('/vs/capcut-vs-vrew/', '캡컷 vs 브루 비교'), ('/vs/typecast-vs-vrew/', '타입캐스트 vs 브루 비교')],
      ['vrew', 'capcut', 'typecast', 'elevenlabs', 'opus-clip']),
     ('🖼', '썸네일·업로드', '눌러 보고 싶은 썸네일과 제목·설명란·챕터를 한 번에.',
-     [('/flow/youtube-thumbnail/', '썸네일 만들기 4단계'), ('/flow/youtube-upload-pack/', '제목·설명란·챕터 정리'), ('/how/thumbnail/#kit', '썸네일 아이디어 키트'), ('/task/thumbnail/', '썸네일 만드는 AI'), ('/vs/canva-vs-capcut/', '캔바 vs 캡컷 비교')],
+     [('/flow/youtube-thumbnail/', '썸네일 만들기 4단계'), ('/flow/youtube-upload-pack/', '제목·설명란·챕터 정리'), ('/how/thumbnail/#kit', '썸네일 아이디어 키트'), ('/task/thumbnail/', '썸네일 만드는 AI'), ('/thumbnail-preview/', '썸네일 글자 미리보기 도구'), ('/vs/canva-vs-capcut/', '캔바 vs 캡컷 비교')],
      ['ideogram', 'canva', 'miricanvas', 'photoroom']),
     ('🌏', '해외 시청자', '한국어 영상을 다른 언어로 더빙·자막해 보는 사람을 넓혀요.',
      [('/youtube-ai-features/', '유튜브 자동 더빙·AI 기능 정리'), ('/flow/video-dubbing/', '영상 더빙 조합'), ('/task/dubbing/', '더빙 AI')],
@@ -1513,3 +1514,49 @@ for _fp in ('for/youtuber/index.html', 'youtube-monetization-check/index.html', 
     _h = _h[:_m.end()] + '<!--YTH--><p style="margin:6px 0 10px"><a href="/youtube/" style="font-weight:800">📺 유튜브 AI 센터 — 기획부터 수익 창출까지 단계별로 보기 →</a></p><!--/YTH-->' + _h[_m.end():]
     open(_fp, 'w', encoding='utf-8').write(_h)
 print('youtube hub ok')
+
+# ── /thumbnail-preview/ 썸네일 글자 미리보기 (내 사진은 이 기기 안에서만 처리) ──
+_tp = (CSS + PCSS + '<style>.tpf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tpf label{display:block;font-size:14px;font-weight:700;color:#333}.tpf input[type=text],.tpf select{width:100%;box-sizing:border-box;font-size:17px;padding:9px 11px;border:1.5px solid #d9dcea;border-radius:12px;margin-top:4px;background:#fff}.tpf input[type=range]{width:100%}'
+       '.tpv{display:grid;gap:14px;margin:14px 0}.tpv figure{margin:0}.tpv figcaption{font-size:13.5px;color:#666;margin-bottom:4px;font-weight:700}.tpv img{display:block;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15);max-width:100%}.tpb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tpb button,.tpb label.up{border:0;background:#5b4cf0;color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}.tpb .g{background:#eef0f6;color:#333}@media(max-width:520px){.tpf{grid-template-columns:1fr}}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜버 도구</span><h1>썸네일 글자 미리보기 — 작게 줄여도 읽힐까?</h1>' + '%%DATES%%'
+       + '<p>썸네일은 휴대폰 목록에서 <b>손가락 두 마디만 한 크기</b>로 보여요. 배경 사진과 큰 글자를 넣고, 큰 화면·휴대폰·작은 칸 세 가지 크기로 한 번에 확인해 보세요. <b>사진은 서버로 올라가지 않고 이 기기 안에서만</b> 처리돼요.</p>'
+       + '<div class="tpb"><label class="up" for="tpi">🖼 배경 사진 고르기</label><input id="tpi" type="file" accept="image/*" style="display:none"><button type="button" class="g" id="tpx">사진 빼기</button></div>'
+       + '<div class="tpf"><div><label for="t1">큰 글자 1줄</label><input id="t1" type="text" maxlength="14" value="AI로 10분 만에"></div><div><label for="t2">큰 글자 2줄 (선택)</label><input id="t2" type="text" maxlength="14" value="쇼츠 완성"></div>'
+       + '<div><label for="tc">글자 색</label><select id="tc"><option value="#ffffff">흰색</option><option value="#ffe14d">노란색</option><option value="#111111">검은색</option><option value="#ff4d4d">빨간색</option></select></div>'
+       + '<div><label for="tpos">글자 위치</label><select id="tpos"><option value="l">왼쪽</option><option value="c">가운데</option><option value="r">오른쪽</option></select></div>'
+       + '<div><label for="ts">글자 크기</label><input id="ts" type="range" min="80" max="220" value="150"></div><div><label for="tbg">사진 없을 때 배경</label><select id="tbg"><option value="#1d1b3a">남색</option><option value="#c2410c">주황</option><option value="#0f766e">청록</option><option value="#f4f4f5">밝은 회색</option></select></div></div>'
+       + '<div class="tpv"><figure><figcaption>큰 화면 (16:9)</figcaption><img id="v1" alt="썸네일 큰 화면 미리보기" style="width:640px"></figure><figure><figcaption>휴대폰 목록 크기</figcaption><img id="v2" alt="썸네일 휴대폰 미리보기" style="width:320px"></figure><figure><figcaption>작은 칸 (옆 추천 영상 정도)</figcaption><img id="v3" alt="썸네일 작은 미리보기" style="width:168px"></figure></div>'
+       + '<div class="tpb"><button type="button" id="tpd">PNG로 저장 (1280×720)</button></div>'
+       + '<h2>읽히는 썸네일 체크</h2><ul><li>가장 작은 칸에서도 글자가 읽히나요? 안 읽히면 글자 수를 줄이세요(한 줄 8자 안팎).</li><li>글자와 배경 색이 확실히 대비되나요? 흰 글자 + 검은 테두리가 가장 무난해요.</li><li>오른쪽 아래는 영상 길이 표시가 덮을 수 있어요. 중요한 글자는 피하세요.</li><li>제목과 같은 말을 반복하기보다, 제목이 못 하는 말을 넣으세요.</li></ul>'
+       + '<p>썸네일 배경 그림·아이디어를 AI로 만드는 순서 → <a href="/flow/youtube-thumbnail/">유튜브 썸네일 만들기 4단계</a> · <a href="/youtube/">유튜브 AI 센터</a></p>'
+       + '''<script>(function(){var C=document.createElement('canvas');C.width=1280;C.height=720;var X=C.getContext('2d'),IMG=null,K='am_tp';
+function g(i){return document.getElementById(i)}
+function draw(){X.fillStyle=g('tbg').value;X.fillRect(0,0,1280,720);if(IMG){var r=Math.max(1280/IMG.width,720/IMG.height),w=IMG.width*r,h=IMG.height*r;X.drawImage(IMG,(1280-w)/2,(720-h)/2,w,h)}
+var L=[g('t1').value,g('t2').value].filter(function(s){return s.trim()}),fs=+g('ts').value,col=g('tc').value,pos=g('tpos').value;X.font='900 '+fs+'px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';X.textBaseline='middle';X.lineJoin='round';
+var x=pos==='l'?70:pos==='r'?1210:640;X.textAlign=pos==='l'?'left':pos==='r'?'right':'center';var lh=fs*1.15,y0=360-(L.length-1)*lh/2;
+L.forEach(function(t,i){var y=y0+i*lh;X.lineWidth=Math.max(10,fs*0.14);X.strokeStyle=col==='#111111'?'#ffffff':'#000000';X.strokeText(t,x,y,1140);X.fillStyle=col;X.fillText(t,x,y,1140)});
+var u=C.toDataURL('image/jpeg',0.9);['v1','v2','v3'].forEach(function(i){g(i).src=u});try{localStorage.setItem(K,JSON.stringify([g('t1').value,g('t2').value,g('tc').value,g('tpos').value,g('ts').value,g('tbg').value]))}catch(e){}}
+try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s)['t1','t2','tc','tpos','ts','tbg'].forEach(function(i,k){if(s[k]!==undefined&&s[k]!==null)g(i).value=s[k]})}catch(e){}
+['t1','t2','tc','tpos','ts','tbg'].forEach(function(i){g(i).addEventListener('input',draw);g(i).addEventListener('change',draw)});
+g('tpi').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){IMG=im;draw()};im.src=rd.result};rd.readAsDataURL(f)});
+g('tpx').onclick=function(){IMG=null;g('tpi').value='';draw()};
+g('tpd').onclick=function(){var a=document.createElement('a');a.href=C.toDataURL('image/png');a.download='thumbnail-1280x720.png';document.body.appendChild(a);a.click();a.remove()};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);draw()})();</script>'''
+       + GCSS)
+page('/thumbnail-preview/', '유튜브 썸네일 글자 미리보기 - 작게 줄여도 읽힐까? 휴대폰·작은 칸 크기로 확인 (무료) | AI만렙',
+     '배경 사진과 큰 글자를 넣으면 유튜브 썸네일이 큰 화면·휴대폰 목록·작은 추천 칸에서 어떻게 보이는지 한 번에 확인하고 1280×720 PNG로 저장해요. 사진은 서버로 올라가지 않아요.',
+     '썸네일 미리보기', _tp, [('사진이 어디로 올라가나요?', '올라가지 않아요. 고른 사진은 이 기기의 브라우저 안에서만 그려지고, 저장 버튼을 누르면 내 기기로 바로 내려받아요.'),
+                           ('썸네일 글자는 몇 자가 좋아요?', '정해진 규칙은 없지만, 휴대폰 목록과 작은 추천 칸에서도 읽히려면 한 줄 8자 안팎, 2줄 이내가 무난해요. 이 도구의 작은 칸 미리보기로 직접 확인해 보세요.')],
+     '썸네일 글자 미리보기')
+_put_ld('thumbnail-preview/index.html', [_crumb([('홈', '/'), ('썸네일 미리보기', '/thumbnail-preview/')])])
+_addsm('/thumbnail-preview/')
+for _fp in ('flow/youtube-thumbnail/index.html', 'how/thumbnail/index.html', 'task/thumbnail/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--TPV-->.*?<!--/TPV-->', '', _h, flags=re.S)
+    if '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--TPV--><div class="box" style="margin:14px 0">🔍 만든 썸네일, 휴대폰에서 글자가 읽힐까? → <a href="/thumbnail-preview/"><b>썸네일 글자 미리보기 (무료, 사진은 기기 안에서만)</b></a></div><!--/TPV--><h2>자주 묻는 질문</h2>', 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('thumb preview ok')
