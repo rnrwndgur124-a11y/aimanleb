@@ -658,6 +658,15 @@ TASKS = {
     'voice-change': ('목소리 바꾸는 AI (음성 변조)', '목소리·음악', '🎭', 'AI 목소리 변조 보이스 체인저 목소리 바꾸기', ''),
     'ui-design': ('앱·웹 화면 디자인 AI', '이미지·디자인', '📱', '앱 디자인 AI UI 디자인 자동 와이어프레임 화면 설계', ''),
     'schedule': ('일정·할 일 관리 AI', '업무', '🗓️', 'AI 일정 관리 할 일 앱 자동 스케줄 플래너', ''),
+    'project': ('프로젝트·업무 관리 AI', '업무', '📋', '프로젝트 관리 AI 협업툴 업무 관리 툴 칸반', ''),
+    'work-search': ('회사 자료 찾아 주는 AI (사내 검색)', '업무', '🔎', '사내 검색 AI 회사 문서 검색 업무 자료 찾기 엔터프라이즈 검색', ''),
+    'manual': ('업무 매뉴얼·사용 설명서 만드는 AI', '업무', '📘', '업무 매뉴얼 만들기 AI 사용 설명서 자동 화면 녹화 가이드', ''),
+    'voice-agent': ('전화 받는 AI (AI 상담원·콜봇)', '업무', '☎️', 'AI 전화 상담 콜봇 AI 상담원 전화 자동 응대 보이스봇', ''),
+    'web-scrape': ('웹 자료 모아 주는 AI (크롤링)', '업무', '🕸️', '웹 크롤링 AI 자료 수집 자동 웹 스크래핑 코딩 없이', ''),
+    'sales-ai': ('영업·고객 관리 AI', '업무', '🤝', '영업 AI 고객 관리 CRM 잠재 고객 찾기 영업 메일', ''),
+    'mobile-app': ('휴대폰 앱 만드는 AI', '코딩', '📲', '앱 만들기 AI 코딩 없이 앱 개발 안드로이드 아이폰 앱 제작', ''),
+    'kids-english': ('아이 영어 공부 AI', '공부·검색', '🧒', '초등 영어 앱 아이 영어 회화 AI 유아 영어 스피킹', ''),
+    'ad-image': ('광고 이미지·배너 만드는 AI', '이미지·디자인', '🪧', '광고 이미지 AI 배너 만들기 상세페이지 AI SNS 광고 소재', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -702,6 +711,17 @@ EXTRA_TASKS = {
  'live-translate': ['galaxy-ai', 'papago', 'google-translate', 'gemini', 'chatgpt'],
  'open-source': ['ollama', 'open-webui', 'jan', 'gpt4all', 'anythingllm', 'whisper', 'stability', 'comfyui', 'llama', 'gemma', 'gpt-oss', 'exaone', 'midm', 'n8n', 'cline', 'gemini-cli', 'opencode', 'continue', 'kilo-code', 'upscayl', 'uvr'],
 }
+EXTRA_TASKS.update({
+ 'project': ['asana', 'monday', 'clickup', 'jira', 'linear', 'trello', 'notion-ai', 'motion'],
+ 'work-search': ['glean', 'dropbox-dash', 'notion-ai', 'slack-ai', 'atlassian-rovo', 'm365-copilot'],
+ 'manual': ['scribe', 'tango', 'arcade', 'loom', 'mintlify'],
+ 'voice-agent': ['bland', 'retell', 'vapi', 'synthflow'],
+ 'web-scrape': ['browse-ai', 'phantombuster', 'gumloop', 'exa', 'harpa'],
+ 'sales-ai': ['hubspot', 'apollo', 'clay', 'gong', 'phantombuster', 'copy-ai'],
+ 'mobile-app': ['rork', 'emergent', 'flutterflow', 'glide', 'softr', 'bolt', 'replit', 'firebase-studio'],
+ 'kids-english': ['ai-pengtalk', 'malhaeboca', 'speak', 'praktika', 'cake', 'duolingo', 'elsa'],
+ 'ad-image': ['pippit', 'adcreative', 'canva', 'photoroom', 'getimg', 'adobe-express', 'miricanvas'],
+})
 _ix = {t[0]: t for t in TOOLS}
 for _k, _sl in EXTRA_TASKS.items():
     for _s in _sl:
