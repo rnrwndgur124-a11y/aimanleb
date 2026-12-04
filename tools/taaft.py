@@ -295,7 +295,8 @@ for t in T:
     _NOTE = {'chatgpt': '<a href="/chatgpt-voice-live/">⏰ 12월 11일 고급·표준 음성 종료 → Live로 자동 전환</a>',
              'gemini': '<a href="/gemini-gems-skills/">⏰ 12월 17일 Gem 삭제 — 파일을 미리 내려받으세요</a> · <a href="/gemini-tasks/">🆕 전화·결제 맡기는 「작업」 모드</a>',
              'adot': '<a href="/modu-ai/">🇰🇷 12월 15일 정부 무료 AI 「모두의 AI」 — SKT 에이닷올 출시</a>',
-             'cursor': '🔄 11월 30일 이름이 「그록 빌드(Grok Build)」로 바뀌었어요 — <a href="/changes/">바뀐 AI 기록</a>'}
+             'kanana': '<a href="/kanana-space/">카나나 앱은 10월 15일 종료 → 카카오톡 안 AI 비서 「카나나 스페이스」 12월 시범</a>',
+         'cursor': '🔄 11월 30일 이름이 「그록 빌드(Grok Build)」로 바뀌었어요 — <a href="/changes/">바뀐 AI 기록</a>'}
     body = (CSS + '<div class="th2"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
             + (('<div class="box" style="margin:8px 0">%s</div>' % _NOTE[t['s']]) if t['s'] in _NOTE and TODAY <= '2026-12-20' else '')
@@ -1365,6 +1366,37 @@ page('/gemini-tasks/', '제미나이 작업(Task) 모드 — 전화 걸기·결�
 _addsm('/gemini-tasks/')
 print('gemini tasks ok')
 
+# ===== /kanana-space/ 카카오 카나나 스페이스 · 칸바스 =====
+_ks = ('<span class="meta" style="color:var(--brand);font-weight:700">🟡 카카오 AI · 12월 비공개 시범</span><h1>카나나 스페이스 — 카카오톡 속 AI 비서, 12월 시범 운영 정리 (칸바스까지)</h1>%%DATES%%'
+       + '<p>카카오가 2026년 10월 13일 개발자 행사 「이프 카카오 26」에서 카카오톡 안에서 불러 쓰는 AI 비서 <b>카나나 스페이스(Kanana Space)</b>와 PC에서 나만의 AI 에이전트를 만드는 <b>칸바스(Kanvas)</b>를 공개했어요. 카나나 스페이스는 <b>12월에 사전 신청자 일부를 대상으로 비공개 시범(CBT)</b>을 해요. 누구나 바로 쓸 수 있는 정식 출시는 아직이에요.</p>'
+       + '<h2 id="what">카나나 스페이스로 할 수 있는 것 (발표 기준)</h2><ul>'
+       + '<li>카카오톡 화면을 <b>두 손가락으로 쓸면</b> 라이언 캐릭터가 나타나 요청을 받아요.</li>'
+       + '<li>말(음성)이나 글로 요청 — 메시지 보내기, 일정 관리, 카카오톡 설정 바꾸기, 대화 요약 등.</li>'
+       + '<li>앞으로 <b>주문 · 선물하기 · 예약 · 송금</b>까지 넓힐 계획이에요(시범 때 모두 되는 건 아니에요).</li></ul>'
+       + '<h2 id="when">일정</h2><div class="tw"><table class="rt2"><tr><th>날짜</th><th>내용</th></tr>'
+       + '<tr><td>2026년 10월 13일</td><td>카나나 스페이스 · 칸바스 공개, 카나나 스페이스 사전 신청 시작</td></tr>'
+       + '<tr><td>2026년 10월 15일</td><td>따로 있던 「카나나」 앱 · PC 서비스 종료</td></tr>'
+       + '<tr><td>2026년 12월</td><td>카나나 스페이스 — 사전 신청자 일부 대상 비공개 시범(CBT)</td></tr>'
+       + '<tr><td>이르면 연내</td><td>칸바스 — 소규모 이용자 대상 비공개 시범</td></tr>'
+       + '<tr><td>2027년 상반기(계획)</td><td>카카오톡에 개인용 에이전트를 연결하는 공간</td></tr></table></div>'
+       + '<h2 id="kanvas">칸바스는 뭐예요?</h2><p>PC에서 필요한 일을 설명하면 도구와 스킬을 연결해 <b>나만의 AI 에이전트</b>를 만들어 주는 서비스예요. 에이전트는 이용자가 허용한 범위 안에서만 일하고, 중요한 단계에서 진행 내용을 확인할 수 있게 한다고 해요. 만든 에이전트를 서로 공유하는 기능도 준비 중이에요.</p>'
+       + '<h2 id="vs">헷갈리기 쉬운 카카오 AI 세 가지</h2><div class="tw"><table class="rt2"><tr><th>이름</th><th>무엇</th><th>지금</th></tr>'
+       + '<tr><td><a href="/tool/chatgpt-kakao/">챗GPT 포 카카오</a></td><td>카카오톡 채팅 탭 위 버튼으로 쓰는 챗GPT</td><td>누구나 사용(만 14세 이상)</td></tr>'
+       + '<tr><td>카나나 스페이스</td><td>카카오 자체 AI 비서(라이언)</td><td>12월 일부 시범</td></tr>'
+       + '<tr><td><a href="/modu-ai/">톡톡박사(모두의 AI)</a></td><td>정부 무료 AI 「모두의 AI」의 카카오 서비스</td><td>12월 15일 출시 목표</td></tr></table></div>'
+       + '<h2 id="care">쓰기 전에 알아 둘 것</h2><ul><li>대화 맥락을 읽고 먼저 도와주는 방식이라, <b>어떤 대화를 AI가 볼 수 있는지</b> 설정을 꼭 확인하세요.</li><li>송금 · 주문이 열리면 결제 전 확인 단계를 끄지 마세요.</li><li>시범 서비스는 기능 · 조건이 바뀔 수 있어요. 정식 출시 때 이 페이지를 고칠게요.</li></ul>'
+       + '<p><a class="cta g" href="/modu-ai/">모두의 AI 총정리</a> <a class="cta g" href="/gemini-tasks/">제미나이 작업 모드(비슷한 기능)</a> <a class="cta g" href="/ai-privacy/">AI 개인정보 설정</a></p>'
+       + '<h2>출처</h2><ul class="small"><li><a href="https://sateconomy.co.kr/news/view/1065579005319279" target="_blank" rel="noopener">토요경제 — 카나나 스페이스 12월 CBT, 카나나 앱 10월 15일 종료(2026년 10월 13일)</a></li><li><a href="https://dealsite.co.kr/articles/170521" target="_blank" rel="noopener">딜사이트 — 이프카카오26 카나나 스페이스 · 칸바스 공개(2026년 10월 13일)</a></li><li><a href="https://news.mtn.co.kr/article/2026110516005111988" target="_blank" rel="noopener">머니투데이방송 — 3분기 실적발표 「12월 파일럿 시작」(2026년 11월 5일)</a></li></ul>')
+page('/kanana-space/', '카나나 스페이스 — 카카오톡 AI 비서 12월 시범 운영, 칸바스·톡톡박사와 차이 | AI만렙',
+     '카카오 카나나 스페이스: 카톡 화면을 두 손가락으로 쓸면 라이언 AI 비서가 메시지·일정을 처리. 12월 사전 신청자 일부 비공개 시범, PC용 칸바스, 챗GPT 포 카카오·톡톡박사와 차이 정리.',
+     '카나나 스페이스', _ks,
+     [('카나나 스페이스는 언제 쓸 수 있어요?', '2026년 12월에 사전 신청자 일부를 대상으로 비공개 시범을 해요. 정식 출시일은 아직 발표되지 않았어요.'),
+      ('카나나 앱과 같은 거예요?', '아니요. 따로 있던 카나나 앱 · PC 서비스는 2026년 10월 15일 끝났고, 카나나 스페이스는 카카오톡 안에서 부르는 새 AI 비서예요.'),
+      ('톡톡박사랑 뭐가 달라요?', '톡톡박사는 정부 「모두의 AI」 사업으로 카카오가 내는 무료 AI이고, 카나나 스페이스는 카카오 자체 AI 비서예요.')],
+     '카나나 스페이스')
+_addsm('/kanana-space/')
+print('kanana space ok')
+
 # ===== 사장님 리뷰 답글 검색 입구 5쪽 =====
 import reviewpages as _RV
 _RVJS = ('<div class="box" id="rvf"><b>우리 가게 정보 넣기</b> <span class="small">— 적으면 아래 답글의 [대괄호]가 바로 바뀌어요(이 기기에만 저장)</span><p>'
@@ -1665,7 +1697,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/gemini-tasks/', '제미나이 작업 모드', None, '전화·결제 맡기기'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/gemini-tasks/', '제미나이 작업 모드', None, '전화·결제 맡기기'), ('/kanana-space/', '카나나 스페이스', None, '카톡 AI 비서 12월 시범'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
