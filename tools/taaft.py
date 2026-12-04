@@ -264,7 +264,7 @@ LISTS = [
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
 # 상업적 이용: 공식 도움말·약관으로 확인한 것만 (slug: (요약, 출처 이름, 출처 주소, 확인일))
 CU = {
-    'leonardo': ('무료 플랜으로 만든 이미지·영상도 상업적으로 쓸 수 있다고 안내해요. 다만 무료로 만든 결과물은 공개되고, 레오나르도와의 관계에서 소유권은 레오나르도에 있어요. 유료 구독자는 결과물의 소유권을 가져요.', '레오나르도 공식 안내', 'https://www.leonardo.ai/news/can-you-use-ai-generated-images-commercially', '2026-12-04'),
+    'leonardo': ('무료 플랜으로 만든 이미지도 상업적으로 쓸 수 있다고 안내해요. 다만 무료로 만든 결과물은 공개돼서 레오나르도와 다른 이용자도 쓸 수 있어요. 유료 구독에서 비공개로 만든 결과물은 소유권·저작권이 이용자에게 있어요.', '레오나르도 고객 지원 센터', 'https://intercom.help/leonardo-ai/en/articles/8044018-commercial-usage', '2026-12-04'),
     'heygen': ('무료 플랜 결과물은 개인·비상업·내부 시험 용도만 돼요. Creator · Pro · Business 같은 유료 요금제에서 만든 영상부터 상업적으로 쓸 수 있고, 만들 때 유료 구독 중이어야 해요.', '헤이젠 공식 블로그', 'https://www.heygen.com/blog/can-i-use-ai-video-commercially', '2026-12-04'),
     'photoroom': ('무료 계정은 개인·비상업 용도만 돼요. Pro · Max 같은 유료 계정은 포토룸 템플릿과 AI로 만든 결과물을 판매·광고 등 상업적으로 쓸 수 있어요(남의 저작권을 침해하지 않는 범위).', '포토룸 도움말', 'https://help.photoroom.com/en/articles/12395222-can-you-use-a-free-account-for-commercial-purposes', '2026-12-04'),
     'd-id': ('체험판과 Lite는 개인 사용 라이선스예요. 상업적 이용은 Pro 이상(Advanced · Enterprise)에서 돼요.', 'D-ID 요금표(플랜별 라이선스)', 'https://www.d-id.com/pricing/studio/', '2026-12-04'),
@@ -1273,7 +1273,7 @@ _cu = [(BY[s], v) for s, v in CU.items() if s in BY]
 CU_FREE = {'suno': ('불가', '비상업만'), 'midjourney': ('-', '유료 구독자 기준 안내'), 'typecast': ('불가', '비상업만·출처 표기'), 'elevenlabs': ('불가', '상업 라이선스 없음'),
            'canva': ('허용', '약관 준수 조건'), 'chatgpt': ('허용', '권리는 이용자'), 'vrew': ('조건부', '법인·기관은 비즈니스 플랜'), 'firefly': ('조건부', '베타 기능 제외'),
            'runway': ('허용', '모든 요금제'), 'ideogram': ('허용', '단, 무료 이미지는 공개됨'), 'recraft': ('불가', '소유권 리크래프트'),
-           'luma': ('-', '유료 Plus 이상 안내'), 'pika': ('불가', '유료 Starter부터'), 'krea': ('불가', '유료 Basic부터'), 'leonardo': ('허용', '단, 공개되고 소유권은 레오나르도'),
+           'luma': ('-', '유료 Plus 이상 안내'), 'pika': ('불가', '유료 Starter부터'), 'krea': ('불가', '유료 Basic부터'), 'leonardo': ('허용', '단, 공개돼서 남도 쓸 수 있음'),
            'heygen': ('불가', '비상업·내부 시험만'), 'photoroom': ('불가', '개인 용도만'), 'd-id': ('불가', '체험·Lite는 개인 사용'), 'higgsfield': ('불가', '유료 요금제부터'),
            'clipchamp': ('조건부', '프리미엄 소재는 유료')}
 CU_AFTER = {'suno': '구독 중 만든 곡은 유지', 'elevenlabs': '구독 중 만든 음성은 계속 사용', 'suno_free': ''}
