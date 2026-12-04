@@ -169,7 +169,8 @@ try:
 except Exception:
     _KITS = {}
 MINI = [
-    ('🧮 계산·비교', [('/calc/', '💰', 'AI 구독료 계산기', '쓰는 AI를 체크하면 한 달·1년 요금을 원화로. 공식 요금 비교표 포함'),
+    ('🧮 계산·비교', [('/level/', '🎮', '내 AI 레벨 진단', '10문제 1분, Lv.1 AI 첫걸음 ~ Lv.10 AI 만렙과 레벨 올리는 법'),
+                     ('/calc/', '💰', 'AI 구독료 계산기', '쓰는 AI를 체크하면 한 달·1년 요금을 원화로. 공식 요금 비교표 포함'),
                      ('/compare/', '⚖️', 'AI 나란히 비교', 'AI 2~3개의 무료·요금·한국어를 한 표로'),
                      ('/vs/', '🥊', 'AI 삼자대면', '같은 질문을 AI 여러 개에 한 번에 보내고 답 비교·투표'),
                      ('/models/', '🧠', 'AI 모델 가격표', '개발자용 API 요금 비교')]),
@@ -200,7 +201,7 @@ C['mini'] = _nm
 print('mini-tools', _nm)
 
 # ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
-_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/for/', '👥', '직업별', len(ROLES)),
+_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/for/', '👥', '직업별', len(ROLES)),
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
        ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
@@ -540,3 +541,53 @@ for _f in ('new/index.html', 'index.html'):
         _h = _h.replace('</h1>', '</h1><p class="small"><a href="/new/rss.xml">📡 RSS로 새 AI 받아 보기</a> · <a href="/newsletter/">📮 매주 메일로 받기</a></p>', 1)
     open(_f, 'w', encoding='utf-8').write(_h)
 print('new rss', len(_items))
+
+# ── 내 AI 레벨 진단 (/level/) — 10문제, 레벨 1~10, 약한 부분에 맞춘 다음 단계 ──
+_LQ = [
+    ('AI(챗GPT·제미나이 등)를 얼마나 자주 쓰세요?', ['거의 안 써요', '한 달에 몇 번', '일주일에 몇 번', '거의 매일'], ('daily', '매일 하나씩 써 보기', '/daily/')),
+    ('지금까지 써 본 AI 서비스는 몇 개예요?', ['0~1개', '2~3개', '4~6개', '7개 이상'], ('tasks', '할 일별로 AI 골라 써 보기', '/tasks/')),
+    ('질문할 때 역할·상황·원하는 형식을 같이 적나요?', ['그냥 짧게 물어봐요', '가끔 상황을 적어요', '대부분 상황과 형식을 적어요', '예시까지 넣고 고쳐 가며 물어요'], ('prompt', '복사해 쓰는 요청문으로 질문 실력 올리기', '/prompts/')),
+    ('AI 답의 숫자·사실을 확인하나요?', ['그대로 믿어요', '가끔 확인해요', '중요한 건 확인해요', '출처를 받아 항상 확인해요'], ('verify', '출처를 달아 주는 AI 검색 써 보기', '/task/search/')),
+    ('PDF·엑셀·사진 같은 파일을 AI에 올려 써 봤나요?', ['안 해 봤어요', '한두 번', '종종 해요', '업무에 늘 써요'], ('files', 'PDF에 질문하는 AI 써 보기', '/task/pdf-chat/')),
+    ('AI로 그림·영상·목소리를 만들어 봤나요?', ['안 해 봤어요', '하나 해 봤어요', '두 가지 이상', '결과물을 실제로 써요'], ('media', '그림 만드는 AI부터 시작하기', '/task/image/')),
+    ('반복되는 일을 AI로 자동화해 봤나요?(메일 정리, 자료 모으기 등)', ['아니요', '해 보고 싶어요', '한두 개 해 봤어요', '여러 개를 돌리고 있어요'], ('auto', '일 자동화하는 AI 알아보기', '/task/automation/')),
+    ('회사 자료·개인정보를 AI에 넣을 때 조심하나요?', ['생각해 본 적 없어요', '조금 신경 써요', '민감한 건 빼고 넣어요', '학습 설정까지 꺼 두고 써요'], ('privacy', 'AI 개인정보·학습 설정 비교 보기', '/ai-privacy/')),
+    ('AI 유료 요금제를 고를 때 비교해 보나요?', ['써 본 적 없어요', '그냥 유명한 걸 써요', '무료 범위를 비교해요', '원화 요금·조건까지 비교해요'], ('price', 'AI 구독료 한눈에 비교하기', '/calc/#compare')),
+    ('AI 덕분에 일·공부 시간이 얼마나 줄었나요?', ['모르겠어요', '조금', '눈에 띄게', '일하는 방식이 바뀌었어요'], ('work', '내 직업에 맞는 AI 찾기', '/for/')),
+]
+_LV = ['AI 첫걸음', 'AI 구경꾼', 'AI 새내기', 'AI 입문자', 'AI 활용가', 'AI 숙련자', 'AI 고수', 'AI 달인', 'AI 마스터', 'AI 만렙']
+_lqh = ''.join('<div class="lq" data-i="%d"><p class="lqt"><b>%d.</b> %s</p>%s</div>' % (
+    i, i + 1, E(q), ''.join('<label><input type="radio" name="q%d" value="%d"> %s</label>' % (i, v, E(o)) for v, o in enumerate(opts))) for i, (q, opts, _) in enumerate(_LQ))
+_ljs = ('<script>(function(){var LV=' + _js.dumps(_LV, ensure_ascii=False) + ',NX=' + _js.dumps([[x[2][1], x[2][2]] for x in _LQ], ensure_ascii=False) + ';'
+        'var f=document.getElementById("lvf"),r=document.getElementById("lvr"),prev=null;try{prev=JSON.parse(localStorage.getItem("am_level")||"null")}catch(e){}'
+        'if(prev){var pv=document.getElementById("lvprev");pv.style.display="";pv.textContent="지난번 결과: Lv."+prev.l+" "+LV[prev.l-1]+" ("+prev.d+") — 다시 해 보고 얼마나 올랐는지 확인하세요."}'
+        'f.onsubmit=function(e){e.preventDefault();var s=0,a=[],miss=0;for(var i=0;i<' + str(len(_LQ)) + ';i++){var c=f.querySelector("input[name=q"+i+"]:checked");if(!c){miss++;continue}var v=+c.value;s+=v;a.push([v,i])}'
+        'if(miss){alert("아직 안 고른 문제가 "+miss+"개 있어요.");return}'
+        'var l=Math.max(1,Math.min(10,Math.round(s/3)));if(s>=29)l=10;'
+        'a.sort(function(x,y){return x[0]-y[0]});var weak=a.slice(0,3).filter(function(x){return x[0]<3});'
+        'var bar="";for(var k=1;k<=10;k++)bar+=k<=l?"🟪":"⬜";'
+        'document.getElementById("lvl").textContent="Lv."+l;document.getElementById("lvn").textContent=LV[l-1];document.getElementById("lvb").textContent=bar;document.getElementById("lvs").textContent=s+" / 30점";'
+        'document.getElementById("lvw").innerHTML=weak.length?weak.map(function(x){return "<li><a href=\\""+NX[x[1]][1]+"\\">"+NX[x[1]][0]+" →</a></li>"}).join(""):"<li>모든 영역이 최고 수준이에요. <a href=\\"/new/\\">새로 들어온 AI</a>로 계속 앞서 가세요.</li>";'
+        'r.style.display="";r.scrollIntoView({behavior:"smooth",block:"start"});'
+        'var d=new Date(Date.now()+324e5).toISOString().slice(0,10);try{localStorage.setItem("am_level",JSON.stringify({l:l,s:s,d:d}))}catch(e){}'
+        'var txt="내 AI 레벨은 Lv."+l+" "+LV[l-1]+"!\\n"+bar+"\\n1분 진단 👉 https://aimanleb.com/level/";'
+        'document.getElementById("lvsh").onclick=function(){if(navigator.share){navigator.share({text:txt}).catch(function(){})}else{try{navigator.clipboard.writeText(txt)}catch(e){}this.textContent="결과 복사됨 ✓"}}};'
+        '})();</script>')
+_lb = (CSS + PCSS + '<style>.lq{border:1px solid #e3e5f0;border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}.lqt{margin:0 0 8px;font-size:16px}.lq label{display:block;padding:7px 8px;border-radius:9px;cursor:pointer;font-size:15px}.lq label:hover{background:#f4f2ff}.lq input{margin-right:6px}'
+       '#lvr{scroll-margin-top:80px;border:2px solid #5b4cf0;border-radius:18px;padding:18px;margin:16px 0;background:linear-gradient(135deg,#fff,#f4f1ff);text-align:center}#lvl{font-size:44px;font-weight:900;color:#5b4cf0;display:block}#lvn{font-size:22px;font-weight:800;display:block}#lvb{font-size:20px;letter-spacing:2px;display:block;margin:8px 0}#lvw{text-align:left;margin:10px auto;max-width:520px}'
+       '#lvprev{background:#fff7e0;border:1px solid #f3d27a;border-radius:12px;padding:8px 12px;font-size:14.5px}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">🎮 AI 레벨 진단</span><h1>내 AI 레벨은? AI 활용 능력 1분 진단 (10문제)</h1>' + '%%DATES%%'
+       + '<p>10문제에 답하면 <b>Lv.1 AI 첫걸음 ~ Lv.10 AI 만렙</b> 중 내 레벨과, 레벨을 올리려면 무엇부터 하면 좋을지 알려 드려요. 답은 이 기기에만 저장되고 어디로도 보내지 않아요.</p>'
+       + '<p id="lvprev" style="display:none"></p>'
+       + '<form id="lvf">' + _lqh + '<p><button class="cta" style="border:0;cursor:pointer;font-size:17px">내 레벨 보기</button></p></form>'
+       + '<div id="lvr" style="display:none"><span id="lvl"></span><span id="lvn"></span><span id="lvb"></span><span id="lvs" class="small"></span>'
+       + '<h2 style="font-size:18px;margin-top:14px">레벨을 올리려면 이것부터</h2><ul id="lvw"></ul>'
+       + '<p><button type="button" id="lvsh" class="cta" style="border:0;cursor:pointer">↗ 결과 공유하기</button> <a class="cta g" href="/for/">내 직업에 맞는 AI</a></p>'
+       + '<p class="small" style="color:#777">재미로 보는 자가 진단이에요. 시험이나 자격과는 관계없어요.</p></div>'
+       + _ljs + GCSS)
+page('/level/', 'AI 활용 능력 테스트 - 내 AI 레벨은? 10문제 1분 진단 (Lv.1~Lv.10) | AI만렙',
+     '10문제로 알아보는 내 AI 활용 레벨(Lv.1 AI 첫걸음 ~ Lv.10 AI 만렙). 질문 실력·사실 확인·파일 활용·자동화·개인정보까지 점검하고, 레벨을 올리는 다음 단계를 알려 드려요. 무료, 저장 안 함.',
+     'AI 레벨 진단', _lb, [('결과가 어디에 저장돼요?', '이 기기(브라우저)에만 저장돼요. 다음에 다시 하면 지난번 레벨과 비교해 보여 줘요.'),
+                       ('점수는 어떻게 매겨요?', '문제마다 0~3점, 30점 만점을 10단계로 나눠요. 재미로 보는 자가 진단이에요.')], '내 AI 레벨 진단')
+_addsm('/level/')
+print('level quiz', len(_LQ))
