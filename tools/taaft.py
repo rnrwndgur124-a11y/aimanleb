@@ -1293,6 +1293,32 @@ page('/chatgpt-voice-live/', '챗GPT 음성 12월 11일 바뀜 — 고급·표�
 _addsm('/chatgpt-voice-live/')
 print('deadline pages ok')
 
+# ===== /biz-ai-templates/ 사장님 AI 템플릿 (무료 10개 공개, 전체 100개는 신청) =====
+import html as _h
+from bizpack import R as _BR, FREE as _BF
+_cnt = {}
+for _c, _t, _b in _BR: _cnt[_c] = _cnt.get(_c, 0) + 1
+_bp = ('<h1>사장님 AI 템플릿 — 리뷰 답글 · SNS 홍보 · 고객 응대, 복사해서 바로 쓰는 요청문</h1>%%DATES%%'
+       + '<p>챗GPT · 제미나이 · 클로드 같은 AI에 <b>그대로 붙여 넣기만 하면</b> 가게 리뷰 답글, 인스타 홍보 글, 손님 응대 문자를 써 주는 요청문이에요. [대괄호] 부분만 우리 가게 정보로 바꾸세요. 어느 AI에서나 무료 요금제로 쓸 수 있어요.</p>'
+       + '<div class="box"><b>잘 쓰는 법</b><ul><li>AI가 쓴 글은 <b>꼭 한 번 읽고</b> 사실과 다른 내용(가격 · 날짜 · 약속)을 고친 뒤 올리세요.</li><li>불만 리뷰는 감정이 가라앉은 뒤에, 2가지 버전 중 더 차분한 쪽을 고르세요.</li><li>손님 개인정보(이름 · 전화번호)는 AI에 넣지 마세요. <a href="/ai-privacy/">AI 개인정보 설정</a></li></ul></div>'
+       + '<h2 id="free">무료 템플릿 10개</h2>')
+for _i in _BF:
+    _c, _t, _b = _BR[_i]
+    _bp += '<div class="box" style="margin:10px 0"><span class="meta">%s</span><h3 style="margin:4px 0">%s</h3><pre style="white-space:pre-wrap;font-size:14px;background:var(--bg2,#f6f6f8);padding:10px;border-radius:8px">%s</pre><button class="cta g" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent=\'복사됐어요 ✓\'">복사</button></div>' % (_h.escape(_c), _h.escape(_t), _h.escape(_b))
+_bp += ('<h2 id="all">전체 100개 목록</h2><p>' + ' · '.join('%s %d개' % (k, v) for k, v in _cnt.items()) + '</p><ul class="small">'
+        + ''.join('<li>%s — %s%s</li>' % (_h.escape(c), _h.escape(t), ' <b>(무료 공개)</b>' if i in _BF else '') for i, (c, t, b) in enumerate(_BR)) + '</ul>'
+        + '<div class="box"><b>100개 전체를 한 파일로 받고 싶으세요?</b><p>업종별로 다듬은 전체 묶음(PDF)을 준비하고 있어요. 먼저 받아 보고 싶으면 업종을 적어 메일 주세요. 준비되는 대로 알려 드려요.</p><p><a class="cta" href="mailto:rnrwndgur124@naver.com?subject=%5B%EC%82%AC%EC%9E%A5%EB%8B%98%20AI%20%ED%85%9C%ED%94%8C%EB%A6%BF%5D%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%97%85%EC%A2%85%3A%20">메일로 신청하기</a></p></div>'
+        + '<p><a class="cta g" href="/for/">직업별 AI</a> <a class="cta g" href="/prompts/">프롬프트 모음</a> <a class="cta g" href="/free/">무료 AI</a></p>')
+page('/biz-ai-templates/', '사장님 AI 템플릿 — 리뷰 답글·인스타 홍보·고객 응대 요청문 (무료 10개) | AI만렙',
+     '챗GPT·제미나이에 붙여 넣으면 가게 리뷰 답글, 불만 리뷰 대응, 인스타 홍보 글, 예약·환불 응대 문자를 써 주는 요청문. 무료 10개 바로 복사, 전체 100개 목록.',
+     '사장님 AI 템플릿', _bp,
+     [('AI로 리뷰 답글을 쓰면 티가 나지 않나요?', '요청문에 리뷰 내용 한 가지를 꼭 짚게 해 두어서 복사 답글처럼 보이지 않아요. 올리기 전에 한 번 읽고 우리 가게 말투로 조금 고치면 더 자연스러워요.'),
+      ('유료 AI가 필요해요?', '아니요. 챗GPT · 제미나이 · 클로드 무료 요금제로도 충분해요.'),
+      ('불만 리뷰에 AI 답글을 써도 되나요?', '써도 되지만, 확인 안 된 잘못을 인정하거나 지킬 수 없는 약속이 들어가지 않았는지 꼭 확인하세요.')],
+     '사장님 AI 템플릿')
+_addsm('/biz-ai-templates/')
+print('biz templates ok')
+
 # ===== /training/ 기업·소상공인 AI 실무 교육 (초안: 가격은 회장님 확정 전이라 noindex·메뉴 미연결) =====
 BIZ_PRICE = {}  # 예: {'starter': '29만 원'} — 회장님이 확정하면 채우고 noindex 해제
 _BIZ = [('starter', '소상공인 입문', '90분 · 5명 이하', ['가게 홍보 문구·전단 문구 만들기', '리뷰 답글을 상황별로 쓰기', 'SNS 게시물 한 달 치 기획', '홍보 이미지 만들기와 상업적 이용 조건 확인'],
@@ -1509,7 +1535,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
