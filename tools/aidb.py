@@ -591,6 +591,11 @@ TOOLS = [
 ('twelvelabs','트웰브랩스 (TwelveLabs)','TwelveLabs','미국','L','L','https://www.twelvelabs.io','한국인 창업팀이 세운 영상 이해 AI 회사. 영상 속 장면을 말로 검색하고(마렝고), 영상 내용을 글로 요약·분석해(페가수스) 줘요. 개발자용 API가 중심이고 플레이그라운드에서 내 영상으로 써 볼 수 있어요.','긴 영상에서 원하는 장면 찾기·영상 내용 자동 정리(개발자용)',['ai-api', 'clip', 'youtube-summary'],'2026-12-05','',''),
 ('langflow','랭플로우 (Langflow)','IBM(데이터스택스)','오픈소스','Y','L','https://www.langflow.org','블록을 끌어다 이어 AI 에이전트·사내 문서 챗봇(RAG) 같은 AI 앱을 만드는 공개(오픈소스) 도구. 깃허브 별 10만 개가 넘을 만큼 널리 쓰이고, 내 컴퓨터에 설치하거나 클라우드로 써요.','코딩 조금으로 AI 에이전트·문서 챗봇 만들기',['agent-builder', 'open-source', 'automation'],'2026-12-05','',''),
 ('you-com','유닷컴 (You.com)','You.com','미국','L','L','https://you.com','검색 결과와 AI 답을 함께 보여 주는 AI 검색 겸 비서. 빠른 답·깊은 조사 같은 모드가 있고 출처를 많이 달아 줘요. 요즘은 기업용 검색 API에도 힘을 쏟고 있어요.','출처 달린 AI 검색·조사',['search', 'research', 'chat'],'2026-12-05','',''),
+('superlawyer','슈퍼로이어','로앤컴퍼니','한국','N','Y','https://main.superlawyer.co.kr','로톡을 만든 로앤컴퍼니의 변호사용 법률 AI 비서. 530만 건이 넘는 판례 데이터로 판례·법령을 찾고 서면 초안을 쓰며, 사건 문서를 폴더째 올려 물어볼 수 있어요. 로펌·기업 법무팀용 유료 서비스예요.','판례 찾기·법률 서면 초안(변호사·법무팀용)',['legal', 'contract', 'korean'],'2026-12-05','',''),
+('allibee','앨리비 (allibee)','BHSN','한국','L','Y','https://www.allibee.ai','국산 법률 특화 AI로 계약서 작성·AI 검토·전자서명·보관·이행 알림까지 계약 업무를 한곳에서 하는 서비스. 법무 담당자가 없는 작은 회사용 요금제가 있고, 전자서명은 횟수 제한 없이 무료라고 밝혔어요.','법무팀 없는 회사의 계약서 검토·관리',['contract', 'legal', 'korean'],'2026-12-05','',''),
+('lawform','로폼 (LawForm)','아미쿠스렉스','한국','L','Y','https://www.lawform.io','상황을 말하면 계약서·내용증명·고소장 같은 법률 문서를 자동으로 만들어 주는 국산 서비스. 기업용 「로폼비즈니스」는 AI 계약서 검토·전자계약·계약 관리까지 지원해요.','계약서·내용증명 같은 법률 문서 쉽게 만들기',['contract', 'legal', 'korean'],'2026-12-05','',''),
+('spellbook','스펠북 (Spellbook)','Spellbook','캐나다','L','L','https://www.spellbook.com','마이크로소프트 워드 안에서 계약서를 검토·수정·작성해 주는 변호사용 AI. 위험한 조항을 짚고 고칠 문장을 바로 넣어 줘요. 영어 계약서 중심이에요.','영문 계약서 검토·수정(워드 안에서)',['contract', 'legal'],'2026-12-05','',''),
+('maket','메이킷 (Maket)','Maket','캐나다','L','L','https://www.maket.ai','방 개수·면적·집 모양을 말하면 AI가 주택 평면도 여러 안을 만들어 주는 서비스. 말로 고쳐 가며 다듬고, 인테리어·외관 스타일도 바꿔 볼 수 있어요. 무료로 프로젝트 몇 개를 만들어 볼 수 있어요.','집 평면도 아이디어를 여러 개 빠르게 뽑기',['floor-plan', 'interior', '3d'],'2026-12-05','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -786,6 +791,8 @@ EXTRA_TASKS.update({
  'floor-plan': ['planner5d', 'homestyler', 'roomgpt', 'collov'],
  'hwp': ['chatgpt', 'gemini', 'hancom', 'polaris-office', 'gena'],
  'speech-practice': ['yoodli', 'chatgpt', 'gemini', 'speak', 'praktika'],
+ 'call-summary': ['adot', 'ixio', 'galaxy-ai', 'plaud', 'apple-intelligence'],
+ 'detail-page': ['canva', 'miricanvas', 'photoroom', 'pippit', 'hypotenuse', 'claid'],
 })
 for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translate': ['ms-translator', 'reverso'], 'profile-photo': ['meitu', 'facetune'],
                  'flashcard': ['wayground', 'notebooklm', 'kahoot'], 'job': ['saramin-ai-interview', 'teal'], 'ad-copy': ['anyword', 'writer-ai', 'adcreative', 'pomelli'],
