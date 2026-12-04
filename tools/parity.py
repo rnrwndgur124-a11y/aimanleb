@@ -1197,3 +1197,40 @@ for _fp in ('youtube-ai-monetization/index.html', 'commercial/index.html'):
         _h = _h.replace(_a, '<!--ABL--><div class="box" style="margin:14px 0">⚖️ 한국 AI 기본법 — 내가 「AI 표시」를 해야 할까? → <a href="/ai-basic-law/"><b>AI 기본법 쉽게 정리</b></a></div><!--/ABL-->' + _a, 1)
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('ai basic law ok')
+
+# ── /ai-copyright/ AI로 만든 그림·노래·글, 저작권 있을까? (한국 기준) ──
+_ac = (CSS + PCSS + '<style>.act{display:grid;gap:8px;margin:10px 0 16px}.act div{border:1px solid #e3e5f0;border-radius:14px;padding:10px 14px;background:#fff;line-height:1.6}.act b{color:#5b4cf0;white-space:nowrap}.src{font-size:13px;color:#777}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">©️ AI 저작권</span><h1>AI로 만든 그림·노래·글, 저작권 있을까? — 한국 기준 쉽게 정리</h1>' + '%%DATES%%'
+       + '<div class="box"><b>결론 3줄</b><ul><li><b>AI가 혼자 만든 결과물은 저작권으로 보호받기 어려워요.</b> 한국 저작권법은 사람이 창작한 것을 보호해요.</li>'
+       + '<li><b>사람이 창작적으로 손댄 부분</b>(직접 쓴 글, 직접 그린 스케치, 결과물을 고르고 배열한 구성 등)은 그 부분만큼 저작권 등록이 될 수 있어요.</li>'
+       + '<li>저작권과 별개로, <b>AI 서비스 약관이 상업적 이용을 허락하는지</b>와 <b>남의 작품과 비슷하지 않은지</b>는 따로 확인해야 해요.</li></ul></div>'
+       + '<h2>한국저작권위원회 안내서의 예시</h2><p>한국저작권위원회는 2025년 6월 「생성형 인공지능 활용 저작물의 저작권 등록 안내서」를 냈어요. 핵심은 <b>등록 요건이 사람의 창작적 기여</b>라는 점이고, 이런 예를 들었어요.</p>'
+       + '<div class="act"><div><b>만화</b> — 글은 사람이, 그림은 AI가 만들었다면 <b>글 부분만</b> 등록할 수 있어요.</div>'
+       + '<div><b>그림</b> — 사람이 스케치하고 AI가 색을 칠했다면 <b>스케치 부분</b>에만 등록 효력이 있어요.</div>'
+       + '<div><b>여러 AI 그림 모음</b> — AI가 만든 이미지를 사람이 고르고 배열해 새 구성을 만들었다면 <b>편집저작물</b>로 등록할 수 있어요.</div>'
+       + '<div><b>노래</b> — AI가 쓴 가사를 사람이 작곡한 곡에 얹었다면 <b>작곡 부분만</b>. AI가 만든 곡을 사람이 불렀다면 저작권 등록은 안 되지만, 부른 사람·음반을 만든 사람으로서 <b>저작인접권</b> 등록은 가능해요.</div></div>'
+       + '<p class="src">출처: <a href="https://www.copyright.or.kr/information-materials/publication/research-report/view.do?brdctsno=54253" rel="nofollow noopener" target="_blank">한국저작권위원회 — 생성형 인공지능 활용 저작물의 저작권 등록 안내서(2025.6.30)</a> · <a href="https://www.kocca.kr/trendott/vol04/trend_1.html" rel="nofollow noopener" target="_blank">한국콘텐츠진흥원 해설</a> · <a href="https://www.newsis.com/view/NISX20231227_0002572112" rel="nofollow noopener" target="_blank">뉴시스 — 문체부 「인간이 창작한 저작물만 보호」(2023.12)</a></p>'
+       + '<h2>헷갈리기 쉬운 세 가지는 따로 봐야 해요</h2><ol><li><b>내 권리(저작권)</b> — AI가 다 만든 부분은 남이 따라 써도 막기 어려울 수 있어요. 내 손을 거친 과정(스케치·수정·편집 기록, 요청문)을 남겨 두세요.</li>'
+       + '<li><b>써도 되는지(서비스 약관)</b> — 같은 AI라도 무료·유료 요금제에 따라 상업적 이용 조건이 달라요 → <a href="/commercial/">AI별 상업적 이용 정리</a></li>'
+       + '<li><b>남의 작품 침해</b> — AI 결과물이 유명 캐릭터·그림·노래와 비슷하면 원저작물 침해가 될 수 있어요. 「○○ 스타일로」, 실존 작가·가수 이름을 넣는 요청은 피하세요.</li></ol>'
+       + '<h2>앞으로 바뀔 수 있는 것</h2><p>정부는 저작권 등록 때 AI를 썼는지 밝히도록 하는 제도 개선을 추진하고 있어요(2026년 11월 보도). 등록을 생각한다면 AI를 어디에 썼는지 미리 정리해 두는 게 좋아요. <a href="https://zdnet.co.kr/view/?no=20261112160345" rel="nofollow noopener" target="_blank">지디넷코리아(2026.11.12)</a></p>'
+       + '<h2>함께 보기</h2><ul><li><a href="/ai-basic-law/">AI 기본법 — 「AI 표시」는 누가 해야 하나</a></li><li><a href="/youtube-ai-monetization/">AI 영상 유튜브 수익 창출 정리</a></li><li><a href="/flow/song-and-mv/">AI로 노래·뮤직비디오 만들기</a></li></ul>'
+       + '<p class="small" style="color:#777">※ 법률 자문이 아닌 쉬운 요약이에요. 실제 등록·분쟁은 한국저작권위원회 상담이나 전문가에게 확인하세요.</p>' + GCSS)
+page('/ai-copyright/', 'AI 그림·노래 저작권 있을까? 한국 기준 정리 - 저작권 등록 되는 경우·안 되는 경우 (2026) | AI만렙',
+     'AI가 혼자 만든 그림·노래·글은 저작권 보호가 어렵고, 사람이 창작적으로 기여한 부분만 등록 가능(한국저작권위원회 2025 안내서). 만화·그림·노래 예시, 상업적 이용·침해와의 차이까지.',
+     'AI 저작권', _ac, [('AI로 만든 그림도 저작권 등록이 돼요?', 'AI가 혼자 만든 부분은 어렵고, 사람이 직접 그리거나 고르고 배열하는 등 창작적으로 기여한 부분만큼 등록될 수 있어요(한국저작권위원회 2025년 6월 안내서).'),
+                       ('저작권이 없으면 마음대로 팔아도 돼요?', '아니요. 저작권 보호와는 별개로 AI 서비스 약관이 상업적 이용을 허락해야 하고, 남의 작품과 비슷하면 침해가 될 수 있어요.')],
+     'AI로 만든 그림·노래·글, 저작권 있을까?')
+_put_ld('ai-copyright/index.html', [_crumb([('홈', '/'), ('AI 저작권', '/ai-copyright/')])])
+_addsm('/ai-copyright/')
+for _fp in ('commercial/index.html', 'ai-basic-law/index.html', 'flow/song-and-mv/index.html', 'task/image/index.html', 'task/song/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--ACP-->.*?<!--/ACP-->', '', _h, flags=re.S)
+    _a = '<h2>자주 묻는 질문</h2>'
+    if _a in _h:
+        _h = _h.replace(_a, '<!--ACP--><div class="box" style="margin:14px 0">©️ AI로 만든 결과물, 저작권 있을까? → <a href="/ai-copyright/"><b>한국 기준 쉽게 정리</b></a></div><!--/ACP-->' + _a, 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('ai copyright ok')
