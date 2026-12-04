@@ -182,8 +182,38 @@
         .then(function (r) { if (r.ok) try { sessionStorage.setItem(k, '1'); } catch (e) {} }).catch(function () {});
     }, 4000);
   }
+  function recent() {
+    var K = 'am_recent', L = [];
+    try { L = JSON.parse(localStorage.getItem(K) || '[]') || []; } catch (e) { L = []; }
+    var m = location.pathname.match(/^\/tool\/([a-z0-9-]+)\/$/);
+    if (m) {
+      L = [m[1]].concat(L.filter(function (x) { return x !== m[1]; })).slice(0, 12);
+      try { localStorage.setItem(K, JSON.stringify(L)); } catch (e) {}
+      return;
+    }
+    var home = location.pathname === '/', saved = location.pathname === '/saved/';
+    if ((!home && !saved) || !L.length) return;
+    var anchor = home ? document.querySelector('nav.etabs') : document.querySelector('main h1');
+    if (!anchor) return;
+    fetch('/assets/ai-index.json').then(function (r) { return r.json(); }).then(function (I) {
+      var items = L.filter(function (s) { return I[s]; }).slice(0, 10);
+      if (!items.length) return;
+      var box = document.createElement('section');
+      box.className = 'amrc'; box.setAttribute('aria-label', '최근 본 AI');
+      var st = '<style>.amrc{max-width:980px;margin:0 auto 14px;padding:0 2px}.amrc .h{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px}.amrc b.t{font-size:15px}.amrc button{background:none;border:0;color:#9aa;font-size:12.5px;cursor:pointer}'
+        + '.amrc .r{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.amrc .r::-webkit-scrollbar{display:none}.amrc a{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #e1e3ee;border-radius:12px;padding:5px 10px 5px 5px;background:#fff;color:#1d1d2b;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}'
+        + '.amrc a i{width:22px;height:22px;border-radius:7px;color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}</style>';
+      box.innerHTML = st + '<div class="h"><b class="t">👀 최근 본 AI</b><button type="button">지우기</button></div><div class="r">' + items.map(function (s) {
+        var t = I[s], n = String(t[0]).split(' (')[0].replace(/</g, '&lt;');
+        return '<a href="/tool/' + s + '/"><i style="background:' + t[6] + '">' + n.charAt(0) + '</i>' + n + '</a>';
+      }).join('') + '</div>';
+      box.querySelector('button').onclick = function () { try { localStorage.removeItem(K); } catch (e) {} box.remove(); };
+      if (home) anchor.parentNode.insertBefore(box, anchor.nextSibling); else anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    }).catch(function () {});
+  }
   function init() {
     countView();
+    recent();
     keepShort();
     sideNav();
     headSearch();
