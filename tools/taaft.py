@@ -878,6 +878,30 @@ ROLES = [
      ['고객 개인정보·계약 내용은 회사가 허락한 AI에만 넣으세요.', '상품 설명은 약관 원문과 꼭 맞춰 보세요.']),
     ('beauty', '미용실·뷰티 사장님', '💇', '시술 사진 보정, SNS 홍보 글, 예약 안내, 고객 응대 문구를 도와주는 AI예요.', ['sns', 'photo-edit', 'profile-photo', 'schedule', 'cs-bot', 'ad-copy'],
      ['손님 얼굴 사진을 홍보에 쓸 땐 꼭 허락을 받으세요.', '보정이 과하면 실제와 달라 보여 불만이 생길 수 있어요.']),
+    ('professor', '교수·대학 강사', '👨‍🏫', '강의 자료·시험 문제 만들기, 논문 정리, 학생 질문 답변 초안을 도와주는 AI예요.', ['ppt', 'quiz-make', 'paper-summary', 'research', 'summary', 'email'],
+     ['학생 개인정보·성적은 학교가 허락한 AI에만 넣으세요.', 'AI가 만든 문제는 정답과 난이도를 직접 검토하세요.']),
+    ('kinder', '유치원·어린이집 교사', '🧸', '알림장·가정통신문, 놀이 활동 아이디어, 동화·노래, 사진 정리를 도와주는 AI예요.', ['writing', 'image', 'song', 'tts', 'translate', 'photo-edit'],
+     ['아이 얼굴 사진은 학부모 동의 없이 AI 서비스에 올리지 마세요.', '활동 아이디어는 안전한지 직접 확인하세요.']),
+    ('social-worker', '사회복지사', '🤲', '상담 기록 정리, 공문·보고서 초안, 다문화 가정 통번역, 안내문 쉽게 쓰기를 도와주는 AI예요.', ['summary', 'writing', 'translate', 'live-translate', 'meeting', 'excel'],
+     ['대상자 이름·주민번호 같은 개인정보는 지우고 넣으세요.', '번역한 안내문은 중요한 부분을 사람이 다시 확인하세요.']),
+    ('pharmacist', '약사', '💊', '복약 안내문을 쉬운 말로, 외국인 손님 통역, 논문·자료 요약, 매장 홍보 글을 도와주는 AI예요.', ['writing', 'live-translate', 'translate', 'paper-summary', 'sns', 'excel'],
+     ['약 용량·상호작용은 AI 답이 아니라 공식 자료로 확인하세요.', '환자 정보는 넣지 마세요.']),
+    ('chef', '요리사·식당 운영', '🍳', '메뉴 이름·설명, 메뉴판 번역, 음식 사진 보정, 리뷰 답글, SNS 홍보를 도와주는 AI예요.', ['ad-copy', 'translate', 'product-photo', 'photo-edit', 'sns', 'cs-bot'],
+     ['알레르기·원산지 표시는 사람이 꼭 확인하세요.', '음식 사진은 실제와 너무 다르게 보정하지 마세요.']),
+    ('fitness', '헬스 트레이너·필라테스 강사', '🏋️', '운동 영상 편집·자막, 회원 안내 문자, SNS 홍보, 수업 일정 관리를 도와주는 AI예요.', ['shorts', 'subtitle', 'sns', 'schedule', 'thumbnail', 'email'],
+     ['운동·식단 처방은 회원 건강 상태에 맞게 전문가가 판단하세요.', '회원 사진·영상은 허락받고 올리세요.']),
+    ('journalist', '기자·에디터', '📰', '인터뷰 받아쓰기, 자료 조사, 기사 요약, 제목 아이디어, 외신 번역을 도와주는 AI예요.', ['transcribe', 'research', 'search', 'summary', 'translate', 'grammar'],
+     ['AI가 찾은 사실·인용은 원문과 취재로 꼭 확인하세요.', '취재원 정보는 AI에 넣지 마세요.']),
+    ('secretary', '비서·사무 보조', '🗂️', '일정 정리, 메일 답장, 회의록, 문서 서식, 출장 준비를 도와주는 AI예요.', ['schedule', 'email', 'meeting', 'summary', 'excel', 'travel'],
+     ['임원 일정·연락처는 회사가 허락한 AI에만 넣으세요.', '보내기 전에 받는 사람·날짜를 다시 확인하세요.']),
+    ('engineer', '제조·생산 엔지니어', '⚙️', '데이터 분석, 작업 표준서·보고서, 외국 매뉴얼 번역, 도면 글자 읽기를 도와주는 AI예요.', ['data-analysis', 'excel', 'doc-translate', 'ocr', 'diagram', 'summary'],
+     ['도면·공정 데이터 같은 회사 기밀은 허락된 AI에만 넣으세요.', '안전 관련 내용은 AI 답만으로 결정하지 마세요.']),
+    ('tutor', '과외 선생님', '✏️', '맞춤 문제 만들기, 풀이 설명, 단어 카드, 학부모 상담 문자를 도와주는 AI예요.', ['homework', 'math', 'quiz-make', 'flashcard', 'study', 'english'],
+     ['AI 풀이는 틀릴 수 있으니 수업 전에 직접 풀어 보세요.', '학생 이름·성적은 넣지 마세요.']),
+    ('influencer', '인스타·틱톡 인플루언서', '🤳', '사진 보정, 쇼츠·릴스 편집, 자막, 썸네일, 글·해시태그를 빠르게 만드는 AI예요.', ['sns', 'photo-edit', 'shorts', 'subtitle', 'thumbnail', 'profile-photo'],
+     ['협찬 글은 광고 표시를 꼭 하세요.', 'AI로 만든 얼굴·목소리는 AI로 만들었다고 밝히는 게 좋아요.']),
+    ('event-planner', '행사·웨딩 플래너', '🎉', '행사 기획안, 초대장·안내문, 발표 자료, 배경 음악, 일정표를 도와주는 AI예요.', ['ppt', 'design', 'writing', 'bgm', 'schedule', 'excel'],
+     ['장소·업체 가격은 직접 확인하고 계약서를 꼭 읽으세요.', '손님 명단 같은 개인정보는 조심해서 다루세요.']),
 ]
 fhub = []
 for rs, rn, ri, rd, rtk, rtips in ROLES:
@@ -904,9 +928,10 @@ for rs, rn, ri, rd, rtk, rtips in ROLES:
          [('%s에게 가장 먼저 추천하는 AI는?' % rn, ', '.join(x['n'] for x in top3) + '부터 써 보세요. 무료로 시작할 수 있는지는 각 페이지에 적어 뒀어요.'),
           ('%s%s AI 쓸 때 조심할 점은?' % (rn, ig(rn)), ' '.join(rtips))], '%s AI 추천' % rn)
     fhub.append('<a class="rcard" href="/for/%s/"><span>%s</span><b>%s</b><small>%s</small></a>' % (rs, ri, E(rn), E(rd[:34]) + '…'))
-hb = (CSS + '<style>.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.rcard{display:flex;flex-direction:column;gap:4px;border:1px solid #e6e8f2;border-radius:16px;padding:14px;text-decoration:none;color:inherit;background:#fff}'
+hb = (CSS + '<style>.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}@media(max-width:520px){.rgrid{grid-template-columns:1fr 1fr;gap:8px}.rcard{padding:10px!important}.rcard span{font-size:22px!important}.rcard b{font-size:15px!important}.rcard small{display:none}}#rq{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid #ccd;border-radius:12px;margin:4px 0 12px}.rcard{display:flex;flex-direction:column;gap:4px;border:1px solid #e6e8f2;border-radius:16px;padding:14px;text-decoration:none;color:inherit;background:#fff}'
       '.rcard span{font-size:28px}.rcard b{font-size:17px}.rcard small{color:#666;line-height:1.4}.rcard:hover{border-color:#5b4cf0}</style>'
-      '<span class="meta" style="color:var(--brand);font-weight:700">👥 직업별 AI</span><h1>내 직업에 맞는 AI 찾기</h1><p>직업을 고르면 그 일에 많이 쓰는 AI를 할 일별로 모아 보여 줘요.</p><div class="rgrid">' + ''.join(fhub) + '</div>'
+      '<span class="meta" style="color:var(--brand);font-weight:700">👥 직업별 AI</span><h1>내 직업에 맞는 AI 찾기</h1><p>직업 ' + str(len(ROLES)) + '개 — 고르면 그 일에 많이 쓰는 AI를 할 일별로 모아 보여 줘요.</p><input id="rq" type="search" placeholder="🔍 직업 찾기 (예: 간호사, 유튜버, 사장님)" aria-label="직업 찾기"><div class="rgrid">' + ''.join(fhub) + '</div><p id="rqn" class="small" style="display:none;color:#777">찾는 직업이 없어요. <a href="/find/">질문 3개로 AI 찾기</a>나 <a href="/tasks/">할 일로 찾기</a>를 써 보세요.</p>'
+      '<script>(function(){var q=document.getElementById("rq"),c=document.querySelectorAll(".rcard"),n=document.getElementById("rqn");q.oninput=function(){var v=q.value.trim(),k=0;c.forEach(function(a){var s=!v||a.textContent.indexOf(v)>=0;a.style.display=s?"":"none";if(s)k++});n.style.display=k?"none":""}})();</script>'
       '<p style="margin-top:16px"><a class="cta g" href="/find/">🧭 질문 3개로 나에게 맞는 AI 찾기</a></p>')
 page('/for/', '직업별 AI 추천 - 직장인·학생·유튜버·자영업자에게 맞는 AI | AI만렙', '직장인, 대학생, 선생님, 마케터, 유튜버, 디자이너, 개발자, 자영업자, 블로거, 연구원, 어르신까지 직업별로 꼭 필요한 AI를 모았어요.',
      '직업별 AI', hb, [('직업별로 어떤 AI를 써야 해요?', '직업을 고르면 그 일에 많이 쓰는 할 일(메일·자막·논문 등)별로 무료·한국어 지원 AI를 보여 줘요.')], '직업별 AI 추천')
