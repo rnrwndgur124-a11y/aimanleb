@@ -90,9 +90,9 @@ def row(t, show_tasks=True):
     _tk = tasks_of(t)
     tk = (''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:2]) + ('<a class="bg t more" href="/tool/%s/">+%d</a>' % (t['s'], len(_tk) - 2) if len(_tk) > 2 else '')) if show_tasks else ''
     a = ago(t['add'])
-    return ('<li><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
+    return ('<li data-d="%s"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
             '<p class="ds">%s</p>%s%s</div><button class="sv" data-sv="%s" aria-label="보관함">☆</button></li>'
-            % (color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk, t['s']))
+            % (t['add'] or '', color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk, t['s']))
 
 
 def rank(ts):
@@ -508,7 +508,7 @@ nb += '</ul><p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a cl
 out.append(page('/new/', '새로 들어온 AI - 최신 AI 서비스 매일 업데이트 | AI만렙', '새로 나온 AI와 AI만렙에 새로 추가된 AI 서비스를 날짜별로. 무료 여부·한국어 지원·쓰임새까지.', '새로 들어온 AI', nb, [], '새로 들어온 AI'))
 
 # --- 보관함
-IDX = {t['s']: [t['n'], t['co'], t['d'], t['fr'], t['ko'], t['nat'], color(t['s'])] for t in T}
+IDX = {t['s']: [t['n'], t['co'], t['d'], t['fr'], t['ko'], t['nat'], color(t['s']), t['add'] or ''] for t in T}
 json.dump(IDX, open('assets/ai-index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 sv = (CSS + '<h1>☆ 내 AI 보관함</h1><p>AI 이름 옆 ☆를 누르면 여기에 모여요. 이 휴대폰·브라우저에만 저장돼요(가입 필요 없음).</p><ul class="tl2" id="svl"></ul><p id="sve"></p>'
       '<p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/tools/">🧰 AI 도구 모음</a></p>'
@@ -1955,7 +1955,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=5" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=6" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):

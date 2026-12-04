@@ -53,7 +53,7 @@
     var lists = [].slice.call(document.querySelectorAll('.tl2')).filter(function (u) { return u.querySelectorAll(':scope > li').length >= 8; });
     if (!lists.length || document.getElementById('amlf')) return;
     var st = document.createElement('style');
-    st.textContent = '#amlf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amlf button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amlf button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#amlf small{align-self:center;color:#777;margin-left:4px}';
+    st.textContent = '#amlf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amlf button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amlf button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#amlf small{align-self:center;color:#777;margin-left:4px}#amsort{margin-left:auto;border:1px solid #dfe1ee;border-radius:99px;padding:6px 10px;font-size:13.5px;background:#fff;font-family:inherit;color:#333}';
     document.head.appendChild(st);
     var bar = document.createElement('div'); bar.id = 'amlf'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '목록 거르기');
     var F = [['all', '전체'], ['free', '💚 무료로 시작'], ['ko', '🇰🇷 한국어 잘 됨'], ['price', '💰 요금 확인됨']];
@@ -64,6 +64,25 @@
       bar.appendChild(b);
     });
     var cnt = document.createElement('small'); bar.appendChild(cnt);
+    var hasD = lists.some(function (u) { return u.querySelector(':scope > li[data-d]'); });
+    if (hasD && location.pathname !== '/new/') {
+      var sel = document.createElement('select'); sel.id = 'amsort'; sel.setAttribute('aria-label', '정렬');
+      [['', '↕ 추천순'], ['new', '🆕 최근 추가순'], ['abc', '가나다순']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+      lists.forEach(function (u) { [].forEach.call(u.querySelectorAll(':scope > li'), function (li, i) { li.dataset.o = i; }); });
+      sel.onchange = function () {
+        var m = sel.value;
+        lists.forEach(function (u) {
+          var a = [].slice.call(u.querySelectorAll(':scope > li'));
+          a.sort(function (x, y) {
+            if (m === 'new') return (y.dataset.d || '').localeCompare(x.dataset.d || '') || (x.dataset.o - y.dataset.o);
+            if (m === 'abc') { var p = x.querySelector('.nm'), q = y.querySelector('.nm'); return (p ? p.textContent : '').localeCompare(q ? q.textContent : '', 'ko'); }
+            return x.dataset.o - y.dataset.o;
+          });
+          a.forEach(function (li) { u.appendChild(li); });
+        });
+      };
+      bar.appendChild(sel);
+    }
     lists[0].parentNode.insertBefore(bar, lists[0]);
     function ok(li) {
       if (cur === 'free') return !!li.querySelector('.bg.f');
@@ -99,9 +118,35 @@
     });
     n.innerHTML = h; document.body.appendChild(n);
   }
+  // 다시 온 사람: 지난 방문 뒤 새로 들어온 AI
+  function since() {
+    var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), prev = null;
+    try {
+      var cur = localStorage.getItem('am_vcur'); prev = localStorage.getItem('am_vprev');
+      if (cur !== today) { if (cur) { prev = cur; localStorage.setItem('am_vprev', cur); } localStorage.setItem('am_vcur', today); }
+    } catch (e) { return; }
+    if (!prev) return;
+    var st = document.createElement('style');
+    st.textContent = '.amnew{display:inline-block;background:#fff4d6;color:#8a5a00;border:1px solid #f3d27a;border-radius:99px;font-size:11.5px;font-weight:700;padding:1px 7px;margin-left:4px;vertical-align:2px}#amsince{color:#1d1d2b;text-align:left;background:linear-gradient(90deg,#eef0ff,#f6efff);border:1px solid #dcd8ff;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:15px}#amsince a{font-weight:700;color:#4f3fe0}';
+    document.head.appendChild(st);
+    [].forEach.call(document.querySelectorAll('.tl2 > li[data-d]'), function (li) {
+      if (li.dataset.d > prev) { var nm = li.querySelector('.nm'); if (nm && !li.querySelector('.amnew')) { var t = document.createElement('span'); t.className = 'amnew'; t.textContent = '지난 방문 뒤 추가'; nm.parentNode.insertBefore(t, nm.nextSibling); } }
+    });
+    var p = location.pathname;
+    if (p !== '/' && p !== '/new/') return;
+    fetch('/assets/ai-index.json').then(function (r) { return r.json(); }).then(function (I) {
+      var n = Object.keys(I).filter(function (s) { return I[s][7] && I[s][7] > prev; }).length;
+      var main = document.querySelector('main'); if (!main || document.getElementById('amsince')) return;
+      var d = prev.split('-'), b = document.createElement('div'); b.id = 'amsince';
+      b.innerHTML = n ? '👋 다시 오셨네요! 지난 방문(' + (+d[1]) + '월 ' + (+d[2]) + '일) 뒤 새로 들어온 AI <b>' + n + '개</b>' + (p === '/' ? ' — <a href="/new/">새로 들어온 AI 보기 →</a>' : ' — 아래에 <span class="amnew">지난 방문 뒤 추가</span> 표시가 붙어 있어요.')
+                      : '👋 다시 오셨네요! 지난 방문(' + (+d[1]) + '월 ' + (+d[2]) + '일) 뒤로는 새로 들어온 AI가 아직 없어요. <a href="/deals/">AI 혜택</a>·<a href="/news/">AI 뉴스</a>를 확인해 보세요.';
+      var h = main.querySelector('h1'); if (h) h.parentNode.insertBefore(b, h.nextSibling); else main.insertBefore(b, main.firstChild);
+    }).catch(function () {});
+  }
   function init() {
     sideNav();
     headSearch();
+    since();
     if (!document.querySelector('.tl2')) return;
     listFilter();
     var nav = document.querySelector('header .nav nav');
