@@ -695,7 +695,7 @@ for _g in GROUPS:
         E(_g), E(_g), _cnt, ''.join('<li><a href="/tool/%s/">%s</a> <span>%s</span></li>' % (t['s'], E(t['n']), E(FREE[t['fr']])) for t in _top)))
 _GT = ('<!--GTOP--><section class="gtop"><style>.gtop{max-width:980px;margin:0 auto 18px;padding:0 2px}.gtop h2{font-size:19px;margin:6px 0 8px;color:inherit}.gtop .w{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}'
        '.gtop .gt{border:1px solid #e3e5f0;border-radius:14px;padding:10px 12px;background:#fff;color:#1d1d2b;text-align:left}.gtop .gh{font-weight:800;text-decoration:none;color:#1d1d2b}.gtop .gh i{font-style:normal;color:#5b4cf0;font-size:13px}'
-       '.gtop ol{margin:6px 0 0;padding-left:20px}.gtop li{margin:2px 0;font-size:14.5px}.gtop li a{color:#1d1d2b;font-weight:600;text-decoration:none}.gtop li span{font-size:12px;color:#888}.gtop p{font-size:12.5px;color:#888;margin:6px 2px 0;text-align:left}</style>'
+       '.gtop ol{margin:6px 0 0;padding-left:20px}.gtop li{margin:2px 0;font-size:14.5px}.gtop li a{color:#1d1d2b;font-weight:600;text-decoration:none}.gtop li span{font-size:12px;color:#888;white-space:nowrap}.gtop p{font-size:12.5px;color:#888;margin:6px 2px 0;text-align:left}</style>'
        '<h2>📊 분야별 TOP 3</h2><div class="w">' + ''.join(_GB) + '</div><p>무료 여부·한국어·AI만렙이 확인한 정보로 정한 순서예요. 돈을 받고 바꾸지 않아요. <a href="/criteria/">기준 보기</a></p></section><!--/GTOP-->')
 _hh = open('index.html', encoding='utf-8').read()
 _hh = re.sub(r'<!--GTOP-->.*?<!--/GTOP-->', '', _hh, flags=re.S)
