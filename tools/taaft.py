@@ -607,6 +607,8 @@ print('calc ok')
 
 # ===== /deals/ AI 혜택 (공식 확인된 것만) =====
 DEALS = [  # (제목, 대상, 내용, 마감 ISO 또는 '', 주의, 출처명, 출처 URL, 확인일)
+    ('퀼봇 프리미엄 40% 할인', '퀼봇 프리미엄을 결제하는 사람(영어 글 바꿔 쓰기 · 문법 교정)', '연 결제 기준 월 8.33달러인 프리미엄을 월 5달러로 표시해요. 12월 6일까지.', '2026-12-06',
+     '할인가는 연 결제 기준 표시예요. 다음 해에는 정가로 갱신될 수 있으니 결제 화면 조건을 확인하세요. 한국어 문장보다 영어 글쓰기에 맞는 도구예요.', '퀼봇 공식 요금 페이지', 'https://quillbot.com/premium', '2026-12-04'),
     ('구글 AI 플러스 1년 무료', '만 18세 이상 한국 대학(원)생', '제미나이 유료 요금제(구글 AI 플러스)를 가입일부터 12개월 무료로 써요.', '2026-12-31',
      '가입할 때 결제 수단을 등록해야 하고, 무료 기간이 끝나기 전에 취소하지 않으면 정상 요금이 자동 결제돼요(Google One 한국 요금표 기준 AI Plus 월 7,500원, 2026-12-03 확인). 언제든 취소 가능.', '구글 코리아 공식 블로그', 'https://blog.google/intl/ko-kr/company-news/inside-google/student-offer-google-ai-kr/', '2026-12-03'),
     ('어도비 파이어플라이 최대 60% 할인', '파이어플라이 Pro·Pro Plus를 새로 구독하는 사람', '첫 6개월 동안 Pro는 월 15,150원(정가 30,300원), Pro Plus는 월 30,320원(정가 75,800원). 부가세 포함.', '2026-12-06',
@@ -630,14 +632,15 @@ def dday(iso):
     if not iso:
         return ''
     n = (datetime.date.fromisoformat(iso) - TODAY_D).days
-    return '<span class="dd">%s</span>' % ('D-%d' % n if n > 0 else ('오늘 마감' if n == 0 else '마감'))
+    return '<span class="dd" data-end="%s">%s</span>' % (iso, 'D-%d' % n if n > 0 else ('오늘 마감' if n == 0 else '마감'))
 dbody = (CSS + '<style>.dl2{list-style:none;padding:0}.dl2 li{border:1px solid #eef0f6;border-radius:16px;padding:14px;margin:10px 0;background:#fff}.dl2 h3{margin:0 0 4px;font-size:18px}'
          '.dd{background:#ff4d4f;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;margin-left:6px;vertical-align:middle}.dw{background:#fff7e6;border-radius:10px;padding:8px 10px;font-size:14px;margin-top:8px}</style>'
          '<span class="meta" style="color:var(--brand);font-weight:700">🎁 AI 혜택</span><h1>지금 받을 수 있는 AI 무료·할인 혜택</h1>'
          '<p>공식 발표나 기사로 <b>확인된 혜택만</b> 모았어요. 마감이 지나면 내리고, 새 혜택이 나오면 바로 올려요. (마지막 확인 %s)</p>' % TODAY
          + '<p class="affn">ⓘ 이 페이지의 일부 링크는 제휴 링크일 수 있으며, 이를 통해 가입·결제하면 AI만렙이 수수료를 받을 수 있습니다. 지금 이 페이지의 혜택 링크는 모두 공식 페이지로 바로 가는 일반 링크이고, 제휴 여부는 혜택 소개 순서에 영향을 주지 않아요. <a href="/advertise/#rule">광고·제휴 원칙</a></p>'
-         + '<h2>⏰ 기간 한정</h2><ul class="dl2">' + ''.join('<li><h3>%s%s</h3><div class="small" style="color:#666">대상: %s%s</div><p>%s</p><div class="dw">⚠ %s</div><p class="small">출처: <a href="%s" target="_blank" rel="nofollow noopener">%s</a> · %s 확인</p></li>'
-                                                            % (E(a), dday(d), E(b), (' · 마감 %s' % d) if d else '', E(c), E(w), u, E(sn), ck) for a, b, c, d, w, sn, u, ck in DEALS if not d or d >= TODAY) + '</ul>'
+         + '<h2>⏰ 기간 한정</h2><ul class="dl2">' + ''.join('<li data-end="%s"><h3>%s%s</h3><div class="small" style="color:#666">대상: %s%s</div><p>%s</p><div class="dw">⚠ %s</div><p class="small">출처: <a href="%s" target="_blank" rel="nofollow noopener">%s</a> · %s 확인</p></li>'
+                                                            % (d, E(a), dday(d), E(b), (' · 마감 %s' % d) if d else '', E(c), E(w), u, E(sn), ck) for a, b, c, d, w, sn, u, ck in DEALS if not d or d >= TODAY) + '</ul>'
+         + '<script>document.addEventListener("DOMContentLoaded",function(){var t=new Date(Date.now()+324e5).toISOString().slice(0,10),T=Date.parse(t);document.querySelectorAll("li[data-end]").forEach(function(l){var e=l.getAttribute("data-end");if(e&&e<t)l.remove()});document.querySelectorAll(".dd[data-end]").forEach(function(x){var n=Math.round((Date.parse(x.getAttribute("data-end"))-T)/864e5);x.textContent=n>0?"D-"+n:(n==0?"오늘 마감":"마감")})})</script>'
          + '<h2>💚 언제나 무료로 쓰는 AI</h2><ul class="tl2">' + ''.join('<li><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a><p class="ds">%s</p></div></li>' % (color(s_), E(n_[0]), s_, E(n_), E(m_))
                                                                 for s_, m_ in ALWAYS for n_ in [next((t['n'] for t in T if t['s'] == s_), s_)]) + '</ul>'
          + '<p class="small" style="color:#777">혜택 조건은 회사 사정으로 바뀔 수 있어요. 신청 전 공식 페이지 조건을 꼭 확인하세요. AI만렙은 혜택 회사에서 돈을 받지 않아요.</p>'
