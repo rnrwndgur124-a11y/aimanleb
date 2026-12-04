@@ -207,7 +207,7 @@ C['mini'] = _nm
 print('mini-tools', _nm)
 
 # ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
-_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/quiz/', '🧠', '오늘의 퀴즈', None), ('/popular/', '🔥', '인기 AI', None), ('/ai-ranking/', '🏅', 'AI 성능 순위', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/for/', '👥', '직업별', len(ROLES)),
+_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/quiz/', '🧠', '오늘의 퀴즈', None), ('/popular/', '🔥', '인기 AI', None), ('/ai-ranking/', '🏅', 'AI 성능 순위', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/youtube/', '📺', '유튜브 AI', None), ('/for/', '👥', '직업별', len(ROLES)),
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
        ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')), ('/explain/', '💡', 'AI 궁금증', None),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
@@ -1466,3 +1466,50 @@ for _fp in ('youtube-ai-monetization/index.html', 'youtube-monetization-check/in
         continue
     open(_fp, 'w', encoding='utf-8').write(_h)
 print('yt features ok')
+
+# ── /youtube/ 유튜브 AI 센터: 기획→제작→썸네일·업로드→해외→수익 창출 단계별 허브 ──
+_YT_FLOWS = {f['s']: f for f in FLOWS}
+_YTS = [
+    ('💡', '기획·대본', '무슨 영상을 만들지 정하고, 끝까지 보게 만드는 대본을 써요.',
+     [('/how/youtube-script/#kit', '유튜브 대본 요청문 키트'), ('/how/shorts-script/#kit', '쇼츠 대본 요청문 키트'), ('/flow/faceless-explainer/', '얼굴 없이 내 해설로 정보 영상'), ('/task/youtube-summary/', '참고 영상 요약 AI')],
+     ['chatgpt', 'claude', 'perplexity', 'lilys']),
+    ('🎬', '제작·편집', '목소리·장면·자막을 붙이고 세로·가로로 편집해요.',
+     [('/flow/youtube-shorts/', '쇼츠 한 편 만들기 5단계'), ('/flow/long-to-shorts/', '긴 영상을 쇼츠 여러 개로'), ('/task/subtitle/', '자막 다는 AI'), ('/task/tts/', 'AI 목소리'), ('/task/video-edit/', '영상 편집 AI'), ('/task/bgm/', '배경음악 AI')],
+     ['vrew', 'capcut', 'typecast', 'elevenlabs', 'opus-clip']),
+    ('🖼', '썸네일·업로드', '눌러 보고 싶은 썸네일과 제목·설명란·챕터를 한 번에.',
+     [('/flow/youtube-thumbnail/', '썸네일 만들기 4단계'), ('/flow/youtube-upload-pack/', '제목·설명란·챕터 정리'), ('/how/thumbnail/#kit', '썸네일 아이디어 키트'), ('/task/thumbnail/', '썸네일 만드는 AI')],
+     ['ideogram', 'canva', 'miricanvas', 'photoroom']),
+    ('🌏', '해외 시청자', '한국어 영상을 다른 언어로 더빙·자막해 보는 사람을 넓혀요.',
+     [('/youtube-ai-features/', '유튜브 자동 더빙·AI 기능 정리'), ('/flow/video-dubbing/', '영상 더빙 조합'), ('/task/dubbing/', '더빙 AI')],
+     ['perso', 'rask', 'heygen']),
+    ('💰', '수익 창출', '수익 창출 기준까지 남은 숫자와, AI 영상이 막히지 않는 기준을 확인해요.',
+     [('/youtube-monetization-check/', '수익 창출 조건·조회수 수익 계산기'), ('/youtube-ai-monetization/', 'AI 영상 수익 창출 정책'), ('/commercial/', 'AI별 상업적 이용'), ('/ai-copyright/', 'AI 그림·노래 저작권'), ('/ai-basic-law/', 'AI 기본법 — AI 표시')],
+     []),
+]
+_ytb = (CSS + PCSS + _FL_CSS + '<style>.yts{border:1px solid #e6e8f2;border-radius:18px;padding:14px 16px;margin:12px 0;background:#fff}.yts h2{margin:0 0 4px;font-size:21px}.yts p{margin:2px 0 8px;color:#555}.ytl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:6px 0}.ytl a{border:1px solid #e1e3ee;border-radius:12px;padding:10px 12px;text-decoration:none;color:#1d1d2b;font-weight:700;background:#fafaff}.ytl a:hover{border-color:#5b4cf0}.yst{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.yst a{background:#1d1b3a;color:#fff;border-radius:99px;padding:6px 12px;font-weight:800;text-decoration:none;font-size:14px}</style>'
+        '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜브 AI</span><h1>유튜브 AI 센터 — 기획부터 수익 창출까지 단계별로</h1>' + '%%DATES%%'
+        + '<p>유튜브 영상 한 편을 만드는 순서대로, 단계마다 쓰기 좋은 AI와 복사용 요청문, 꼭 알아야 할 유튜브 정책을 모았어요. <b>AI는 시간을 줄이는 도구</b>이고, 수익 창출 심사에서는 <b>영상마다 들어간 내 기획·해설</b>이 중요해요.</p>'
+        + '<div class="yst">' + ''.join('<a href="#y%d">%s %s</a>' % (i, e, n) for i, (e, n, d, L, T) in enumerate(_YTS)) + '</div>'
+        + ''.join('<section class="yts" id="y%d"><h2>%s %d. %s</h2><p>%s</p><div class="ytl">%s</div>%s</section>' % (
+            i, e, i + 1, n, E(d), ''.join('<a href="%s">%s</a>' % (u, E(t)) for u, t in L if os.path.exists(u.split('#')[0].strip('/') + '/index.html') or u.startswith('/youtube')),
+            ('<p class="small" style="margin:10px 0 2px;color:#888">이 단계에 많이 쓰는 AI</p><div class="ftl">' + ''.join(_fchip(s) for s in T if s in _LIVES) + '</div>') if T else '') for i, (e, n, d, L, T) in enumerate(_YTS))
+        + '<p class="small" style="color:#777">※ 도구 옆 「무료·무료 맛보기」 표시는 각 AI 상세 페이지의 확인 날짜 기준이에요. 수익 영상에 써도 되는지는 서비스·요금제마다 달라요.</p>' + GCSS)
+page('/youtube/', '유튜브 AI 센터 - 대본·쇼츠·썸네일·더빙·수익 창출까지 AI로 단계별 정리 | AI만렙',
+     '유튜브 영상을 AI로 만드는 순서대로 정리했어요. 기획·대본, 제작·편집, 썸네일·업로드, 해외 더빙, 수익 창출(2027년 새 기준 계산기·AI 영상 정책)까지 단계마다 쓰기 좋은 AI와 복사용 요청문.',
+     '유튜브 AI', _ytb, [('AI로 만든 유튜브 영상도 수익 창출이 돼요?', 'AI를 썼다는 이유만으로 막히지는 않아요. 틀로 찍어 낸 듯한 반복 영상, 자극적인 연출, 실존 인물처럼 만든 AI의 민감한 조언은 수익을 낼 수 없어요. 영상마다 내 기획·해설을 넣으세요.'),
+                         ('유튜브 AI 도구는 뭐부터 쓰면 돼요?', '대본은 챗GPT·클로드, 자막·편집은 브루·캡컷, 목소리는 타입캐스트·일레븐랩스, 썸네일은 캔바·미리캔버스로 시작하면 무료 범위에서 대부분 해볼 수 있어요.')],
+     '유튜브 AI 센터')
+_put_ld('youtube/index.html', [_crumb([('홈', '/'), ('유튜브 AI', '/youtube/')])])
+_addsm('/youtube/')
+for _fp in ('for/youtuber/index.html', 'youtube-monetization-check/index.html', 'youtube-ai-features/index.html', 'youtube-ai-monetization/index.html', 'lists/youtube-kit/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--YTH-->.*?<!--/YTH-->', '', _h, flags=re.S)
+    _m = re.search(r'</h1>', _h)
+    if not _m:
+        continue
+    _h = _h[:_m.end()] + '<!--YTH--><p style="margin:6px 0 10px"><a href="/youtube/" style="font-weight:800">📺 유튜브 AI 센터 — 기획부터 수익 창출까지 단계별로 보기 →</a></p><!--/YTH-->' + _h[_m.end():]
+    open(_fp, 'w', encoding='utf-8').write(_h)
+print('youtube hub ok')
