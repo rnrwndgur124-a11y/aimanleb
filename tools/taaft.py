@@ -487,7 +487,7 @@ hub += '<p><strong>하고 싶은 일</strong>을 고르면 그 일에 맞는 AI�
 hub += '<div class="dfil" style="margin:10px 0"><input id="tq" type="search" placeholder="예) PPT, 자막, 번역, 노래" style="width:100%;padding:12px 14px;border:1px solid #ccd;border-radius:12px;font-size:16px" aria-label="할 일 찾기"></div>'
 for g in GROUPS:
     ks = [(k, v) for k, v in TASKS.items() if v[1] == g]
-    hub += '<h2 data-g>%s</h2><div class="tgrid">' % E(g) + ''.join('<a href="/task/%s/" data-t="%s"><b>%s %s</b><small>%d</small></a>' % (k, E((v[0] + ' ' + v[3]).lower()), v[2], E(v[0]), len([t for t in T if k in t['tasks']])) for k, v in ks) + '</div>'
+    hub += '<h2 data-g id="%s" style="scroll-margin-top:80px">%s</h2><div class="tgrid">' % (E(g), E(g)) + ''.join('<a href="/task/%s/" data-t="%s"><b>%s %s</b><small>%d</small></a>' % (k, E((v[0] + ' ' + v[3]).lower()), v[2], E(v[0]), len([t for t in T if k in t['tasks']])) for k, v in ks) + '</div>'
 hub += ('<p><a class="cta" href="/find/">🧭 30초 테스트로 찾기</a><a class="cta g" href="/new/">🆕 새로 들어온 AI</a><a class="cta g" href="/saved/">☆ 내 AI 보관함</a><a class="cta g" href="/submit/">➕ AI 등록 신청</a></p>'
         '<script>(function(){var q=document.getElementById("tq"),as=[].slice.call(document.querySelectorAll("[data-t]"));q.oninput=function(){var v=q.value.trim().toLowerCase();as.forEach(function(a){a.style.display=!v||a.dataset.t.indexOf(v)>=0?"":"none"})}})();</script>')
 out.append(page('/tasks/', '할 일로 AI 찾기 - PPT·자막·번역·그림·노래 %d가지 일별 AI 추천 | AI만렙' % len(TASKS),
