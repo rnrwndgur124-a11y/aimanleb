@@ -10,7 +10,9 @@ os.chdir(ROOT)
 FB = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 FR = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 W, H = 1200, 630
-KIND = {'tool': ('AI 도구', (91, 76, 240)), 'for': ('직업별 AI', (16, 163, 127)), 'task': ('할 일로 AI 찾기', (234, 88, 12)), 'alt': ('대안 AI', (219, 39, 119))}
+KIND = {'tool': ('AI 도구', (91, 76, 240)), 'for': ('직업별 AI', (16, 163, 127)), 'task': ('할 일로 AI 찾기', (234, 88, 12)), 'alt': ('대안 AI', (219, 39, 119)), 'flow': ('AI 조합 레시피', (14, 116, 144)), 'page': ('AI만렙 정리', (202, 138, 4))}
+# 최상위 해설·도구 페이지(공유가 많은 곳)도 페이지별 공유 이미지
+PAGES = ['youtube', 'youtube-monetization-check', 'youtube-ai-features', 'youtube-ai-monetization', 'ai-basic-law', 'ai-copyright', 'ai-scam', 'ai-homework-rules', 'ai-jobs', 'ai-ranking', 'ai-privacy', 'quiz', 'explain', 'level', 'modu-ai', 'chatgpt-free-vs-paid', 'chatgpt-not-working', 'chatgpt-voice-live', 'gemini-gems-skills', 'gemini-tasks', 'commercial', 'calc', 'find', 'mini-tools', 'flow', 'free', 'popular', 'daily']
 
 
 def font(p, s):
@@ -65,15 +67,24 @@ def make(kind, title, sub, out):
 
 os.makedirs('og', exist_ok=True)
 made = skip = 0
-for kind in KIND:
-    if not os.path.isdir(kind):
-        continue
-    for slug in sorted(os.listdir(kind)):
-        p = os.path.join(kind, slug, 'index.html')
+def _targets():
+    for kind in KIND:
+        if kind == 'page':
+            for slug in PAGES:
+                yield kind, slug, os.path.join(slug, 'index.html')
+            continue
+        if not os.path.isdir(kind):
+            continue
+        for slug in sorted(os.listdir(kind)):
+            yield kind, slug, os.path.join(kind, slug, 'index.html')
+
+
+for kind, slug, p in _targets():
+    if True:
         if not os.path.isfile(p):
             continue
         s = open(p, encoding='utf-8').read()
-        h1 = re.search(r'<h1>(.*?)</h1>', s, re.S)
+        h1 = re.search(r'<h1>(.*?)</h1>' if kind != 'page' else r'<h1[^>]*>(.*?)</h1>', s, re.S)
         ds = re.search(r'<meta name="description" content="([^"]*)"', s)
         if not h1:
             continue
@@ -88,7 +99,7 @@ for kind in KIND:
         out = os.path.join('og', name)
         if not os.path.exists(out):
             for old in os.listdir('og'):
-                if old.startswith('%s-%s-' % (kind, slug)) and old != name:
+                if re.fullmatch(r'%s-%s-[0-9a-f]{8}\.jpg' % (re.escape(kind), re.escape(slug)), old) and old != name:
                     os.remove(os.path.join('og', old))
             make(kind, title, sub, out)
             made += 1
