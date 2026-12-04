@@ -624,6 +624,8 @@ TASKS = {
     'data-analysis': ('데이터 분석 AI', '업무', '📈', '데이터 분석 AI 엑셀 CSV 그래프 분석', ''),
     'pdf-chat': ('PDF에 물어보는 AI', '공부·검색', '📄', 'PDF AI PDF 질문 문서 대화 PDF 요약', ''),
     'doc-translate': ('문서 통째로 번역하는 AI', '업무', '🗂️', '문서 번역 PDF 번역 워드 번역 파일 번역 AI', ''),
+    'phone-ai': ('휴대폰에 들어 있는 AI (갤럭시·아이폰)', '업무', '📱', '갤럭시 AI 기능 아이폰 AI 휴대폰 AI 비서', ''),
+    'open-source': ('무료 공개(오픈소스) AI', '코딩', '🔓', '오픈소스 AI 무료 공개 모델 설치형 AI', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -655,6 +657,8 @@ EXTRA_TASKS = {
  'data-analysis': ['julius', 'chatgpt', 'claude', 'gemini', 'm365-copilot'],
  'pdf-chat': ['chatpdf', 'humata', 'notebooklm', 'adobe-acrobat-ai', 'claude', 'chatgpt'],
  'doc-translate': ['deepl', 'papago', 'google-translate', 'claude', 'chatgpt'],
+ 'phone-ai': ['galaxy-ai', 'bixby', 'apple-intelligence', 'siri-ai', 'gemini'],
+ 'open-source': ['ollama', 'open-webui', 'jan', 'gpt4all', 'anythingllm', 'whisper', 'stability', 'comfyui', 'llama', 'gemma', 'gpt-oss', 'exaone', 'midm', 'n8n', 'cline', 'gemini-cli', 'opencode', 'continue', 'kilo-code', 'upscayl', 'uvr'],
 }
 _ix = {t[0]: t for t in TOOLS}
 for _k, _sl in EXTRA_TASKS.items():
