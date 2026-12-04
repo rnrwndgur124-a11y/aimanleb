@@ -22,6 +22,7 @@ COPYJS = ('<script>document.addEventListener("click",function(e){var b=e.target.
 import hashlib, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from howlong import LONG, PRIV_COMMON, SRC_COMMON, CHECKED, HOW_TASKS
+from kits import KITS
 import aidb as _aidb
 _TK = _aidb.TASKS
 _TL = [t for t in _aidb.TOOLS if not str(t[-1]).startswith('서비스 종료')]
@@ -596,6 +597,27 @@ for slug, name, who, ais, intro, prompts, warns in HOW:
         b += '<h2>따라 하기</h2><ol class="steps">' + ''.join('<li><b>%s</b><div class="sd">%s</div></li>' % (E(t), x) for t, x in L['steps']) + '</ol>'
     else:
         b += '<h2>따라 하기</h2><ol><li>추천 AI 중 하나에 들어가 로그인해요(대부분 무료).</li><li>아래 프롬프트의 「복사」를 눌러 붙여 넣고, (괄호) 부분을 내 상황으로 바꿔요.</li><li>마음에 안 들면 「더 짧게」, 「예시를 넣어서」, 「표로」처럼 한 줄로 다시 부탁해요.</li><li>결과는 그대로 쓰지 말고 사실 · 숫자 · 말투를 내가 한 번 확인해요.</li></ol>'
+    K = KITS.get(slug)
+    if K:  # 바로 쓰는 실전 키트: 입력칸 → 맞춤 요청문, 완성 결과물(복사)
+        fh = ''
+        for fid, lab, ex in K['fields']:
+            if isinstance(ex, list):
+                fh += '<label class="kf"><span>%s</span><select data-k="%s">%s</select></label>' % (E(lab), fid, ''.join('<option>%s</option>' % E(o) for o in ex))
+            else:
+                fh += '<label class="kf"><span>%s</span><input data-k="%s" placeholder="예: %s"></label>' % (E(lab), fid, E(ex))
+        b += ('<h2 id="kit">바로 쓰는 실전 키트</h2><div class="box kit" data-tpl="%s" data-lab="%s"><p class="small">칸을 채우면 아래 요청문이 바로 완성돼요. 챗GPT · 제미나이 · 클로드에 붙여 넣으세요. 빈칸은 예시 값으로 들어가요.</p>%s'
+              '<div class="kout" style="white-space:pre-wrap;background:var(--bg2,#f6f6f8);padding:10px;border-radius:8px;margin:8px 0"></div>'
+              '<button class="cta" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent=\'복사됐어요 ✓\'">요청문 복사</button></div>'
+              % (E(K['tpl']), E('|'.join('%s=%s' % (f[0], (f[2][0] if isinstance(f[2], list) else f[2])) for f in K['fields'])), fh))
+        b += '<h3>%s</h3>' % E(K['ready_title'])
+        for t, txt, note in K['ready']:
+            b += ('<div class="box" style="margin:8px 0"><b>%s</b>%s<div class="ext kr" style="white-space:pre-wrap;margin:6px 0">%s</div>'
+                  '<button class="cta g" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent=\'복사됐어요 ✓\'">복사</button></div>') % (E(t), (' <span class="small">— %s</span>' % E(note)) if note else '', E(txt))
+        b += ('<style>.kf{display:block;margin:6px 0}.kf span{display:block;font-size:13px;color:#666}.kf input,.kf select{width:100%;padding:8px;box-sizing:border-box}</style>'
+              '<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".kit").forEach(function(k){var tpl=k.getAttribute("data-tpl"),D={};'
+              'k.getAttribute("data-lab").split("|").forEach(function(x){var i=x.indexOf("=");D[x.slice(0,i)]=x.slice(i+1)});'
+              'function f(){var t=tpl;k.querySelectorAll("[data-k]").forEach(function(e){var v=(e.value||"").trim()||D[e.getAttribute("data-k")];t=t.split("{"+e.getAttribute("data-k")+"}").join(v)});k.querySelector(".kout").textContent=t}'
+              'k.querySelectorAll("[data-k]").forEach(function(e){e.addEventListener("input",f);e.addEventListener("change",f)});f()})})</script>')
     V = HOWVIDEO.get(slug)
     if V:  # 유튜브 영상과 짝 페이지: 영상에서 쓴 프롬프트 (tools/howvideo.json에 영상 ID를 넣으면 생김)
         b += ('<h2 id="video">영상에서 쓴 실습 자료</h2><p class="small">%s · %s 공개</p>' % (E(V['title']), E(V['date']))
