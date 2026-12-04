@@ -175,6 +175,7 @@ MINI = [
                      ('/vs/', '🥊', 'AI 삼자대면', '같은 질문을 AI 여러 개에 한 번에 보내고 답 비교·투표'),
                      ('/models/', '🧠', 'AI 모델 가격표', '개발자용 API 요금 비교')]),
     ('🧭 AI 찾기', [('/find/', '🎯', '나한테 맞는 AI 찾기', '질문 몇 개로 30초 만에 추천'),
+                   ('/flow/', '🧩', 'AI 조합 레시피', '쇼츠·상세페이지·보고서를 AI 여러 개로 끝내는 순서'),
                    ('/search/', '🔍', '통합 검색', 'AI·활용법·뉴스·행사를 한 번에 (Ctrl+K)'),
                    ('/tasks/', '✅', '할 일로 AI 찾기', '%d가지 할 일별 추천' % len(TASKS)),
                    ('/saved/', '⭐', '내 AI 보관함', '☆ 누른 AI만 모아 보기')]),
@@ -201,7 +202,7 @@ C['mini'] = _nm
 print('mini-tools', _nm)
 
 # ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
-_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/popular/', '🔥', '인기 AI', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/for/', '👥', '직업별', len(ROLES)),
+_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/popular/', '🔥', '인기 AI', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/for/', '👥', '직업별', len(ROLES)),
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
        ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
@@ -765,3 +766,123 @@ page('/popular/', '인기 AI 순위 - 이번 주 많이 본 AI · 급상승 AI (
      '인기 AI', _pb, [('순위는 어떻게 정해요?', 'AI만렙에서 각 AI 상세 페이지를 본 횟수를 날짜별로 세서 최근 7일을 합쳐요. 같은 사람이 같은 페이지를 여러 번 열어도 한 번 방문(세션)에 한 번만 세요.')], '인기 AI 순위')
 _addsm('/popular/')
 print('popular page ok')
+
+# ── /flow/ AI 조합 레시피: 여러 AI를 순서대로 이어 결과물 하나 끝내기 ──
+exec(open('tools/flows_data.py', encoding='utf-8').read())
+_LIVES = {t['s']: t for t in LIVE}
+_HOWT = {}
+for _k in set(k for f in FLOWS for k in f['how']):
+    try:
+        _m = re.search(r'<h1[^>]*>(.*?)</h1>', open('how/%s/index.html' % _k, encoding='utf-8').read(), re.S)
+        _HOWT[_k] = re.sub(r'<[^>]+>', '', _m.group(1)).strip() if _m else _k
+    except Exception:
+        pass
+_FL_CSS = ('<style>.flw{list-style:none;padding:0;margin:10px 0 18px;counter-reset:f}.flw>li{position:relative;border:1px solid #e3e5f0;border-radius:16px;padding:14px 14px 12px 56px;margin:0 0 12px;background:#fff}'
+           '.flw>li:before{counter-increment:f;content:counter(f);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#5b4cf0;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}'
+           '.flw>li:not(:last-child):after{content:"";position:absolute;left:28px;top:48px;bottom:-14px;border-left:2px dashed #d6d2fb}'
+           '.flw h3{margin:2px 0 4px;font-size:18px}.flw p{margin:4px 0 8px;line-height:1.6}.ftl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ftl a{display:inline-flex;align-items:center;gap:6px;border:1px solid #e1e3ee;border-radius:12px;padding:5px 10px 5px 5px;text-decoration:none;color:#1d1d2b;font-weight:700;font-size:14.5px;background:#fafaff}'
+           '.ftl a:first-child{border-color:#5b4cf0}.ftl i{width:24px;height:24px;border-radius:7px;color:#fff;font-style:normal;font-size:12.5px;display:flex;align-items:center;justify-content:center}.ftl small{font-weight:400;color:#2a8a4a;font-size:12px}'
+           '.fq{background:#f6f5ff;border-radius:12px;padding:10px 12px;margin-top:6px}.fq pre{white-space:pre-wrap;word-break:keep-all;margin:4px 0 6px;font:inherit;font-size:14.5px;line-height:1.55}.fq button{border:0;background:#5b4cf0;color:#fff;border-radius:9px;padding:6px 12px;font-weight:700;cursor:pointer}'
+           '.fsum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.fsum span{border-radius:99px;padding:5px 11px;font-size:13.5px;background:#eef0ff;color:#3b2fd0;font-weight:700}.fsum .g{background:#e8f7ee;color:#1e7a44}'
+           '.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:8px 0 18px}.fgrid a{display:block;border:1px solid #e3e5f0;border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;background:#fff}'
+           '.fgrid a:hover{border-color:#5b4cf0}.fgrid b{display:block;font-size:16.5px;margin:2px 0}.fgrid small{color:#666;font-size:13.5px;line-height:1.5;display:block}.fgrid em{font-style:normal;color:#5b4cf0;font-size:12.5px;font-weight:700}</style>')
+_FL_JS = ('<script>document.querySelectorAll(".fq button").forEach(function(b){b.onclick=function(){var t=b.parentNode.querySelector("pre").innerText;'
+          '(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="요청문 복사"},1500)},function(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(r)})}})</script>')
+FREEL = {'Y': '무료', 'L': '무료 맛보기', 'N': '유료'}
+
+
+def _fchip(s):
+    t = _LIVES[s]
+    return '<a href="/tool/%s/"><i style="background:%s">%s</i>%s<small>%s%s</small></a>' % (s, color(s), E(t['n'][:1]), E(t['n'].split(' (')[0].split(' — ')[0]), FREEL[t['fr']], ' · 한국어' if t['ko'] == 'Y' else '')
+
+
+_nfl = 0
+_FLBY = {}
+for _f in FLOWS:
+    _st = [(a, [s for s in b if s in _LIVES], c, d) for a, b, c, d in _f['steps']]
+    _st = [x for x in _st if x[1]]
+    _f['_st'] = _st
+    _allfree = all(any(_LIVES[s]['fr'] in ('Y', 'L') for s in b) for _, b, _, _ in _st)
+    _f['_free'] = _allfree
+    for _, b, _, _ in _st:
+        for s in b:
+            _FLBY.setdefault(s, []).append(_f)
+for _f in FLOWS:
+    _st = _f['_st']
+    _ss = []
+    for a, b, c, d in _st:
+        _ss.append('<li><h3>%s</h3><p>%s</p><div class="ftl">%s</div>%s</li>' % (E(a), E(c), ''.join(_fchip(s) for s in b),
+                   ('<div class="fq"><small style="color:#666">📋 이 단계에 쓰는 요청문 — [ ] 칸만 바꾸세요</small><pre>%s</pre><button type="button">요청문 복사</button></div>' % E(d)) if d else ''))
+    _others = [g for g in FLOWS if g['s'] != _f['s']]
+    _body = (CSS + PCSS + _FL_CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧩 AI 조합 레시피</span>'
+             + '<h1>%s %s — AI %d단계 조합</h1>' % (_f['e'], E(_f['n']), len(_st)) + '%%DATES%%'
+             + '<p><b>%s</b></p><p class="small" style="color:#555">이런 분께: %s</p>' % (E(_f['goal']), E(_f['who']))
+             + '<div class="fsum"><span>%d단계</span><span>AI %d개 중 골라 쓰기</span>%s</div>' % (len(_st), len(set(s for _, b, _, _ in _st for s in b)), '<span class="g">💚 모든 단계 무료로 시작 가능</span>' if _f['_free'] else '<span>일부 단계는 유료 AI</span>')
+             + '<p class="small" style="color:#777">단계마다 맨 앞(테두리 있는) AI가 기본 추천이고, 옆의 AI로 바꿔도 돼요. AI 이름을 누르면 무료 범위·요금·쓰는 법을 볼 수 있어요.</p>'
+             + '<h2>따라 하기</h2><ol class="flw">' + ''.join(_ss) + '</ol>'
+             + '<h2>⚠️ 알아 둘 점</h2><ul>' + ''.join('<li>%s</li>' % E(x) for x in _f['tips'])
+             + '<li>수익 영상·판매에 쓸 수 있는지는 <a href="/commercial/">AI별 상업적 이용 정리</a>에서 확인하세요.</li></ul>'
+             + '<h2>더 자세히</h2><div class="ftl">' + ''.join('<a href="/task/%s/"><i style="background:#5b4cf0">✓</i>%s</a>' % (k, E(TASKS[k][0])) for k in _f['tasks'] if k in TASKS)
+             + ''.join('<a href="/how/%s/"><i style="background:#1e9e6a">↗</i>%s</a>' % (k, E(_HOWT[k])) for k in _f['how'] if k in _HOWT) + '</div>'
+             + '<h2>다른 AI 조합 레시피</h2><div class="fgrid">' + ''.join('<a href="/flow/%s/"><em>%d단계</em><b>%s %s</b><small>%s</small></a>' % (g['s'], len(g['_st']), g['e'], E(g['n']), E(g['goal'])) for g in _others[:6]) + '</div>'
+             + '<p><a href="/flow/">AI 조합 레시피 전체 보기 →</a></p>' + _FL_JS + GCSS)
+    _tl = 'AI로 %s - %s 단계별 AI 조합과 복사용 요청문 | AI만렙' % (_f['n'], ' → '.join(a for a, _, _, _ in _st))
+    page('/flow/%s/' % _f['s'], _tl if len(_tl) < 90 else 'AI로 %s - 단계별 AI 조합과 복사용 요청문 | AI만렙' % _f['n'],
+         '%s 어떤 AI를 어떤 순서로 쓰는지 %d단계로 정리했어요. 단계마다 무료로 쓸 수 있는 AI와 복사해서 쓰는 요청문, 알아 둘 점까지.' % (_f['goal'], len(_st)),
+         _f['n'], _body,
+         [('AI 하나로 다 할 수는 없어요?', '챗GPT 같은 AI 하나로도 글·그림은 되지만, 목소리·영상 편집·디자인처럼 잘하는 AI가 따로 있는 일은 나눠 쓰는 편이 결과가 좋아요. 단계마다 맨 앞 AI가 기본 추천이에요.'),
+          ('전부 무료로 할 수 있어요?', '모든 단계를 무료로 시작할 수 있어요.' if _f['_free'] else '일부 단계는 유료 AI가 더 잘해요. 단계마다 무료로 시작할 수 있는 AI에 「무료」 표시를 달았어요.')],
+         'AI로 %s' % _f['n'])
+    _fp = 'flow/%s/index.html' % _f['s']
+    _put_ld(_fp, [{'@context': 'https://schema.org', '@type': 'HowTo', 'name': 'AI로 ' + _f['n'], 'description': _f['goal'], 'inLanguage': 'ko',
+                   'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': a, 'text': c} for i, (a, _, c, _) in enumerate(_st)]},
+                  _crumb([('홈', '/'), ('AI 조합 레시피', '/flow/'), (_f['n'], '/flow/%s/' % _f['s'])])])
+    _addsm('/flow/%s/' % _f['s'])
+    _nfl += 1
+_fhb = (CSS + PCSS + _FL_CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧩 AI 조합 레시피</span><h1>AI 조합 레시피 %d가지 — 여러 AI를 순서대로 이어 일 하나 끝내기</h1>' % len(FLOWS) + '%%DATES%%'
+        + '<p>쇼츠 한 편, 상세페이지, 회의 보고서처럼 <b>AI 하나로는 끝나지 않는 일</b>을 어떤 AI로 어떤 순서로 하면 되는지 정리했어요. 단계마다 무료로 쓸 수 있는 AI와 복사해서 쓰는 요청문이 있어요.</p>'
+        + '<div class="fgrid">' + ''.join('<a href="/flow/%s/"><em>%d단계%s</em><b>%s %s</b><small>%s</small></a>' % (g['s'], len(g['_st']), ' · 💚 무료로 시작' if g['_free'] else '', g['e'], E(g['n']), E(g['goal'])) for g in FLOWS) + '</div>'
+        + '<p class="small" style="color:#777">AI 하나만 찾는다면 <a href="/tasks/">할 일로 AI 찾기</a>, 한 가지 일을 자세히 따라 하려면 <a href="/how/">AI 활용법</a>을 보세요.</p>' + GCSS)
+page('/flow/', 'AI 조합 레시피 %d가지 - 쇼츠·상세페이지·회의 보고서를 AI 여러 개로 끝내는 순서 | AI만렙' % len(FLOWS),
+     '유튜브 쇼츠, 스마트스토어 상세페이지, 회의 녹음 보고서, 발표 자료, 가게 홍보 영상, 논문 자료 조사, 앱 시제품까지. 어떤 AI를 어떤 순서로 쓰는지 단계별로 정리했어요.',
+     'AI 조합 레시피', _fhb, [('AI 조합 레시피가 뭐예요?', '결과물 하나를 끝내는 데 필요한 AI를 순서대로 묶은 안내예요. 예를 들어 쇼츠는 대본 AI → 목소리 AI → 영상 AI → 편집 앱 순서로 써요.')], 'AI 조합 레시피')
+_put_ld('flow/index.html', [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'AI 조합 레시피', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': 'https://aimanleb.com/flow/%s/' % g['s'], 'name': 'AI로 ' + g['n']} for i, g in enumerate(FLOWS)]},
+                            _crumb([('홈', '/'), ('AI 조합 레시피', '/flow/')])])
+_addsm('/flow/')
+# AI 상세·할 일 페이지에 「이 AI가 들어간 조합」 연결
+_nfx = 0
+for _s, _fl in _FLBY.items():
+    _fp = 'tool/%s/index.html' % _s
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--FLW-->.*?<!--/FLW-->', '', _h, flags=re.S)
+    _anc = '<!--BDG-->' if '<!--BDG-->' in _h else ('<h2>자주 묻는 질문</h2>' if '<h2>자주 묻는 질문</h2>' in _h else None)
+    if not _anc:
+        continue
+    _u = []
+    for g in _fl:
+        if g not in _u:
+            _u.append(g)
+    _blk = ('<!--FLW--><h2>🧩 이 AI가 들어간 조합 레시피</h2><ul>' + ''.join('<li><a href="/flow/%s/">%s AI로 %s</a> <span class="small" style="color:#888">— %s</span></li>' % (g['s'], g['e'], E(g['n']), E(' → '.join(a for a, _, _, _ in g['_st']))) for g in _u[:4]) + '</ul><!--/FLW-->')
+    _h = _h.replace(_anc, _blk + _anc, 1)
+    open(_fp, 'w', encoding='utf-8').write(_h); _nfx += 1
+_ntk = 0
+for _k in TASKS:
+    _fl = [g for g in FLOWS if _k in g['tasks']]
+    if not _fl:
+        continue
+    _fp = 'task/%s/index.html' % _k
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--FLW-->.*?<!--/FLW-->', '', _h, flags=re.S)
+    _anc = '<h2>자주 묻는 질문</h2>' if '<h2>자주 묻는 질문</h2>' in _h else None
+    if not _anc:
+        continue
+    _blk = ('<!--FLW--><h2>🧩 이 일이 들어간 AI 조합 레시피</h2><ul>' + ''.join('<li><a href="/flow/%s/">%s AI로 %s</a> <span class="small" style="color:#888">— %d단계</span></li>' % (g['s'], g['e'], E(g['n']), len(g['_st'])) for g in _fl[:4]) + '</ul><!--/FLW-->')
+    _h = _h.replace(_anc, _blk + _anc, 1)
+    open(_fp, 'w', encoding='utf-8').write(_h); _ntk += 1
+print('flows', _nfl, 'tool links', _nfx, 'task links', _ntk)
