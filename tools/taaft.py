@@ -293,7 +293,7 @@ for t in T:
     hows = list(dict.fromkeys(hows))[:4]
     hown = {v: next(TASKS[k][0] for k in TASKS if TASKS[k][4] == v) for v in hows}
     _NOTE = {'chatgpt': '<a href="/chatgpt-voice-live/">⏰ 12월 11일 고급·표준 음성 종료 → Live로 자동 전환</a>',
-             'gemini': '<a href="/gemini-gems-skills/">⏰ 12월 17일 Gem 삭제 — 파일을 미리 내려받으세요</a>',
+             'gemini': '<a href="/gemini-gems-skills/">⏰ 12월 17일 Gem 삭제 — 파일을 미리 내려받으세요</a> · <a href="/gemini-tasks/">🆕 전화·결제 맡기는 「작업」 모드</a>',
              'adot': '<a href="/modu-ai/">🇰🇷 12월 15일 정부 무료 AI 「모두의 AI」 — SKT 에이닷올 출시</a>',
              'cursor': '🔄 11월 30일 이름이 「그록 빌드(Grok Build)」로 바뀌었어요 — <a href="/changes/">바뀐 AI 기록</a>'}
     body = (CSS + '<div class="th2"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
@@ -1328,6 +1328,43 @@ page('/biz-ai-templates/', '사장님 AI 템플릿 — 리뷰 답글·인스타 
 _addsm('/biz-ai-templates/')
 print('biz templates ok')
 
+# ===== /gemini-tasks/ 제미나이 작업(Task) 모드 =====
+_gt = ('<span class="meta" style="color:var(--brand);font-weight:700">🆕 제미나이 새 기능 · 2026년 11월 18일 발표</span><h1>제미나이 「작업(Task)」 모드 — 전화 걸기 · 결제까지 맡기는 법과 주의할 점</h1>%%DATES%%'
+       + '<p>구글이 2026년 11월 18일, 제미나이가 <b>직접 전화를 걸고, 물건을 비교해 결제하고, 메일을 일정으로 바꾸는</b> 「작업」 기능을 발표했어요. 새 모델 <b>제미나이 4 하이드로젠(Gemini 4 Hydrogen)</b> 기반이고, <b>미국 · 한국 · 일본 · 캐나다 · 호주 · 인도 6개국에 무료로 차례대로</b> 열려요. 다만 일부 고급 기능은 미국에서 먼저 나오고, 기능별로 한국에 언제 열리는지는 발표에 나오지 않았어요.</p>'
+       + '<div class="box"><b>이렇게 켜요</b><ol><li>제미나이 앱을 열어요.</li><li>홈 화면 위쪽 전환 버튼을 <b>「채팅」 → 「작업」</b>으로 바꿔요.</li><li>맡길 일을 말로 적어요. 예: 「집 근처 정비소 두 곳에 전화해서 다음 주 금요일 오전 점검 예약되는지 알아봐 줘」</li></ol><p class="small">작업 메뉴가 아직 안 보이면 내 계정에 순서가 안 온 거예요. 차례대로 열리고 있어요.</p></div>'
+       + '<h2 id="what">할 수 있는 일 (발표 기준)</h2><div class="tw"><table class="rt2"><tr><th>기능</th><th>하는 일</th><th>열리는 곳</th></tr>'
+       + '<tr><td>가게에 전화</td><td>여러 곳에 동시에 전화해 대기 · 예약 가능 여부 확인, 예약까지. 통화 시작 때 AI라고 먼저 밝혀요.</td><td>발표에 지역 표시 없음</td></tr>'
+       + '<tr><td>쇼핑 · 결제</td><td>상품 비교, 할인 코드 적용, 구글 페이로 결제. 미리 정한 <b>지출 한도</b> 안에서만 사요.</td><td>지역 표시 없음</td></tr>'
+       + '<tr><td>요금 분석</td><td>구글 비밀번호 관리자와 연결해 공과금 사이트에 들어가고, 지메일 속 지난 고지서로 요금이 오른 이유를 찾아요.</td><td>지역 표시 없음</td></tr>'
+       + '<tr><td>메일 → 일정</td><td>지메일을 gemini@google.com으로 전달하면 캘린더 일정 · 초대를 만들고 겹치는 일정을 알려 줘요.</td><td>지역 표시 없음</td></tr>'
+       + '<tr><td>문자(RCS)로 일 맡기기</td><td>설정 → 채널에서 전화번호 인증 후 문자로 요청</td><td><b>미국 먼저</b></td></tr>'
+       + '<tr><td>앱 연결</td><td>인기 앱 60개 이상과 연결</td><td>지역 표시 없음</td></tr></table></div>'
+       + '<p class="small">「지역 표시 없음」은 발표문에 기능별 국가가 따로 적혀 있지 않다는 뜻이에요. 한국 계정에서 실제로 되는지는 앱에서 직접 확인하세요.</p>'
+       + '<h2 id="safe">맡기기 전에 꼭 할 것</h2><ul>'
+       + '<li><b>지출 한도부터 정하세요.</b> 제미나이는 정한 금액 안에서만 사요.</li>'
+       + '<li>「구매」처럼 중요한 단계 앞에서는 제미나이가 멈추고 확인을 물어요. <b>결제 확인은 「항상 허용」으로 바꾸지 마세요.</b> 반복되는 단순 작업만 항상 허용으로 두는 게 안전해요.</li>'
+       + '<li>통화 중에 결제 · 계정 정보는 내 승인 없이 넘기지 않게 돼 있어요. 그래도 처음 몇 번은 결과를 직접 확인하세요.</li>'
+       + '<li>작업 도중에 끼어들어 멈추거나 지시를 더할 수 있어요.</li>'
+       + '<li>연결한 구글 · 다른 앱은 설정에서 끊을 수 있고, 대화 기록도 지울 수 있어요. <a href="/ai-privacy/">제미나이 대화 기록 · 학습 설정</a></li>'
+       + '<li>가게는 AI 전화를 받지 않겠다고 거부할 수 있어요. 전화가 안 되는 곳은 직접 하세요.</li></ul>'
+       + '<h2 id="ex">맡겨 볼 만한 일 예시 (복사)</h2>'
+       + ''.join('<div class="box" style="margin:8px 0"><p style="white-space:pre-wrap;margin:0 0 6px">%s</p><button class="cta g" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent=\'복사됐어요 ✓\'">복사</button></div>' % _h.escape(x) for x in [
+           '집 근처 [업종] 두 곳에 전화해서 [날짜] [시간대]에 예약 가능한지 알아보고, 가능한 곳과 가격을 표로 정리해 줘. 예약은 내가 고른 다음에 해.',
+           '[상품]을 [금액] 이하로 찾아서 3개만 비교해 줘. 배송일 · 반품 조건도 같이. 결제는 내가 확인한 다음에만 해.',
+           '지메일에서 최근 6개월 [공과금 이름] 고지서를 찾아서 달마다 금액을 표로 만들고, 많이 오른 달이 있으면 이유를 짐작할 만한 내용을 알려 줘.',
+           '이 메일에 있는 일정을 캘린더에 넣어 줘. 다른 일정이랑 겹치면 먼저 알려 줘.'])
+       + '<p><a class="cta g" href="/tool/gemini/">제미나이 자세히</a> <a class="cta g" href="/gemini-gems-skills/">12월 17일 Gem 삭제 안내</a> <a class="cta g" href="/vs/chatgpt-vs-gemini/">챗GPT vs 제미나이</a></p>'
+       + '<h2>출처</h2><ul class="small"><li><a href="https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/" target="_blank" rel="noopener">구글 코리아 블로그 — 제미나이에게 업무를 맡겨보세요(2026년 11월 18일)</a> (%s 확인)</li></ul>' % TODAY)
+page('/gemini-tasks/', '제미나이 작업(Task) 모드 — 전화 걸기·결제 맡기는 법, 한국 무료 적용과 주의할 점 | AI만렙',
+     '제미나이가 직접 전화를 걸고 결제까지 하는 「작업」 기능(2026년 11월 18일 발표, 제미나이 4 하이드로젠). 한국 포함 6개국 무료 순차 적용, 켜는 법, 지출 한도·확인 설정, 맡길 일 예시.',
+     '제미나이 작업 모드', _gt,
+     [('제미나이 작업 모드는 한국에서도 무료예요?', '구글은 미국 · 한국 · 일본 · 캐나다 · 호주 · 인도 6개국에 무료로 차례대로 제공한다고 발표했어요. 일부 고급 기능과 문자(RCS) 요청은 미국에서 먼저 나와요.'),
+      ('제미나이가 마음대로 결제하지 않아요?', '구매 같은 중요한 단계 앞에서 멈추고 확인을 물어요. 지출 한도를 미리 정할 수 있고, 결제 확인은 「항상 허용」으로 두지 않는 게 안전해요.'),
+      ('작업 메뉴가 안 보여요.', '차례대로 열리는 중이라 아직 내 계정에 오지 않았을 수 있어요. 앱을 최신으로 업데이트하고 기다려 보세요.')],
+     '제미나이 작업 모드')
+_addsm('/gemini-tasks/')
+print('gemini tasks ok')
+
 # ===== 사장님 리뷰 답글 검색 입구 5쪽 =====
 import reviewpages as _RV
 _RVJS = ('<div class="box" id="rvf"><b>우리 가게 정보 넣기</b> <span class="small">— 적으면 아래 답글의 [대괄호]가 바로 바뀌어요(이 기기에만 저장)</span><p>'
@@ -1564,6 +1601,7 @@ if _cu_ok:
     _wk.append(('0', '<li><b>상업적 이용 조건 확인</b> · %s 등 %d곳을 공식 도움말·약관으로 확인했어요 <span class="small">(AI만렙 확인 %s)</span></li>' % (', '.join('<a href="/commercial/#%s">%s</a>' % (a2, E(BY[a2]['n'])) for a2, _ in _cu_ok[:4]), len(_cu_ok), max(d2 for _, d2 in _cu_ok))))
 _wk.sort(key=lambda z: z[0], reverse=True)
 if TODAY <= '2026-12-20':
+    _wk.insert(0, ('9', '<li><b>🆕 제미나이</b> · <a href="/gemini-tasks/">전화 걸기·결제까지 맡기는 「작업」 모드 — 한국 무료 순차 적용</a></li>'))
     _wk.insert(0, ('9', '<li><b>⏰ 12/17</b> · <a href="/gemini-gems-skills/">제미나이 Gem 삭제 — 파일 백업하세요</a></li>'))
     _wk.insert(0, ('9', '<li><b>⏰ 12/11</b> · <a href="/chatgpt-voice-live/">챗GPT 고급·표준 음성 종료 → Live 자동 전환</a></li>'))
     _wk.insert(0, ('9', '<li><b>🇰🇷 곧 나와요</b> · <a href="/modu-ai/">정부 무료 AI 「모두의 AI」 12월 15일 출시 — 카톡·전화·TV로 쓰는 법</a></li>'))
@@ -1627,7 +1665,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/gemini-tasks/', '제미나이 작업 모드', None, '전화·결제 맡기기'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
