@@ -208,7 +208,7 @@ print('mini-tools', _nm)
 # ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
 _ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/quiz/', '🧠', '오늘의 퀴즈', None), ('/popular/', '🔥', '인기 AI', None), ('/ai-ranking/', '🏅', 'AI 성능 순위', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/for/', '👥', '직업별', len(ROLES)),
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
-       ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
+       ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')), ('/explain/', '💡', 'AI 궁금증', None),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
        ('/mini-tools/', '🧰', '미니 도구', C.get('mini')), ('/rank/', '🏆', '순위', None), ('/newsletter/', '📮', '뉴스레터', None), ('/install/', '📲', '앱 설치', None)]
 _ETB = ('<!--ETABS--><nav class="etabs" aria-label="종류별로 보기"><style>.etabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 8px;margin:0 auto 16px;max-width:980px}'
@@ -1234,3 +1234,19 @@ for _fp in ('commercial/index.html', 'ai-basic-law/index.html', 'flow/song-and-m
         _h = _h.replace(_a, '<!--ACP--><div class="box" style="margin:14px 0">©️ AI로 만든 결과물, 저작권 있을까? → <a href="/ai-copyright/"><b>한국 기준 쉽게 정리</b></a></div><!--/ACP-->' + _a, 1)
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('ai copyright ok')
+
+# ── /explain/ AI 궁금증 해결: 정책·순위·사용법 해설 모음 ──
+_EX = [('📌 지금 꼭 알아야 할 것', [('/modu-ai/', '모두의 AI 무료 사용법 — 12월 15일 출시'), ('/gemini-gems-skills/', '제미나이 Gem 12월 17일 삭제 — 백업 방법'), ('/chatgpt-voice-live/', '챗GPT 고급·표준 음성 12월 11일 종료'), ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료 차이')]),
+       ('⚖️ 법·정책·돈', [('/youtube-ai-monetization/', 'AI로 만든 유튜브 영상, 수익 창출 될까?'), ('/ai-basic-law/', 'AI 기본법 — AI 표시는 누가 해야 하나'), ('/ai-copyright/', 'AI로 만든 그림·노래, 저작권 있을까?'), ('/commercial/', 'AI별 상업적 이용 정리'), ('/ai-privacy/', 'AI 개인정보·학습 끄기 설정')]),
+       ('📊 순위·통계·일자리', [('/ai-ranking/', 'AI 성능 순위 TOP 10'), ('/stats/', '한국인이 많이 쓰는 AI 통계'), ('/rank/', '한국인이 뽑은 AI 순위(투표)'), ('/ai-jobs/', 'AI가 대체할 직업? AI와 일자리')]),
+       ('🛠 쓰다가 막힐 때', [('/chatgpt-not-working/', '챗GPT 안 될 때 해결법'), ('/ai-assistant-compare/', 'AI 비서 비교'), ('/gemini-tasks/', '제미나이 작업 모드'), ('/words/', 'AI 용어 사전'), ('/criteria/', 'AI만렙 소개 기준')])]
+_EX = [(g, [(u, t) for u, t in L if os.path.exists(u.strip('/') + '/index.html')]) for g, L in _EX]
+_eb = (CSS + PCSS + '<style>.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:8px 0 18px}.exg a{display:block;border:1px solid #e3e5f0;border-radius:12px;padding:11px 13px;background:#fff;text-decoration:none;color:#1d1d2b;font-weight:700;line-height:1.45}.exg a:hover{border-color:#5b4cf0}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">💡 AI 궁금증</span><h1>AI 궁금증 해결 — 법·정책·순위·사용법 해설 모음</h1>' + '%%DATES%%'
+       + '<p>「AI로 만든 영상도 돈이 되나?」, 「AI 그림에 저작권이 있나?」, 「어떤 AI가 제일 좋나?」처럼 자주 묻는 질문을 공식 자료로 확인해 쉽게 풀었어요.</p>'
+       + ''.join('<h2>%s</h2><div class="exg">%s</div>' % (g, ''.join('<a href="%s">%s</a>' % (u, E(t)) for u, t in L)) for g, L in _EX if L) + GCSS)
+page('/explain/', 'AI 궁금증 해결 - 유튜브 수익·AI 기본법·저작권·성능 순위·일자리 해설 모음 | AI만렙',
+     'AI 영상 유튜브 수익 창출, AI 기본법 표시 의무, AI 그림 저작권, AI 성능 순위, AI가 대체할 직업까지. 자주 묻는 AI 질문을 공식 자료로 확인해 쉽게 풀었어요.',
+     'AI 궁금증', _eb, [], 'AI 궁금증 해결')
+_addsm('/explain/')
+print('explain hub', sum(len(L) for g, L in _EX))
