@@ -1151,7 +1151,7 @@ page('/youtube-ai-monetization/', 'AI 영상 유튜브 수익 창출 될까? 202
      'AI로 만든 유튜브 영상, 수익 창출 될까?')
 _put_ld('youtube-ai-monetization/index.html', [_crumb([('홈', '/'), ('AI 영상 수익 창출', '/youtube-ai-monetization/')])])
 _addsm('/youtube-ai-monetization/')
-for _fp in ('flow/youtube-shorts/index.html', 'flow/long-to-shorts/index.html', 'for/youtuber/index.html', 'task/shorts/index.html'):
+for _fp in ('flow/youtube-shorts/index.html', 'flow/long-to-shorts/index.html', 'flow/faceless-explainer/index.html', 'for/youtuber/index.html', 'task/shorts/index.html'):
     try:
         _h = open(_fp, encoding='utf-8').read()
     except Exception:
@@ -1388,7 +1388,7 @@ page('/youtube-monetization-check/', '유튜브 수익 창출 조건 계산기 2
      '유튜브 수익 창출 조건 계산기')
 _put_ld('youtube-monetization-check/index.html', [_crumb([('홈', '/'), ('유튜브 수익 창출 계산기', '/youtube-monetization-check/')])])
 _addsm('/youtube-monetization-check/')
-for _fp in ('youtube-ai-monetization/index.html', 'flow/youtube-shorts/index.html', 'flow/long-to-shorts/index.html', 'for/youtuber/index.html', 'task/shorts/index.html', 'explain/index.html', 'calc/index.html'):
+for _fp in ('youtube-ai-monetization/index.html', 'flow/youtube-shorts/index.html', 'flow/long-to-shorts/index.html', 'flow/faceless-explainer/index.html', 'flow/youtube-upload-pack/index.html', 'flow/youtube-thumbnail/index.html', 'for/youtuber/index.html', 'task/shorts/index.html', 'explain/index.html', 'calc/index.html'):
     try:
         _h = open(_fp, encoding='utf-8').read()
     except Exception:
