@@ -1118,7 +1118,7 @@ print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
 
 # ===== /changes/ 문 닫거나 이름 바뀐 AI (확인된 것만) =====
 CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 slug들, 출처명, 출처 URL)
-    ('2026-11-18', '새 기능', '제미나이 작업(Task) 모드 — 전화 걸기 · 결제 맡기기', 'gemini', '제미나이 4 하이드로젠 기반. 한국 포함 6개국 무료 순차 적용, 일부 기능은 미국 먼저. 정리: /gemini-tasks/', ['chatgpt', 'claude'], '구글 코리아 블로그', 'https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/'),
+    ('2026-11-18', '새 기능', '제미나이 작업 모드 발표', 'gemini', '전화 걸기 · 결제까지 맡기는 기능. 제미나이 4 하이드로젠 기반, 한국 포함 6개국 무료 순차 적용(일부 기능은 미국 먼저).', ['chatgpt', 'claude'], '구글 코리아 블로그', 'https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/'),
     ('2026-11-30', '이름 변경', '커서 → 그록 빌드(Grok Build)', 'cursor', '스페이스X가 인수한 AI 코드 편집기 커서의 데스크톱 앱 이름이 그록 빌드로 바뀌었어요. 기존 기능은 그대로이고, 깃허브 · 슬랙 호출 이름은 12월 7일부터 @Build예요.', ['github-copilot', 'claude-code', 'windsurf'], 'The Next Web(스페이스XSI 블로그 인용)', 'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window'),
     ('2026-12-01', '종료', 'remove.bg (리무브비지)', 'remove-bg', '배경 지우기 단독 사이트를 닫고 캔바로 합쳤어요. 개발자 API는 레오나르도 AI로 옮겨졌어요.', ['canva', 'photoroom', 'pixelcut'], 'remove.bg 안내(12/3 접속 시 캔바로 연결)', 'https://www.remove.bg'),
     ('2026-10-15', '종료', '카나나 (카카오)', 'kanana', '카카오가 따로 냈던 AI 메이트 앱·PC 서비스가 끝났어요. 카카오 AI는 카카오톡 안에서 써요.', ['chatgpt-kakao'], '카카오 AI 소식', 'https://www.kakaocorp.com/page/detail/11850'),
@@ -1250,7 +1250,7 @@ _md = ('<span class="meta" style="color:var(--brand);font-weight:700">🇰🇷 �
        + '<p><a class="cta g" href="/tool/adot/">SKT 에이닷 자세히</a> <a class="cta g" href="/ai-privacy/">AI에 넣은 대화, 학습에 쓰일까?</a> <a class="cta g" href="/free/">지금 바로 쓰는 무료 AI</a></p>'
        + '<h2 id="care">쓰기 전에 알아 둘 것</h2><ul><li>주민등록번호 · 계좌번호 · 비밀번호는 어떤 AI 대화창에도 넣지 마세요.</li><li>개인정보가 어떻게 저장 · 활용되는지는 각 서비스 이용약관 · 개인정보 처리방침이 공개되면 확인하세요. AI만렙도 출시 후 정리해 둘게요.</li><li>「모두의 AI」를 사칭한 문자 · 링크가 나올 수 있어요. 공식 카카오톡 채널, 통신사 공식 안내로만 시작하세요.</li></ul>'
        + '<h2>출처</h2><ul class="small">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(n)) for n, u in _MD_SRC) + '</ul>')
-page('/modu-ai/', '모두의 AI 총정리 — 12월 15일 출시, 톡톡박사·에이닷올·이음큐브 쓰는 법 (무료 국산 AI) | AI만렙',
+page('/modu-ai/', '모두의 AI 무료 사용법 — 12월 15일 출시, 톡톡박사·에이닷올·이음큐브 비교 | AI만렙',
      '정부 무료 AI 「모두의 AI」가 12월 15일 출시돼요. 카카오 톡톡박사(카톡) · SKT 에이닷올(전화·문자) · KT 이음큐브(TV) 차이, 시작 방법, 주의할 점을 공식 발표 기준으로 정리했어요.',
      '모두의 AI', _md,
      [('모두의 AI는 언제 나와요?', '2026년 12월 15일(화)에 세 서비스가 함께 열려요. 몇 시에 열리는지는 12월 4일 기준 발표되지 않았어요.'),
@@ -1284,7 +1284,7 @@ _g1 = ('<span class="meta" style="color:var(--brand);font-weight:700">⏰ 제미
        + '<h2 id="diff">Gem과 스킬, 뭐가 달라요?</h2><ul><li>Gem은 따로 떨어진 맞춤 챗봇이었다면, 스킬은 <b>아무 대화에서나 / 로 불러 쓰는</b> 작업 지시 묶음이에요.</li><li>이름 · 지시문 · 파일로 만드는 건 비슷해요.</li></ul>'
        + '<p><a class="cta g" href="/tool/gemini/">제미나이 자세히</a> <a class="cta g" href="/ai-privacy/">제미나이 대화 기록 설정</a></p>'
        + '<h2>출처</h2><ul class="small"><li><a href="https://support.google.com/gemini/answer/18560919" target="_blank" rel="noopener">Gemini 앱 도움말 — Gem에서 스킬로 전환 안내</a> (%s 확인)</li><li><a href="https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/" target="_blank" rel="noopener">구글 블로그 — 스킬 소개(2026년 9월 30일)</a></li></ul>' % TODAY)
-page('/gemini-gems-skills/', '제미나이 Gem 12월 17일 삭제 — 스킬로 옮기기·파일 백업 방법 (%s) | AI만렙' % _dday(2026, 12, 17),
+page('/gemini-gems-skills/', '제미나이 Gem 12월 17일 삭제 — 스킬 전환·파일 백업 방법 | AI만렙',
      '제미나이 Gem이 2026년 12월 17일 사라져요. 개인 계정은 11월 17일 스킬로 바뀌어 읽기 전용이 됐어요. 파일 백업, 스킬 쓰는 법, 계정별 일정을 구글 공식 도움말 기준으로 정리했어요.',
      '제미나이 Gem 삭제', _g1,
      [('제미나이 Gem은 언제 없어져요?', '개인 구글 계정(만 18세 이상)은 2026년 12월 17일에 Gem이 제미나이 앱에서 사라져요. 워크스페이스 계정은 2027년 3월이에요.'),
@@ -1299,7 +1299,7 @@ _g2 = ('<span class="meta" style="color:var(--brand);font-weight:700">⏰ 챗GPT
        + '<p class="small">Pro 등 다른 요금제와 최신 한도는 아래 공식 도움말에서 확인하세요.</p>'
        + '<p><a class="cta g" href="/tool/chatgpt/">챗GPT 자세히</a> <a class="cta g" href="/how/english/">AI로 영어 회화 연습하기</a></p>'
        + '<h2>출처</h2><ul class="small"><li><a href="https://help.openai.com/en/articles/8400625-voice-mode-faq" target="_blank" rel="noopener">OpenAI 도움말 — 음성 모드 FAQ</a> (%s 확인)</li><li><a href="https://help.openai.com/en/articles/20001274-gpt-live-faq" target="_blank" rel="noopener">OpenAI 도움말 — GPT-Live FAQ</a></li></ul>' % TODAY)
-page('/chatgpt-voice-live/', '챗GPT 음성 12월 11일 바뀜 — 고급·표준 음성 종료, Live 자동 전환·요금제별 사용량 (%s) | AI만렙' % _dday(2026, 12, 11),
+page('/chatgpt-voice-live/', '챗GPT 고급·표준 음성 12월 11일 종료 — Live 자동 전환·요금제별 사용량 | AI만렙',
      '챗GPT 고급 음성·표준 음성이 2026년 12월 11일 종료되고 Live 음성으로 자동 전환돼요. 무료·Go·Plus 요금제별 Live 사용량을 OpenAI 공식 도움말 기준으로 정리했어요.',
      '챗GPT 음성 전환', _g2,
      [('챗GPT 고급 음성은 언제 없어져요?', '2026년 12월 11일에 고급 음성과 표준 음성이 종료되고, 쓰던 사람은 Live 음성으로 자동 전환돼요.'),
@@ -1369,7 +1369,7 @@ _gt = ('<span class="meta" style="color:var(--brand);font-weight:700">🆕 제�
            '이 메일에 있는 일정을 캘린더에 넣어 줘. 다른 일정이랑 겹치면 먼저 알려 줘.'])
        + '<p><a class="cta g" href="/tool/gemini/">제미나이 자세히</a> <a class="cta g" href="/gemini-gems-skills/">12월 17일 Gem 삭제 안내</a> <a class="cta g" href="/vs/chatgpt-vs-gemini/">챗GPT vs 제미나이</a></p>'
        + '<h2>출처</h2><ul class="small"><li><a href="https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/" target="_blank" rel="noopener">구글 코리아 블로그 — 제미나이에게 업무를 맡겨보세요(2026년 11월 18일)</a> (%s 확인)</li></ul>' % TODAY)
-page('/gemini-tasks/', '제미나이 작업(Task) 모드 — 전화 걸기·결제 맡기는 법, 한국 무료 적용과 주의할 점 | AI만렙',
+page('/gemini-tasks/', '제미나이 작업(Task) 모드 — 전화·결제 기능과 한국 적용 범위, 켜는 법 | AI만렙',
      '제미나이가 직접 전화를 걸고 결제까지 하는 「작업」 기능(2026년 11월 18일 발표, 제미나이 4 하이드로젠). 한국 포함 6개국 무료 순차 적용, 켜는 법, 지출 한도·확인 설정, 맡길 일 예시.',
      '제미나이 작업 모드', _gt,
      [('제미나이 작업 모드는 한국에서도 무료예요?', '구글은 미국 · 한국 · 일본 · 캐나다 · 호주 · 인도 6개국에 무료로 차례대로 제공한다고 발표했어요. 일부 고급 기능과 문자(RCS) 요청은 미국에서 먼저 나와요.'),
@@ -1400,7 +1400,7 @@ _ks = ('<span class="meta" style="color:var(--brand);font-weight:700">🟡 카�
        + '<h2 id="care">쓰기 전에 알아 둘 것</h2><ul><li>대화 맥락을 읽고 먼저 도와주는 방식이라, <b>어떤 대화를 AI가 볼 수 있는지</b> 설정을 꼭 확인하세요.</li><li>송금 · 주문이 열리면 결제 전 확인 단계를 끄지 마세요.</li><li>시범 서비스는 기능 · 조건이 바뀔 수 있어요. 정식 출시 때 이 페이지를 고칠게요.</li></ul>'
        + '<p><a class="cta g" href="/modu-ai/">모두의 AI 총정리</a> <a class="cta g" href="/gemini-tasks/">제미나이 작업 모드(비슷한 기능)</a> <a class="cta g" href="/ai-privacy/">AI 개인정보 설정</a></p>'
        + '<h2>출처</h2><ul class="small"><li><a href="https://sateconomy.co.kr/news/view/1065579005319279" target="_blank" rel="noopener">토요경제 — 카나나 스페이스 12월 CBT, 카나나 앱 10월 15일 종료(2026년 10월 13일)</a></li><li><a href="https://dealsite.co.kr/articles/170521" target="_blank" rel="noopener">딜사이트 — 이프카카오26 카나나 스페이스 · 칸바스 공개(2026년 10월 13일)</a></li><li><a href="https://news.mtn.co.kr/article/2026110516005111988" target="_blank" rel="noopener">머니투데이방송 — 3분기 실적발표 「12월 파일럿 시작」(2026년 11월 5일)</a></li></ul>')
-page('/kanana-space/', '카나나 스페이스 — 카카오톡 AI 비서 12월 시범 운영, 칸바스·톡톡박사와 차이 | AI만렙',
+page('/kanana-space/', '카나나 스페이스란? 카카오톡 AI 비서 시범 일정·기능, 톡톡박사와 차이 | AI만렙',
      '카카오 카나나 스페이스: 카톡 화면을 두 손가락으로 쓸면 라이언 AI 비서가 메시지·일정을 처리. 12월 사전 신청자 일부 비공개 시범, PC용 칸바스, 챗GPT 포 카카오·톡톡박사와 차이 정리.',
      '카나나 스페이스', _ks,
      [('카나나 스페이스는 언제 쓸 수 있어요?', '2026년 12월에 사전 신청자 일부를 대상으로 비공개 시범을 해요. 정식 출시일은 아직 발표되지 않았어요.'),
