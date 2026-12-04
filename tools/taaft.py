@@ -1228,12 +1228,25 @@ _MD_SRC = [('대한민국 정책브리핑 — 대국민 서비스 「모두의 A
            ('연합뉴스(네이트 뉴스, 12/2)', 'https://m.news.nate.com/view/20261202n10247'),
            ('파이낸셜뉴스(12/2)', 'https://www.fnnews.com/news/202612021814436102'),
            ('KMJ(12/2)', 'https://www.kmjournal.net/news/articleView.html?idxno=14454')]
+# ── 출시 당일(12/15) 채우는 칸: 공식 안내로 확인한 것만 넣는다. 비어 있으면 표가 안 보인다. (절차: tools/modu_launch.md)
+MODU_LIVE = {
+    'checked': '',   # 예: '12월 15일 오전 10시 20분'
+    'rows': [        # (서비스, 바로가기·시작 방법, 대상·나이, 무료 범위·한도, 공식 안내 URL)
+        # ('카카오 톡톡박사', '', '', '', ''),
+        # ('SKT 에이닷올', '', '', '', ''),
+        # ('KT 이음큐브', '', '', '', ''),
+    ],
+}
+_mlive = ''
+if MODU_LIVE['checked'] and MODU_LIVE['rows']:
+    _mlive = ('<div class="box" style="border-color:#16a34a"><b>✅ 출시 후 확인된 정보</b> <span class="small">(%s 공식 안내 확인)</span><div class="tw"><table class="rt2"><tr><th>서비스</th><th>시작 방법</th><th>대상</th><th>무료 범위</th><th>공식 안내</th></tr>%s</table></div></div>'
+              % (E(MODU_LIVE['checked']), ''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (E(a1), E(b1) or '확인 중', E(c1) or '확인 중', E(d1) or '확인 중', ('<a href="%s" target="_blank" rel="noopener">열기</a>' % u1) if u1 else '확인 중') for a1, b1, c1, d1, u1 in MODU_LIVE['rows'])))
 try:
     _dleft = (datetime.date(2026, 12, 15) - TODAY_D).days
 except Exception:
     _dleft = None
 _md = ('<span class="meta" style="color:var(--brand);font-weight:700">🇰🇷 정부 무료 AI · %s</span><h1>모두의 AI 총정리 — 12월 15일 출시, 카톡·전화·TV로 쓰는 무료 국산 AI</h1>' % ('출시까지 D-%d' % _dleft if _dleft and _dleft > 0 else '출시 이후 정보는 공식 발표가 나오는 대로 고쳐요')
-       + '%%DATES%%'
+       + '%%DATES%%' + _mlive
        + '<p><b>모두의 AI</b>는 정부(과학기술정보통신부)가 지원하는 <b>전 국민 무료 AI 서비스</b>의 공동 이름이에요. SK텔레콤 · 카카오 · KT가 국산 AI 모델로 만든 세 서비스가 <b>2026년 12월 15일(화)</b>에 함께 열려요. 새 앱을 배우지 않아도 이미 쓰는 <b>전화 · 카카오톡 · TV</b>로 쓸 수 있게 만든 게 특징이에요.</p>'
        + '<div class="box"><b>한눈에</b><ul><li>출시: 2026년 12월 15일(화) — 몇 시에 열리는지는 아직 발표되지 않았어요</li><li>요금: 무료</li><li>입구 3가지: 전화·문자(SKT 에이닷올) · 카카오톡(카카오 톡톡박사) · TV(KT 이음큐브)</li><li>처음엔 기본 기능부터 시작해 기능을 단계적으로 늘리고, 완성은 내년 말을 목표로 한다고 밝혔어요</li></ul></div>'
        + '<h2 id="three">모두의 AI 3가지 비교 — 카카오 톡톡박사 · SKT 에이닷올 · KT 이음큐브</h2><div class="tw"><table class="rt2"><tr><th>서비스</th><th>만든 곳</th><th>쓰는 곳</th><th>발표된 특징</th></tr>'
