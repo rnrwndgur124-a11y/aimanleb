@@ -10,7 +10,7 @@ _g = {'__file__': os.path.join(HERE, 'grow.py')}
 exec(_src[:_src.find('def prompt_box')], _g)
 page, E = _g['page'], _g['E']
 
-KIND = [('/tool/', 'AI'), ('/task/', '할 일'), ('/for/', '직업별'), ('/vs/', '비교'), ('/how/', '활용법'), ('/what/', 'AI 소개'),
+KIND = [('/tool/', 'AI'), ('/task/', '할 일'), ('/for/', '직업별'), ('/vs/', '비교'), ('/how/', '활용법'), ('/flow/', 'AI 조합'), ('/what/', 'AI 소개'),
         ('/words/', '용어'), ('/prompts/', '프롬프트'), ('/events/', '행사'), ('/deals/', '혜택'), ('/news/', '뉴스'), ('/tools/', 'AI 도구'), ('/', '페이지')]
 SKIP = ('/search/', '/saved/', '/404', '/live-', '/learn/')
 items = []

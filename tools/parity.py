@@ -202,7 +202,7 @@ C['mini'] = _nm
 print('mini-tools', _nm)
 
 # ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
-_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/popular/', '🔥', '인기 AI', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/for/', '👥', '직업별', len(ROLES)),
+_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/popular/', '🔥', '인기 AI', None), ('/ai-ranking/', '🏅', 'AI 성능 순위', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/for/', '👥', '직업별', len(ROLES)),
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
        ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
@@ -944,3 +944,35 @@ for _r in ROLES:
     _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--AIJ--><p class="small" style="margin:14px 0">💼 AI가 이 직업을 대신할까? → <a href="/ai-jobs/">한국은행·한국고용정보원 자료로 본 AI와 일자리</a></p><!--/AIJ--><h2>자주 묻는 질문</h2>', 1)
     open(_fp, 'w', encoding='utf-8').write(_h); _nrj += 1
 print('role ai-jobs links', _nrj)
+
+# ── /ai-ranking/ AI 성능 순위: Arena(옛 LMArena) 텍스트 순위 스냅숏 (날짜·출처 명시) ──
+_AR_DATE = '2026-12-04'
+_AR = [(1, 'Gemini 4 Carbon', '구글', 1539, 'gemini'), (2, 'Gemini 4 Argon', '구글', 1528, 'gemini'), (3, 'Gemini 4 Neon', '구글', 1523, 'gemini'),
+       (4, 'Claude Opus 5.5', '앤트로픽', 1514, 'claude'), (5, 'Claude Fable 5.1', '앤트로픽', 1512, 'claude'), (6, 'Claude Opus 5', '앤트로픽', 1506, 'claude'),
+       (7, 'Muse Wonder', '메타', 1504, 'meta-ai'), (8, 'Gemini 4 Hydrogen', '구글', 1502, 'gemini'), (9, 'Claude Opus 4.6', '앤트로픽', 1502, 'claude'), (10, 'Gemini 3.8 Flash', '구글', 1501, 'gemini')]
+_arc = {}
+for _r in _AR:
+    _arc[_r[2]] = _arc.get(_r[2], 0) + 1
+_arb = (CSS + PCSS + '<style>.arl{list-style:none;padding:0;margin:8px 0 6px}.arl li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eef0f6;padding:10px 2px}.arl i{font-style:normal;font-weight:900;color:#5b4cf0;width:24px;text-align:right;flex:none}'
+        '.arl .m{flex:1;min-width:0}.arl .m b{display:block;font-size:16px}.arl .m small{color:#777;font-size:13px}.arl .sc{font-weight:800;font-variant-numeric:tabular-nums;flex:none}.arl a{flex:none;font-size:13.5px;border:1px solid #dcd8fb;border-radius:99px;padding:4px 10px;text-decoration:none;white-space:nowrap}.arc{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}'
+        '.arc span{border-radius:99px;background:#eef0ff;color:#3b2fd0;font-weight:700;padding:5px 12px;font-size:14px}</style>'
+        '<span class="meta" style="color:var(--brand);font-weight:700">🏅 AI 성능 순위</span><h1>AI 성능 순위 TOP 10 — 사람들이 블라인드로 고른 AI 모델 (2026년 12월)</h1>' + '%%DATES%%'
+        + '<p>같은 질문에 이름을 가린 AI 두 개가 답하고, 사람들이 더 나은 답에 투표해 점수를 매기는 <b>Arena(옛 LMArena) 텍스트 순위</b>예요. 가장 많이 인용되는 AI 순위 중 하나예요. 아래는 <b>%s 기준</b> 상위 10개예요.</p>' % _AR_DATE
+        + '<div class="arc">' + ''.join('<span>%s %d개</span>' % (E(k), v) for k, v in sorted(_arc.items(), key=lambda x: -x[1])) + '</div>'
+        + '<ol class="arl">' + ''.join('<li><i>%d</i><span class="m"><b>%s</b><small>%s</small></span><span class="sc">%d</span><a href="/tool/%s/">%s</a></li>' % (n, E(m), E(c), sc, sl, E(BY[sl]['n'])) for n, m, c, sc, sl in _AR) + '</ol>'
+        + '<p class="small" style="color:#777">점수가 1~2점 차이면 사실상 비슷한 수준이에요. 같은 모델도 「생각을 더 오래 하는 설정」에 따라 점수가 다르게 매겨져요. 출처: <a href="https://pydantic.dev/models/benchmarks/lmarena/" rel="nofollow noopener" target="_blank">Pydantic AI 모델 레지스트리의 Arena 텍스트 집계(12월 4일 갱신)</a>, <a href="https://metatext.io/benchmarks/lmarena-elo" rel="nofollow noopener" target="_blank">Metatext 집계</a> — 두 곳의 상위 순위가 같은 것을 확인했어요. 원본: <a href="https://lmarena.ai/leaderboard" rel="nofollow noopener" target="_blank">Arena 순위표</a>.</p>'
+        + '<h2>이 순위, 이렇게 보세요</h2><ul><li><b>모델 이름 ≠ 앱 이름</b>: 「Gemini 4 Carbon」은 제미나이 앱 안에서 쓰는 모델 중 하나예요. 무료 요금제에서 쓰는 모델은 이보다 가벼운 것일 수 있어요.</li>'
+        + '<li><b>대화·글쓰기 만족도 순위</b>예요. 코딩·여러 단계 일 처리(에이전트) 순위는 따로 매겨지고 순서가 달라요.</li>'
+        + '<li><b>한국어만의 순위는 아니에요.</b> 한국어로 쓸 땐 같은 질문을 2~3개 AI에 넣어 직접 비교해 보세요 → <a href="/vs/">AI 삼자대면</a></li>'
+        + '<li>점수가 높아도 <b>요금·무료 범위·개인정보</b>가 나에게 맞는지는 따로 봐야 해요 → <a href="/calc/">AI 구독료 계산기</a> · <a href="/free/">무료 AI</a></li></ul>'
+        + '<h2>다른 순위도 보기</h2><ul><li><a href="/rank/">한국인이 뽑은 AI 순위</a> — AI만렙 이용자 투표</li><li><a href="/popular/">이번 주 인기 AI</a> — AI만렙에서 많이 본 AI</li><li><a href="/rated/">이용자 별점 순위</a></li><li><a href="/models/">AI 모델 API 가격표</a> — 개발자용 요금 비교</li></ul>'
+        + GCSS)
+page('/ai-ranking/', 'AI 성능 순위 TOP 10 (2026년 12월) - Arena 블라인드 투표로 본 제미나이·클로드·메타 모델 순위 | AI만렙',
+     'AI 성능 순위 2026년 12월 4일 기준: 1위 Gemini 4 Carbon, 4위 Claude Opus 5.5, 7위 Muse Wonder. 사람들이 이름을 가린 두 AI의 답을 비교 투표한 Arena(옛 LMArena) 텍스트 순위 상위 10개와 보는 법.',
+     'AI 성능 순위', _arb, [('AI 성능 1위는 뭐예요?', '%s 기준 Arena 텍스트 순위 1위는 구글의 Gemini 4 Carbon(점수 1539)이에요. 상위 10개 중 구글 모델 5개, 앤트로픽(클로드) 모델 4개, 메타 모델 1개예요.' % _AR_DATE),
+                          ('이 순위는 어떻게 매겨요?', '같은 질문에 이름을 가린 AI 두 개가 답하고, 사람들이 더 나은 쪽에 투표한 결과를 체스 점수처럼 계산해요. 그래서 대화·글쓰기에서 사람들이 느끼는 만족도에 가까워요.')],
+     'AI 성능 순위 TOP 10')
+_put_ld('ai-ranking/index.html', [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'AI 성능 순위 TOP 10 (%s 기준)' % _AR_DATE,
+                                   'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': m} for n, m, c, sc, sl in _AR]}, _crumb([('홈', '/'), ('AI 성능 순위', '/ai-ranking/')])])
+_addsm('/ai-ranking/')
+print('ai-ranking ok')
