@@ -1953,7 +1953,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=4" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=5" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):
