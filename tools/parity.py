@@ -176,6 +176,7 @@ MINI = [
     ('🧮 계산·비교', [('/level/', '🎮', '내 AI 레벨 진단', '10문제 1분, Lv.1 AI 첫걸음 ~ Lv.10 AI 만렙과 레벨 올리는 법'),
                      ('/calc/', '💰', 'AI 구독료 계산기', '쓰는 AI를 체크하면 한 달·1년 요금을 원화로. 공식 요금 비교표 포함'),
                      ('/youtube-monetization-check/', '📺', '유튜브 수익 창출 계산기', '구독자·시청 시간·쇼츠 조회수로 남은 숫자, 2027년 2월 새 기준 D-day'),
+                     ('/hook-maker/', '🎣', '쇼츠 첫 문장(훅) 만들기', '주제만 넣으면 첫 문장 틀 16개, 복사·AI에게 더 받기'),
                      ('/script-length/', '⏱', '대본 길이 계산기', '대본 글자 수와 내 말하기 속도로 영상 길이, 쇼츠 3분 맞추기'),
                      ('/upload-check/', '✅', '업로드 전 검사기', '제목·설명란 글자 수와 챕터 타임코드 규칙 검사'),
                      ('/thumbnail-preview/', '🖼', '썸네일 글자 미리보기', '휴대폰·작은 칸 크기에서 글자가 읽히는지 확인, PNG 저장'),
@@ -1474,7 +1475,7 @@ print('yt features ok')
 _YT_FLOWS = {f['s']: f for f in FLOWS}
 _YTS = [
     ('💡', '기획·대본', '무슨 영상을 만들지 정하고, 끝까지 보게 만드는 대본을 써요.',
-     [('/how/youtube-script/#kit', '유튜브 대본 요청문 키트'), ('/how/shorts-script/#kit', '쇼츠 대본 요청문 키트'), ('/flow/faceless-explainer/', '얼굴 없이 내 해설로 정보 영상'), ('/task/youtube-summary/', '참고 영상 요약 AI'), ('/script-length/', '대본 길이 계산기')],
+     [('/how/youtube-script/#kit', '유튜브 대본 요청문 키트'), ('/how/shorts-script/#kit', '쇼츠 대본 요청문 키트'), ('/flow/faceless-explainer/', '얼굴 없이 내 해설로 정보 영상'), ('/task/youtube-summary/', '참고 영상 요약 AI'), ('/hook-maker/', '쇼츠 첫 문장(훅) 만들기'), ('/script-length/', '대본 길이 계산기')],
      ['chatgpt', 'claude', 'perplexity', 'lilys']),
     ('🎬', '제작·편집', '목소리·장면·자막을 붙이고 세로·가로로 편집해요.',
      [('/flow/youtube-shorts/', '쇼츠 한 편 만들기 5단계'), ('/flow/long-to-shorts/', '긴 영상을 쇼츠 여러 개로'), ('/task/subtitle/', '자막 다는 AI'), ('/task/tts/', 'AI 목소리'), ('/task/video-edit/', '영상 편집 AI'), ('/task/bgm/', '배경음악 AI'), ('/vs/capcut-vs-vrew/', '캡컷 vs 브루 비교'), ('/vs/typecast-vs-vrew/', '타입캐스트 vs 브루 비교')],
@@ -1656,3 +1657,41 @@ for _fp in ('flow/youtube-upload-pack/index.html',):
         _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--UCK--><div class="box" style="margin:14px 0">✅ 만든 챕터가 규칙에 맞는지 → <a href="/upload-check/"><b>업로드 전 검사기 (제목·설명란·챕터)</b></a></div><!--/UCK--><h2>자주 묻는 질문</h2>', 1)
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('upload check ok')
+
+# ── /hook-maker/ 쇼츠·영상 첫 문장(훅) 만들기 ──
+_HOOKS = ['{t}, 처음이면 이것부터 보세요.', '{t} 할 때 제일 많이 하는 실수 하나.', '{t}, 1분 만에 끝내는 순서.', '{t} 전에 꼭 확인할 3가지.', '{t}, 돈 안 들이고 해 봤습니다.', '아직도 {t} 이렇게 하세요?',
+          '{t}, 해 보니 생각과 달랐던 점.', '{t} 하기 전에 알았으면 좋았을 것.', '{t}, 이것만 바꿔도 달라져요.', '{t}, 초보와 고수의 차이 하나.', '{t}, 직접 비교해 봤습니다.', '{t}에서 아무도 말 안 해 주는 것.',
+          '{t}, 오늘 바로 써먹는 방법.', '{t} 하다가 실패했던 이유.', '{t}, 딱 하나만 기억하세요.', '{t}, 이 순서로 하면 덜 헤매요.']
+_hk = (CSS + PCSS + '<style>.hkf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hkf input{flex:1;min-width:200px;font-size:17px;padding:10px 12px;border:1.5px solid #d9dcea;border-radius:12px}.hkl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.hkl li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #e6e8f2;border-radius:12px;padding:10px 12px;background:#fff;font-size:16.5px;font-weight:700}'
+       '.hkl button{flex:none;border:0;background:#eef0ff;color:#3b2fd0;border-radius:10px;padding:6px 10px;font-weight:800;cursor:pointer}.hka{display:inline-block;margin:6px 0;background:#5b4cf0;color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;text-decoration:none}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜버 도구</span><h1>쇼츠 첫 문장(훅) 만들기 — 주제만 넣으면 16개</h1>' + '%%DATES%%'
+       + '<p>쇼츠는 처음 1~2초 안에 넘길지 말지가 정해진다고 유튜브가 안내해요. 주제를 넣으면 바로 쓸 수 있는 첫 문장 틀 16개를 만들어 줘요. 마음에 드는 걸 복사해서 <b>내 영상 내용에 맞게</b> 고쳐 쓰세요.</p>'
+       + '<div class="hkf"><input id="hkt" type="text" maxlength="30" placeholder="주제 예: 캡컷 자막 넣기" value="AI로 썸네일 만들기"></div>'
+       + '<ul class="hkl" id="hkl"></ul>'
+       + '<a class="hka" id="hka" href="/vs/">⚔️ AI에게 내 영상에 맞는 훅 10개 더 받기</a>'
+       + '<h2>훅을 쓸 때 지킬 것</h2><ul><li>첫 문장이 약속한 내용은 영상 안에서 꼭 보여 주세요. 내용과 다른 낚시 문장은 끝까지 보는 사람을 줄여요.</li><li>숫자(3가지, 1분)를 넣었다면 실제로 그 숫자대로 구성하세요.</li><li>같은 틀만 매번 쓰면 채널이 비슷해 보여요. 영상마다 바꾸고, 내 경험 한 줄을 붙이세요.</li></ul>'
+       + '<p class="src" style="font-size:13px;color:#777">참고: <a href="https://www.youtube.com/yt/creators/ko/" rel="nofollow noopener" target="_blank">YouTube 크리에이터 안내 — 쇼츠는 처음 1~2초가 중요</a></p>'
+       + '<p>대본 전체를 쓰려면 → <a href="/how/shorts-script/#kit">쇼츠 대본 키트</a> · <a href="/script-length/">대본 길이 계산기</a> · <a href="/youtube/">유튜브 AI 센터</a></p>'
+       + '<script>(function(){var H=' + _js.dumps(_HOOKS, ensure_ascii=False) + ',K="am_hk";function g(i){return document.getElementById(i)}function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
+         'function run(){var t=g("hkt").value.trim()||"내 주제";try{localStorage.setItem(K,t)}catch(e){}g("hkl").innerHTML=H.map(function(h){var s=h.replace("{t}",t);return"<li><span>"+E(s)+"</span><button type=\\"button\\" data-s=\\""+E(s)+"\\">복사</button></li>"}).join("");'
+         'g("hkl").querySelectorAll("button").forEach(function(b){b.onclick=function(){var s=b.getAttribute("data-s");(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b.textContent="✓"},function(){prompt("복사하세요",s)})}});'
+         'g("hka").href="/vs/?q="+encodeURIComponent("「"+t+"」 주제로 유튜브 쇼츠 첫 문장(훅) 10개를 만들어 줘. 15자 안팎, 영상에서 실제로 보여 줄 내용만 약속하고 과장·낚시는 빼 줘. 질문형·숫자형·반전형을 섞어 줘.")}'
+         'try{var s=localStorage.getItem(K);if(s)g("hkt").value=s}catch(e){}g("hkt").addEventListener("input",run);run()})();</script>'
+       + GCSS)
+page('/hook-maker/', '쇼츠 첫 문장(훅) 만들기 - 주제만 넣으면 16개 · 유튜브 쇼츠 시작 멘트 (무료) | AI만렙',
+     '유튜브 쇼츠·릴스 첫 문장(훅)을 주제만 넣으면 16개 만들어 줘요. 복사해서 내 영상에 맞게 고쳐 쓰고, AI에게 더 받아 볼 수도 있어요. 낚시 없이 끝까지 보게 만드는 훅 쓰는 법까지.',
+     '훅 만들기', _hk, [('쇼츠 첫 문장이 왜 중요해요?', '쇼츠는 피드를 넘기는 사람이 처음 1~2초 안에 계속 볼지 정해요. 첫 문장이 영상에서 무엇을 보여 줄지 짧고 분명하게 알려 주면 끝까지 보는 사람이 늘어요.'),
+                       ('여기 나온 문장을 그대로 써도 되나요?', '틀로 쓰되 내 영상 내용에 맞게 고쳐 쓰세요. 같은 틀만 반복하면 채널이 비슷해 보이고, 약속한 내용을 영상에서 꼭 보여 줘야 해요.')],
+     '쇼츠 첫 문장(훅) 만들기')
+_put_ld('hook-maker/index.html', [_crumb([('홈', '/'), ('훅 만들기', '/hook-maker/')])])
+_addsm('/hook-maker/')
+for _fp in ('how/shorts-script/index.html', 'flow/youtube-shorts/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--HKM-->.*?<!--/HKM-->', '', _h, flags=re.S)
+    if '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--HKM--><div class="box" style="margin:14px 0">🎣 첫 문장이 안 떠오를 때 → <a href="/hook-maker/"><b>쇼츠 첫 문장(훅) 만들기 — 주제만 넣으면 16개</b></a></div><!--/HKM--><h2>자주 묻는 질문</h2>', 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('hook maker ok')
