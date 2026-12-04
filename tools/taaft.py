@@ -625,6 +625,7 @@ def ev_li(e, past=False):
         when = '%d년 ' % a.year + when
     n = (a - TODAY_D).days
     badge = '' if past else ('<span class="dd">진행 중</span>' if a <= TODAY_D <= b else '<span class="dd">D-%d</span>' % n)
+    if not past and '날짜 미정' in nm: badge = '<span class="dd" style="background:#999">날짜 미정</span>'
     ics = ''
     if not past:
         ics_txt = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//aimanleb//KO\r\nBEGIN:VEVENT\r\nUID:%s@aimanleb.com\r\nDTSTART;VALUE=DATE:%s\r\nDTEND;VALUE=DATE:%s\r\nSUMMARY:%s\r\nLOCATION:%s\r\nURL:%s\r\nEND:VEVENT\r\nEND:VCALENDAR' % (
@@ -635,11 +636,22 @@ def ev_li(e, past=False):
             '<p class="small">출처: <a href="%s" target="_blank" rel="nofollow noopener">%s</a>%s</p></li>') % (kd, when, KIND[kd], badge, E(nm), E(pl), E(cost), E(ds), su, E(sn), ics)
 up = sorted([e for e in EVENTS if e[1] >= TODAY], key=lambda e: e[0])
 past = sorted([e for e in EVENTS if e[1] < TODAY], key=lambda e: e[0], reverse=True)
+_mon = []
+for _e in up:
+    if _e[8] != 'launch' or _e[0][:7] > TODAY[:7]: continue
+    _a, _b = datetime.date.fromisoformat(_e[0]), datetime.date.fromisoformat(_e[1])
+    _m = re.search(r'aimanleb\.com(/[a-z0-9-]+/)', _e[4])
+    _dd = ('D-%d' % (_a - TODAY_D).days) if _a == _b and _a > TODAY_D else ('오늘' if _a == _b == TODAY_D else '날짜 미정')
+    _w = ('%d/%d' % (_a.month, _a.day)) if _a == _b else '%d월 중' % _a.month
+    _nm = E(re.sub(r'\s*\(날짜 미정\)', '', _e[2]))
+    _mon.append('<tr><td style="white-space:nowrap"><b>%s</b></td><td>%s</td><td style="white-space:nowrap">%s</td></tr>' % (_w, ('<a href="%s">%s</a>' % (_m.group(1), _nm)) if _m else _nm, _dd))
+MONBOX = ('<div class="box"><b>🇰🇷 %d월에 바뀌는 AI — 출시 · 종료 · 변경</b><div class="tw"><table class="rt2">%s</table></div><p class="small">%d월 %d일 기준 · 날짜가 확정되지 않은 건 D-day를 붙이지 않아요 · 이미 바뀐 것은 <a href="/changes/">바뀐 AI 기록</a></p></div>' % (TODAY_D.month, ''.join(_mon), TODAY_D.month, TODAY_D.day)) if _mon else ''
 ebody = (CSS + '<style>.evl{list-style:none;padding:0}.evl li{border:1px solid #eef0f6;border-radius:16px;padding:14px;margin:10px 0;background:#fff}.evl h3{margin:4px 0;font-size:18px}'
          '.dd{background:#ff4d4f;color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;margin-left:6px}.evf button{border:1px solid #d9dcef;background:#fff;border-radius:99px;padding:7px 13px;margin:0 4px 6px 0;font-size:14px;cursor:pointer}.evf button.on{background:#5b4cf0;color:#fff;border-color:#5b4cf0}'
          '.evp li{opacity:.75}</style>'
          '<span class="meta" style="color:var(--brand);font-weight:700">📅 AI 행사</span><h1>AI 행사·컨퍼런스 일정 %d</h1>' % TODAY_D.year
          + '<p>국내외 AI 전시회·컨퍼런스·축제·서비스 출시일을 날짜순으로 모았어요. 공식 페이지나 기사로 <b>확인된 일정만</b> 올려요. 📅 버튼을 누르면 휴대폰 캘린더에 바로 추가돼요. (마지막 확인 %s)</p>' % TODAY
+         + MONBOX
          + '<div class="evf"><button class="on" data-k="">전체</button><button data-k="kr">🇰🇷 국내</button><button data-k="world">🌏 해외</button><button data-k="launch">🚀 출시</button></div>'
          + '<h2>⏰ 다가오는 행사 %d개</h2><ul class="evl">' % len(up) + ''.join(ev_li(e) for e in up) + '</ul>'
          + '<details><summary><b>지난 행사 %d개</b></summary><ul class="evl evp">' % len(past) + ''.join(ev_li(e, True) for e in past) + '</ul></details>'
@@ -1106,6 +1118,7 @@ print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
 
 # ===== /changes/ 문 닫거나 이름 바뀐 AI (확인된 것만) =====
 CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 slug들, 출처명, 출처 URL)
+    ('2026-11-18', '새 기능', '제미나이 작업(Task) 모드 — 전화 걸기 · 결제 맡기기', 'gemini', '제미나이 4 하이드로젠 기반. 한국 포함 6개국 무료 순차 적용, 일부 기능은 미국 먼저. 정리: /gemini-tasks/', ['chatgpt', 'claude'], '구글 코리아 블로그', 'https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/'),
     ('2026-11-30', '이름 변경', '커서 → 그록 빌드(Grok Build)', 'cursor', '스페이스X가 인수한 AI 코드 편집기 커서의 데스크톱 앱 이름이 그록 빌드로 바뀌었어요. 기존 기능은 그대로이고, 깃허브 · 슬랙 호출 이름은 12월 7일부터 @Build예요.', ['github-copilot', 'claude-code', 'windsurf'], 'The Next Web(스페이스XSI 블로그 인용)', 'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window'),
     ('2026-12-01', '종료', 'remove.bg (리무브비지)', 'remove-bg', '배경 지우기 단독 사이트를 닫고 캔바로 합쳤어요. 개발자 API는 레오나르도 AI로 옮겨졌어요.', ['canva', 'photoroom', 'pixelcut'], 'remove.bg 안내(12/3 접속 시 캔바로 연결)', 'https://www.remove.bg'),
     ('2026-10-15', '종료', '카나나 (카카오)', 'kanana', '카카오가 따로 냈던 AI 메이트 앱·PC 서비스가 끝났어요. 카카오 AI는 카카오톡 안에서 써요.', ['chatgpt-kakao'], '카카오 AI 소식', 'https://www.kakaocorp.com/page/detail/11850'),
