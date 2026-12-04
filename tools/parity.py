@@ -1402,3 +1402,45 @@ for _fp in ('youtube-ai-monetization/index.html', 'flow/youtube-shorts/index.htm
         continue
     open(_fp, 'w', encoding='utf-8').write(_h)
 print('yt check ok')
+
+# ── /youtube-ai-features/ 유튜브 안에 있는 AI 기능 정리 (크리에이터용) ──
+_yf = (CSS + PCSS + '<style>.src{font-size:13px;color:#777}.yfc{display:grid;gap:12px;margin:12px 0}.yfc>div{border:1px solid #e6e8f2;border-radius:16px;padding:14px 16px;background:#fff}.yfc h3{margin:0 0 6px;font-size:18px}.yfc p{margin:4px 0;line-height:1.6}.yfc .w{font-size:14px;color:#555}.yfc .k{display:inline-block;font-size:12.5px;font-weight:800;color:#5b4cf0;background:#f0eeff;border-radius:99px;padding:2px 9px;margin-bottom:6px}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜브 수익 창출</span><h1>유튜브 안에 있는 AI 기능 정리 — 자동 더빙·쇼츠 AI·챕터 (2026)</h1>' + '%%DATES%%'
+       + '<div class="box"><b>먼저 결론</b><ul><li>따로 돈 내는 AI 없이도 <b>유튜브 스튜디오와 쇼츠 안에 무료 AI 기능</b>이 여러 개 들어 있어요.</li>'
+       + '<li>한국 크리에이터에게 가장 쓸모 있는 건 <b>자동 더빙</b>이에요. 한국어 영상을 영어 더빙 트랙으로 바꿔 해외 시청자에게 보여 줄 수 있어요.</li>'
+       + '<li>기능마다 나라·언어별로 <b>순차 적용</b>이라 내 채널에 아직 안 보일 수 있어요.</li></ul></div>'
+       + '<h2>기능별 정리</h2><div class="yfc">'
+       + '<div><span class="k">유튜브 스튜디오</span><h3>🌏 자동 더빙</h3><p>영상 속 말을 번역해 다른 언어 음성 트랙을 자동으로 만들어요. 더빙된 영상은 설명란에 「자동 더빙됨」 표시가 붙고, 시청자는 원래 소리로 바꿔 들을 수 있어요.</p>'
+       + '<p><b>한국어 영상 → 영어</b>(원래 목소리의 높낮이·억양을 살리는 「표현형 음성」 지원) 또는 <b>인도네시아어</b>로 더빙돼요. 2026년 2월 모든 채널로 확대됐고, 지원 언어는 27개예요.</p>'
+       + '<p class="w">켜는 곳: 유튜브 스튜디오의 「고급 설정」(내 채널에 열려 있을 때). 올리기 전에 더빙을 미리 듣고 고를 수도 있어요. 유튜브는 더빙 트랙이 원래 영상 추천에 불리하지 않다고 밝혔어요. 이름·전문 용어는 틀릴 수 있으니 꼭 들어 보세요.</p></div>'
+       + '<div><span class="k">쇼츠</span><h3>🎬 쇼츠 안에서 영상 만들기 (비오 3 패스트)</h3><p>쇼츠 만들기 화면에서 글을 넣으면 소리까지 있는 짧은 영상 클립을 만들어요. 구글 딥마인드의 영상 모델을 쇼츠용으로 맞춘 것으로, 무료이고 480p예요.</p>'
+       + '<p class="w">AI로 만든 장면에는 AI 표시와 보이지 않는 워터마크가 붙어요. 이것만 이어 붙인 영상은 수익 창출 심사에서 불리할 수 있으니 내 해설을 중심에 두세요.</p></div>'
+       + '<div><span class="k">쇼츠 · YouTube Create 앱</span><h3>🔁 제미나이 옴니 리믹스·대화형 편집</h3><p>2026년 5월부터 쇼츠 리믹스와 YouTube Create 앱에서 제미나이 옴니로 다른 쇼츠를 바탕으로 새 장면을 만들 수 있어요(무료). 2026년 메이드 온 유튜브에서는 글로 「말 자르기·음악 맞추기·첫 문구 넣기·장면 순서 바꾸기」를 시키는 대화형 편집 도우미를 발표했어요.</p>'
+       + '<p class="w">나라·언어별로 차례로 열리는 기능이라 아직 안 보일 수 있어요.</p></div>'
+       + '<div><span class="k">유튜브 스튜디오</span><h3>🧭 자동 챕터</h3><p>설명란에 타임코드를 적지 않아도 유튜브가 자동으로 챕터를 만들 수 있어요. 직접 적으면 자동 챕터보다 우선해요. 직접 적을 땐 첫 줄이 00:00이고, 3개 이상·각 10초 이상이어야 해요.</p>'
+       + '<p class="w">자막으로 챕터 타임코드를 한 번에 만드는 법 → <a href="/flow/youtube-upload-pack/">제목·설명란·챕터 정리 조합</a></p></div></div>'
+       + '<p class="src">출처: <a href="https://support.google.com/youtube/answer/15569972?hl=ko" rel="nofollow noopener" target="_blank">YouTube 고객센터 — 자동 더빙 사용하기</a> · <a href="https://blog.youtube/news-and-events/youtube-auto-dubbing-expressive-speech/" rel="nofollow noopener" target="_blank">유튜브 공식 블로그 — 자동 더빙 확대(2026.2)</a> · <a href="https://blog.youtube/intl/ko-kr/news-and-events/generative-ai-creation-tools-made-on-youtube-2025/" rel="nofollow noopener" target="_blank">유튜브 공식 블로그 — 비오 3 패스트</a> · <a href="https://blog.youtube/news-and-events/youtube-news-google-io-2026/" rel="nofollow noopener" target="_blank">유튜브 공식 블로그 — Google I/O 2026</a> · <a href="https://blog.youtube/intl/ko-kr/news-and-events/made-on-youtube-new-tools-power-creation-journey-kr/" rel="nofollow noopener" target="_blank">메이드 온 유튜브 2026</a> · <a href="https://support.google.com/youtube/answer/9884579?hl=ko" rel="nofollow noopener" target="_blank">YouTube 고객센터 — 동영상 챕터</a></p>'
+       + '<h2>유튜브 밖 AI와 같이 쓰면</h2><ul><li>내 목소리를 살린 다국어 더빙·자막 → <a href="/flow/video-dubbing/">영상 더빙 조합</a> · <a href="/task/dubbing/">더빙 AI</a></li><li>쇼츠 한 편 처음부터 → <a href="/flow/youtube-shorts/">쇼츠 만들기 5단계</a></li>'
+       + '<li>얼굴 없이 정보 영상 → <a href="/flow/faceless-explainer/">내 해설로 정보 영상 만들기</a></li><li>수익 창출 기준·남은 숫자 → <a href="/youtube-monetization-check/">유튜브 수익 창출 조건 계산기</a> · <a href="/youtube-ai-monetization/">AI 영상 수익 창출 정책</a></li></ul>'
+       + '<p class="small" style="color:#777">※ 유튜브 공식 안내를 요약했어요. 기능 이름·메뉴 위치는 바뀔 수 있으니 YouTube 스튜디오에서 확인하세요.</p>' + GCSS)
+page('/youtube-ai-features/', '유튜브 AI 기능 정리 2026 - 자동 더빙 한국어·쇼츠 AI 영상·자동 챕터 켜는 법 | AI만렙',
+     '유튜브 스튜디오와 쇼츠 안에 있는 무료 AI 기능 정리. 한국어 영상을 영어로 바꾸는 자동 더빙(27개 언어), 쇼츠 비오 3 패스트, 제미나이 옴니 리믹스, 자동 챕터까지 켜는 곳과 주의점.',
+     '유튜브 AI 기능', _yf, [('유튜브 자동 더빙은 한국어도 되나요?', '네. 유튜브 고객센터 기준 한국어 영상은 영어(표현형 음성 지원) 또는 인도네시아어로 자동 더빙돼요. 2026년 2월 모든 채널로 확대됐어요.'),
+                          ('자동 더빙을 켜면 원래 영상 추천에 불리한가요?', '유튜브는 자동 더빙 트랙이 원래 영상의 추천에 불리하지 않고, 다른 언어 시청자에게 발견되는 데 도움이 될 수 있다고 밝혔어요.')],
+     '유튜브 안에 있는 AI 기능 정리')
+_put_ld('youtube-ai-features/index.html', [_crumb([('홈', '/'), ('유튜브 AI 기능', '/youtube-ai-features/')])])
+_addsm('/youtube-ai-features/')
+for _fp in ('youtube-ai-monetization/index.html', 'youtube-monetization-check/index.html', 'for/youtuber/index.html', 'flow/video-dubbing/index.html', 'task/dubbing/index.html', 'flow/youtube-shorts/index.html', 'explain/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--YAF-->.*?<!--/YAF-->', '', _h, flags=re.S)
+    if _fp.startswith('explain'):
+        _h = _h.replace('<h2>⚖️ 법·정책·돈</h2><div class="exg">', '<h2>⚖️ 법·정책·돈</h2><div class="exg"><!--YAF--><a href="/youtube-ai-features/">유튜브 안에 있는 AI 기능 (자동 더빙 등)</a><!--/YAF-->', 1)
+    elif '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--YAF--><div class="box" style="margin:14px 0">🌏 한국어 영상을 영어로 자동 더빙? → <a href="/youtube-ai-features/"><b>유튜브 안에 있는 무료 AI 기능 정리</b></a></div><!--/YAF--><h2>자주 묻는 질문</h2>', 1)
+    else:
+        continue
+    open(_fp, 'w', encoding='utf-8').write(_h)
+print('yt features ok')

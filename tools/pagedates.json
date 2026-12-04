@@ -8901,6 +8901,11 @@
 "/words/": {
 "pub": "2026-12-01"
 },
+"/youtube-ai-features/": {
+"h": "bd8a0d58dcba",
+"mod": "2026-12-05",
+"pub": "2026-12-05"
+},
 "/youtube-ai-monetization/": {
 "h": "5dfeec046ef6",
 "mod": "2026-12-05",
