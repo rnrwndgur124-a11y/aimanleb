@@ -529,7 +529,7 @@ sb = ('<h1>➕ AI 서비스 등록 신청</h1><p>AI만렙에 소개되길 원하
       '<p><label>어떤 일에 쓰나요? (예: PPT 만들기, 자막)<br><input name="t" style="width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:16px"></label></p>'
       '<p><label>연락받을 이메일<br><input name="e" type="email" required style="width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:16px"></label></p>'
       '<p><button class="cta" style="border:0;cursor:pointer">메일로 신청하기</button></p><p class="small" style="color:#777">버튼을 누르면 내용이 채워진 메일 창이 열려요. 보내기만 누르면 신청 끝. 사실과 다른 내용은 싣지 않아요.</p></form>'
-      '<h2>이렇게 소개돼요</h2><ul><li>AI 상세 페이지(무료·한국어·이럴 때·비슷한 AI)</li><li>맞는 “할 일” 페이지 목록</li><li>「새로 들어온 AI」에 날짜와 함께</li></ul><h2>추천 자리 (유료, 준비 중)</h2><p>할 일 페이지 맨 위 「추천」 자리와 첫 화면 소개 자리를 유료로 열 예정이에요. 방문자 수가 기준을 넘으면 먼저 신청한 곳부터 안내드려요. 추천 자리에는 항상 <b>「광고」</b> 표시를 붙이고, 무료 등록 순위는 돈으로 바꾸지 않아요.</p>'
+      '<h2>이렇게 소개돼요</h2><ul><li>AI 상세 페이지(무료·한국어·이럴 때·비슷한 AI)</li><li>맞는 “할 일” 페이지 목록</li><li>「새로 들어온 AI」에 날짜와 함께</li<li>소개되면 회사 홈페이지에 달 수 있는 <a href="/badge/">「AI만렙에 소개된 AI」 배지</a>(무료)</li></ul><h2>추천 자리 (유료, 준비 중)</h2><p>할 일 페이지 맨 위 「추천」 자리와 첫 화면 소개 자리를 유료로 열 예정이에요. 방문자 수가 기준을 넘으면 먼저 신청한 곳부터 안내드려요. 추천 자리에는 항상 <b>「광고」</b> 표시를 붙이고, 무료 등록 순위는 돈으로 바꾸지 않아요.</p>'
       '<script>document.getElementById("sf").onsubmit=function(ev){ev.preventDefault();var f=this,v=function(k){return f.elements[k].value};var b="서비스 이름: "+v("n")+"\\n공식 주소: "+v("u")+"\\n한 줄 소개: "+v("d")+"\\n무료: "+v("f")+"\\n쓰임새: "+v("t")+"\\n연락처: "+v("e");'
       'location.href="mailto:rnrwndgur124@naver.com?subject="+encodeURIComponent("[AI만렙 등록 신청] "+v("n"))+"&body="+encodeURIComponent(b)};</script>')
 out.append(page('/submit/', 'AI 서비스 등록 신청 (무료) | AI만렙', '내 AI 서비스를 AI만렙에 무료로 등록 신청하세요. 확인 후 할 일별 페이지와 새로 들어온 AI에 소개됩니다.', 'AI 등록 신청', sb, [], 'AI 서비스 등록 신청'))
@@ -1911,7 +1911,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/newsletter/', '뉴스레터 무료 구독', None, '매주 3분 요약'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
                     ('/events/', 'AI 행사', '%d개' % C['events'], ''), ('/deals/', 'AI 혜택', '%d개' % C['deals'], '')]),
         ('🎡 놀이·체험', [('/playground/', 'AI 놀이터', None, '운세·사주·궁합·타로·삼행시'), ('/#chat', 'AI 채팅', None, '공개 채팅방')]),
-        ('🏢 AI만렙', [('/about/', '소개', None, ''), ('/install/', '앱 설치', None, '홈 화면에 추가'), ('/submit/', 'AI 등록 신청', None, '무료'), ('/business/', '회사 AI 도입 상담', None, ''), ('/advertise/', '광고·제휴', None, ''),
+        ('🏢 AI만렙', [('/about/', '소개', None, ''), ('/install/', '앱 설치', None, '홈 화면에 추가'), ('/submit/', 'AI 등록 신청', None, '무료'), ('/badge/', '소개 배지', None, '만든 회사용'), ('/business/', '회사 AI 도입 상담', None, ''), ('/advertise/', '광고·제휴', None, ''),
                       ('/contact/', '문의하기', None, ''), ('/privacy/', '개인정보처리방침', None, ''), ('/terms/', '이용약관', None, '')])]
 mbody = ('<span class="meta" style="color:var(--brand);font-weight:700">☰ 전체 메뉴</span><h1>AI만렙 전체 메뉴</h1>'
          '<p>AI만렙의 모든 페이지로 가는 길을 한곳에 모았어요. 숫자는 %s 기준 실제 개수예요.</p>' % TODAY

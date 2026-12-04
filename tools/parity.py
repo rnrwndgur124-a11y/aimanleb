@@ -304,3 +304,62 @@ for _t in T:
         _h = _h.replace('<h2>이런 일에 써요</h2>', '<!--XTRA-->' + _PRCSS + _blk + '<!--/XTRA--><h2>이런 일에 써요</h2>', 1)
         open(_f, 'w', encoding='utf-8').write(_h); _ins += 1
 print('tool extras', _ins)
+
+from urllib.parse import quote
+# ── 소개 배지 (만든 회사가 자기 사이트에 달면 AI만렙으로 링크) ──
+_BADGE = '''<svg xmlns="http://www.w3.org/2000/svg" width="232" height="56" viewBox="0 0 232 56"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#9333EA"/></linearGradient></defs><rect x=".5" y=".5" width="231" height="55" rx="12" fill="%s" stroke="url(#g)"/><rect x="10" y="10" width="36" height="36" rx="9" fill="url(#g)"/><rect x="17" y="31" width="5" height="9" rx="2" fill="#fff" opacity=".55"/><rect x="25.5" y="26" width="5" height="14" rx="2" fill="#fff" opacity=".8"/><rect x="34" y="20" width="5" height="20" rx="2" fill="#fff"/><path d="M36.5 13l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#D9F99D"/><text x="56" y="24" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="11" fill="%s">한국 AI 모음 AI만렙에</text><text x="56" y="42" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15.5" font-weight="700" fill="%s">소개된 AI ✓</text></svg>'''
+open('assets/badge.svg', 'w', encoding='utf-8').write(_BADGE % ('#fff', '#666', '#1d1d2b'))
+open('assets/badge-dark.svg', 'w', encoding='utf-8').write(_BADGE % ('#14141f', '#aab', '#fff'))
+
+def _bcode(s, n, dark=False):
+    return '<a href="https://aimanleb.com/tool/%s/" target="_blank" rel="noopener"><img src="https://aimanleb.com/assets/badge%s.svg" alt="%s - AI만렙에 소개된 AI" width="232" height="56"></a>' % (s, '-dark' if dark else '', n.replace('"', ''))
+
+_BJS = ('<script>document.addEventListener("click",function(e){var b=e.target.closest(".bcp");if(!b)return;var t=document.getElementById(b.dataset.t);'
+        'try{navigator.clipboard.writeText(t.value)}catch(x){t.select();document.execCommand("copy")}b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="코드 복사"},1500)})</script>')
+_BCSS = '<style>.bdg{border:1px dashed #ccd;border-radius:12px;padding:10px 12px;margin:8px 0 16px;background:#fcfcff}.bdg textarea{width:100%;box-sizing:border-box;font:12px/1.5 monospace;border:1px solid #dde;border-radius:8px;padding:6px;height:64px;margin:6px 0}.bdg .bcp{border:1px solid #ccd;background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer}</style>'
+_bi = 0
+for _t in T:
+    if _t['st'].startswith('서비스 종료'):
+        continue
+    _f = 'tool/%s/index.html' % _t['s']
+    try:
+        _h = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--BDG-->.*?<!--/BDG-->', '', _h, flags=re.S)
+    if '<h2>자주 묻는 질문</h2>' not in _h:
+        continue
+    _blk = ('<!--BDG-->' + _BCSS + '<details class="bdg"><summary><b>🏷 %s을 만든 회사라면 — 소개 배지 달기</b></summary>'
+            '<p class="small" style="margin:8px 0 4px">회사 홈페이지에 아래 코드를 붙이면 이 배지가 보여요. 누르면 이 소개 페이지로 와요. 무료예요.</p>'
+            '<p><img src="/assets/badge.svg" alt="AI만렙에 소개된 AI 배지" width="232" height="56" loading="lazy"></p>'
+            '<textarea id="bc-%s" readonly>%s</textarea><button type="button" class="bcp" data-t="bc-%s">코드 복사</button> <a class="small" href="/badge/">어두운 배지·안내 →</a></details>%s'
+            '<p class="small" style="margin:-6px 0 18px">✏️ 정보가 틀렸나요? <a href="mailto:rnrwndgur124@naver.com?subject=%s">고칠 내용 알려 주기</a> — 확인 후 바로 고쳐요.</p><!--/BDG-->'
+            % (E(_t['n']), _t['s'], E(_bcode(_t['s'], _t['n'])), _t['s'], _BJS, quote('[AI만렙 정보 수정] %s (/tool/%s/)' % (_t['n'], _t['s']))))
+    _h = _h.replace('<h2>자주 묻는 질문</h2>', _blk + '<h2>자주 묻는 질문</h2>', 1)
+    open(_f, 'w', encoding='utf-8').write(_h); _bi += 1
+
+_bopts = ''.join('<option value="%s">%s</option>' % (_t['s'], E(_t['n'])) for _t in sorted(LIVE, key=lambda x: x['n']))
+_bb = (CSS + PCSS + _BCSS + '<span class="meta" style="color:var(--brand);font-weight:700">🏷 소개 배지</span><h1>AI만렙 소개 배지 — 우리 AI가 소개됐다면 무료로 달아 보세요</h1>' + '%%DATES%%'
+       + '<p>AI만렙에 소개된 AI 서비스는 회사 홈페이지·블로그·깃허브 README에 <b>「AI만렙에 소개된 AI」 배지</b>를 달 수 있어요. 비용은 없고, 배지를 누르면 한국어 소개 페이지(요금·쓰는 법·비슷한 AI)로 연결돼요.</p>'
+       + '<h2>1. 내 AI 고르기</h2><p><select id="bsel" style="font-size:16px;padding:8px;border-radius:10px;border:1px solid #ccd;max-width:100%%">%s</select></p>' % _bopts
+       + '<h2>2. 배지 모양 고르기</h2><p><label><input type="radio" name="bth" value="" checked> 밝은 배지</label> &nbsp; <label><input type="radio" name="bth" value="-dark"> 어두운 배지</label></p>'
+       + '<p id="bprev" style="padding:14px;border-radius:12px;background:#f3f4f8"><img id="bimg" src="/assets/badge.svg" width="232" height="56" alt="배지 미리 보기"></p>'
+       + '<h2>3. 코드 복사해서 붙이기</h2><div class="bdg"><b>HTML (홈페이지)</b><textarea id="bch" readonly></textarea><button type="button" class="bcp" data-t="bch">코드 복사</button></div>'
+       + '<div class="bdg"><b>마크다운 (깃허브 README·노션)</b><textarea id="bcm" readonly></textarea><button type="button" class="bcp" data-t="bcm">코드 복사</button></div>'
+       + '<h2>우리 AI가 아직 없다면</h2><p><a class="cta" href="/submit/">AI 서비스 등록 신청 →</a> 확인 후 소개 페이지를 만들어 드려요.</p>'
+       + '<p class="small" style="color:#777">배지는 AI만렙이 그 서비스를 보증한다는 뜻이 아니에요. 소개 내용이 틀렸다면 소개 페이지의 「정보가 틀렸나요?」로 알려 주세요.</p>'
+       + '<script>(function(){var s=document.getElementById("bsel"),h=document.getElementById("bch"),m=document.getElementById("bcm"),im=document.getElementById("bimg"),pv=document.getElementById("bprev");'
+       + 'var q=(location.hash||"").slice(1);if(q&&s.querySelector("option[value=\\""+q+"\\"]"))s.value=q;'
+       + 'function u(){var th=(document.querySelector("input[name=bth]:checked")||{}).value||"",sl=s.value,n=s.options[s.selectedIndex].text.replace(/"/g,"");'
+       + 'var img="https://aimanleb.com/assets/badge"+th+".svg",url="https://aimanleb.com/tool/"+sl+"/";im.src="/assets/badge"+th+".svg";pv.style.background=th?"#2a2a38":"#f3f4f8";'
+       + 'h.value="<a href=\\""+url+"\\" target=\\"_blank\\" rel=\\"noopener\\"><img src=\\""+img+"\\" alt=\\""+n+" - AI만렙에 소개된 AI\\" width=\\"232\\" height=\\"56\\"></a>";'
+       + 'm.value="[!["+n+" - AI만렙에 소개된 AI]("+img+")]("+url+")"}'
+       + 's.onchange=u;document.querySelectorAll("input[name=bth]").forEach(function(r){r.onchange=u});u()})();</script>' + _BJS + GCSS)
+page('/badge/', 'AI만렙 소개 배지 - AI 서비스 홈페이지에 무료로 다는 「AI만렙에 소개된 AI」 | AI만렙',
+     'AI만렙에 소개된 AI 서비스라면 회사 홈페이지·블로그·깃허브 README에 무료 배지를 달 수 있어요. HTML·마크다운 코드 복사, 밝은·어두운 배지.',
+     '소개 배지', _bb, [('배지를 달면 돈이 드나요?', '아니요, 무료예요.'),
+                      ('배지를 누르면 어디로 가요?', 'AI만렙의 그 AI 소개 페이지(요금·쓰는 법·비슷한 AI)로 가요.'),
+                      ('우리 AI가 목록에 없어요.', '「AI 서비스 등록 신청」 페이지에서 신청하면 확인 후 소개 페이지를 만들어요.')], 'AI만렙 소개 배지')
+_addsm('/badge/')
+C['badge'] = _bi
+print('badge pages', _bi)
