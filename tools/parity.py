@@ -138,7 +138,7 @@ _nb = (CSS + PCSS + '<span class="meta" style="color:var(--brand);font-weight:70
           % (len(LIVE), len(NAT_T.get('미국', [])), len(NAT_T.get('한국', [])), len(NAT_T.get('중국', [])))
        + '<h2>지역별 AI 개수</h2><div class="rbar">' + ''.join('<div class="r"><span>%s</span><div><div class="b" style="width:%d%%"></div></div><span class="n">%d</span></div>' % (E(rn), max(2, round(c * 100 / _mx)), c) for rn, ns, c in sorted(_rg, key=lambda x: -x[2]) if c) + '</div>'
        + ''.join('<h2>%s</h2><p class="chips">%s</p>' % (E(rn), ''.join('<a href="%s">%s<i>%d</i></a>' % (nat_url(n), E(n), len(NAT_T[n])) for n in sorted(ns, key=lambda n: -len(NAT_T.get(n, []))) if NAT_T.get(n))) for rn, ns, c in sorted(_rg, key=lambda x: -x[2]) if c)
-       + '<h2>AI가 1~2개인 나라</h2>' + ''.join('<div id="n-%d"><b>%s</b>: %s</div>' % (sum(map(ord, n)) % 100000, E(n), ', '.join('<a href="/tool/%s/">%s</a>' % (t['s'], E(t['n'])) for t in NAT_T[n])) for n in _small)
+       + '<h2>AI가 1~2개인 나라</h2>' + ''.join('<div id="n-%d"><b>%s</b>: %s</div>' % (sum(map(ord, n)) % 100000, E(n), ', '.join('<a href="/tool/%s/" style="white-space:nowrap">%s</a>' % (t['s'], E(t['n'])) for t in NAT_T[n])) for n in _small)
        + '<p><a class="cta g" href="/tools/kr/">🇰🇷 한국 AI 서비스</a><a class="cta g" href="/companies/">🏢 회사별 AI</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>' + NOTE)
 page('/countries/', '나라별 AI 지도 - 미국·한국·중국 AI 서비스 몇 개? (%d년 %d월) | AI만렙' % (TODAY_D.year, TODAY_D.month),
      'AI 서비스 %d개를 나라별로: 미국 %d개, 한국 %d개, 중국 %d개, 독일 %d개 등 %d개 나라. 지역별 개수와 나라별 AI 목록.' % (len(LIVE), len(NAT_T.get('미국', [])), len(NAT_T.get('한국', [])), len(NAT_T.get('중국', [])), len(NAT_T.get('독일', [])), len(NAT_T)),

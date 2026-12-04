@@ -430,7 +430,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
     free = [t['n'] for t in live if t['fr'] == 'Y']
     rel = [(k2, v) for k2, v in TASKS.items() if v[1] == grp and k2 != k]
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live))
-            + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 <b>' + E(', '.join(free[:4])) + '</b>' + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
+            + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 ' + ', '.join('<b style="white-space:nowrap">%s</b>' % E(x) for x in free[:4]) + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
             + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
             + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
