@@ -562,6 +562,12 @@ TOOLS = [
 ('tavus', 'Tavus', 'Tavus', '미국', 'Y', 'L', 'https://www.tavus.io', '실시간으로 얼굴 보며 대화하는 AI 아바타와 영상 API를 만드는 플랫폼.', '영상 통화하듯 말하는 AI 상담원·튜터를 만들 때', ['avatar', 'agent-builder', 'cs-bot'], '2026-12-04', '', ''),
 ('getimg', 'getimg.ai', 'Webrockets', '폴란드', 'N', 'L', 'https://getimg.ai', '여러 최신 모델로 이미지 생성·편집·업스케일·배경 제거를 한곳에서 하는 이미지 AI.', '모델을 바꿔 가며 이미지를 만들고 다듬을 때', ['image', 'photo-edit', 'upscale', 'bg-remove'], '2026-12-04', '', ''),
 ('elai', 'Elai', 'Elai.io', '미국', 'L', 'L', 'https://elai.io', '대본이나 발표 자료를 AI 아바타가 설명하는 영상으로 바꿔 주는 도구.', '교육·사내 안내 영상을 촬영 없이 만들 때', ['avatar', 'video', 'ppt'], '2026-12-04', '', ''),
+('wayground','웨이그라운드 (Wayground, 옛 퀴즈즈)','Quizizz','미국','Y','L','https://wayground.com','이름이 퀴즈즈(Quizizz)에서 웨이그라운드로 바뀐 수업 활동 플랫폼. 주제·문서·영상을 넣으면 AI가 퀴즈·연습 문제·단어 카드·수업 계획을 만들어 줘요. 선생님은 무료로 가입할 수 있어요.','수업용 퀴즈·연습 문제를 AI로 바로 만들기',['quiz-make', 'teacher'],'2026-12-04','',''),
+('studocu','스터독 (Studocu)','Studocu','네덜란드','L','L','https://www.studocu.com','전 세계 학생들이 올린 노트 5천만 개 이상과 AI 공부 도구를 한곳에 모은 서비스. 내 자료로 AI 퀴즈·단어 카드·요약을 만들고 강의 녹음도 해요. 앱도 있어요.','내 노트·강의 자료로 시험 대비 퀴즈·단어 카드 만들기',['study', 'flashcard', 'summary'],'2026-12-04','',''),
+('mapify','맵파이 (Mapify)','Xmind','싱가포르','L','L','https://mapify.so','마인드맵 프로그램 엑스마인드(Xmind) 팀이 만든 AI. PDF·문서·웹페이지·유튜브 영상·음성을 넣으면 한 장의 마인드맵으로 정리해 줘요. 크롬 확장과 앱도 있어요.','긴 문서·유튜브 영상을 마인드맵 한 장으로 정리',['mindmap', 'youtube-summary', 'pdf-chat'],'2026-12-04','',''),
+('picwish','픽위시 (PicWish)','Wangxu Technology','중국','L','L','https://picwish.com','사진 배경 지우기, 흐린 사진 선명하게, 필요 없는 물체·글자 지우기, AI 배경 만들기를 자동으로 해 주는 사진 편집 AI. 웹·윈도·맥·앱 모두 있어요.','상품 사진 배경 지우고 새 배경 만들기',['bg-remove', 'product-photo', 'upscale'],'2026-12-04','',''),
+('photopea','포토피아 (Photopea)','Photopea','체코','Y','Y','https://www.photopea.com','설치 없이 브라우저에서 쓰는 무료 사진 편집기. 포토샵(PSD) 파일도 열고 레이어 편집이 돼요. 배경 지우기·이미지 바꾸기 같은 AI 기능은 무료로는 하루 사용이 제한되고 유료(광고 제거 포함)에서 넉넉해요.','포토샵 없이 PSD 파일 열고 사진 편집하기',['photo-edit', 'bg-remove', 'design'],'2026-12-04','',''),
+('hostinger-ai','호스팅어 AI 빌더 (Hostinger AI Builder)','Hostinger','리투아니아','N','L','https://www.hostinger.com/ai-builder','만들고 싶은 홈페이지·웹앱을 말로 설명하면 AI가 만들어 주고 도메인·호스팅까지 한 번에 올려 주는 서비스. 웹호스팅 회사 호스팅어가 만들었어요. 유료 요금제에 들어 있어요.','말로 설명해 홈페이지·웹앱 만들고 바로 공개하기',['web-app'],'2026-12-04','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
