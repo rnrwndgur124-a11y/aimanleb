@@ -88,7 +88,7 @@ _cb = (CSS + PCSS + '<span class="meta" style="color:var(--brand);font-weight:70
        + '<h2>AI를 2개 이상 만든 회사 %d곳</h2><div class="cgrid">%s</div>' % (len(_big), ''.join(
            '<a href="/company/%s/"><b>%s <i>%d</i></b><small>%s · %s</small></a>' % (CO_PAGE[c], E(c), len(CO_T[c]), E(CO_T[c][0]['nat']), E(', '.join(t['n'] for t in rank(CO_T[c])[:3]))) for c in _big))
        + '<h2>그 밖의 회사 %d곳</h2><input class="flt" id="cflt" placeholder="회사나 AI 이름으로 찾기 (예: 카카오, 캡컷)" aria-label="회사 찾기">' % len(_one)
-       + '<p class="chips" id="clist">' + ''.join('<a href="/tool/%s/" data-k="%s">%s<i>%s</i></a>' % (CO_T[c][0]['s'], E((c + ' ' + CO_T[c][0]['n']).lower()), E(c), E(' · ' + CO_T[c][0]['n'])) for c in _one) + '</p>'
+       + '<style>#clist a{white-space:normal;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}</style><p class="chips" id="clist">' + ''.join('<a href="/tool/%s/" data-k="%s">%s<i>%s</i></a>' % (CO_T[c][0]['s'], E((c + ' ' + CO_T[c][0]['n']).lower()), E(c), E(' · ' + CO_T[c][0]['n'])) for c in _one) + '</p>'
        + '<script>(function(){var i=document.getElementById("cflt");if(!i)return;i.addEventListener("input",function(){var q=i.value.trim().toLowerCase();document.querySelectorAll("#clist a").forEach(function(a){a.style.display=!q||a.dataset.k.indexOf(q)>=0?"":"none"})})})();</script>'
        + NOTE)
 page('/companies/', 'AI 회사 목록 %d곳 - 구글·오픈AI·네이버 등 회사별 AI 서비스 | AI만렙' % len(CO_T),
@@ -329,12 +329,12 @@ for _t in T:
     _h = re.sub(r'<!--BDG-->.*?<!--/BDG-->', '', _h, flags=re.S)
     if '<h2>자주 묻는 질문</h2>' not in _h:
         continue
-    _blk = ('<!--BDG-->' + _BCSS + '<details class="bdg"><summary><b>🏷 %s을 만든 회사라면 — 소개 배지 달기</b></summary>'
+    _blk = ('<!--BDG-->' + _BCSS + '<details class="bdg"><summary><b>🏷 이 AI를 만든 회사라면 — 소개 배지 달기</b></summary>'
             '<p class="small" style="margin:8px 0 4px">회사 홈페이지에 아래 코드를 붙이면 이 배지가 보여요. 누르면 이 소개 페이지로 와요. 무료예요.</p>'
             '<p><img src="/assets/badge.svg" alt="AI만렙에 소개된 AI 배지" width="232" height="56" loading="lazy"></p>'
             '<textarea id="bc-%s" readonly>%s</textarea><button type="button" class="bcp" data-t="bc-%s">코드 복사</button> <a class="small" href="/badge/">어두운 배지·안내 →</a></details>%s'
             '<p class="small" style="margin:-6px 0 18px">✏️ 정보가 틀렸나요? <a href="mailto:rnrwndgur124@naver.com?subject=%s">고칠 내용 알려 주기</a> — 확인 후 바로 고쳐요.</p><!--/BDG-->'
-            % (E(_t['n']), _t['s'], E(_bcode(_t['s'], _t['n'])), _t['s'], _BJS, quote('[AI만렙 정보 수정] %s (/tool/%s/)' % (_t['n'], _t['s']))))
+            % (_t['s'], E(_bcode(_t['s'], _t['n'])), _t['s'], _BJS, quote('[AI만렙 정보 수정] %s (/tool/%s/)' % (_t['n'], _t['s']))))
     _h = _h.replace('<h2>자주 묻는 질문</h2>', _blk + '<h2>자주 묻는 질문</h2>', 1)
     open(_f, 'w', encoding='utf-8').write(_h); _bi += 1
 
@@ -410,3 +410,34 @@ if _d0:
          '오늘의 AI', _dly, [('오늘의 AI는 어떻게 고르나요?', 'AI만렙이 쓰는 법을 정리해 둔 AI 중 무료로 시작할 수 있는 것을 날마다 돌아가며 소개해요. 광고를 받고 고르지 않아요.')], '오늘의 AI')
     _addsm('/daily/')
     print('daily pool', len(_DJ), 'today', _d0[0])
+
+# ── AI 상세: 이 AI를 많이 쓰는 직업 (직업별 AI로 연결) ──
+_ri = 0
+for _t in T:
+    if _t['st'].startswith('서비스 종료'):
+        continue
+    _f = 'tool/%s/index.html' % _t['s']
+    try:
+        _h = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--ROLEC-->.*?<!--/ROLEC-->', '', _h, flags=re.S)
+    _tk = set(tasks_of(_t))
+    _sc = []
+    for _i, (_rs, _rn, _ric, _rd, _rtk, _rtips) in enumerate(ROLES):
+        _o = len(_tk & set(_rtk))
+        if _o:
+            _sc.append((-_o, _i, _rs, _rn, _ric))
+    _sc.sort()
+    if not _sc:
+        continue
+    _blk = ('<!--ROLEC--><h2>👥 이런 직업에서 많이 써요</h2><p>' + ''.join('<a class="bg t" href="/for/%s/">%s %s</a>' % (x[2], x[4], E(x[3])) for x in _sc[:5])
+            + '<a class="bg t more" href="/for/">직업 %d개 전체</a></p><!--/ROLEC-->' % len(ROLES))
+    if '<!--BDG-->' in _h:
+        _h = _h.replace('<!--BDG-->', _blk + '<!--BDG-->', 1)
+    elif '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', _blk + '<h2>자주 묻는 질문</h2>', 1)
+    else:
+        continue
+    open(_f, 'w', encoding='utf-8').write(_h); _ri += 1
+print('role chips', _ri)
