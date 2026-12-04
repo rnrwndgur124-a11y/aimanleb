@@ -1929,7 +1929,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=1" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=2" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):
@@ -1942,7 +1942,11 @@ for _r, _ds, _fs in os.walk('.'):
             _h = open(_p, encoding='utf-8').read()
         except Exception:
             continue
-        if '/assets/am.js' in _h or '</body>' not in _h:
+        if _AMJS in _h or '</body>' not in _h:
             continue
-        open(_p, 'w', encoding='utf-8').write(_h.replace('</body>', _AMJS + '</body>', 1)); _inj += 1
+        if '/assets/am.js' in _h:
+            _h2 = re.sub(r'<script src="/assets/am\.js\?v=\d+" defer></script>', _AMJS, _h)
+        else:
+            _h2 = _h.replace('</body>', _AMJS + '</body>', 1)
+        open(_p, 'w', encoding='utf-8').write(_h2); _inj += 1
 print('am.js injected', _inj)

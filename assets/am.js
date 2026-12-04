@@ -39,7 +39,7 @@
     var nav = document.querySelector('header .nav nav');
     if (nav && !document.getElementById('amfree')) {
       var st = document.createElement('style');
-      st.textContent = '.amf{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 10px;font-size:13px;background:transparent;color:inherit;cursor:pointer;margin:0 4px;white-space:nowrap;font-family:inherit}.amf.on{background:#e6f7ee;color:#127a3e;border-color:#9dd9b4;font-weight:700}';
+      st.textContent = '.amf{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 10px;font-size:13px;background:transparent;color:#e3e6ff;cursor:pointer;margin:0 4px;white-space:nowrap;font-family:inherit}.amf.on{background:#e6f7ee;color:#127a3e;border-color:#9dd9b4;font-weight:700}';
       document.head.appendChild(st);
       var b = document.createElement('button'); b.type = 'button'; b.id = 'amfree'; b.className = 'amf'; b.title = '켜면 유료 AI를 목록에서 숨겨요';
       b.onclick = function () { setOn(!isOn()); apply(); };

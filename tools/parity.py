@@ -198,3 +198,22 @@ page('/mini-tools/', 'AI 미니 도구 %d개 - 구독료 계산기·AI 비교·�
 _addsm('/mini-tools/')
 C['mini'] = _nm
 print('mini-tools', _nm)
+
+# ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
+_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')),
+       ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
+       ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
+       ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
+       ('/mini-tools/', '🧰', '미니 도구', C.get('mini')), ('/rank/', '🏆', '순위', None)]
+_ETB = ('<!--ETABS--><nav class="etabs" aria-label="종류별로 보기"><style>.etabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 8px;margin:0 auto 16px;max-width:980px}'
+        '.etabs::-webkit-scrollbar{display:none}.etabs a{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid #e1e3ee;border-radius:12px;padding:7px 11px;text-decoration:none;color:#1d1d2b;background:#fff;font-size:14px;white-space:nowrap}'
+        '.etabs a:hover{border-color:#5b4cf0}.etabs i{font-style:normal;font-weight:800;color:#5b4cf0;font-size:13px}</style>'
+        + ''.join('<a href="%s">%s %s%s</a>' % (u, e, E(n), (' <i>%s</i>' % format(c, ',')) if isinstance(c, int) else '') for u, e, n, c in _ET)
+        + '</nav><!--/ETABS-->')
+_hh = open('index.html', encoding='utf-8').read()
+if '<!--ETABS-->' in _hh:
+    _hh = re.sub(r'<!--ETABS-->.*?<!--/ETABS-->', lambda m: _ETB, _hh, 1, flags=re.S)
+elif '<!--FEED-->' in _hh:
+    _hh = _hh.replace('<!--FEED-->', _ETB + '<!--FEED-->', 1)
+open('index.html', 'w', encoding='utf-8').write(_hh)
+print('home tabs', len(_ET))
