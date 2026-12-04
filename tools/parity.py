@@ -468,3 +468,51 @@ for _t in T:
         continue
     open(_f, 'w', encoding='utf-8').write(_h); _ri += 1
 print('role chips', _ri)
+
+# ── 구조화 데이터(검색 결과에 앱 정보·목록·경로 표시) ──
+_CATMAP = {'코딩': 'DeveloperApplication', '이미지·디자인': 'DesignApplication', '영상': 'MultimediaApplication', '목소리·음악': 'MultimediaApplication',
+           '업무': 'BusinessApplication', '공부·검색': 'EducationalApplication', '글쓰기·대화': 'BusinessApplication', '한국 AI': 'BusinessApplication'}
+def _ld(obj):
+    return '<script type="application/ld+json" data-am="ld">' + _js.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+def _crumb(items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': 'https://aimanleb.com' + u} for i, (n, u) in enumerate(items)]}
+def _put_ld(f, objs):
+    try:
+        h = open(f, encoding='utf-8').read()
+    except Exception:
+        return False
+    h = re.sub(r'<script type="application/ld\+json" data-am="ld">.*?</script>', '', h, flags=re.S)
+    if '</head>' not in h:
+        return False
+    h = h.replace('</head>', _ld({'@context': 'https://schema.org', '@graph': objs}) + '</head>', 1)
+    open(f, 'w', encoding='utf-8').write(h)
+    return True
+_nld = 0
+for _t in LIVE:
+    _tk = tasks_of(_t)
+    _grp = TASKS[_tk[0]][1] if _tk and _tk[0] in TASKS else '업무'
+    _app = {'@type': 'SoftwareApplication', 'name': _t['n'], 'url': 'https://aimanleb.com/tool/%s/' % _t['s'], 'sameAs': _t['url'],
+            'description': _t['d'], 'applicationCategory': _CATMAP.get(_grp, 'BusinessApplication'),
+            'author': {'@type': 'Organization', 'name': _t['co']}}
+    if _t['fr'] in ('Y', 'L'):
+        _app['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW', 'description': FREE[_t['fr']]}
+    if _put_ld('tool/%s/index.html' % _t['s'], [_app, _crumb([('홈', '/'), ('AI 찾기', '/tasks/'), (_t['n'], '/tool/%s/' % _t['s'])])]):
+        _nld += 1
+for _k, _v in TASKS.items():
+    _f = 'task/%s/index.html' % _k
+    try:
+        _h = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    _sl = []
+    for _m in re.finditer(r'<a class="nm" href="/tool/([a-z0-9\-]+)/">', _h):
+        if _m.group(1) not in _sl: _sl.append(_m.group(1))
+    _il = {'@type': 'ItemList', 'name': _v[0] + ' 추천', 'numberOfItems': len(_sl),
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': 'https://aimanleb.com/tool/%s/' % s} for i, s in enumerate(_sl[:50])]}
+    if _put_ld(_f, [_il, _crumb([('홈', '/'), ('할 일로 AI 찾기', '/tasks/'), (_v[0], '/task/%s/' % _k)])]):
+        _nld += 1
+for _r in ROLES:
+    _f = 'for/%s/index.html' % _r[0]
+    if _put_ld(_f, [_crumb([('홈', '/'), ('직업별 AI', '/for/'), (_r[1], '/for/%s/' % _r[0])])]):
+        _nld += 1
+print('ld+json pages', _nld)
