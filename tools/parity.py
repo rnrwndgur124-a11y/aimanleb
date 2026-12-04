@@ -1339,3 +1339,65 @@ for _fp in ('for/student/index.html', 'for/teen/index.html', 'task/homework/inde
         _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--AHR--><div class="box" style="margin:14px 0">🎓 과제·시험에 AI 써도 될까? → <a href="/ai-homework-rules/"><b>학생이 알아야 할 기준 6가지</b></a></div><!--/AHR--><h2>자주 묻는 질문</h2>', 1)
     open(_fp, 'w', encoding='utf-8').write(_h)
 print('homework rules ok')
+
+# ── /youtube-monetization-check/ 유튜브 수익 창출 조건 계산기 (2027.2.1 새 기준 포함) ──
+_yc = (CSS + PCSS + '<style>.src{font-size:13px;color:#777}.ycf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.ycf label{display:block;font-size:14px;font-weight:700;color:#333}.ycf input{width:100%;box-sizing:border-box;font-size:18px;padding:10px 12px;border:1.5px solid #d9dcea;border-radius:12px;margin-top:4px}.ycr{display:grid;gap:10px;margin:14px 0}.ycr .c{border:1px solid #e6e8f2;border-radius:14px;padding:12px 14px;background:#fff}.ycr .c.ok{border-color:#9fd9b3;background:#f2fbf5}.ycr .h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800}.ycr .h span{white-space:nowrap;font-size:14px;padding:3px 9px;border-radius:99px;background:#eef0f6}.ycr .ok .h span{background:#1f9d55;color:#fff}.ycr .b{height:8px;border-radius:9px;background:#eef0f6;overflow:hidden;margin:7px 0 3px}.ycr .b i{display:block;height:100%;background:#5b4cf0}.ycr .ok .b i{background:#1f9d55}.ycr p{margin:3px 0;font-size:14px;color:#555;line-height:1.55}.ycs{display:grid;gap:10px;margin:10px 0}.ycs div{border:1px solid #e6e8f2;border-radius:14px;padding:12px 14px}.ycs p{margin:4px 0;font-size:14px;line-height:1.55;color:#444}.ycd{background:#1d1b3a;color:#fff;border-radius:14px;padding:12px 14px;margin:10px 0}.ycd b{color:#ffd66b}@media(max-width:520px){.ycf{grid-template-columns:1fr}}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜브 수익 창출</span><h1>유튜브 수익 창출 조건 계산기 — 2027년 2월 바뀌는 기준까지</h1>' + '%%DATES%%'
+       + '<div class="box"><b>먼저 결론</b><ul><li><b>2027년 2월 1일부터</b> 새로 신청하는 채널의 광고 수익 기준이 <b>두 배</b>가 돼요: 긴 영상 시청 <b>8,000시간</b>(최근 365일) 또는 쇼츠 조회 <b>2,000만 회</b>(최근 90일). 구독자 1,000명 조건은 그대로예요.</li>'
+       + '<li>그 전에 이미 파트너 프로그램(YPP)에 들어간 채널은 새 기준을 다시 받지 않아요.</li>'
+       + '<li>같은 날부터 쇼츠 광고·구독 수익은 <b>최근 90일 쇼츠 조회 1,000만 회 이상</b>인 채널만 받아요. 아래로 내려가도 YPP 자격과 긴 영상 수익은 그대로고, 다시 넘으면 자동으로 재개돼요.</li></ul></div>'
+       + '<div class="ycd" id="ycd"></div>'
+       + '<h2>내 채널 숫자 넣기</h2><p class="small" style="color:#666">YouTube 스튜디오 → 수익 창출 메뉴에서 볼 수 있는 숫자예요. 이 기기에만 저장돼요.</p>'
+       + '<div class="ycf"><div><label for="ys">구독자 수</label><input id="ys" type="number" min="0" inputmode="numeric" placeholder="예: 650"></div>'
+       + '<div><label for="yh">긴 영상 공개 시청 시간 (최근 365일, 시간)</label><input id="yh" type="number" min="0" inputmode="numeric" placeholder="예: 2100"></div>'
+       + '<div><label for="yv">쇼츠 조회수 (최근 90일)</label><input id="yv" type="number" min="0" inputmode="numeric" placeholder="예: 1200000"></div>'
+       + '<div><label for="yu">공개 업로드 수 (최근 90일)</label><input id="yu" type="number" min="0" inputmode="numeric" placeholder="예: 8"></div></div>'
+       + '<div class="ycr" id="ycr"></div>'
+       + '<p class="src">기준 출처: <a href="https://support.google.com/youtube/answer/72857?hl=ko" rel="nofollow noopener" target="_blank">YouTube 고객센터 — YouTube에서 수익 창출하는 방법</a> · <a href="https://support.google.com/youtube/answer/13429240?hl=ko" rel="nofollow noopener" target="_blank">확장된 YouTube 파트너 프로그램 개요</a> · <a href="https://support.google.com/youtube/answer/12504220?hl=ko" rel="nofollow noopener" target="_blank">Shorts 수익 창출 정책</a> · <a href="https://blog.youtube/intl/ko-kr/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" rel="nofollow noopener" target="_blank">유튜브 공식 블로그 — YPP 변경 사항(2026.8)</a> · <a href="https://v.daum.net/v/VLwzyQx2Af" rel="nofollow noopener" target="_blank">지디넷코리아(2026.8)</a></p>'
+       + '<h2>단계별 기준 한눈에</h2><div class="ycs">'
+       + '<div><b>💛 팬 후원</b> <span class="small">멤버십·Super Thanks·쇼핑 등</span><p>지금: 구독자 500 + 최근 90일 공개 업로드 3개 + (시청 3,000시간 또는 쇼츠 300만)</p><p>2027.2.1부터: 이번 발표에 바뀐다는 내용 없음</p></div>'
+       + '<div><b>💰 광고 수익</b> <span class="small">긴 영상·쇼츠 광고, 프리미엄</span><p>지금: 구독자 1,000 + (시청 4,000시간 또는 쇼츠 1,000만)</p><p>2027.2.1부터 새 신청: 구독자 1,000 + (시청 <b>8,000</b>시간 또는 쇼츠 <b>2,000만</b>)</p></div>'
+       + '<div><b>📱 쇼츠 수익 받기</b><p>지금: YPP 가입 채널</p><p>2027.2.1부터: 매달 최근 90일 쇼츠 조회 <b>1,000만</b> 이상</p></div></div>'
+       + '<p class="small" style="color:#666">시청 시간은 공개한 긴 영상 기준이고, 쇼츠 조회수는 유효 조회만 세요. 광고 수익은 만 18세 이상이거나, 18세 이상 보호자가 애드센스로 대신 받을 수 있어야 해요. 수익 배분은 긴 영상 55%, 쇼츠는 크리에이터 몫으로 나눈 금액의 45%예요.</p>'
+       + '<h2>AI로 시청 시간 늘리기</h2><ul><li>긴 영상 1편을 쇼츠 여러 개로 → <a href="/flow/long-to-shorts/">롱폼에서 쇼츠 뽑기 조합</a></li><li>쇼츠 한 편을 처음부터 → <a href="/flow/youtube-shorts/">AI로 쇼츠 만들기 5단계</a></li>'
+       + '<li>끝까지 보게 만드는 대본 → <a href="/how/youtube-script/">유튜브 대본 요청문 키트</a></li><li>AI로 만든 영상이 수익 심사에서 막히지 않게 → <a href="/youtube-ai-monetization/">AI 영상 수익 창출 정책 정리</a></li></ul>'
+       + '<p class="small" style="color:#777">※ 기준은 유튜브 공식 안내를 요약했어요. 심사는 유튜브가 채널 전체를 보고 판단하고 기간도 걸리니, 최신 기준은 YouTube 스튜디오와 고객센터에서 확인하세요.</p>'
+       + '''<script>(function(){var D=new Date('2027-02-01T00:00:00+09:00'),now=new Date(),dd=Math.ceil((D-now)/864e5),ids=['ys','yh','yv','yu'],K='am_ytc';
+function n(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v}
+function f(x){return Math.round(x).toLocaleString('ko-KR')}
+function pc(a,b){return Math.min(100,Math.round(a/b*100))}
+function card(t,ok,pct,lines){return '<div class="c'+(ok?' ok':'')+'"><div class="h">'+t+'<span>'+(ok?'충족 ✅':pct+'%')+'</span></div><div class="b"><i style="width:'+pct+'%"></i></div>'+lines.filter(function(l){return l}).map(function(l){return '<p>'+l+'</p>'}).join('')+'</div>'}
+function best(s,h,v,S,H,V){var a=Math.min(1,s/S),b=Math.max(Math.min(1,h/H),Math.min(1,v/V));return Math.round(Math.min(a,b)*100)}
+function miss(s,S,u,h,H,v,V){var a=[];if(s<S)a.push('구독자 '+f(S-s)+'명');if(u!==null&&u<3)a.push('공개 업로드 '+(3-u)+'개');var t=(h>=H||v>=V)?'':'시청 '+f(H-h)+'시간 또는 쇼츠 '+f(V-v)+'회';return (a.length?a.join(' · ')+' 더':'')+(a.length&&t?', 그리고 ':'')+(t?t+' 더':'')}
+function run(){var s=n('ys'),h=n('yh'),v=n('yv'),u=n('yu');try{localStorage.setItem(K,JSON.stringify([s,h,v,u]))}catch(e){}
+var o='';
+var fOk=s>=500&&u>=3&&(h>=3000||v>=3e6);o+=card('팬 후원 (멤버십·Super Thanks)',fOk,Math.min(best(s,h,v,500,3000,3e6),u>=3?100:Math.round(u/3*100)),[fOk?'지금 신청할 수 있는 숫자예요.':miss(s,500,u,h,3000,v,3e6)]);
+var aOk=s>=1000&&(h>=4000||v>=1e7);var need=Math.max(0,4000-h);o+=card('광고 수익 · 지금 기준',aOk,best(s,h,v,1000,4000,1e7),[aOk?'지금 기준을 채웠어요. 2월 1일 전에 YPP에 들어가면 새 기준을 다시 받지 않아요.':miss(s,1000,null,h,4000,v,1e7),(!aOk&&dd>0&&need>0&&v<1e7)?'1월 31일까지 시청 시간을 채우려면 하루 평균 약 <b>'+f(Math.ceil(need/dd))+'시간</b> 더 필요해요(심사 기간이 걸리니 여유 있게).':'']);
+var nOk=s>=1000&&(h>=8000||v>=2e7);o+=card('광고 수익 · 2027.2.1 새 기준',nOk,best(s,h,v,1000,8000,2e7),[nOk?'새 기준도 채웠어요.':miss(s,1000,null,h,8000,v,2e7)]);
+var sOk=v>=1e7;o+=card('쇼츠 수익 · 2027.2.1부터',sOk,pc(v,1e7),[sOk?'최근 90일 쇼츠 조회 1,000만 회를 넘었어요.':'최근 90일 쇼츠 조회 '+f(1e7-v)+'회 더 (YPP 채널이라면 기준 아래여도 긴 영상 수익은 그대로)']);
+document.getElementById('ycr').innerHTML=o}
+document.getElementById('ycd').innerHTML=dd>0?'⏳ 새 기준 시행 <b>2027년 2월 1일</b>까지 <b>D-'+dd+'</b>':'새 기준이 <b>2027년 2월 1일</b>부터 시행 중이에요.';
+try{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv)ids.forEach(function(id,i){if(sv[i])document.getElementById(id).value=sv[i]})}catch(e){}
+ids.forEach(function(id){document.getElementById(id).addEventListener('input',run)});run()})();</script>''' + GCSS)
+page('/youtube-monetization-check/', '유튜브 수익 창출 조건 계산기 2027 - 8,000시간·쇼츠 2,000만 새 기준 D-day | AI만렙',
+     '내 구독자·시청 시간·쇼츠 조회수를 넣으면 유튜브 수익 창출(팬 후원·광고 수익) 조건까지 남은 숫자를 바로 계산해요. 2027년 2월 1일부터 바뀌는 8,000시간·쇼츠 2,000만 회 새 기준과 쇼츠 수익 1,000만 회 유지 조건까지.',
+     '유튜브 수익 창출 계산기', _yc, [('유튜브 수익 창출 조건이 2027년에 바뀌나요?', '네. 2027년 2월 1일부터 새로 신청하는 채널의 광고 수익 기준이 시청 8,000시간(최근 365일) 또는 쇼츠 조회 2,000만 회(최근 90일)로 두 배가 돼요. 구독자 1,000명 조건은 그대로이고, 이미 YPP에 들어간 채널은 영향이 없어요.'),
+                                    ('쇼츠만 올리는 채널은 어떻게 되나요?', '2027년 2월 1일부터 쇼츠 광고·구독 수익은 최근 90일 쇼츠 조회 1,000만 회 이상인 채널에 매달 적용돼요. 기준 아래로 내려가도 YPP 자격은 유지되고, 다시 넘으면 자동으로 재개돼요.'),
+                                    ('구독자 500명이면 뭘 할 수 있어요?', '구독자 500명, 최근 90일 공개 업로드 3개, 그리고 시청 3,000시간 또는 쇼츠 300만 회를 채우면 멤버십·Super Thanks 같은 팬 후원 기능을 신청할 수 있어요.')],
+     '유튜브 수익 창출 조건 계산기')
+_put_ld('youtube-monetization-check/index.html', [_crumb([('홈', '/'), ('유튜브 수익 창출 계산기', '/youtube-monetization-check/')])])
+_addsm('/youtube-monetization-check/')
+for _fp in ('youtube-ai-monetization/index.html', 'flow/youtube-shorts/index.html', 'flow/long-to-shorts/index.html', 'for/youtuber/index.html', 'task/shorts/index.html', 'explain/index.html', 'calc/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--YMC-->.*?<!--/YMC-->', '', _h, flags=re.S)
+    if _fp.startswith('explain'):
+        _h = _h.replace('<h2>⚖️ 법·정책·돈</h2><div class="exg">', '<h2>⚖️ 법·정책·돈</h2><div class="exg"><!--YMC--><a href="/youtube-monetization-check/">유튜브 수익 창출 조건 계산기 (2027 새 기준)</a><!--/YMC-->', 1)
+    elif '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--YMC--><div class="box" style="margin:14px 0">🧮 내 채널, 수익 창출까지 얼마나 남았을까? → <a href="/youtube-monetization-check/"><b>유튜브 수익 창출 조건 계산기 (2027년 2월 새 기준 포함)</b></a></div><!--/YMC--><h2>자주 묻는 질문</h2>', 1)
+    else:
+        continue
+    open(_fp, 'w', encoding='utf-8').write(_h)
+print('yt check ok')
