@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """AI 디렉토리 구조: /tool/<도구>/ 상세, /task/<할 일>/, /tasks/ 허브, /saved/ 보관함, /submit/ 등록 신청, /new/ 새로 들어온 AI.
 데이터는 tools/aidb.py. python3 tools/taaft.py"""
+from urllib.parse import quote
 import os, json, re, datetime, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(os.path.join(HERE, 'grow.py')).read()
@@ -233,7 +234,7 @@ def guide(t):
         st = ['위 「공식 사이트 열기」로 접속', '구글 계정이나 이메일로 가입(무료 맛보기는 가입 뒤 제공되는 경우가 많아요)', '아래 첫 요청을 넣고 결과 보기']
         q = '%s 처음 써 봐. %s 할 때 가장 쉽게 시작하는 방법을 순서대로 알려 줘.' % (t['n'], tn)
     h = '<h2>🚀 처음 써 보기 (3분)</h2><ol class="gst">' + ''.join('<li>%s</li>' % E(x) for x in st) + '</ol>'
-    h += ('<div class="gq"><div class="small" style="color:#666;margin-bottom:6px">📋 첫 요청 — 눌러서 복사</div><pre>%s</pre><button type="button" class="gqc">복사하기</button></div>' % E(q))
+    h += ('<div class="gq"><div class="small" style="color:#666;margin-bottom:6px">📋 첫 요청 — 눌러서 복사</div><pre>%s</pre><button type="button" class="gqc">복사하기</button> <a class="gqv" href="/vs/?q=%s" style="font-size:14px;font-weight:700;margin-left:4px">⚔️ AI 여러 개에 물어보기</a></div>' % (E(q), quote(q[:2900])))
     if g:
         h += ('<div class="gpc"><div><b>👍 잘하는 것</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['good']) + '</ul></div>'
               '<div><b>⚠ 알아 둘 점</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['bad']) + '</ul></div></div>')

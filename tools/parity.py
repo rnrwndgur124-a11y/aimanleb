@@ -789,7 +789,7 @@ _FL_CSS = ('<style>.flw{list-style:none;padding:0;margin:10px 0 18px;counter-res
            '.flw>li:not(:last-child):after{content:"";position:absolute;left:28px;top:48px;bottom:-14px;border-left:2px dashed #d6d2fb}'
            '.flw h3{margin:2px 0 4px;font-size:18px}.flw p{margin:4px 0 8px;line-height:1.6}.ftl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ftl a{display:inline-flex;align-items:center;gap:6px;border:1px solid #e1e3ee;border-radius:12px;padding:5px 10px 5px 5px;text-decoration:none;color:#1d1d2b;font-weight:700;font-size:14.5px;background:#fafaff}'
            '.ftl a:first-child{border-color:#5b4cf0}.ftl i{width:24px;height:24px;border-radius:7px;color:#fff;font-style:normal;font-size:12.5px;display:flex;align-items:center;justify-content:center}.ftl small{font-weight:400;color:#2a8a4a;font-size:12px}'
-           '.fq{background:#f6f5ff;border-radius:12px;padding:10px 12px;margin-top:6px}.fq pre{white-space:pre-wrap;word-break:keep-all;margin:4px 0 6px;font:inherit;font-size:14.5px;line-height:1.55}.fq button{border:0;background:#5b4cf0;color:#fff;border-radius:9px;padding:6px 12px;font-weight:700;cursor:pointer}'
+           '.fq{background:#f6f5ff;border-radius:12px;padding:10px 12px;margin-top:6px}.fq pre{white-space:pre-wrap;word-break:keep-all;margin:4px 0 6px;font:inherit;font-size:14.5px;line-height:1.55}.fq button{border:0;background:#5b4cf0;color:#fff;border-radius:9px;padding:6px 12px;font-weight:700;cursor:pointer}.fq .fvs{display:inline-block;margin-left:4px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid #5b4cf0;border-radius:9px;padding:5px 10px}'
            '.fsum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.fsum span{border-radius:99px;padding:5px 11px;font-size:13.5px;background:#eef0ff;color:#3b2fd0;font-weight:700}.fsum .g{background:#e8f7ee;color:#1e7a44}'
            '.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:8px 0 18px}.fgrid a{display:block;border:1px solid #e3e5f0;border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;background:#fff}'
            '.fgrid a:hover{border-color:#5b4cf0}.fgrid b{display:block;font-size:16.5px;margin:2px 0}.fgrid small{color:#666;font-size:13.5px;line-height:1.5;display:block}.fgrid em{font-style:normal;color:#5b4cf0;font-size:12.5px;font-weight:700}</style>')
@@ -819,7 +819,7 @@ for _f in FLOWS:
     _ss = []
     for a, b, c, d in _st:
         _ss.append('<li><h3>%s</h3><p>%s</p><div class="ftl">%s</div>%s</li>' % (E(a), E(c), ''.join(_fchip(s) for s in b),
-                   ('<div class="fq"><small style="color:#666">📋 이 단계에 쓰는 요청문 — [ ] 칸만 바꾸세요</small><pre>%s</pre><button type="button">요청문 복사</button></div>' % E(d)) if d else ''))
+                   ('<div class="fq"><small style="color:#666">📋 이 단계에 쓰는 요청문 — [ ] 칸만 바꾸세요</small><pre>%s</pre><button type="button">요청문 복사</button> <a class="fvs" href="/vs/?q=%s">⚔️ AI 여러 개에 물어보기</a></div>' % (E(d), quote(d[:2900]))) if d else ''))
     _others = [g for g in FLOWS if g['s'] != _f['s']]
     _body = (CSS + PCSS + _FL_CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧩 AI 조합 레시피</span>'
              + '<h1>%s %s — AI %d단계 조합</h1>' % (_f['e'], E(_f['n']), len(_st)) + '%%DATES%%'
