@@ -177,6 +177,7 @@ MINI = [
                      ('/calc/', '💰', 'AI 구독료 계산기', '쓰는 AI를 체크하면 한 달·1년 요금을 원화로. 공식 요금 비교표 포함'),
                      ('/youtube-monetization-check/', '📺', '유튜브 수익 창출 계산기', '구독자·시청 시간·쇼츠 조회수로 남은 숫자, 2027년 2월 새 기준 D-day'),
                      ('/script-length/', '⏱', '대본 길이 계산기', '대본 글자 수와 내 말하기 속도로 영상 길이, 쇼츠 3분 맞추기'),
+                     ('/upload-check/', '✅', '업로드 전 검사기', '제목·설명란 글자 수와 챕터 타임코드 규칙 검사'),
                      ('/thumbnail-preview/', '🖼', '썸네일 글자 미리보기', '휴대폰·작은 칸 크기에서 글자가 읽히는지 확인, PNG 저장'),
                      ('/compare/', '⚖️', 'AI 나란히 비교', 'AI 2~3개의 무료·요금·한국어를 한 표로'),
                      ('/vs/', '🥊', 'AI 삼자대면', '같은 질문을 AI 여러 개에 한 번에 보내고 답 비교·투표'),
@@ -1479,7 +1480,7 @@ _YTS = [
      [('/flow/youtube-shorts/', '쇼츠 한 편 만들기 5단계'), ('/flow/long-to-shorts/', '긴 영상을 쇼츠 여러 개로'), ('/task/subtitle/', '자막 다는 AI'), ('/task/tts/', 'AI 목소리'), ('/task/video-edit/', '영상 편집 AI'), ('/task/bgm/', '배경음악 AI'), ('/vs/capcut-vs-vrew/', '캡컷 vs 브루 비교'), ('/vs/typecast-vs-vrew/', '타입캐스트 vs 브루 비교')],
      ['vrew', 'capcut', 'typecast', 'elevenlabs', 'opus-clip']),
     ('🖼', '썸네일·업로드', '눌러 보고 싶은 썸네일과 제목·설명란·챕터를 한 번에.',
-     [('/flow/youtube-thumbnail/', '썸네일 만들기 4단계'), ('/flow/youtube-upload-pack/', '제목·설명란·챕터 정리'), ('/how/thumbnail/#kit', '썸네일 아이디어 키트'), ('/task/thumbnail/', '썸네일 만드는 AI'), ('/thumbnail-preview/', '썸네일 글자 미리보기 도구'), ('/vs/canva-vs-capcut/', '캔바 vs 캡컷 비교')],
+     [('/flow/youtube-thumbnail/', '썸네일 만들기 4단계'), ('/flow/youtube-upload-pack/', '제목·설명란·챕터 정리'), ('/how/thumbnail/#kit', '썸네일 아이디어 키트'), ('/task/thumbnail/', '썸네일 만드는 AI'), ('/thumbnail-preview/', '썸네일 글자 미리보기 도구'), ('/upload-check/', '업로드 전 검사기(챕터·글자 수)'), ('/vs/canva-vs-capcut/', '캔바 vs 캡컷 비교')],
      ['ideogram', 'canva', 'miricanvas', 'photoroom']),
     ('🌏', '해외 시청자', '한국어 영상을 다른 언어로 더빙·자막해 보는 사람을 넓혀요.',
      [('/youtube-ai-features/', '유튜브 자동 더빙·AI 기능 정리'), ('/flow/video-dubbing/', '영상 더빙 조합'), ('/task/dubbing/', '더빙 AI')],
@@ -1607,3 +1608,51 @@ for _fp in ('how/youtube-script/index.html', 'how/shorts-script/index.html', 'fl
         _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--SLN--><div class="box" style="margin:14px 0">⏱ 이 대본, 읽으면 몇 분일까? → <a href="/script-length/"><b>대본 길이 계산기 (내 말하기 속도로)</b></a></div><!--/SLN--><h2>자주 묻는 질문</h2>', 1)
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('script length ok')
+
+# ── /upload-check/ 업로드 전 제목·설명란·챕터 검사기 ──
+_uc = (CSS + PCSS + '<style>.ucf label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}.ucf input,.ucf textarea{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid #d9dcea;border-radius:12px;font-family:inherit;line-height:1.55}.ucf textarea{min-height:200px}.ucn{font-size:13.5px;color:#666;margin-top:3px}.ucn.bad{color:#d92d20;font-weight:800}'
+       '.ucr{border:1px solid #e6e8f2;border-radius:14px;padding:12px 14px;margin:12px 0;background:#fff}.ucr li{margin:3px 0}.ucr .ok{color:#1f9d55;font-weight:800}.ucr .no{color:#d92d20;font-weight:800}.uct{width:100%;border-collapse:collapse;font-size:14.5px}.uct td{padding:5px 6px;border-bottom:1px solid #eef0f6}.uct td:first-child{font-weight:800;white-space:nowrap}.uct td:last-child{color:#666;white-space:nowrap;text-align:right}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜버 도구</span><h1>업로드 전 검사기 — 제목·설명란·챕터 한 번에 확인</h1>' + '%%DATES%%'
+       + '<p>올리기 전에 제목과 설명란을 붙여 넣으면 <b>글자 수</b>와 <b>챕터 타임코드 규칙</b>을 바로 검사해요. 챕터는 첫 줄이 00:00이고, 3개 이상, 시간 순서대로, 각 10초 이상이어야 유튜브에 표시돼요. 입력한 내용은 이 기기에만 저장돼요.</p>'
+       + '<div class="ucf"><label for="uct">제목</label><input id="uct" type="text" placeholder="영상 제목"><div class="ucn" id="ucn1"></div>'
+       + '<label for="ucd">설명란 (챕터 타임코드 포함)</label><textarea id="ucd" placeholder="00:00 시작\n01:20 준비물\n03:45 만드는 순서\n..."></textarea><div class="ucn" id="ucn2"></div>'
+       + '<label for="ucl">영상 길이 (선택, 예: 12:30)</label><input id="ucl" type="text" inputmode="numeric" placeholder="분:초"></div>'
+       + '<div class="ucr" id="ucr"></div>'
+       + '<p class="src" style="font-size:13px;color:#777">챕터 규칙 출처: <a href="https://support.google.com/youtube/answer/9884579?hl=ko" rel="nofollow noopener" target="_blank">YouTube 고객센터 — 동영상 챕터</a>. 제목 100자·설명 5,000자는 유튜브 입력 칸의 한도예요.</p>'
+       + '<p>자막으로 챕터·설명란을 AI에게 맡기는 순서 → <a href="/flow/youtube-upload-pack/">제목·설명란·챕터 정리 조합</a> · <a href="/youtube/">유튜브 AI 센터</a></p>'
+       + '''<script>(function(){var K='am_uc';function g(i){return document.getElementById(i)}function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sec(t){var p=t.split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]}function hms(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+function run(){var t=g('uct').value,d=g('ucd').value,L=g('ucl').value.trim();try{localStorage.setItem(K,JSON.stringify([t,d,L]))}catch(e){}
+var n1=[...t].length;g('ucn1').textContent=n1+' / 100자'+(/[<>]/.test(t)?' · < > 기호는 제목에 쓸 수 없어요':'');g('ucn1').className='ucn'+(n1>100||/[<>]/.test(t)?' bad':'');
+var n2=[...d].length;g('ucn2').textContent=n2.toLocaleString('ko-KR')+' / 5,000자';g('ucn2').className='ucn'+(n2>5000?' bad':'');
+var C=[];d.split('\\n').forEach(function(l){var m=l.match(/^\\s*[\\[(]?((?:\\d{1,2}:)?\\d{1,2}:\\d{2})[\\])]?\\s*[-–—·:]?\\s*(.*)$/);if(m)C.push({s:sec(m[1]),t:m[1],n:m[2].trim()})});
+var out=[],ok=true;if(!C.length){g('ucr').innerHTML='<b>챕터</b><br>설명란에 「00:00 제목」 형식의 줄이 없어요. 챕터를 안 넣으면 유튜브가 자동 챕터를 만들 수도 있어요.';return}
+function chk(c,msg){out.push('<li class="'+(c?'ok':'no')+'">'+(c?'✅ ':'❌ ')+msg+'</li>');if(!c)ok=false}
+chk(C[0].s===0,'첫 타임코드가 00:00'+(C[0].s===0?'이에요':'이 아니에요 (지금 '+C[0].t+')'));
+chk(C.length>=3,'챕터 '+C.length+'개'+(C.length>=3?'':' — 3개 이상이어야 해요'));
+var asc=C.every(function(c,i){return!i||c.s>C[i-1].s});chk(asc,asc?'시간 순서대로예요':'시간 순서가 뒤바뀐 줄이 있어요');
+var sh=C.filter(function(c,i){return i&&c.s-C[i-1].s<10}).map(function(c){return c.t});chk(!sh.length,sh.length?'10초보다 짧은 챕터: '+sh.join(', ')+' 바로 앞':'모든 챕터가 10초 이상이에요');
+var len=0;if(/^\\d{1,2}(:\\d{2}){1,2}$/.test(L)){len=sec(L);var last=C[C.length-1];chk(len-last.s>=10,len-last.s>=10?'마지막 챕터도 10초 이상이에요':'마지막 챕터('+last.t+')가 영상 끝까지 10초가 안 돼요');var over=C.filter(function(c){return c.s>=len});if(over.length)chk(false,'영상 길이보다 뒤에 있는 타임코드: '+over.map(function(c){return c.t}).join(', '))}
+var noName=C.filter(function(c){return!c.n}).length;if(noName)chk(false,'제목이 없는 타임코드 '+noName+'줄');
+var rows=C.map(function(c,i){var nx=i<C.length-1?C[i+1].s:(len||0);return'<tr><td>'+E(c.t)+'</td><td>'+E(c.n||'(제목 없음)')+'</td><td>'+(nx>c.s?hms(nx-c.s):'')+'</td></tr>'}).join('');
+g('ucr').innerHTML='<b>챕터 검사 '+(ok?'<span class="ok">통과 ✅</span>':'<span class="no">고칠 곳이 있어요</span>')+'</b><ul style="list-style:none;padding:0;margin:6px 0">'+out.join('')+'</ul><table class="uct">'+rows+'</table>'}
+try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s){g('uct').value=s[0]||'';g('ucd').value=s[1]||'';g('ucl').value=s[2]||''}}catch(e){}
+['uct','ucd','ucl'].forEach(function(i){g(i).addEventListener('input',run)});run()})();</script>'''
+       + GCSS)
+page('/upload-check/', '유튜브 챕터 검사기·제목 글자 수 - 업로드 전 타임코드 규칙(00:00·3개·10초) 확인 (무료) | AI만렙',
+     '유튜브 제목(100자)·설명란(5,000자) 글자 수와 챕터 타임코드 규칙(첫 줄 00:00, 3개 이상, 시간 순서, 각 10초 이상)을 붙여 넣기만 하면 바로 검사해요. 챕터별 길이까지.',
+     '업로드 전 검사기', _uc, [('유튜브 챕터가 안 보여요. 왜 그래요?', '첫 타임코드가 00:00인지, 타임코드가 3개 이상인지, 시간 순서대로인지, 각 챕터가 10초 이상인지 확인하세요. 이 검사기에 설명란을 붙여 넣으면 어디가 문제인지 바로 알려 줘요.'),
+                             ('유튜브 제목은 몇 자까지 돼요?', '제목은 100자, 설명란은 5,000자까지 들어가요. 다만 휴대폰 목록에서는 제목 앞부분만 보이니 중요한 말을 앞에 두세요.')],
+     '업로드 전 검사기')
+_put_ld('upload-check/index.html', [_crumb([('홈', '/'), ('업로드 전 검사기', '/upload-check/')])])
+_addsm('/upload-check/')
+for _fp in ('flow/youtube-upload-pack/index.html',):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--UCK-->.*?<!--/UCK-->', '', _h, flags=re.S)
+    if '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--UCK--><div class="box" style="margin:14px 0">✅ 만든 챕터가 규칙에 맞는지 → <a href="/upload-check/"><b>업로드 전 검사기 (제목·설명란·챕터)</b></a></div><!--/UCK--><h2>자주 묻는 질문</h2>', 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('upload check ok')
