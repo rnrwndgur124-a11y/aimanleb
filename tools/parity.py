@@ -967,7 +967,7 @@ _arb = (CSS + PCSS + '<style>.arl{list-style:none;padding:0;margin:8px 0 6px}.ar
         + '<p>같은 질문에 이름을 가린 AI 두 개가 답하고, 사람들이 더 나은 답에 투표해 점수를 매기는 <b>Arena(옛 LMArena) 텍스트 순위</b>예요. 가장 많이 인용되는 AI 순위 중 하나예요. 아래는 <b>%s 기준</b> 상위 10개예요.</p>' % _AR_DATE
         + '<div class="arc">' + ''.join('<span>%s %d개</span>' % (E(k), v) for k, v in sorted(_arc.items(), key=lambda x: -x[1])) + '</div>'
         + '<ol class="arl">' + ''.join('<li><i>%d</i><span class="m"><b>%s</b><small>%s</small></span><span class="sc">%d</span><a href="/tool/%s/">%s</a></li>' % (n, E(m), E(c), sc, sl, E(BY[sl]['n'])) for n, m, c, sc, sl in _AR) + '</ol>'
-        + '<p class="small" style="color:#777">점수가 1~2점 차이면 사실상 비슷한 수준이에요. 같은 모델도 「생각을 더 오래 하는 설정」에 따라 점수가 다르게 매겨져요. 출처: <a href="https://pydantic.dev/models/benchmarks/lmarena/" rel="nofollow noopener" target="_blank">Pydantic AI 모델 레지스트리의 Arena 텍스트 집계(12월 4일 갱신)</a>, <a href="https://metatext.io/benchmarks/lmarena-elo" rel="nofollow noopener" target="_blank">Metatext 집계</a> — 두 곳의 상위 순위가 같은 것을 확인했어요. 원본: <a href="https://lmarena.ai/leaderboard" rel="nofollow noopener" target="_blank">Arena 순위표</a>.</p>'
+        + '<p class="small" style="color:#777">점수가 1~2점 차이면 사실상 비슷한 수준이에요. 같은 모델도 「생각을 더 오래 하는 설정」에 따라 점수가 다르게 매겨져요. 출처: <a href="https://pydantic.dev/models/benchmarks/lmarena/" rel="nofollow noopener" target="_blank">Pydantic AI 모델 레지스트리의 Arena 텍스트 집계(12월 4일 갱신)</a>, <a href="https://metatext.io/benchmarks/lmarena-elo" rel="nofollow noopener" target="_blank">Metatext 집계</a> — 두 곳의 상위 순위가 같은 것을 확인했어요. 원본: <a href="https://arena.ai/leaderboard" rel="nofollow noopener" target="_blank">Arena 순위표(arena.ai)</a>.</p>'
         + '<h2>이 순위, 이렇게 보세요</h2><ul><li><b>모델 이름 ≠ 앱 이름</b>: 「Gemini 4 Carbon」은 제미나이 앱 안에서 쓰는 모델 중 하나예요. 무료 요금제에서 쓰는 모델은 이보다 가벼운 것일 수 있어요.</li>'
         + '<li><b>대화·글쓰기 만족도 순위</b>예요. 코딩·여러 단계 일 처리(에이전트) 순위는 따로 매겨지고 순서가 달라요.</li>'
         + '<li><b>한국어만의 순위는 아니에요.</b> 한국어로 쓸 땐 같은 질문을 2~3개 AI에 넣어 직접 비교해 보세요 → <a href="/vs/">AI 삼자대면</a></li>'
@@ -1023,3 +1023,15 @@ for _r in ROLES:
     _h = _h.replace('<!--AIJ-->', _blk + '<!--AIJ-->', 1)
     open(_fp, 'w', encoding='utf-8').write(_h); _nrf += 1
 print('role flows', _nrf)
+
+# ── 첫 화면 「AI 조합 레시피」 줄 ──
+_hh = open('index.html', encoding='utf-8').read()
+_hh = re.sub(r'<!--HFL-->.*?<!--/HFL-->', '', _hh, flags=re.S)
+_hf = ('<!--HFL--><section class="hfl" aria-label="AI 조합 레시피"><style>.hfl{max-width:980px;margin:0 auto 18px;padding:0 2px}.hfl h2{font-size:20px;margin:6px 0 8px;color:inherit}.hfl .r{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.hfl .r::-webkit-scrollbar{display:none}'
+       '.hfl a.c{flex:none;width:200px;border:1px solid #e3e5f0;border-radius:14px;padding:10px 12px;background:#fff;text-decoration:none;color:#1d1d2b}.hfl a.c:hover{border-color:#5b4cf0}.hfl a.c b{display:block;font-size:15px;line-height:1.35;word-break:keep-all}.hfl a.c small{color:#777;font-size:12.5px}.hfl p{margin:6px 2px 0;font-size:13.5px;text-align:left}.hfl p a{color:#cfc8ff;font-weight:700}</style>'
+       '<h2>🧩 AI 여러 개로 일 하나 끝내기</h2><div class="r">' + ''.join('<a class="c" href="/flow/%s/"><b>%s %s</b><small>%d단계%s</small></a>' % (g['s'], g['e'], E(g['n']), len(g['_st']), ' · 무료로 시작' if g['_free'] else '') for g in FLOWS[:10])
+       + '</div><p><a href="/flow/">AI 조합 레시피 %d가지 전체 →</a></p></section><!--/HFL-->' % len(FLOWS))
+if '<!--GTOP-->' in _hh:
+    _hh = _hh.replace('<!--GTOP-->', _hf + '<!--GTOP-->', 1)
+    open('index.html', 'w', encoding='utf-8').write(_hh)
+    print('home flows ok')
