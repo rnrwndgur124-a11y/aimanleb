@@ -1003,3 +1003,22 @@ for _t in LIVE:
     _h = _h.replace(_a, _RTD + _a, 1)
     open(_f, 'w', encoding='utf-8').write(_h); _nrd += 1
 print('rating dist', _nrd)
+
+# ── 직업별 페이지에 「이 직업에 맞는 AI 조합 레시피」 ──
+_nrf = 0
+for _r in ROLES:
+    _fp = 'for/%s/index.html' % _r[0]
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--RFL-->.*?<!--/RFL-->', '', _h, flags=re.S)
+    _rt = set(_r[4])
+    _sc = sorted(((len(_rt & set(g['tasks'])), i, g) for i, g in enumerate(FLOWS)), key=lambda x: (-x[0], x[1]))
+    _pick = [g for n, i, g in _sc if n > 0][:3]
+    if not _pick or '<!--AIJ-->' not in _h:
+        continue
+    _blk = ('<!--RFL--><h2>🧩 %s에게 맞는 AI 조합 레시피</h2><ul>' % E(_r[1]) + ''.join('<li><a href="/flow/%s/">%s AI로 %s</a> <span class="small" style="color:#888;white-space:nowrap">— %d단계</span></li>' % (g['s'], g['e'], E(g['n']), len(g['_st'])) for g in _pick) + '</ul><!--/RFL-->')
+    _h = _h.replace('<!--AIJ-->', _blk + '<!--AIJ-->', 1)
+    open(_fp, 'w', encoding='utf-8').write(_h); _nrf += 1
+print('role flows', _nrf)
