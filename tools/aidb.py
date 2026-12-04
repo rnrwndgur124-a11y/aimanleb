@@ -631,6 +631,7 @@ TASKS = {
     'novel': ('소설 쓰는 AI', '글쓰기·대화', '📖', '소설 쓰는 AI 웹소설 AI 작가 이야기 이어 쓰기', ''),
     'thumbnail': ('유튜브 썸네일 만드는 AI', '이미지·디자인', '🖼️', '유튜브 썸네일 만들기 AI 썸네일 디자인', ''),
     'ai-recorder': ('AI 녹음기·녹음 요약 AI', '업무', '🎙️', 'AI 녹음기 플라우드 녹음 요약 회의 녹음 기기', ''),
+    'live-translate': ('실시간 통역 AI (말하면 바로 번역)', '공부·검색', '🗣️', '실시간 통역 앱 AI 통역 대화 번역 통화 통역', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -667,6 +668,7 @@ EXTRA_TASKS = {
  'novel': ['sudowrite', 'novelcrafter', 'novelai', 'claude', 'chatgpt'],
  'thumbnail': ['canva', 'miricanvas', 'adobe-express', 'ideogram', 'microsoft-designer', 'tubebuddy'],
  'ai-recorder': ['plaud', 'clovanote', 'daglo', 'notta', 'otter'],
+ 'live-translate': ['galaxy-ai', 'papago', 'google-translate', 'gemini', 'chatgpt'],
  'open-source': ['ollama', 'open-webui', 'jan', 'gpt4all', 'anythingllm', 'whisper', 'stability', 'comfyui', 'llama', 'gemma', 'gpt-oss', 'exaone', 'midm', 'n8n', 'cline', 'gemini-cli', 'opencode', 'continue', 'kilo-code', 'upscayl', 'uvr'],
 }
 _ix = {t[0]: t for t in TOOLS}
