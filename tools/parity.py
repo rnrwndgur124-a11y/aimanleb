@@ -204,7 +204,7 @@ _ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/tools/', '�
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
        ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
-       ('/mini-tools/', '🧰', '미니 도구', C.get('mini')), ('/rank/', '🏆', '순위', None)]
+       ('/mini-tools/', '🧰', '미니 도구', C.get('mini')), ('/rank/', '🏆', '순위', None), ('/newsletter/', '📮', '뉴스레터', None), ('/install/', '📲', '앱 설치', None)]
 _ETB = ('<!--ETABS--><nav class="etabs" aria-label="종류별로 보기"><style>.etabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 8px;margin:0 auto 16px;max-width:980px}'
         '.etabs::-webkit-scrollbar{display:none}.etabs a{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid #e1e3ee;border-radius:12px;padding:7px 11px;text-decoration:none;color:#1d1d2b;background:#fff;font-size:14px;white-space:nowrap}'
         '.etabs a:hover{border-color:#5b4cf0}.etabs i{font-style:normal;font-weight:800;color:#5b4cf0;font-size:13px}</style>'
@@ -217,3 +217,34 @@ elif '<!--FEED-->' in _hh:
     _hh = _hh.replace('<!--FEED-->', _ETB + '<!--FEED-->', 1)
 open('index.html', 'w', encoding='utf-8').write(_hh)
 print('home tabs', len(_ET))
+
+# ---------- /newsletter/ 뉴스레터 구독 · /install/ 앱 설치 ----------
+_MAILY = 'https://maily.so/aimanleb'
+_nlb = (CSS + PCSS + '<span class="meta" style="color:var(--brand);font-weight:700">📮 뉴스레터</span><h1>AI만렙 뉴스레터 — 매주 AI 소식을 3분 안에, 무료</h1>' + '%%DATES%%'
+        + '<p>새로 나온 AI, 요금·무료 범위가 바뀐 AI, 마감이 다가오는 AI 혜택을 <b>일주일에 한 번</b> 메일로 정리해 보내 드려요. 공식 발표로 확인한 것만 씁니다.</p>'
+        + '<p><a class="cta" href="%s" target="_blank" rel="noopener">📬 무료로 구독하기</a> <a class="cta g" href="/weekly/">📰 이번 주 웹판 먼저 보기</a></p>' % _MAILY
+        + '<h2>매주 받는 것</h2><ul><li>🆕 <b>새로 나온 AI</b>: 이번 주 AI만렙에 들어온 AI 중 쓸 만한 것</li><li>🔄 <b>바뀐 것</b>: 요금 인상·무료 범위 변경·서비스 종료·이름 변경</li>'
+        + '<li>🎁 <b>혜택</b>: 공식 할인·무료 제공, 마감일과 함께</li><li>📎 <b>복사용 요청문 1개</b>: 바로 붙여 쓰는 프롬프트</li></ul>'
+        + '<h2>이번 주에 보낼 내용 미리 보기</h2>' + WEEK
+        + '<p class="small" style="color:#777">구독은 외부 뉴스레터 서비스 메일리(maily.so)에서 받아요. 입력한 메일 주소는 메일리가 처리하고, AI만렙 데이터베이스에는 저장하지 않아요. 언제든 메일 아래 링크로 구독을 끊을 수 있어요. 자세한 내용은 <a href="/privacy/">개인정보처리방침</a>.</p>'
+        + '<p><a class="cta" href="%s" target="_blank" rel="noopener">📬 무료로 구독하기</a></p>' % _MAILY)
+page('/newsletter/', 'AI 뉴스레터 무료 구독 - 매주 새로 나온 AI·요금 변경·혜택 3분 요약 | AI만렙',
+     '매주 한 번, 새로 나온 AI와 요금·무료 범위 변경, 마감 임박 AI 혜택, 복사용 요청문 1개를 메일로. 공식 발표로 확인한 것만 정리하는 무료 AI 뉴스레터.',
+     '뉴스레터', _nlb, [('뉴스레터는 무료예요?', '네, 무료예요. 메일 아래 링크로 언제든 구독을 끊을 수 있어요.'),
+                      ('얼마나 자주 와요?', '일주일에 한 번 보내요. 지난 소식은 이번 주 AI 소식(웹판)에서도 볼 수 있어요.')], 'AI만렙 뉴스레터')
+_addsm('/newsletter/')
+
+_inb = (CSS + PCSS + '<span class="meta" style="color:var(--brand);font-weight:700">📲 앱 설치</span><h1>AI만렙을 앱처럼 설치하기 — 휴대폰·PC 홈 화면에 1초</h1>' + '%%DATES%%'
+        + '<p>AI만렙은 앱스토어 없이 <b>홈 화면에 아이콘으로 설치</b>할 수 있어요. 설치하면 주소를 칠 필요 없이 바로 열리고, 화면도 앱처럼 꽉 차게 보여요. 용량은 거의 차지하지 않아요.</p>'
+        + '<p><button id="instb" class="cta" style="border:0;cursor:pointer;display:none">📲 지금 설치하기</button></p>'
+        + '<h2>안드로이드 (크롬·삼성 인터넷)</h2><ol class="gst"><li>크롬에서 aimanleb.com을 열어요.</li><li>오른쪽 위 ⋮ 메뉴를 눌러요.</li><li>「홈 화면에 추가」 또는 「앱 설치」를 눌러요. 삼성 인터넷은 아래 ☰ 메뉴 → 「현재 페이지 추가」 → 「홈 화면」이에요.</li></ol>'
+        + '<h2>아이폰·아이패드 (사파리)</h2><ol class="gst"><li>사파리에서 aimanleb.com을 열어요.</li><li>아래쪽 공유 버튼(네모에 위 화살표)을 눌러요.</li><li>「홈 화면에 추가」 → 「추가」를 눌러요.</li></ol>'
+        + '<h2>PC (크롬·엣지)</h2><ol class="gst"><li>주소창 오른쪽 끝의 설치 아이콘(모니터에 아래 화살표)을 눌러요.</li><li>「설치」를 누르면 바탕화면·시작 메뉴에 AI만렙이 생겨요.</li></ol>'
+        + '<p class="small" style="color:#777">설치해도 개인정보를 따로 받지 않아요. 지우고 싶으면 일반 앱처럼 아이콘을 길게 눌러 삭제하면 돼요.</p>'
+        + '<script>(function(){var d,b=document.getElementById("instb");window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();d=e;b.style.display="inline-block"});b.onclick=function(){if(d){d.prompt();d=null;b.style.display="none"}}})();</script>' + GCSS)
+page('/install/', 'AI만렙 앱 설치 - 휴대폰·PC 홈 화면에 추가하는 법 (안드로이드·아이폰) | AI만렙',
+     'AI만렙을 앱스토어 없이 홈 화면에 설치하는 법: 안드로이드 크롬·삼성 인터넷, 아이폰 사파리, PC 크롬·엣지. 1초면 끝나고 용량도 거의 없어요.',
+     '앱 설치', _inb, [('앱스토어에 없어요?', '앱스토어 없이 브라우저에서 바로 홈 화면에 설치하는 방식이에요. 기능은 사이트와 같아요.'),
+                     ('설치하면 알림이 와요?', '아니요. 지금은 알림을 보내지 않아요.')], 'AI만렙 앱 설치')
+_addsm('/install/')
+print('newsletter + install')

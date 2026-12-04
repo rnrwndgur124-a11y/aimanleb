@@ -1882,10 +1882,10 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                        ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/gemini-tasks/', '제미나이 작업 모드', None, '전화·결제 맡기기'), ('/kanana-space/', '카나나 스페이스', None, '카톡 AI 비서 12월 시범'), ('/ai-assistant-compare/', 'AI 비서 비교', None, '피클·제미나이·카나나·시리'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
-        ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
+        ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/newsletter/', '뉴스레터 무료 구독', None, '매주 3분 요약'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
                     ('/events/', 'AI 행사', '%d개' % C['events'], ''), ('/deals/', 'AI 혜택', '%d개' % C['deals'], '')]),
         ('🎡 놀이·체험', [('/playground/', 'AI 놀이터', None, '운세·사주·궁합·타로·삼행시'), ('/#chat', 'AI 채팅', None, '공개 채팅방')]),
-        ('🏢 AI만렙', [('/about/', '소개', None, ''), ('/submit/', 'AI 등록 신청', None, '무료'), ('/business/', '회사 AI 도입 상담', None, ''), ('/advertise/', '광고·제휴', None, ''),
+        ('🏢 AI만렙', [('/about/', '소개', None, ''), ('/install/', '앱 설치', None, '홈 화면에 추가'), ('/submit/', 'AI 등록 신청', None, '무료'), ('/business/', '회사 AI 도입 상담', None, ''), ('/advertise/', '광고·제휴', None, ''),
                       ('/contact/', '문의하기', None, ''), ('/privacy/', '개인정보처리방침', None, ''), ('/terms/', '이용약관', None, '')])]
 mbody = ('<span class="meta" style="color:var(--brand);font-weight:700">☰ 전체 메뉴</span><h1>AI만렙 전체 메뉴</h1>'
          '<p>AI만렙의 모든 페이지로 가는 길을 한곳에 모았어요. 숫자는 %s 기준 실제 개수예요.</p>' % TODAY
