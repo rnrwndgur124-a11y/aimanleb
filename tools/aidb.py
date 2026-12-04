@@ -574,6 +574,12 @@ TOOLS = [
 ('yuanbao','위안바오 (텐센트 元宝)','Tencent','중국','Y','L','https://yuanbao.tencent.com','위챗을 만든 텐센트의 AI 비서 앱. 자체 훈위안 모델과 딥시크 R1을 골라 쓰고, 문서 요약·질문 답·글·그림 만들기를 해요. 중국 앱스토어 무료 1위를 한 적이 있어요.','중국어 자료·위챗 글을 요약하고 질문하기',['chat'],'2026-12-04','',''),
 ('superhuman-docs','슈퍼휴먼 독스 (옛 Coda)','Superhuman (옛 Grammarly)','미국','L','L','https://docs.superhuman.com','문서·표·업무 흐름을 한곳에서 만드는 협업 도구 코다(Coda)가 2026년 7월 8일 이름을 바꿨어요. 문서 안 AI(Docs AI)가 초안·표 만들기·댓글 정리를 하고, 챗GPT·클로드에서 문서를 읽고 쓰게 연결할 수 있어요.','팀 문서·업무 표를 AI와 함께 만들고 관리하기',['notes', 'project', 'writing'],'2026-12-04','',''),
 ('sesame','세서미 (Sesame) 음성 AI','Sesame AI','미국','L','L','https://www.sesame.com','사람처럼 자연스럽게 말하는 음성 대화 AI. 마야·마일스·시몬·찰리 네 캐릭터가 목소리·성격·기억을 갖고 대화하고, 웹 검색·메모·알림도 해요. 2026년 6월 아이폰 앱 공개 미리보기를 시작했어요.','영어로 자연스럽게 말하며 대화 연습·검색하기',['chat', 'character'],'2026-12-04','',''),
+('luminar-neo','루미나 네오 (Luminar Neo)','Skylum','우크라이나','N','L','https://skylum.com/luminar','AI로 하늘 바꾸기·필요 없는 것 지우기(GenErase)·인물 보정·선명하게를 쉽게 하는 PC·맥 사진 편집 프로그램. 라이트룸·포토샵 플러그인으로도 써요. 구독 또는 평생 라이선스로 사요.','풍경·인물 사진을 AI로 빠르게 보정하기',['photo-edit'],'2026-12-05','',''),
+('headshotpro','헤드샷프로 (HeadshotPro)','HeadshotPro','네덜란드','N','L','https://www.headshotpro.com','셀카 몇 장을 올리면 옷·배경·포즈를 골라 링크드인·이력서용 프로필 사진(헤드샷)을 여러 장 만들어 주는 AI. 유료(1회 결제)예요.','이력서·링크드인용 전문가 느낌 프로필 사진 만들기',['profile-photo'],'2026-12-05','',''),
+('myheritage','마이헤리티지 (Deep Nostalgia·사진 복원)','MyHeritage','이스라엘','L','L','https://www.myheritage.com/deep-nostalgia','옛날 가족사진 속 얼굴을 움직이게 하는 「딥 노스탤지어」와 흑백 사진 컬러 복원·선명하게·긁힘 지우기 AI가 있는 가계도 서비스. 몇 장은 무료로 해 보고, 계속 쓰려면 유료 구독이 필요해요.','옛날 가족사진을 선명하게·컬러로 되살리고 움직이게 하기',['photo-restore', 'talking-photo'],'2026-12-05','',''),
+('chatbase','챗베이스 (Chatbase)','Chatbase','캐나다','L','L','https://www.chatbase.co','내 홈페이지·문서·자주 묻는 질문을 학습시켜 고객 질문에 답하는 AI 상담 챗봇을 만들고 홈페이지·왓츠앱·인스타그램·이메일 등에 붙이는 서비스. 무료 요금제는 메시지 수가 적어요.','우리 가게·회사 자료로 답하는 상담 챗봇 만들기',['cs-bot', 'agent-builder'],'2026-12-05','',''),
+('finevoice','파인보이스 (FineVoice)','FineShare','미국','L','L','https://www.fineshare.com/finevoice/','게임·방송·화상회의 중 내 목소리를 실시간으로 바꾸는 음성 변조 프로그램. 글 읽어 주기(TTS)·받아쓰기·녹음 기능도 있어요.','방송·게임에서 목소리를 실시간으로 바꾸기',['voice-change', 'tts'],'2026-12-05','',''),
+('avoma','아보마 (Avoma)','Avoma','미국','L','L','https://www.avoma.com','줌·구글 미트 회의를 녹화·받아쓰기·요약하고, 영업 통화를 분석해 고객 관리(CRM)에 넣어 주는 회의 AI. 기본 요금제는 무료로 시작해요.','영업·고객 미팅 기록과 요약을 자동으로 남기기',['meeting', 'transcribe', 'sales-ai'],'2026-12-05','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -766,6 +772,14 @@ EXTRA_TASKS.update({
  'call-summary': ['adot', 'galaxy-ai', 'plaud'],
  'floor-plan': ['planner5d', 'homestyler', 'roomgpt', 'collov'],
 })
+for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translate': ['ms-translator', 'reverso'], 'profile-photo': ['meitu', 'facetune'],
+                 'flashcard': ['wayground', 'notebooklm', 'kahoot'], 'job': ['saramin-ai-interview', 'teal'], 'ad-copy': ['anyword', 'writer-ai', 'adcreative', 'pomelli'],
+                 'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
+                 'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot']}.items():
+    EXTRA_TASKS.setdefault(_k, [])
+    for _s in _add:
+        if _s not in EXTRA_TASKS[_k]:
+            EXTRA_TASKS[_k].append(_s)
 _ix = {t[0]: t for t in TOOLS}
 for _k, _sl in EXTRA_TASKS.items():
     for _s in _sl:
