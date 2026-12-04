@@ -143,7 +143,7 @@ except Exception:
     NEWS = []
 
 
-ALIAS = {'chatgpt': 'chatgpt 챗지피티 쳇gpt 쳇지피티 지피티 gpt 오픈ai', 'gemini': '재미나이 제미니 gemini 바드', 'claude': '클로드 claude 앤트로픽', 'copilot': 'copilot 코파일럿 빙',
+ALIAS = {'chatgpt-dots': 'dot dots 닷츠 챗gpt닷 챗지피티닷 개인비서', 'chatgpt': 'chatgpt 챗지피티 쳇gpt 쳇지피티 지피티 gpt 오픈ai', 'gemini': '재미나이 제미니 gemini 바드', 'claude': '클로드 claude 앤트로픽', 'copilot': 'copilot 코파일럿 빙',
          'perplexity': '퍼플 perplexity', 'deepseek': '딥씩 deepseek', 'midjourney': '미드저니 mj', 'suno': '수노 suno 작곡', 'canva': '캔바 canva', 'capcut': '캡컷 capcut',
          'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn', 'notebooklm': '노트북lm 노트북엘엠 제미나이 노트북 gemini notebook', 'le-chat': '르샤 르 샤 미스트랄 바이브 vibe', 'windsurf': '윈드서프 데빈 데스크톱 devin', 'lilys': '릴리스 릴리스ai 리드레이 readray', 'podcastle': '팟캐슬 어싱크 async', 'lmarena': 'lm아레나 엘엠아레나 아레나', 'zoom-ai': '줌 ai 컴패니언 줌메이트 zoommate', 'remove-bg': '리무브비지 리무브bg 누끼', 'triple': '트리플 놀 nol 야놀자', 'veo': '비오 veo 옴니 omni 제미나이 옴니', 'google-flow-music': '프로듀서ai 프로듀서 리퓨전 riffusion producer 플로우 뮤직'}
 
@@ -326,6 +326,7 @@ for t in T:
              'adot': '<a href="/modu-ai/">🇰🇷 12월 15일 정부 무료 AI 「모두의 AI」 — SKT 에이닷올 출시</a>',
              'kanana': '<a href="/kanana-space/">카나나 앱은 10월 15일 종료 → 카카오톡 안 AI 비서 「카나나 스페이스」 12월 시범</a>',
          'apple-intelligence': '<a href="/tool/siri-ai/">🆕 시리 AI 한국어 베타(10월 26일 · 27.2 업데이트) — 켜는 조건 보기</a>',
+         'chatgpt-dots': '🆕 12월 2일부터 ChatGPT Plus에서도 써요(전 세계) — <a href="/ai-assistant-compare/">피클 · 제미나이 작업 모드와 비교</a>',
          'cursor': '🔄 11월 30일 이름이 「그록 빌드(Grok Build)」로 바뀌었어요 — <a href="/changes/">바뀐 AI 기록</a>'}
     body = (CSS + '<div class="th2"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
@@ -378,7 +379,7 @@ TASK_WARN = {'legal': 'AI 답은 법률 판단이 아니에요. 실제 계약·�
              'interview': '없는 경험을 지어낸 답변은 면접에서 바로 드러나요. AI 답변은 내 경험으로 다시 쓰세요.',
              'agent': '전화 · 결제 · 예약을 맡기는 AI는 내 계정과 카드에 손이 닿아요. 결제 · 송금 확인은 「항상 허용」으로 두지 말고, 지출 한도를 먼저 정하고, 연결한 계정은 안 쓸 때 끊어 두세요.'}
 TASK_PICK = {
-    'agent': ['어디서 쓰는지부터: 카카오톡 안(카나나 스페이스) · 휴대폰 비서(시리 AI · 제미나이 작업 모드) · 따로 앱(피클) · 업무용(챗GPT 닷츠).', '전화를 대신 걸 때 AI라고 먼저 밝히는지, 걸기 전에 나에게 확인하는지 보세요.', '연결한 계정 · 저장한 정보를 앱 안에서 바로 끊고 지울 수 있는지 확인하세요.'],
+    'agent': ['어디서 쓰는지부터: 카카오톡 안(카나나 스페이스) · 휴대폰 비서(시리 AI · 제미나이 작업 모드) · 따로 앱(피클) · 챗GPT 안(챗GPT 닷, Plus 이상).', '전화를 대신 걸 때 AI라고 먼저 밝히는지, 걸기 전에 나에게 확인하는지 보세요.', '연결한 계정 · 저장한 정보를 앱 안에서 바로 끊고 지울 수 있는지 확인하세요.'],
     'video': ['결과물을 수익 영상·광고에 쓸지 먼저 정하세요. 영상 AI마다 무료 결과물의 상업적 이용 조건이 달라요.', '사실적인 사람·장소 영상은 유튜브에 올릴 때 AI 사용 표시가 필요해요.', '몇 초짜리 장면을 이어 붙이는 방식이라, 장면을 나눠 만들기 쉬운지가 중요해요.'],
     'image': ['그림 속 한글이 필요하면 글자를 잘 쓰는 AI를 고르거나, 글자는 편집기에서 넣으세요.', '무료 플랜 이미지가 다른 사람에게 공개되는지 확인하세요(공개되는 곳이 있어요).', '가게 홍보·판매용이면 상업적 이용 조건부터 보세요.'],
     'ppt': ['한글 글꼴과 줄바꿈이 깨지지 않는지 1장만 먼저 만들어 확인하세요.', '파워포인트(.pptx)로 내려받아 직접 고칠 수 있는지가 중요해요.', '회사 자료를 올린다면 학습 사용 여부와 보관 기간을 확인하세요.'],
@@ -1150,6 +1151,7 @@ print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
 
 # ===== /changes/ 문 닫거나 이름 바뀐 AI (확인된 것만) =====
 CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 slug들, 출처명, 출처 URL)
+    ('2026-12-02', '대상 확대', '챗GPT 닷(dot) → Plus에서도', 'chatgpt-dots', '먼저 나서서 일을 챙기는 개인 비서 dot을 전 세계 Plus 사용자도 써요. Pro · Business도 전 세계, Enterprise는 기본으로 켜짐. 무료 요금제는 대상 아님.', ['pickle', 'gemini'], 'OpenAI 공지(2026-12-02)', 'https://openai.com/ko-KR/index/bringing-dots-to-more-people-in-chatgpt/'),
     ('2026-11-18', '새 기능', '제미나이 작업 모드 발표', 'gemini', '전화 걸기 · 결제까지 맡기는 기능. 제미나이 4 하이드로젠 기반, 한국 포함 6개국 무료 순차 적용(일부 기능은 미국 먼저).', ['chatgpt', 'claude'], '구글 코리아 블로그', 'https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/'),
     ('2026-11-30', '이름 변경', '커서 → 그록 빌드(Grok Build)', 'cursor', '스페이스X가 인수한 AI 코드 편집기 커서의 데스크톱 앱 이름이 그록 빌드로 바뀌었어요. 기존 기능은 그대로이고, 깃허브 · 슬랙 호출 이름은 12월 7일부터 @Build예요.', ['github-copilot', 'claude-code', 'windsurf'], 'The Next Web(스페이스XSI 블로그 인용)', 'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window'),
     ('2026-12-01', '종료', 'remove.bg (리무브비지)', 'remove-bg', '배경 지우기 단독 사이트를 닫고 캔바로 합쳤어요. 개발자 API는 레오나르도 AI로 옮겨졌어요.', ['canva', 'photoroom', 'pixelcut'], 'remove.bg 안내(12/3 접속 시 캔바로 연결)', 'https://www.remove.bg'),
@@ -1462,7 +1464,7 @@ _AC = [  # 이름, 링크, 한국 이용, 쓰는 곳, 대신 하는 일, 무료 
  ('제미나이 작업 모드', '/gemini-tasks/', '<b>순차 적용 중</b>(한국 포함 6개국, 일부 기능은 미국 먼저)', '제미나이 앱(「채팅 → 작업」)', '가게에 전화 · 상품 비교와 결제 · 요금 분석 · 메일 → 일정', '무료(구글 발표)', '구매 같은 중요한 단계 앞에서 멈추고 확인 · 지출 한도 설정 · 통화 시작 때 AI라고 밝힘'),
  ('카나나 스페이스', '/kanana-space/', '<b>12월 일부 시범</b>(사전 신청자 중 일부)', '카카오톡 안(두 손가락으로 쓸기)', '메시지 보내기 · 일정 관리 · 카톡 설정 · 앞으로 주문 · 송금(계획)', '발표 없음', '시범 단계 — 정식 출시 때 확인 필요'),
  ('시리 AI', '/tool/siri-ai/', '<b>쓸 수 있음</b>(10월 26일부터 한국어 베타)', '아이폰 · 아이패드 · 맥(Apple Intelligence 지원 기기)', '메시지 · 메일 · 사진 속 정보 찾기 · 화면 이해 · 앱 동작 실행', '기기에 포함 · 서버 기능은 하루 사용량 제한', '만 13세 미만 사용 불가 · 개인정보 보호 설계(애플 발표)'),
- ('챗GPT 닷츠', '/tool/chatgpt-dots/', '<b>상위 요금제만</b>', '챗GPT · 슬랙 · 팀즈', '24시간 목표를 따라 업무 진행 · 앱 4,000개 이상 연결', '없음(Pro · Business Premium)', '연결 앱 · 권한을 사용자가 정함'),
+ ('챗GPT 닷(dot)', '/tool/chatgpt-dots/', '<b>Plus 이상</b>(12/2부터)', '챗GPT · 슬랙 · 팀즈', '연결한 메일·캘린더를 보고 먼저 알려 줌 · 승인 후 처리', '없음(Plus · Pro · Business, Enterprise는 기본 켜짐)', '연결 앱 · 권한을 사용자가 정함'),
  ('모두의 AI', '/modu-ai/', '<b>12월 15일 출시 예정</b>', '전화 · 문자(SKT) · 카카오톡(카카오) · TV(KT)', '처음엔 대화형 AI, 예약 · 신청은 단계적으로(기차표 예매 연동은 개발 예정)', '무료(정부 사업)', '출시 때 공식 안내로 확인 필요'),
 ]
 _ab = ('<span class="meta" style="color:var(--brand);font-weight:700">🤖 AI 비서 비교 · 2026년 12월</span><h1>AI 비서 비교 — 피클 · 제미나이 작업 모드 · 카나나 스페이스 · 시리 AI, 내 대신 어디까지 해 주나</h1>%%DATES%%'
@@ -1475,7 +1477,7 @@ _ab = ('<span class="meta" style="color:var(--brand);font-weight:700">🤖 AI �
        + '<li><b>아이폰을 쓴다</b> → 시리 AI부터. 설정에서 바로 켤 수 있어요</li>'
        + '<li><b>안드로이드 · 구글 계정 중심</b> → 제미나이 작업 모드(차례대로 열리는 중). 갤럭시라면 폰 설정 · 조작은 <a href="/tool/bixby/">새 빅스비</a>가 편해요</li>'
        + '<li><b>전화 · KTX · 정부24처럼 한국 서비스 일을 통째로 맡기고 싶다</b> → 피클. 다만 계정 연결 범위를 꼭 확인</li>'
-       + '<li><b>회사 업무를 하루 종일 맡기고 싶다</b> → 챗GPT 닷츠(상위 요금제)</li></ul>'
+       + '<li><b>요금·가격·일정을 대신 지켜보게 하고 싶다</b> → 챗GPT 닷(Plus 이상)</li></ul>'
        + '<h2 id="safe">어떤 AI 비서든 맡기기 전에</h2><ol>'
        + '<li><b>지출 한도부터</b> 정하고, 결제 · 송금 확인은 「항상 허용」으로 두지 마세요.</li>'
        + '<li>전화를 대신 걸게 할 땐 <b>걸기 전에 나에게 확인</b>하는지, 상대에게 <b>AI라고 밝히는지</b> 보세요.</li>'
@@ -1486,14 +1488,14 @@ _ab = ('<span class="meta" style="color:var(--brand);font-weight:700">🤖 AI �
        + '<h2>출처</h2><ul class="small">'
        + '<li><a href="https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/" target="_blank" rel="noopener">구글 코리아 블로그 — 제미나이 작업(2026년 11월 18일)</a></li>'
        + '<li><a href="https://www.apple.com/kr/newsroom/2026/10/siri-ai-is-available-today-in-more-languages/" target="_blank" rel="noopener">Apple 뉴스룸 — Siri AI 한국어(2026년 10월 26일)</a></li>'
-       + '<li><a href="https://openai.com/ko-KR/index/introducing-dots/" target="_blank" rel="noopener">OpenAI — dots 소개</a></li>'
+       + '<li><a href="https://openai.com/ko-KR/index/introducing-dots/" target="_blank" rel="noopener">OpenAI — dots 소개</a></li><li><a href="https://openai.com/ko-KR/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener">OpenAI — Plus로 dot 확대(2026-12-02)</a></li>'
        + '<li><a href="https://www.koreadaily.com/article/20261110070256365" target="_blank" rel="noopener">중앙일보 — 피클 앱스토어 생산성 1위(2026년 11월 10일)</a></li>'
        + '<li><a href="https://byline.network/2026/11/27_2918273/" target="_blank" rel="noopener">바이라인네트워크 — 피클 한 달 40만 명 · 보안 우려(2026년 11월 27일)</a></li>'
        + '<li><a href="https://mbiz.heraldcorp.com/article/10911808" target="_blank" rel="noopener">코리아헤럴드 — 피클 결제 · 예약 최종 승인(2026년 10월 22일)</a></li>'
        + '<li><a href="https://news.mtn.co.kr/article/2026110516005111988" target="_blank" rel="noopener">머니투데이방송 — 카나나 스페이스 12월 파일럿(2026년 11월 5일)</a></li>'
        + '<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977036" target="_blank" rel="noopener">정책브리핑 — 모두의 AI 15일 출시(2026년 12월 2일)</a></li></ul>')
 page('/ai-assistant-compare/', 'AI 비서 비교 2026 — 피클·제미나이 작업 모드·카나나 스페이스·시리 AI, 내 대신 어디까지? | AI만렙',
-     '전화·예약·결제를 대신 해 주는 AI 비서 비교: 피클, 제미나이 작업 모드, 카나나 스페이스, 시리 AI, 챗GPT 닷츠, 모두의 AI. 한국에서 지금 되는 것, 무료 범위, 안전 장치를 한 표로.',
+     '전화·예약·결제를 대신 해 주는 AI 비서 비교: 피클, 제미나이 작업 모드, 카나나 스페이스, 시리 AI, 챗GPT 닷(dot), 모두의 AI. 한국에서 지금 되는 것, 무료 범위, 안전 장치를 한 표로.',
      'AI 비서 비교', _ab,
      [('전화를 대신 걸어 주는 AI는 뭐가 있어요?', '피클과 제미나이 작업 모드가 가게에 전화를 대신 걸어 예약 · 문의를 해요. 제미나이는 한국 포함 6개국에 차례대로 열리는 중이에요.'),
       ('카카오톡에서 쓰는 AI 비서는요?', '카카오 자체 AI 비서 「카나나 스페이스」가 12월 일부 시범을 하고, 정부 무료 AI 「모두의 AI」의 카카오 서비스 톡톡박사가 12월 15일 나올 예정이에요. 카톡 안 챗GPT(챗GPT 포 카카오)도 있어요.'),
@@ -1738,6 +1740,7 @@ if _cu_ok:
     _wk.append(('0', '<li><b>상업적 이용 조건 확인</b> · %s 등 %d곳을 공식 도움말·약관으로 확인했어요 <span class="small">(AI만렙 확인 %s)</span></li>' % (', '.join('<a href="/commercial/#%s">%s</a>' % (a2, E(BY[a2]['n'])) for a2, _ in _cu_ok[:4]), len(_cu_ok), max(d2 for _, d2 in _cu_ok))))
 _wk.sort(key=lambda z: z[0], reverse=True)
 if TODAY <= '2026-12-20':
+    _wk.insert(0, ('9', '<li><b>🆕 12/2</b> · <a href="/tool/chatgpt-dots/">챗GPT 닷(dot)</a> — 먼저 챙겨 주는 비서, Plus에서도 써요</li>'))
     _wk.insert(0, ('9', '<li><b>🆕 제미나이</b> · <a href="/gemini-tasks/">전화 걸기·결제까지 맡기는 「작업」 모드 — 한국 무료 순차 적용</a></li>'))
     _wk.insert(0, ('9', '<li><b>⏰ 12/17</b> · <a href="/gemini-gems-skills/">제미나이 Gem 삭제 — 파일 백업하세요</a></li>'))
     _wk.insert(0, ('9', '<li><b>⏰ 12/11</b> · <a href="/chatgpt-voice-live/">챗GPT 고급·표준 음성 종료 → Live 자동 전환</a></li>'))
