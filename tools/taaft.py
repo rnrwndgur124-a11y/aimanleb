@@ -64,8 +64,27 @@ def tasks_of(t):
     return [k for k in t['tasks'] if k in TASKS]
 
 
+def low_price(s):
+    # 공식 확인된 요금 중 가장 싼 유료 월 요금 (달러는 1,400원으로 비교만)
+    best = None
+    for _nm, _pr, _nt in PRICE.get(s, []):
+        _m = re.match(r'^([\d,.]+)(원|달러)/월', _pr)
+        if not _m:
+            continue
+        _v = float(_m.group(1).replace(',', ''))
+        if _v <= 0:
+            continue
+        _k = _v if _m.group(2) == '원' else _v * 1400
+        if best is None or _k < best[0]:
+            best = (_k, _pr)
+    return best[1] if best else ''
+
+
 def row(t, show_tasks=True):
     b = '<span class="bg %s">%s</span><span class="bg">%s</span>' % (FCLS[t['fr']], FREE[t['fr']], KO.get(t['ko'], '') or '한국어 거의 안 됨')
+    _lp = low_price(t['s']) if price_date(t['s']) else ''
+    if _lp:
+        b += '<span class="bg" title="AI만렙이 공식 요금표로 확인한 가장 싼 유료 요금">💰 유료 %s부터</span>' % E(_lp.replace('/월', '/월'))
     if t['st']:
         b = '<span class="bg x">⚠ 주의</span>' + b
     _tk = tasks_of(t)
@@ -267,6 +286,11 @@ LISTS = [
     ('us-big', '🇺🇸 미국 대형 AI 회사 모음', '구글·마이크로소프트·오픈AI·메타·애플·앤트로픽·아마존이 만든 AI.', lambda t: any(x in t['co'] for x in ('Google', 'Microsoft', 'OpenAI', 'Meta', 'Apple', 'Anthropic', 'Amazon'))),
     ('paid-worth', '💳 유료로만 쓰는 AI', '무료 요금제 없이 유료로 쓰는 AI. 결제 전 체험·환불 조건을 확인하세요.', lambda t: t['fr'] == 'N'),
     ('meeting-kit', '🗂️ 회의·통화 기록 AI', '회의록·통화 요약·받아쓰기 AI.', lambda t: _has(t, 'meeting', 'transcribe')),
+    ('price-checked', '✅ 요금을 공식 확인한 AI', 'AI만렙이 각 회사 공식 요금표를 직접 열어 금액과 날짜를 확인한 AI만 모았어요.', lambda t: bool(price_date(t['s']))),
+    ('cu-checked', '⚖️ 상업적 이용 조건을 확인한 AI', '수익 영상·판매·광고에 써도 되는지 공식 도움말·약관으로 확인한 AI.', lambda t: t['s'] in CU),
+    ('job-kit', '🧑‍💼 취업 준비 세트', '자기소개서·이력서·면접 연습·지원 관리 AI.', lambda t: _has(t, 'resume', 'interview', 'job')),
+    ('seller-kit', '🛒 온라인 판매자 세트', '상품 사진·광고 문구·SNS 홍보·상세페이지를 도와주는 AI.', lambda t: _has(t, 'product-photo', 'ad-copy', 'sns') and t['fr'] != 'N'),
+    ('language-kit', '🌍 외국어 공부·번역 세트', '영어 회화·번역·문서 통째 번역 AI.', lambda t: _has(t, 'english', 'translate', 'doc-translate')),
 ]
 
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
