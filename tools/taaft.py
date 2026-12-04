@@ -250,7 +250,7 @@ CU = {
 }
 LASTSWEEP = '2026-12-03'  # 등록된 AI 공식 사이트를 차례로 열어 본 정기 점검(열리지 않은 일부 제외)
 def price_date(s):
-    m = re.findall(r'(\d{4}-\d{2}-\d{2}) 확인', ' '.join(' '.join(r) for r in PRICE.get(s, [])))
+    m = re.findall(r'(\d{4}-\d{2}-\d{2})[^·,)0-9]{0,8}확인', ' '.join(' '.join(r) for r in PRICE.get(s, [])))
     return max(m) if m else ''
 def meta_rows(t):
     s = t['s']; dom = re.sub(r'^https?://(www\.)?', '', t['url']).split('/')[0]
@@ -263,8 +263,14 @@ def meta_rows(t):
     if s in USERS: src.append('이용자 수: 와이즈앱·리테일')
     if cu: src.append('상업적 이용: %s' % E(cu[1]))
     r += '<dt>정보 출처</dt><dd class="small">%s</dd>' % ' · '.join(src)
-    last = max([d for d in (t['add'], pd, cu[3] if cu else '') if d] or [''])
-    r += '<dt>마지막 확인</dt><dd class="small">%s <span style="color:#888">· AI만렙 등록 %s · 정기 점검 %s</span></dd>' % (last or LASTSWEEP, t['add'] or '-', LASTSWEEP)
+    def _st(d):
+        if not d: return None
+        try: return (TODAY_D - datetime.date.fromisoformat(d)).days
+        except Exception: return None
+    _pa = _st(pd)
+    _ps = ('✅ 요금 공식 확인 %s' % pd) if _pa is not None and _pa <= 30 else (('⚠ 요금 재확인 필요(마지막 확인 %s)' % pd) if pd else '⏳ 요금은 아직 공식 요금표로 확인 전이에요 — 결제 전 공식 사이트에서 확인하세요')
+    _cs = ('✅ 상업적 이용 조건 확인 %s' % cu[3]) if cu else '⏳ 상업적 이용 조건 확인 전'
+    r += '<dt>AI만렙 확인 상태</dt><dd class="small">%s<br>%s<br><span style="color:#888">AI만렙 등록 %s · %s · 30일 지나면 재확인 표시</span></dd>' % (_ps, _cs, t['add'] or '-', ('공식 사이트 정기 점검 %s' % LASTSWEEP) if (t['add'] or '') <= LASTSWEEP else '다음 정기 점검 때 공식 사이트 확인')
     return r
 
 USERS = {'chatgpt': ('2,551만 명', '2026년 10월'), 'gemini': ('914만 명', '2026년 10월'), 'claude': ('500만 명', '2026년 10월'),
@@ -1718,7 +1724,7 @@ WEEK = ('<section class="hfeed"><h2>🔄 이번 주 바뀐 것</h2><p class="sma
         '<p style="text-align:center"><a class="cta g" href="/changes/">문 닫거나 바뀐 AI 전체</a> <a class="cta g" href="/commercial/">상업적 이용 정리</a></p></section>' % (_nw, ''.join(x[1] for x in _wk[:8]))) if _wk else ''
 HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>⚡ 방금 들어온 AI · 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
        '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section>' + WEEK
-       + '<section class="hub"><h2>📂 AI만렙 모아 보기</h2><p class="hubs">숫자는 %d월 %d일 기준 실제 개수예요(페이지를 만들 때 자동으로 셉니다). 모든 메뉴는 <a href="/menu/">☰ 전체 메뉴</a>에 있어요.</p><div class="hg">' % (TODAY_D.month, TODAY_D.day)
+       + '<section class="hub"><h2>📂 AI만렙 모아 보기</h2><p class="hubs">숫자는 %d월 %d일 기준 실제 개수예요(페이지를 만들 때 자동으로 셉니다). 모든 메뉴는 <a href="/menu/">☰ 전체 메뉴</a>에 있어요. <b>AI만렙 공식 확인</b>: 요금 %d개 · 상업적 이용 조건 %d개 (등록 AI %d개 중, 30일 지나면 재확인 표시)</p><div class="hg">' % (TODAY_D.month, TODAY_D.day, len([1 for _s in PRICE if price_date(_s)]), len(CU), len([t for t in T if not t['st'].startswith('서비스 종료')]))
        + ''.join('<a href="%s"><b>%s %s%s</b><span>%s</span></a>' % (u, ic, E(n), (' <small>%s</small>' % E(c)) if c else '', E(dsc)) for u, ic, n, c, dsc in HUBL)
        + '</div></section><!--/HUB-->')
 FEED = '<!--FEED--></div><!--/FEED-->'
