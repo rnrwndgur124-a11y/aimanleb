@@ -26,7 +26,7 @@ COLORS = ['#5b4cf0', '#10a37f', '#d97757', '#4285f4', '#e4405f', '#f59e0b', '#0e
 CSS = ('<style>.tl2{list-style:none;margin:10px 0 18px;padding:0;border:1px solid #e6e8f0;border-radius:14px;overflow:hidden;background:#fff}'
        '.tl2 li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-top:1px solid #eef0f6}.tl2 li:first-child{border-top:0}'
        '.tl2 .ic{flex:none;width:40px;height:40px;border-radius:11px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}'
-       '.tl2 .bd{flex:1;min-width:0}.tl2 .nm{font-weight:800;font-size:16.5px;text-decoration:none;color:inherit}.tl2 .nm:hover{color:#5b4cf0}'
+       '.tl2 .bd{flex:1;min-width:0}.tl2 .nm{font-weight:800;font-size:16.5px;text-decoration:none;color:inherit;white-space:normal;overflow-wrap:anywhere}.tl2 .nm:hover{color:#5b4cf0}'
        '.tl2 .ds{margin:3px 0 5px;font-size:14.5px;line-height:1.5;color:#333}.bg{display:inline-block;font-size:11.5px;border-radius:99px;padding:2px 8px;margin:2px 4px 2px 0;background:#f1f2f8;color:#444;text-decoration:none}'
        '.bg.f{background:#e6f7ee;color:#127a3e}.bg.l{background:#fff4dc;color:#8a5a00}.bg.p{background:#fde8e8;color:#a12121}.bg.t:hover{background:#e7e5ff}.bg.x{background:#ffe4e4;color:#b00020;font-weight:700}'
        '.tl2 .sv{flex:none;border:1px solid #dde;background:#fff;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer;color:#999}.tl2 .sv.on{color:#f59e0b;border-color:#f5c56b;background:#fff8e6}'
