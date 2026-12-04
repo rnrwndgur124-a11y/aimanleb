@@ -735,6 +735,7 @@ for rs, rn, ri, rd, rtk, rtips in ROLES:
     top3 = picks[:3]
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s 직업별 AI</span><h1>%s에게 필요한 AI 추천</h1><p style="font-size:17px">%s</p>' % (ri, E(rn), E(rd))
             + '<div class="gq"><b>⚡ 처음이면 이것부터</b><p>' + ' · '.join('<a href="/tool/%s/"><b>%s</b></a>' % (x['s'], E(x['n'])) for x in top3) + '</p></div>'
+            + ('<div class="gq"><b>📝 리뷰 답글 · 인스타 홍보 · 손님 응대 문자</b><p>챗GPT에 붙여 넣기만 하면 되는 요청문 — <a href="/biz-ai-templates/"><b>사장님 AI 템플릿 무료 10개</b></a></p></div>' if rs == 'owner' else '')
             + ''.join(secs)
             + '<h2>⚠ %s%s 알아 둘 점</h2><ul>' % (E(rn), ig(rn)) + ''.join('<li>%s</li>' % E(x) for x in rtips) + '</ul>'
             + '<p><a class="cta g" href="/for/">👥 다른 직업 보기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>'
