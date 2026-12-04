@@ -392,7 +392,7 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
-SEOK = {'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+SEOK = {'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
         'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
         'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
         'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',

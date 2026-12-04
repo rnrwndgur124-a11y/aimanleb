@@ -620,6 +620,10 @@ TASKS = {
     'business-plan': ('사업계획서 쓰는 AI', '업무', '📑', '사업계획서 AI 작성 정부지원사업 지원서', ''),
     'ad-copy': ('광고 문구·카피 쓰는 AI', '글쓰기·대화', '📣', 'AI 광고 문구 카피라이팅 마케팅 문구 홍보 문구', '/how/instagram-caption/'),
     'lyrics': ('가사 쓰는 AI', '목소리·음악', '🎤', 'AI 작사 가사 만들기 노래 가사', '/how/song/'),
+    'code-review': ('코드 리뷰 해 주는 AI', '코딩', '🔍', 'AI 코드 리뷰 PR 리뷰 자동화 버그 찾기', ''),
+    'data-analysis': ('데이터 분석 AI', '업무', '📈', '데이터 분석 AI 엑셀 CSV 그래프 분석', ''),
+    'pdf-chat': ('PDF에 물어보는 AI', '공부·검색', '📄', 'PDF AI PDF 질문 문서 대화 PDF 요약', ''),
+    'doc-translate': ('문서 통째로 번역하는 AI', '업무', '🗂️', '문서 번역 PDF 번역 워드 번역 파일 번역 AI', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -647,6 +651,10 @@ EXTRA_TASKS = {
  'business-plan': ['chatgpt', 'claude', 'gemini', 'wrtn', 'notion-ai'],
  'ad-copy': ['jasper', 'copy-ai', 'chatgpt', 'claude', 'wrtn'],
  'lyrics': ['suno', 'udio', 'chatgpt', 'claude', 'gemini'],
+ 'code-review': ['coderabbit', 'github-copilot', 'claude-code', 'codex', 'cursor', 'devin'],
+ 'data-analysis': ['julius', 'chatgpt', 'claude', 'gemini', 'm365-copilot'],
+ 'pdf-chat': ['chatpdf', 'humata', 'notebooklm', 'adobe-acrobat-ai', 'claude', 'chatgpt'],
+ 'doc-translate': ['deepl', 'papago', 'google-translate', 'claude', 'chatgpt'],
 }
 _ix = {t[0]: t for t in TOOLS}
 for _k, _sl in EXTRA_TASKS.items():
