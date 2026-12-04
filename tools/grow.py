@@ -238,7 +238,7 @@ for x, y in itertools.combinations(CHAT, 2):
     slug = '%s-vs-%s' % (x, y)
     if slug in existing or ('%s-vs-%s' % (y, x)) in existing: continue
     pairs.append((x, y, slug))
-pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm'), ('lilys', 'notebooklm'), ('lilys', 'liner'), ('notion-ai', 'chatgpt'), ('gamma', 'miricanvas'), ('manus', 'perplexity'), ('wrtn', 'liner'), ('capcut', 'vrew'), ('capcut', 'descript')] if '%s-vs-%s' % (a_, b_) not in existing]
+pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecast'), ('suno', 'udio'), ('heygen', 'synthesia'), ('midjourney', 'ideogram'), ('notion-ai', 'notebooklm'), ('descript', 'vrew'), ('runway', 'heygen'), ('gamma', 'copilot'), ('liner', 'perplexity'), ('canva', 'gamma'), ('manus', 'chatgpt'), ('liner', 'notebooklm'), ('canva', 'miricanvas'), ('daglo', 'notebooklm'), ('lilys', 'notebooklm'), ('lilys', 'liner'), ('notion-ai', 'chatgpt'), ('gamma', 'miricanvas'), ('manus', 'perplexity'), ('wrtn', 'liner'), ('capcut', 'vrew'), ('capcut', 'descript'), ('canva', 'capcut'), ('typecast', 'vrew')] if '%s-vs-%s' % (a_, b_) not in existing]
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
@@ -263,6 +263,8 @@ SPECIAL = {
  ('wrtn', 'liner'): '한국어 대화 · 글쓰기를 무료로 두루 쓰는 건 뤼튼, 논문 · 웹 자료를 출처와 함께 찾는 건 라이너예요. 둘 다 한국 회사예요.',
  ('capcut', 'vrew'): '쇼츠 · 릴스를 템플릿 · 효과로 화려하게 만드는 건 캡컷, 말 많은 영상의 자막 · 컷 편집을 한국어로 빠르게 하는 건 브루가 편해요. 브루로 자막을 다듬고 캡컷으로 효과를 넣는 사람도 많아요.',
  ('capcut', 'descript'): '폰으로 짧은 영상을 꾸미는 건 캡컷, 대본 글을 지우면 영상이 잘리는 방식으로 팟캐스트 · 인터뷰를 편집하는 건 디스크립트예요. 디스크립트는 메뉴가 영어예요.',
+ ('canva', 'capcut'): '썸네일 · 카드뉴스 · 포스터처럼 한 장짜리 디자인이 중심이면 캔바, 쇼츠 · 릴스 영상 편집(자동 자막 · 효과)이 중심이면 캡컷이 편해요. 캔바로 썸네일을, 캡컷으로 영상을 만드는 조합도 많이 써요.',
+ ('typecast', 'vrew'): '감정 · 말투를 고를 수 있는 AI 성우 목소리가 필요하면 타입캐스트, 내가 찍은 영상에 자막을 달고 말 실수를 잘라 내는 편집은 브루가 편해요. 타입캐스트로 내레이션을 만들고 브루로 자막 · 편집을 하는 사람도 많아요.',
  ('gamma', 'copilot'): '처음부터 예쁜 발표 자료를 빨리 뽑는 건 감마, 회사 파워포인트 안에서 바로 고치는 건 코파일럿(Microsoft 365)이 편해요.',
  ('midjourney', 'gemini'): '그림 퀄리티와 분위기는 미드저니가 앞선다는 평이 많고, 무료로 바로 만들고 사진을 고치는 건 제미나이(나노바나나)가 편해요.',
  ('midjourney', 'chatgpt'): '예술적인 그림은 미드저니, 글자가 들어간 포스터 · 설명대로 정확히 그리기는 챗GPT 이미지가 편하다는 평이 많아요.',
