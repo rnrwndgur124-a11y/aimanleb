@@ -587,7 +587,7 @@ else:
     a = s.find('<div class="srch">'); b = s.find('많은 AI 서비스는 가입 나이'); b = s.rfind('<div class="note"', 0, b)
 s = s[:a] + DIR + s[b:]
 s = re.sub(r'AI 도구 모음 <span class="grad">\d+개</span>', 'AI 도구 모음 <span class="grad">%d개</span>' % len(LIVE), s)
-s = re.sub(r'<title>AI 도구 모음 \d+개', '<title>AI 도구 모음 %d개' % len(LIVE), s)
+s = re.sub(r'<title>AI 도구 모음 \d+개[^<]*', '<title>AI 도구 모음 %d개 - AI 사이트 추천 2026 · 무료·한국어로 골라 보기 | AI만렙' % len(LIVE), s)
 s = re.sub(r'(og:title" content="|twitter:title" content=")AI 도구 모음 \d+개', lambda m: m.group(1) + 'AI 도구 모음 %d개' % len(LIVE), s)
 s = re.sub(r'할 일로 AI 찾기 \(\d+가지 · AI \d+개\)', '할 일로 AI 찾기 (%d가지 · AI %d개)' % (len(TASKS), len(LIVE)), s)
 s = s.replace('뭘 써야 할지 모르겠다면 여기서 골라 보세요. 이름이나 하고 싶은 일로 검색해도 돼요.', '하고 싶은 일로 검색하고, 무료·한국어로 걸러 보세요. ☆를 누르면 내 보관함에 모여요.')
@@ -1562,7 +1562,7 @@ def _dday(y, m, d):
         return ''
 def _addsm(path):
     sm2 = open('sitemap.xml').read()
-    if path not in sm2:
+    if '<loc>https://aimanleb.com%s</loc>' % path not in sm2:
         open('sitemap.xml', 'w').write(sm2.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (path, TODAY)))
 _g1 = ('<span class="meta" style="color:var(--brand);font-weight:700">⏰ 제미나이 Gem 삭제 · %s</span><h1>제미나이 Gem이 12월 17일 사라져요 — 스킬로 옮기기와 파일 백업</h1>' % _dday(2026, 12, 17)
        + '%%DATES%%'
