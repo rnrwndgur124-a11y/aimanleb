@@ -1368,6 +1368,15 @@ _yc = (CSS + PCSS + '<style>.src{font-size:13px;color:#777}.ycf{display:grid;gri
        + '<div><label for="yu">공개 업로드 수 (최근 90일)</label><input id="yu" type="number" min="0" inputmode="numeric" placeholder="예: 8"></div></div>'
        + '<div class="ycr" id="ycr"></div>'
        + '<p class="src">기준 출처: <a href="https://support.google.com/youtube/answer/72857?hl=ko" rel="nofollow noopener" target="_blank">YouTube 고객센터 — YouTube에서 수익 창출하는 방법</a> · <a href="https://support.google.com/youtube/answer/13429240?hl=ko" rel="nofollow noopener" target="_blank">확장된 YouTube 파트너 프로그램 개요</a> · <a href="https://support.google.com/youtube/answer/12504220?hl=ko" rel="nofollow noopener" target="_blank">Shorts 수익 창출 정책</a> · <a href="https://blog.youtube/intl/ko-kr/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" rel="nofollow noopener" target="_blank">유튜브 공식 블로그 — YPP 변경 사항(2026.8)</a> · <a href="https://v.daum.net/v/VLwzyQx2Af" rel="nofollow noopener" target="_blank">지디넷코리아(2026.8)</a></p>'
+       + '<h2>조회수로 예상 수익 계산</h2><p class="small" style="color:#666">RPM은 <b>유튜브 몫을 뺀 뒤 조회수 1,000회당 내가 받는 돈</b>이에요(광고·멤버십·프리미엄 등 합계, 쇼츠는 참여 조회 1,000회당). 채널마다 크게 달라서, YouTube 스튜디오 → 분석 → 수익 탭에 나오는 <b>내 RPM</b>을 넣어야 맞아요.</p>'
+       + '<div class="ycf"><div><label for="rv">긴 영상 한 달 조회수</label><input id="rv" type="number" min="0" inputmode="numeric" placeholder="예: 50000"></div><div><label for="rr">긴 영상 내 RPM (원)</label><input id="rr" type="number" min="0" inputmode="decimal" placeholder="스튜디오에서 확인"></div>'
+       + '<div><label for="sv">쇼츠 한 달 참여 조회수</label><input id="sv" type="number" min="0" inputmode="numeric" placeholder="예: 300000"></div><div><label for="sr">쇼츠 내 RPM (원)</label><input id="sr" type="number" min="0" inputmode="decimal" placeholder="스튜디오에서 확인"></div>'
+       + '<div><label for="gt">목표 한 달 수익 (원, 선택)</label><input id="gt" type="number" min="0" inputmode="numeric" placeholder="예: 1000000"></div></div><div class="ycd" id="rvo" style="background:#123b2a">조회수와 RPM을 넣으면 계산돼요.</div>'
+       + '''<script>(function(){var ids=['rv','rr','sv','sr','gt'],K='am_ytr';function n(i){var v=parseFloat(document.getElementById(i).value);return isNaN(v)||v<0?0:v}function f(x){return Math.round(x).toLocaleString('ko-KR')}
+function run(){var a=n('rv'),b=n('rr'),c=n('sv'),d=n('sr'),g=n('gt');try{localStorage.setItem(K,JSON.stringify(ids.map(n)))}catch(e){}var o=document.getElementById('rvo');if(!(b||d)){o.innerHTML='조회수와 <b>내 RPM</b>을 넣으면 계산돼요.';return}
+var L=a*b/1000,S=c*d/1000,M=L+S,h='한 달 예상 <b>'+f(M)+'원</b> (긴 영상 '+f(L)+'원 + 쇼츠 '+f(S)+'원) · 1년이면 약 <b>'+f(M*12)+'원</b>';
+if(g>0){if(b>0)h+='<br>목표 '+f(g)+'원을 긴 영상만으로 채우려면 한 달 약 <b>'+f(g/b*1000)+'회</b>';if(d>0)h+='<br>쇼츠만으로는 한 달 참여 조회 약 <b>'+f(g/d*1000)+'회</b>'}o.innerHTML=h+'<br><span style="font-size:13px;opacity:.8">※ 추정치예요. 계절·시청자 나라·광고주에 따라 달라지고, 세금은 빼지 않았어요.</span>'}
+try{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv)ids.forEach(function(i,k){if(sv[k])document.getElementById(i).value=sv[k]})}catch(e){}ids.forEach(function(i){document.getElementById(i).addEventListener('input',run)});run()})();</script>'''
        + '<h2>단계별 기준 한눈에</h2><div class="ycs">'
        + '<div><b>💛 팬 후원</b> <span class="small">멤버십·Super Thanks·쇼핑 등</span><p>지금: 구독자 500 + 최근 90일 공개 업로드 3개 + (시청 3,000시간 또는 쇼츠 300만)</p><p>2027.2.1부터: 이번 발표에 바뀐다는 내용 없음</p></div>'
        + '<div><b>💰 광고 수익</b> <span class="small">긴 영상·쇼츠 광고, 프리미엄</span><p>지금: 구독자 1,000 + (시청 4,000시간 또는 쇼츠 1,000만)</p><p>2027.2.1부터 새 신청: 구독자 1,000 + (시청 <b>8,000</b>시간 또는 쇼츠 <b>2,000만</b>)</p></div>'
@@ -1393,8 +1402,8 @@ document.getElementById('ycr').innerHTML=o}
 document.getElementById('ycd').innerHTML=dd>0?'⏳ 새 기준 시행 <b>2027년 2월 1일</b>까지 <b>D-'+dd+'</b>':'새 기준이 <b>2027년 2월 1일</b>부터 시행 중이에요.';
 try{var sv=JSON.parse(localStorage.getItem(K)||'null');if(sv)ids.forEach(function(id,i){if(sv[i])document.getElementById(id).value=sv[i]})}catch(e){}
 ids.forEach(function(id){document.getElementById(id).addEventListener('input',run)});run()})();</script>''' + GCSS)
-page('/youtube-monetization-check/', '유튜브 수익 창출 조건 계산기 2027 - 8,000시간·쇼츠 2,000만 새 기준 D-day | AI만렙',
-     '내 구독자·시청 시간·쇼츠 조회수를 넣으면 유튜브 수익 창출(팬 후원·광고 수익) 조건까지 남은 숫자를 바로 계산해요. 2027년 2월 1일부터 바뀌는 8,000시간·쇼츠 2,000만 회 새 기준과 쇼츠 수익 1,000만 회 유지 조건까지.',
+page('/youtube-monetization-check/', '유튜브 수익 창출 조건·조회수 수익 계산기 2027 - 8,000시간·쇼츠 2,000만 새 기준 | AI만렙',
+     '내 구독자·시청 시간·쇼츠 조회수를 넣으면 유튜브 수익 창출(팬 후원·광고 수익) 조건까지 남은 숫자를, 조회수와 내 RPM으로 한 달 예상 수익을 계산해요. 2027년 2월 1일부터 바뀌는 8,000시간·쇼츠 2,000만 회 새 기준과 쇼츠 수익 1,000만 회 유지 조건까지.',
      '유튜브 수익 창출 계산기', _yc, [('유튜브 수익 창출 조건이 2027년에 바뀌나요?', '네. 2027년 2월 1일부터 새로 신청하는 채널의 광고 수익 기준이 시청 8,000시간(최근 365일) 또는 쇼츠 조회 2,000만 회(최근 90일)로 두 배가 돼요. 구독자 1,000명 조건은 그대로이고, 이미 YPP에 들어간 채널은 영향이 없어요.'),
                                     ('쇼츠만 올리는 채널은 어떻게 되나요?', '2027년 2월 1일부터 쇼츠 광고·구독 수익은 최근 90일 쇼츠 조회 1,000만 회 이상인 채널에 매달 적용돼요. 기준 아래로 내려가도 YPP 자격은 유지되고, 다시 넘으면 자동으로 재개돼요.'),
                                     ('구독자 500명이면 뭘 할 수 있어요?', '구독자 500명, 최근 90일 공개 업로드 3개, 그리고 시청 3,000시간 또는 쇼츠 300만 회를 채우면 멤버십·Super Thanks 같은 팬 후원 기능을 신청할 수 있어요.')],
