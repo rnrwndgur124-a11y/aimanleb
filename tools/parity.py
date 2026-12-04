@@ -886,3 +886,61 @@ for _k in TASKS:
     _h = _h.replace(_anc, _blk + _anc, 1)
     open(_fp, 'w', encoding='utf-8').write(_h); _ntk += 1
 print('flows', _nfl, 'tool links', _nfx, 'task links', _ntk)
+
+# ── /ai-jobs/ AI와 일자리: 한국은행·한국고용정보원 자료 정리 ──
+_JR = [('doctor', '의사·의료진'), ('accountant', '회계·세무 담당'), ('lawyer', '변호사·법무 담당'), ('translator', '번역가·통역사'), ('cs', '고객 상담원'),
+       ('office', '직장인(사무직)'), ('secretary', '비서·사무 보조'), ('marketer', '마케터'), ('designer', '디자이너'), ('developer', '개발자'), ('journalist', '기자·에디터'), ('civil', '공무원·공공기관')]
+_JR = [(k, n) for k, n in _JR if any(r[0] == k for r in ROLES)]
+_jb = (CSS + PCSS + '<style>.jk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0 16px}.jk div{border:1px solid #e3e5f0;border-radius:14px;padding:10px 12px;background:#fff}'
+       '.jk b{display:block;font-size:24px;color:#5b4cf0;font-weight:900}.jk span{font-size:14px;line-height:1.45;display:block}.jk small{color:#888;font-size:12px}.src{font-size:13px;color:#777}'
+       '.jr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}.jr a{border:1px solid #dcd8fb;border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:14.5px;background:#f7f6ff;white-space:nowrap}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">💼 AI와 일자리</span><h1>AI가 대체할 직업? 한국은행·한국고용정보원 자료로 본 AI와 일자리</h1>' + '%%DATES%%'
+       + '<p>「AI 때문에 내 일자리가 없어질까?」를 공식 기관 자료로만 정리했어요. 결론부터: <b>AI에 많이 노출된 직업은 사무·전문직</b>이지만, <b>노출됐다고 곧 사라지는 건 아니고</b>, 지금까지의 고용 둔화는 AI보다 <b>청년 인구 감소</b> 영향이 컸다는 분석이에요.</p>'
+       + '<div class="jk"><div><b>341만 개</b><span>AI 노출지수 상위 20% 일자리 (전체의 약 12%)</span><small>한국은행, 2023.11</small></div>'
+       + '<div><b>51%</b><span>AI에 많이 노출된 근로자 비중 — 그중 24%는 혜택, 27%는 대체·소득 감소 위험</span><small>한국은행·IMF, 2025.2</small></div>'
+       + '<div><b>28.6%</b><span>AI를 도입한 사업체 비율 (2,297곳 조사)</span><small>한국고용정보원, 2026.8</small></div>'
+       + '<div><b>약 30%</b><span>생성형 AI 노출도가 0인 직업에서 일하는 취업자</span><small>한국고용정보원, 2026.8</small></div></div>'
+       + '<h2>1. AI에 많이 노출된 직업은 「고학력·고소득」 쪽</h2>'
+       + '<p>한국은행은 직업별 업무 설명과 AI 관련 특허 내용이 얼마나 겹치는지로 「AI 노출지수」를 계산했어요. 지수 상위 20%에 드는 일자리가 약 341만 개였고, 의사·회계사·자산운용가·변호사처럼 데이터를 분석하고 판단하는 고학력·고소득 직업과 화학공학 기술자, 철도 기관사, 발전장치 조작원 등이 높게 나왔어요. 산업용 로봇이 주로 반복·육체 노동을 바꿨던 것과 다른 점이에요.</p>'
+       + '<p class="src">출처: 한국은행 「BOK 이슈노트: AI와 노동시장 변화」(2023.11.16) · <a href="https://news.mtn.co.kr/news-detail/2023111610065219972" rel="nofollow noopener" target="_blank">머니투데이방송 보도</a></p>'
+       + '<h2>2. 노출 = 대체가 아니에요: 「보완도」</h2>'
+       + '<p>한국은행이 IMF와 함께 낸 후속 연구는 직업의 사회적·물리적 성격(사람을 직접 대하거나 책임이 큰 일 등)이 AI 대체를 얼마나 막아 주는지(보완도)를 함께 봤어요. 근로자의 약 51%가 AI에 많이 노출돼 있는데, 그중 <b>24%</b>는 노출도 높고 보완도도 높아 AI로 <b>생산성 혜택</b>을 볼 그룹, <b>27%</b>는 노출도는 높고 보완도는 낮아 <b>대체되거나 소득이 줄 위험</b>이 큰 그룹으로 나뉘었어요. 의사·금융 전문가·대학 교수 등은 혜택 쪽으로 분류됐어요.</p>'
+       + '<p class="src">출처: 한국은행 「BOK 이슈노트: AI와 한국경제」(2025.2.10) · <a href="https://economist.co.kr/article/view/ecn202502100043" rel="nofollow noopener" target="_blank">이코노미스트 보도</a></p>'
+       + '<h2>3. 실제 고용은 어땠나: 「AI보다 청년 인구 감소」</h2>'
+       + '<p>한국고용정보원은 고용보험 자료로 2023년 이후를 분석했는데, AI 노출 수준과 관계없이 모든 직종에서 신규 취득자가 줄었고, 가장 큰 원인은 청년 인구 감소 등 노동 공급 쪽이었다고 봤어요. AI를 도입한 사업체는 28.6%였고, 도입 기업은 사람을 줄이기보다 반복 업무를 줄이고 생산성을 높이는 데 주로 쓴다고 답했어요. 다만 고객 안내·상담 직종처럼 생성형 AI가 빠르게 들어오는 곳과 청년층의 「입문 일자리」 변화는 계속 지켜봐야 한다고 했어요.</p>'
+       + '<p class="src">출처: 한국고용정보원 「고용이슈」 2026년 여름호(2026.8.31) · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19850" rel="nofollow noopener" target="_blank">고용노동부 보도자료</a></p>'
+       + '<h2>4. 앞으로 10년: 반복·규칙 업무는 줄고, 돌봄·의료는 늘고</h2>'
+       + '<p>한국고용정보원의 「2025~2035 정성적 일자리 전망」은 일자리 감소 요인으로 자동화와 AI를 가장 많이 꼽았어요. 반복·규칙적인 업무와 창작·디자인 일부, 현장 접객은 줄고, 고령화로 의료·돌봄 쪽은 늘어날 것으로 봤어요.</p>'
+       + '<p class="src">출처: 한국고용정보원 「2025~2035 정성적 일자리 전망」(2026.5) · <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=281217" rel="nofollow noopener" target="_blank">KDI 경제정보센터 요약</a></p>'
+       + '<h2>그래서 지금 할 일</h2><ul><li><b>내 일에서 AI가 잘하는 부분(초안·요약·정리)을 먼저 AI에게 맡기고</b>, 판단·책임·사람을 대하는 부분에 시간을 쓰는 쪽이 보완도를 높이는 방법이에요.</li>'
+       + '<li>내 직업에 맞는 AI부터 써 보세요. 아래 직업을 누르면 그 일에 쓰는 AI와 주의할 점이 나와요.</li>'
+       + '<li>지금 내가 AI를 얼마나 쓰는지 궁금하면 <a href="/level/">내 AI 레벨 진단(1분)</a>, 일 하나를 AI로 끝내는 순서는 <a href="/flow/">AI 조합 레시피</a>를 보세요.</li></ul>'
+       + '<div class="jr">' + ''.join('<a href="/for/%s/">%s</a>' % (k, E(n)) for k, n in _JR) + '<a href="/for/">직업 %d개 전체 →</a></div>' % len(ROLES)
+       + '<p class="small" style="color:#777">※ 이 글은 공식 기관 자료의 요약이에요. 「대체 가능성」 같은 숫자는 연구 방법에 따른 추정이라 실제 해고·실업 숫자가 아니에요. 자세한 내용은 각 출처 원문을 확인하세요.</p>' + GCSS)
+page('/ai-jobs/', 'AI가 대체할 직업 · AI와 일자리 2026 - 한국은행·한국고용정보원 자료 정리 | AI만렙',
+     'AI 노출지수 상위 일자리 341만 개(한국은행), 노출 근로자 51% 중 24%는 혜택·27%는 대체 위험(한국은행·IMF), 고용 둔화는 청년 인구 감소 영향(한국고용정보원 2026). 공식 자료만 정리.',
+     'AI와 일자리', _jb, [('AI가 대체할 직업은 뭐예요?', '한국은행 분석에서는 의사·회계사·자산운용가·변호사 같은 고학력·고소득 직업과 화학공학 기술자·기관사 등이 AI 노출지수가 높았어요. 다만 노출이 곧 대체는 아니고, 사람을 직접 대하거나 책임이 큰 직업은 AI로 오히려 생산성 혜택을 볼 가능성이 크다는 후속 연구가 있어요.'),
+                       ('요즘 취업이 어려운 게 AI 때문이에요?', '한국고용정보원(2026년 여름)은 2023년 이후 고용보험 신규 취득자 감소의 결정적 원인을 청년 인구 감소 등 노동 공급 요인으로 봤어요. 다만 상담·고객 안내처럼 AI가 빠르게 들어오는 직종과 청년 입문 일자리는 계속 지켜봐야 한다고 했어요.')],
+     'AI가 대체할 직업 · AI와 일자리')
+_put_ld('ai-jobs/index.html', [_crumb([('홈', '/'), ('직업별 AI', '/for/'), ('AI와 일자리', '/ai-jobs/')])])
+_addsm('/ai-jobs/')
+_fh = open('for/index.html', encoding='utf-8').read()
+_fh = re.sub(r'<!--AIJ-->.*?<!--/AIJ-->', '', _fh, flags=re.S)
+_m = re.search(r'<h2', _fh)
+if _m:
+    _fh = _fh[:_m.start()] + '<!--AIJ--><div class="box" style="margin:8px 0 14px">💼 <a href="/ai-jobs/"><b>AI가 대체할 직업? 한국은행·고용정보원 자료로 본 AI와 일자리</b></a></div><!--/AIJ-->' + _fh[_m.start():]
+    open('for/index.html', 'w', encoding='utf-8').write(_fh)
+print('ai-jobs ok', len(_JR))
+_nrj = 0
+for _r in ROLES:
+    _fp = 'for/%s/index.html' % _r[0]
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--AIJ-->.*?<!--/AIJ-->', '', _h, flags=re.S)
+    if '<h2>자주 묻는 질문</h2>' not in _h:
+        continue
+    _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--AIJ--><p class="small" style="margin:14px 0">💼 AI가 이 직업을 대신할까? → <a href="/ai-jobs/">한국은행·한국고용정보원 자료로 본 AI와 일자리</a></p><!--/AIJ--><h2>자주 묻는 질문</h2>', 1)
+    open(_fp, 'w', encoding='utf-8').write(_h); _nrj += 1
+print('role ai-jobs links', _nrj)
