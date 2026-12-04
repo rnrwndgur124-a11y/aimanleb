@@ -1473,6 +1473,7 @@ print('yt features ok')
 
 # ── /youtube/ 유튜브 AI 센터: 기획→제작→썸네일·업로드→해외→수익 창출 단계별 허브 ──
 _YT_FLOWS = {f['s']: f for f in FLOWS}
+_YTT = [('/youtube-monetization-check/', '💰 수익 창출 조건·수익 계산기'), ('/hook-maker/', '🎣 쇼츠 첫 문장(훅) 만들기'), ('/script-length/', '⏱ 대본 길이 계산기'), ('/thumbnail-preview/', '🖼 썸네일 글자 미리보기'), ('/upload-check/', '✅ 업로드 전 챕터 검사기')]
 _YTS = [
     ('💡', '기획·대본', '무슨 영상을 만들지 정하고, 끝까지 보게 만드는 대본을 써요.',
      [('/how/youtube-script/#kit', '유튜브 대본 요청문 키트'), ('/how/shorts-script/#kit', '쇼츠 대본 요청문 키트'), ('/flow/faceless-explainer/', '얼굴 없이 내 해설로 정보 영상'), ('/task/youtube-summary/', '참고 영상 요약 AI'), ('/hook-maker/', '쇼츠 첫 문장(훅) 만들기'), ('/script-length/', '대본 길이 계산기')],
@@ -1494,6 +1495,7 @@ _ytb = (CSS + PCSS + _FL_CSS + '<style>.yts{border:1px solid #e6e8f2;border-radi
         '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜브 AI</span><h1>유튜브 AI 센터 — 기획부터 수익 창출까지 단계별로</h1>' + '%%DATES%%'
         + '<p>유튜브 영상 한 편을 만드는 순서대로, 단계마다 쓰기 좋은 AI와 복사용 요청문, 꼭 알아야 할 유튜브 정책을 모았어요. <b>AI는 시간을 줄이는 도구</b>이고, 수익 창출 심사에서는 <b>영상마다 들어간 내 기획·해설</b>이 중요해요.</p>'
         + '<div class="yst">' + ''.join('<a href="#y%d">%s %s</a>' % (i, e, n) for i, (e, n, d, L, T) in enumerate(_YTS)) + '</div>'
+        + '<div class="box" style="margin:12px 0"><b>🧰 가입 없이 바로 쓰는 유튜버 도구</b><div class="ytl" style="margin-top:8px">' + ''.join('<a href="%s">%s</a>' % (u, t) for u, t in _YTT) + '</div></div>'
         + ''.join('<section class="yts" id="y%d"><h2>%s %d. %s</h2><p>%s</p><div class="ytl">%s</div>%s</section>' % (
             i, e, i + 1, n, E(d), ''.join('<a href="%s">%s</a>' % (u, E(t)) for u, t in L if os.path.exists(u.split('#')[0].strip('/') + '/index.html') or u.startswith('/youtube')),
             ('<p class="small" style="margin:10px 0 2px;color:#888">이 단계에 많이 쓰는 AI</p><div class="ftl">' + ''.join(_fchip(s) for s in T if s in _LIVES) + '</div>') if T else '') for i, (e, n, d, L, T) in enumerate(_YTS))
@@ -1695,3 +1697,15 @@ for _fp in ('how/shorts-script/index.html', 'flow/youtube-shorts/index.html'):
         _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--HKM--><div class="box" style="margin:14px 0">🎣 첫 문장이 안 떠오를 때 → <a href="/hook-maker/"><b>쇼츠 첫 문장(훅) 만들기 — 주제만 넣으면 16개</b></a></div><!--/HKM--><h2>자주 묻는 질문</h2>', 1)
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('hook maker ok')
+
+for _fp in ('for/youtuber/index.html', 'lists/youtube-kit/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--YTT-->.*?<!--/YTT-->', '', _h, flags=re.S)
+    _m = re.search(r'<!--/YTH-->', _h)
+    if _m:
+        _h = _h[:_m.end()] + '<!--YTT--><div class="box" style="margin:8px 0 14px"><b>🧰 유튜버 무료 도구</b> · ' + ' · '.join('<a href="%s">%s</a>' % (u, t.split(' ', 1)[1]) for u, t in _YTT) + '</div><!--/YTT-->' + _h[_m.end():]
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('yt tools box ok')
