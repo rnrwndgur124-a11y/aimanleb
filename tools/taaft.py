@@ -1989,6 +1989,8 @@ if TODAY <= '2026-12-20':
     _wk.insert(0, ('9', '<li><b>⏰ 12/17</b> · <a href="/gemini-gems-skills/">제미나이 Gem 삭제 — 파일 백업하세요</a></li>'))
     _wk.insert(0, ('9', '<li><b>⏰ 12/11</b> · <a href="/chatgpt-voice-live/">챗GPT 고급·표준 음성 종료 → Live 자동 전환</a></li>'))
     _wk.insert(0, ('9', '<li><b>🇰🇷 곧 나와요</b> · <a href="/modu-ai/">정부 무료 AI 「모두의 AI」 12월 15일 출시 — 카톡·전화·TV로 쓰는 법</a></li>'))
+if TODAY <= '2026-12-20':
+    _wk.insert(1, ('9', '<li><b>🧰 유튜버 새 도구</b> · <a href="/script-length/">대본 길이 계산기</a> · <a href="/thumbnail-preview/">썸네일 글자 미리보기</a> · <a href="/upload-check/">업로드 전 챕터 검사기</a></li>'))
 if TODAY < '2027-02-01':
     _wk.insert(1, ('9', '<li><b>📺 유튜버</b> · <a href="/youtube-monetization-check/">2027년 2월 1일부터 수익 창출 기준 두 배(8,000시간·쇼츠 2,000만) — 내 채널 남은 숫자 계산기</a></li>'))
 _nw = len([t for t in LIVE if t['add'] and _dd(t['add']) <= 7])
