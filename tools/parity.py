@@ -163,7 +163,9 @@ print('parity companies', len(CO_T), 'pages', len(CO_PAGE), '| countries', len(N
 
 # ---------- /mini-tools/ 미니 도구 모음 (사이트 안에서 바로 쓰는 도구) ----------
 _KIT_NAME = {'excel-formula': '엑셀 수식 만들기', 'email': '업무 메일 쓰기', 'report-write': '보고서 쓰기', 'ppt': 'PPT 목차 짜기', 'detail-page': '상세페이지 문구',
-             'instagram-caption': '인스타 글 쓰기', 'self-intro': '자기소개서 쓰기', 'meeting-notes': '회의록 정리', 'blog': '블로그 글 구조', 'english-email': '영어 이메일'}
+             'instagram-caption': '인스타 글 쓰기', 'self-intro': '자기소개서 쓰기', 'meeting-notes': '회의록 정리', 'blog': '블로그 글 구조', 'english-email': '영어 이메일',
+             'youtube-script': '유튜브 대본 쓰기', 'naming': '가게·브랜드 이름 짓기', 'wedding-speech': '결혼식 축사 쓰기', 'job-posting': '구인 공고 쓰기', 'menu-description': '메뉴 설명 쓰기',
+             'interview': '면접 예상 질문·답변', 'study-plan': '시험 공부 계획', 'business-plan': '사업계획서 초안', 'notice-message': '공지·안내 문자', 'cs-reply': '고객 문의 답변', 'resignation': '사직서·퇴사 인사'}
 try:
     from kits import KITS as _KITS
 except Exception:
