@@ -591,3 +591,42 @@ page('/level/', 'AI 활용 능력 테스트 - 내 AI 레벨은? 10문제 1분 �
                        ('점수는 어떻게 매겨요?', '문제마다 0~3점, 30점 만점을 10단계로 나눠요. 재미로 보는 자가 진단이에요.')], '내 AI 레벨 진단')
 _addsm('/level/')
 print('level quiz', len(_LQ))
+
+# ── 첫 화면 「AI만렙이 확인한 숫자」 + /criteria/ 소개 기준 ──
+_n_ko = sum(1 for t in LIVE if t['ko'] == 'Y')
+_n_kr = sum(1 for t in LIVE if t['nat'] == '한국')
+_n_pr = len([s for s in PRICE if any(t['s'] == s for t in LIVE)])
+_n_cu = len([s for s in CU if any(t['s'] == s for t in LIVE)])
+_n_gd = len([t for t in LIVE if t['s'] in GUIDE])
+_n_free = sum(1 for t in LIVE if t['fr'] in ('Y', 'L'))
+_CNT = [('/tools/', len(LIVE), '소개한 AI'), ('/lists/korean-ok/', _n_ko, '한국어 잘 되는 AI'), ('/lists/korean-made/', _n_kr, '국산 AI'),
+        ('/free/', _n_free, '무료로 시작'), ('/calc/#compare', _n_pr, '공식 요금 확인'), ('/commercial/', _n_cu, '상업적 이용 확인'), ('/tasks/', _n_gd, 'AI별 쓰는 법')]
+_CB = ('<!--CNT--><section class="amcnt" aria-label="AI만렙이 확인한 숫자"><style>.amcnt{max-width:980px;margin:0 auto 16px;padding:0 2px}.amcnt .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}'
+       '.amcnt a{display:block;border:1px solid #e3e5f0;border-radius:14px;padding:10px 12px;background:#fff;text-decoration:none;color:#1d1d2b;text-align:left}.amcnt a:hover{border-color:#5b4cf0}'
+       '.amcnt b{display:block;font-size:22px;font-weight:900;color:#5b4cf0}.amcnt span{font-size:13px;color:#555;word-break:keep-all;display:block;line-height:1.35}.amcnt p{margin:6px 2px 0;font-size:12.5px;color:#777;text-align:left}@media(max-width:520px){.amcnt .g{grid-template-columns:repeat(3,1fr)}.amcnt b{font-size:19px}}</style>'
+       '<div class="g">' + ''.join('<a href="%s"><b>%s</b><span>%s</span></a>' % (u, format(n, ','), E(lb)) for u, n, lb in _CNT) + '</div>'
+       '<p>요금·상업적 이용은 공식 요금표·약관을 직접 열어 확인한 것만 셉니다. <a href="/criteria/" style="display:inline;border:0;padding:0;background:none;color:#5b4cf0">AI만렙이 AI를 소개하는 기준 →</a></p></section><!--/CNT-->')
+_hh = open('index.html', encoding='utf-8').read()
+_hh = re.sub(r'<!--CNT-->.*?<!--/CNT-->', '', _hh, flags=re.S)
+if '<!--/ETABS-->' in _hh:
+    _hh = _hh.replace('<!--/ETABS-->', '<!--/ETABS-->' + _CB, 1)
+    open('index.html', 'w', encoding='utf-8').write(_hh)
+_crb = (CSS + PCSS + '<span class="meta" style="color:var(--brand);font-weight:700">🔎 소개 기준</span><h1>AI만렙이 AI를 소개하는 기준 — 무엇을 확인하고, 무엇은 쓰지 않나</h1>' + '%%DATES%%'
+        + '<p>AI만렙은 한국 사람이 AI를 고를 때 꼭 알아야 할 것(무료 범위, 한국어, 원화 요금, 상업적 이용)을 정리해요. 아래는 정보를 싣는 규칙이에요.</p>'
+        + '<h2>1. 공식 출처로 확인한 것만 써요</h2><ul><li>요금은 각 서비스의 <b>공식 요금표</b>를 열어 확인하고, 확인한 날짜를 AI 상세 페이지 「업데이트 기록」에 남겨요. 지금 <b>%d개</b> AI의 요금을 확인했어요.</li>' % _n_pr
+        + '<li>상업적 이용(유튜브 수익 영상·판매 가능 여부)은 <b>공식 약관·도움말</b> 링크와 함께 적어요. 지금 <b>%d곳</b>을 확인했어요(<a href="/commercial/">상업적 이용 정리</a>).</li>' % _n_cu
+        + '<li>출시·종료·이름 변경은 회사 공식 발표나 공식 블로그를 출처로 달아요(<a href="/changes/">바뀐 AI 기록</a>).</li></ul>'
+        + '<h2>2. 확인하지 못한 건 채우지 않아요</h2><ul><li>숫자를 짐작해서 쓰지 않아요. 확인 전이면 「확인 전」이라고 그대로 둬요.</li><li>문을 닫은 서비스는 지우지 않고 「서비스 종료」로 표시해, 예전 글을 보고 찾아온 분이 헤매지 않게 해요.</li></ul>'
+        + '<h2>3. 「무료」와 「한국어」는 이렇게 나눠요</h2><ul><li><b>무료로 시작</b>: 주요 기능을 무료로 넉넉히 써 볼 수 있음 · <b>무료 맛보기</b>: 크레딧·횟수·기간이 정해진 무료 · <b>유료</b>: 무료로는 거의 못 씀</li>'
+        + '<li><b>한국어 잘 됨</b>: 한국어로 질문·결과가 자연스러움 · <b>한국어 일부</b>: 화면이나 결과 일부만 한국어</li><li>무료 범위는 자주 바뀌어서, 결제 전에는 공식 사이트에서 한 번 더 확인하시길 권해요.</li></ul>'
+        + '<h2>4. 돈을 받고 순서를 바꾸지 않아요</h2><ul><li>추천 순서는 무료 여부·한국어·AI만렙이 확인한 정보로 정해요. 일부 「공식 사이트 열기」는 제휴 링크일 수 있지만, 제휴 여부는 순서와 평가에 영향을 주지 않아요(<a href="/advertise/">광고·제휴 원칙</a>).</li>'
+        + '<li>이용자 별점은 한 사람이 한 번만 줄 수 있고, 가짜 별점·후기를 만들지 않아요.</li></ul>'
+        + '<h2>5. 틀린 정보는 바로 고쳐요</h2><ul><li>모든 AI 상세 페이지 아래 「정보가 틀렸나요?」로 알려 주시면 확인 후 고쳐요.</li><li>AI 서비스를 운영하신다면 <a href="/submit/">무료 등록 신청</a>을 해 주세요. 확인 후 소개 페이지를 만들어요.</li></ul>'
+        + '<h2>지금 숫자</h2><p>소개한 AI <b>%d개</b> · 한국어 잘 되는 AI <b>%d개</b> · 국산 AI <b>%d개</b> · AI별 쓰는 법 <b>%d개</b> · 할 일 <b>%d가지</b> · 직업 <b>%d개</b></p>' % (len(LIVE), _n_ko, _n_kr, _n_gd, len(TASKS), len(ROLES))
+        + GCSS)
+page('/criteria/', 'AI만렙 소개 기준 - 공식 요금표·약관으로 확인한 것만 씁니다 | AI만렙',
+     'AI만렙이 AI 정보를 싣는 규칙: 공식 요금표·약관으로 확인하고 날짜를 남김, 확인 못 한 건 채우지 않음, 무료·한국어 구분 기준, 돈 받고 순서 안 바꿈, 틀린 정보 정정.',
+     '소개 기준', _crb, [('요금은 얼마나 자주 확인해요?', '새 AI를 넣을 때와 요금이 바뀌었다는 공식 발표가 있을 때 다시 확인하고, 확인 날짜를 AI 상세 페이지에 남겨요.'),
+                       ('광고를 받으면 순위가 올라가요?', '아니요. 추천 순서는 돈과 관계없이 정해요.')], 'AI만렙 소개 기준')
+_addsm('/criteria/')
+print('counters', _CNT[:3], 'criteria ok')

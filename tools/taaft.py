@@ -263,6 +263,7 @@ def _has(t, *ks):
 NOSIGN = {'perplexity', 'papago', 'deepl', 'google-translate', 'copilot', 'craiyon', 'remove-bg', 'quillbot', 'gptzero', 'google-lens'}
 LISTS = [
     ('korean-made', '🇰🇷 국산 AI 전체', '한국 회사가 만든 AI 서비스만 모았어요.', lambda t: t['nat'] == '한국'),
+    ('korean-ok', '🗣️ 한국어 잘 되는 AI 전체', '한국어로 묻고 답을 받는 게 자연스러운 AI만 모았어요(국산·해외 모두).', lambda t: t['ko'] == 'Y'),
     ('free-korean', '💚 무료 + 한국어 잘 되는 AI', '돈 안 내고 시작하고, 한국어로 편하게 쓰는 AI.', lambda t: t['fr'] == 'Y' and t['ko'] == 'Y'),
     ('no-signup', '🚪 가입 없이 바로 쓰는 AI', '회원 가입 없이 들어가서 바로 써 볼 수 있는 AI.', lambda t: t['s'] in NOSIGN),
     ('free-image', '🖼️ 무료로 그림 만드는 AI', '무료로 시작하거나 매일 무료 크레딧을 주는 그림 AI.', lambda t: t['fr'] in 'YL' and _has(t, 'image', 'character', 'logo')),
