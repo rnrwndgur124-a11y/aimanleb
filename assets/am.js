@@ -143,10 +143,31 @@
       var h = main.querySelector('h1'); if (h) h.parentNode.insertBefore(b, h.nextSibling); else main.insertBefore(b, main.firstChild);
     }).catch(function () {});
   }
+  // 공유: 휴대폰은 공유 창(카톡 등), PC는 링크 복사
+  function shareBar() {
+    var p = location.pathname;
+    if (p === '/' || document.getElementById('amshare')) return;
+    if (!/^\/(tool|task|for|how|alt|compare|vs|news|deals|events|daily|modu-ai|calc|free|new|rated|lists?|companies|company|countries|country|mini-tools|commercial|report|stats|rank)\b/.test(p) && !document.querySelector('main h1')) return;
+    var h = document.querySelector('main h1'); if (!h) return;
+    var st = document.createElement('style');
+    st.textContent = '#amshare{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}#amshare button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:5px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amshare button:hover{border-color:#5b4cf0}';
+    document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.id = 'amshare';
+    var url = location.origin + location.pathname, title = document.title.replace(/ \| AI만렙$/, '');
+    function copy(b) { var done = function () { b.textContent = '복사됨 ✓'; setTimeout(function () { b.textContent = '🔗 링크 복사'; }, 1500); };
+      try { navigator.clipboard.writeText(url).then(done, function () { prompt('링크를 복사하세요', url); }); } catch (e) { prompt('링크를 복사하세요', url); } }
+    if (navigator.share) { var s = document.createElement('button'); s.type = 'button'; s.textContent = '↗ 공유하기'; s.onclick = function () { navigator.share({ title: title, url: url }).catch(function () {}); }; bar.appendChild(s); }
+    var c = document.createElement('button'); c.type = 'button'; c.textContent = '🔗 링크 복사'; c.onclick = function () { copy(c); }; bar.appendChild(c);
+    var a = h, up = h.parentNode;
+    for (var i = 0; i < 2 && up && up.tagName !== 'MAIN'; i++) { if ((getComputedStyle(up).display || '').indexOf('flex') >= 0) { a = up; break; } up = up.parentNode; }
+    if (a === h && h.nextElementSibling && /meta|ag/.test(h.nextElementSibling.className || '')) a = h.nextElementSibling;
+    a.parentNode.insertBefore(bar, a.nextSibling);
+  }
   function init() {
     sideNav();
     headSearch();
     since();
+    shareBar();
     if (!document.querySelector('.tl2')) return;
     listFilter();
     var nav = document.querySelector('header .nav nav');
