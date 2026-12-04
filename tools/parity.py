@@ -673,7 +673,11 @@ for _t in LIVE:
                 + '<script>(function(){var s=document.getElementById("cmpsel"),a=document.getElementById("cmpgo");s.onchange=function(){a.href="/compare/?a=%s,"+s.value}})();</script>' % _t['s'])
     _blk = ('<!--FIT-->' + _FIT_CSS + '<h2>🎯 이런 분께 맞아요 / 안 맞아요</h2><div class="fit2"><div class="y"><b>👍 맞아요</b><ul>%s</ul></div><div class="n"><b>🤔 안 맞을 수 있어요</b><ul>%s</ul></div></div>%s<!--/FIT-->'
             % (''.join('<li>%s</li>' % E(x) for x in _y[:4]), ''.join('<li>%s</li>' % E(x) for x in _n[:3]), _cmp))
-    _h = _h.replace('<h2>⭐ 이용자 별점</h2>', _blk + '<h2>⭐ 이용자 별점</h2>', 1)
+    _m = re.search(r'<div class="rt" data-s="[^"]*">', _h)
+    if _m and _h.find('<h2>⭐ 이용자 별점</h2>') > _m.start():
+        _h = _h[:_m.start()] + _blk + _h[_m.start():]
+    else:
+        _h = _h.replace('<h2>⭐ 이용자 별점</h2>', _blk + '<h2>⭐ 이용자 별점</h2>', 1)
     open(_f, 'w', encoding='utf-8').write(_h); _nfit += 1
 print('fit blocks', _nfit)
 
@@ -976,3 +980,24 @@ _put_ld('ai-ranking/index.html', [{'@context': 'https://schema.org', '@type': 'I
                                    'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': m} for n, m, c, sc, sl in _AR]}, _crumb([('홈', '/'), ('AI 성능 순위', '/ai-ranking/')])])
 _addsm('/ai-ranking/')
 print('ai-ranking ok')
+
+# ── AI 상세: 별점 분포 막대 (읽기만) ──
+_RTD = ('<!--RTD--><div class="rtd" aria-label="별점 분포"></div><style>.rtd{margin:8px 0 2px;max-width:320px}.rtd div{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#666;margin:2px 0}'
+        '.rtd i{font-style:normal;width:22px;text-align:right}.rtd span{flex:1;height:8px;background:#f1ece0;border-radius:99px;overflow:hidden}.rtd span b{display:block;height:100%;background:#f5a623;border-radius:99px}.rtd em{font-style:normal;width:28px}</style>'
+        '<script>(function(){var R=document.querySelector(".rt"),D=document.querySelector(".rtd");if(!R||!D)return;'
+        'fetch("https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rate/"+R.dataset.s+".json").then(function(r){return r.json()}).then(function(d){if(!d)return;var c=[0,0,0,0,0,0],n=0;'
+        'Object.keys(d).forEach(function(k){var v=+d[k];if(v>=1&&v<=5){c[v]++;n++}});if(n<1)return;var h="";for(var v=5;v>=1;v--){var p=Math.round(c[v]*100/n);h+="<div><i>"+v+"★</i><span><b style=\\"width:"+p+"%\\"></b></span><em>"+c[v]+"</em></div>"}D.innerHTML=h}).catch(function(){})})();</script><!--/RTD-->')
+_nrd = 0
+for _t in LIVE:
+    _f = 'tool/%s/index.html' % _t['s']
+    try:
+        _h = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--RTD-->.*?<!--/RTD-->', '', _h, flags=re.S)
+    _a = '<p class="small" style="margin:8px 0 4px">써 보셨어요?'
+    if _a not in _h or 'class="rt"' not in _h:
+        continue
+    _h = _h.replace(_a, _RTD + _a, 1)
+    open(_f, 'w', encoding='utf-8').write(_h); _nrd += 1
+print('rating dist', _nrd)
