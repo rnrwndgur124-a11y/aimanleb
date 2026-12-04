@@ -307,7 +307,7 @@ TOOLS = [
  ('mindtrip', '마인드트립', 'Mindtrip', '미국', 'Y', 'L', 'https://mindtrip.ai', '대화로 여행지 추천·일정·지도를 한 번에 만들어 주는 여행 AI.', '여행 일정 짜기', ['travel'], '2026-12-03', '', ''),
  ('wanderlog', '원더로그', 'Wanderlog', '미국', 'L', 'L', 'https://wanderlog.com', '여행 일정·지도·예산 앱. AI가 장소 추천과 일정 정리를 도움.', '여행 일정·지도', ['travel'], '2026-12-03', '', ''),
  ('galaxy-ai', '갤럭시 AI', '삼성전자', '한국', 'Y', 'Y', 'https://www.samsung.com/sec/galaxy-ai/', '갤럭시 폰에 들어 있는 AI. 통화 통역·실시간 번역·사진 편집·서클 투 서치.', '폰에서 통역·사진 편집', ['translate', 'photo-edit', 'korean'], '2026-12-03', '', ''),
- ('apple-intelligence', '애플 인텔리전스', 'Apple', '미국', 'Y', 'Y', 'https://www.apple.com/kr/apple-intelligence/', '아이폰·맥에 들어 있는 AI. 글 다듬기·요약·사진 지우기·알림 요약.', '아이폰에서 글·사진 정리', ['writing', 'photo-edit', 'summary'], '2026-12-03', '', ''),
+ ('apple-intelligence', '애플 인텔리전스', 'Apple', '미국', 'Y', 'Y', 'https://www.apple.com/kr/apple-intelligence/', '아이폰·맥에 들어 있는 AI. 글 다듬기·요약·사진 지우기·알림 요약. 새 AI 비서 「시리 AI」도 이 위에서 돌아가요(2026년 10월 26일부터 한국어 베타).', '아이폰에서 글·사진 정리', ['writing', 'photo-edit', 'summary'], '2026-12-03', '', ''),
  ('solar', '솔라 (Solar)', '업스테이지', '한국', 'L', 'Y', 'https://console.upstage.ai', '업스테이지가 만든 한국어에 강한 언어 모델. 문서 읽기(OCR) API도 제공.', '한국어 AI 모델·문서 인식', ['chat', 'ocr', 'korean'], '2026-12-03', '', ''),
  ('exaone', '엑사원 (EXAONE)', 'LG AI연구원', '한국', 'Y', 'Y', 'https://www.lgresearch.ai', 'LG가 만든 한국어·영어 언어 모델. 공개 모델은 내 컴퓨터에서도 실행.', '한국어 공개 AI 모델', ['chat', 'local', 'korean'], '2026-12-03', '', ''),
  ('hyperclova-x', '하이퍼클로바X', '네이버', '한국', 'L', 'Y', 'https://clova.ai/hyperclova', '네이버가 만든 한국어 특화 언어 모델. 네이버 서비스와 기업용 API에 쓰임.', '한국어 특화 AI 모델', ['chat', 'korean'], '2026-12-03', '', ''),

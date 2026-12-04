@@ -296,6 +296,7 @@ for t in T:
              'gemini': '<a href="/gemini-gems-skills/">⏰ 12월 17일 Gem 삭제 — 파일을 미리 내려받으세요</a> · <a href="/gemini-tasks/">🆕 전화·결제 맡기는 「작업」 모드</a>',
              'adot': '<a href="/modu-ai/">🇰🇷 12월 15일 정부 무료 AI 「모두의 AI」 — SKT 에이닷올 출시</a>',
              'kanana': '<a href="/kanana-space/">카나나 앱은 10월 15일 종료 → 카카오톡 안 AI 비서 「카나나 스페이스」 12월 시범</a>',
+         'apple-intelligence': '<a href="/tool/siri-ai/">🆕 시리 AI 한국어 베타(10월 26일 · 27.2 업데이트) — 켜는 조건 보기</a>',
          'cursor': '🔄 11월 30일 이름이 「그록 빌드(Grok Build)」로 바뀌었어요 — <a href="/changes/">바뀐 AI 기록</a>'}
     body = (CSS + '<div class="th2"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
