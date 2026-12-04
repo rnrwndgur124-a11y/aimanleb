@@ -363,3 +363,50 @@ page('/badge/', 'AI만렙 소개 배지 - AI 서비스 홈페이지에 무료로
 _addsm('/badge/')
 C['badge'] = _bi
 print('badge pages', _bi)
+
+# ── 오늘의 AI (홈, 매일 바뀜) ──
+import hashlib as _hl, json as _js
+_DP = [t for t in LIVE if t['s'] in GUIDE and t['fr'] in ('Y', 'L') and not t['st'] and '줘' in (GUIDE[t['s']].get('q') or '') and not set(tasks_of(t)) & {'coding', 'code-review', 'agent-builder', 'open-source', 'local'}]
+_DP.sort(key=lambda t: _hl.md5(('d' + t['s']).encode()).hexdigest())
+_DJ = [[t['s'], t['n'], t['d'], (GUIDE[t['s']].get('good') or [''])[0], GUIDE[t['s']]['q'], color(t['s']), FREE[t['fr']]] for t in _DP]
+_js.dump(_DJ, open('assets/daily.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_dn = (datetime.date.today() - datetime.date(1970, 1, 1)).days
+_d0 = _DJ[_dn % len(_DJ)] if _DJ else None
+if _d0:
+    _DB = ('<!--DAILY--><section id="daily" style="max-width:980px;margin:0 auto 18px;padding:0 2px"><style>#daily .dc,#daily .dc p{white-space:normal;text-align:left}#daily .dc{border:1px solid #e3e5f0;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#fff,#f7f5ff);color:#1d1d2b}'
+           '#daily .dk{font-size:13px;font-weight:800;color:#5b4cf0;letter-spacing:.02em}#daily .dn{display:flex;align-items:center;gap:10px;margin:6px 0 4px}#daily .di{width:38px;height:38px;border-radius:11px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}'
+           '#daily .dn a{font-size:19px;font-weight:800;color:#1d1d2b;text-decoration:none}#daily .dd{margin:4px 0;font-size:15px;line-height:1.55}#daily .dg{font-size:14px;color:#127a3e;margin:2px 0 8px}'
+           '#daily .dq{white-space:pre-wrap;background:#fff;border:1px dashed #cfcaf7;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.55;margin:6px 0}#daily button,#daily .dl{border:1px solid #ccd;background:#fff;border-radius:9px;padding:6px 12px;font-size:14px;cursor:pointer;color:#1d1d2b;text-decoration:none;font-family:inherit;display:inline-block;margin:2px 4px 2px 0}'
+           '#daily .dl.p{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#daily small{color:#777}</style>'
+           '<div class="dc"><span class="dk">🌟 오늘의 AI</span> <small id="ddate"></small>'
+           '<div class="dn"><span class="di" id="dic" style="background:%s">%s</span><a id="dnm" href="/tool/%s/">%s</a> <span class="bg f" id="dfr" style="font-size:12px">%s</span></div>'
+           '<p class="dd" id="dds">%s</p><p class="dg" id="dgd">👍 %s</p>'
+           '<div class="dq" id="dqq">%s</div>'
+           '<button type="button" id="dcp">첫 질문 복사</button><a class="dl p" id="dgo" href="/tool/%s/">쓰는 법 보기 →</a><a class="dl" href="/daily/">지난 오늘의 AI</a>'
+           '<p style="margin:6px 0 0"><small>매일 자정에 다른 AI로 바뀌어요. 내일 또 와서 확인하세요.</small></p></div>'
+           '<script>(function(){var n=Math.floor((Date.now()+324e5)/864e5),D=new Date(n*864e5);document.getElementById("ddate").textContent=(D.getUTCMonth()+1)+"월 "+D.getUTCDate()+"일";'
+           'if(n!==%d){fetch("/assets/daily.json").then(function(r){return r.json()}).then(function(A){var x=A[n%%A.length];if(!x)return;'
+           'var $=function(i){return document.getElementById(i)};$("dic").style.background=x[5];$("dic").textContent=x[1].charAt(0);$("dnm").textContent=x[1];$("dnm").href=$("dgo").href="/tool/"+x[0]+"/";'
+           '$("dfr").textContent=x[6];$("dds").textContent=x[2];$("dgd").textContent="👍 "+x[3];$("dqq").textContent=x[4]}).catch(function(){})}'
+           'document.getElementById("dcp").onclick=function(){var t=document.getElementById("dqq").textContent,b=this;try{navigator.clipboard.writeText(t)}catch(e){}b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="첫 질문 복사"},1500)}})();</script></section><!--/DAILY-->'
+           % (_d0[5], E(_d0[1][0]), _d0[0], E(_d0[1]), E(_d0[6]), E(_d0[2]), E(_d0[3]), E(_d0[4]), _d0[0], _dn))
+    _hh = open('index.html', encoding='utf-8').read()
+    _hh = re.sub(r'<!--DAILY-->.*?<!--/DAILY-->', '', _hh, flags=re.S)
+    if '<!--/ETABS-->' in _hh:
+        _hh = _hh.replace('<!--/ETABS-->', '<!--/ETABS-->' + _DB, 1)
+        open('index.html', 'w', encoding='utf-8').write(_hh)
+    # 지난 오늘의 AI (최근 30일 + 다음 7일은 숨김)
+    _rows = []
+    for _k in range(0, 30):
+        _x = _DJ[(_dn - _k) % len(_DJ)]
+        _dt = datetime.date(1970, 1, 1) + datetime.timedelta(days=_dn - _k)
+        _rows.append('<li><b>%d월 %d일</b> <a href="/tool/%s/">%s</a> — %s</li>' % (_dt.month, _dt.day, _x[0], E(_x[1]), E(_x[2])))
+    _dly = (CSS + PCSS + '<span class="meta" style="color:var(--brand);font-weight:700">🌟 오늘의 AI</span><h1>오늘의 AI — 매일 하나씩, 바로 써 보는 AI 소개</h1>' + '%%DATES%%'
+            + '<p>AI만렙 첫 화면에는 매일 자정마다 <b>무료로 써 볼 수 있는 AI 하나</b>가 바뀌어 나와요. 잘하는 것 한 줄과 복사해서 바로 넣는 첫 질문까지 함께. 아래는 최근 30일 동안 소개한 AI예요.</p>'
+            + '<ul class="rel3" style="list-style:none;padding-left:0">%s</ul>' % ''.join(_rows)
+            + '<p><a class="cta" href="/">오늘의 AI 보러 가기 →</a> <a class="cta g" href="/newsletter/">📮 매주 메일로 받기</a></p>' + GCSS)
+    page('/daily/', '오늘의 AI - 매일 하나씩 소개하는 무료로 써 보는 AI (최근 30일) | AI만렙',
+         '매일 자정 바뀌는 「오늘의 AI」: 무료로 써 볼 수 있는 AI 하나와 잘하는 것, 복사해서 바로 쓰는 첫 질문. 최근 30일 목록.',
+         '오늘의 AI', _dly, [('오늘의 AI는 어떻게 고르나요?', 'AI만렙이 쓰는 법을 정리해 둔 AI 중 무료로 시작할 수 있는 것을 날마다 돌아가며 소개해요. 광고를 받고 고르지 않아요.')], '오늘의 AI')
+    _addsm('/daily/')
+    print('daily pool', len(_DJ), 'today', _d0[0])
