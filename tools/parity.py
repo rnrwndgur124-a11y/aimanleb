@@ -166,7 +166,8 @@ _KIT_NAME = {'excel-formula': '엑셀 수식 만들기', 'email': '업무 메일
              'instagram-caption': '인스타 글 쓰기', 'self-intro': '자기소개서 쓰기', 'meeting-notes': '회의록 정리', 'blog': '블로그 글 구조', 'english-email': '영어 이메일',
              'youtube-script': '유튜브 대본 쓰기', 'naming': '가게·브랜드 이름 짓기', 'wedding-speech': '결혼식 축사 쓰기', 'job-posting': '구인 공고 쓰기', 'menu-description': '메뉴 설명 쓰기',
              'interview': '면접 예상 질문·답변', 'study-plan': '시험 공부 계획', 'business-plan': '사업계획서 초안', 'notice-message': '공지·안내 문자', 'cs-reply': '고객 문의 답변', 'resignation': '사직서·퇴사 인사',
-             'shorts-script': '쇼츠 대본 쓰기', 'thumbnail': '썸네일 아이디어', 'sns-post': 'SNS 홍보 글', 'travel': '여행 일정 짜기', 'hard-message': '말하기 어려운 메시지', 'parent-letter': '가정통신문 쓰기', 'proposal': '제안서 쓰기', 'event-plan': '행사 기획안'}
+             'shorts-script': '쇼츠 대본 쓰기', 'thumbnail': '썸네일 아이디어', 'sns-post': 'SNS 홍보 글', 'travel': '여행 일정 짜기', 'hard-message': '말하기 어려운 메시지', 'parent-letter': '가정통신문 쓰기', 'proposal': '제안서 쓰기', 'event-plan': '행사 기획안',
+             'spell-check': '맞춤법 고치기', 'sql-query': 'SQL 쿼리 짜기', 'podcast-plan': '팟캐스트 기획', 'gift-pick': '선물 고르기', 'moving': '이사 체크리스트', 'translate': '자연스러운 번역'}
 try:
     from kits import KITS as _KITS
 except Exception:
@@ -1052,3 +1053,10 @@ _fs = ('<!--FFL--><script>(function(){var M=' + _fmj + ',R=document.getElementBy
 _fh = _fh.replace('</main>', _fs + '</main>', 1)
 open('find/index.html', 'w', encoding='utf-8').write(_fh)
 print('find flows ok')
+_lh = open('level/index.html', encoding='utf-8').read()
+_lh = re.sub(r'<!--LFL-->.*?<!--/LFL-->', '', _lh, flags=re.S)
+_lp = [g for g in FLOWS if g['s'] in ('meeting-to-report', 'exam-study-pack', 'youtube-shorts', 'work-automation')]
+if '<h2>자주 묻는 질문</h2>' in _lh:
+    _lh = _lh.replace('<h2>자주 묻는 질문</h2>', '<!--LFL--><h2>🧩 레벨 올리기 좋은 AI 조합 레시피</h2><p>AI 하나만 쓰던 단계에서, 여러 AI를 이어 일 하나를 끝내 보면 레벨이 가장 빨리 올라요.</p><ul>' + ''.join('<li><a href="/flow/%s/">%s AI로 %s</a> <span class="small" style="color:#888;white-space:nowrap">— %d단계</span></li>' % (g['s'], g['e'], E(g['n']), len(g['_st'])) for g in _lp) + '</ul><!--/LFL--><h2>자주 묻는 질문</h2>', 1)
+    open('level/index.html', 'w', encoding='utf-8').write(_lh)
+    print('level flows ok')
