@@ -626,6 +626,9 @@ TASKS = {
     'doc-translate': ('문서 통째로 번역하는 AI', '업무', '🗂️', '문서 번역 PDF 번역 워드 번역 파일 번역 AI', ''),
     'phone-ai': ('휴대폰에 들어 있는 AI (갤럭시·아이폰)', '업무', '📱', '갤럭시 AI 기능 아이폰 AI 휴대폰 AI 비서', ''),
     'open-source': ('무료 공개(오픈소스) AI', '코딩', '🔓', '오픈소스 AI 무료 공개 모델 설치형 AI', ''),
+    'bgm': ('배경음악 만드는 AI', '목소리·음악', '🎼', '배경음악 AI BGM 만들기 저작권 걱정 적은 음악', '/how/song/'),
+    'novel': ('소설 쓰는 AI', '글쓰기·대화', '📖', '소설 쓰는 AI 웹소설 AI 작가 이야기 이어 쓰기', ''),
+    'thumbnail': ('유튜브 썸네일 만드는 AI', '이미지·디자인', '🖼️', '유튜브 썸네일 만들기 AI 썸네일 디자인', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -658,6 +661,9 @@ EXTRA_TASKS = {
  'pdf-chat': ['chatpdf', 'humata', 'notebooklm', 'adobe-acrobat-ai', 'claude', 'chatgpt'],
  'doc-translate': ['deepl', 'papago', 'google-translate', 'claude', 'chatgpt'],
  'phone-ai': ['galaxy-ai', 'bixby', 'apple-intelligence', 'siri-ai', 'gemini'],
+ 'bgm': ['soundraw', 'aiva', 'beatoven', 'mubert', 'loudly', 'soundful', 'stable-audio', 'suno'],
+ 'novel': ['sudowrite', 'novelcrafter', 'novelai', 'claude', 'chatgpt'],
+ 'thumbnail': ['canva', 'miricanvas', 'adobe-express', 'ideogram', 'microsoft-designer', 'tubebuddy'],
  'open-source': ['ollama', 'open-webui', 'jan', 'gpt4all', 'anythingllm', 'whisper', 'stability', 'comfyui', 'llama', 'gemma', 'gpt-oss', 'exaone', 'midm', 'n8n', 'cline', 'gemini-cli', 'opencode', 'continue', 'kilo-code', 'upscayl', 'uvr'],
 }
 _ix = {t[0]: t for t in TOOLS}
