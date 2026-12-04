@@ -1035,3 +1035,20 @@ if '<!--GTOP-->' in _hh:
     _hh = _hh.replace('<!--GTOP-->', _hf + '<!--GTOP-->', 1)
     open('index.html', 'w', encoding='utf-8').write(_hh)
     print('home flows ok')
+
+# ── /find/ 결과에 「이어서 해 볼 AI 조합」 붙이기 ──
+_FM = {'image': ['card-news', 'brand-kit'], 'video': ['youtube-shorts', 'store-promo-video'], 'voice': ['song-and-mv', 'podcast-episode'],
+       'work': ['meeting-to-report', 'report-to-slides'], 'code': ['app-prototype', 'work-automation'], 'chat': ['exam-study-pack', 'job-application']}
+_FBY = {g['s']: g for g in FLOWS}
+_fmj = _js.dumps({k: [[s, _FBY[s]['e'] + ' AI로 ' + _FBY[s]['n'], len(_FBY[s]['_st'])] for s in v if s in _FBY] for k, v in _FM.items()}, ensure_ascii=False)
+_fh = open('find/index.html', encoding='utf-8').read()
+_fh = re.sub(r'<!--FFL-->.*?<!--/FFL-->', '', _fh, flags=re.S)
+_fs = ('<!--FFL--><script>(function(){var M=' + _fmj + ',R=document.getElementById("qres");if(!R)return;'
+       'function cat(){var h=R.innerHTML;if(/\\/tools\\/image\\//.test(h))return"image";if(/\\/tools\\/video\\//.test(h))return"video";if(/\\/tools\\/voice\\/|\\/what\\/suno\\//.test(h))return"voice";'
+       'if(/\\/tools\\/work\\/|notebooklm/.test(h))return"work";if(/\\/tools\\/code\\/|code-beginner/.test(h))return"code";return"chat"}'
+       'new MutationObserver(function(){if(!R.innerHTML||R.querySelector(".ffl"))return;var L=M[cat()]||[];if(!L.length)return;var d=document.createElement("div");d.className="ffl";'
+       'd.style.cssText="border:1px solid #e3e5f0;border-radius:14px;padding:10px 14px;margin:12px 0;background:#fafaff";'
+       'd.innerHTML="<b>🧩 이어서 해 볼 AI 조합</b><ul style=\\"margin:6px 0 0;padding-left:18px\\">"+L.map(function(x){return"<li><a href=\\"/flow/"+x[0]+"/\\">"+x[1]+"</a> <span class=\\"small\\" style=\\"color:#888;white-space:nowrap\\">— "+x[2]+"단계</span></li>"}).join("")+"</ul>";R.appendChild(d)}).observe(R,{childList:true})})();</script><!--/FFL-->')
+_fh = _fh.replace('</main>', _fs + '</main>', 1)
+open('find/index.html', 'w', encoding='utf-8').write(_fh)
+print('find flows ok')
