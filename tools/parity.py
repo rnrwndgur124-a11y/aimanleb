@@ -176,6 +176,7 @@ MINI = [
     ('🧮 계산·비교', [('/level/', '🎮', '내 AI 레벨 진단', '10문제 1분, Lv.1 AI 첫걸음 ~ Lv.10 AI 만렙과 레벨 올리는 법'),
                      ('/calc/', '💰', 'AI 구독료 계산기', '쓰는 AI를 체크하면 한 달·1년 요금을 원화로. 공식 요금 비교표 포함'),
                      ('/youtube-monetization-check/', '📺', '유튜브 수익 창출 계산기', '구독자·시청 시간·쇼츠 조회수로 남은 숫자, 2027년 2월 새 기준 D-day'),
+                     ('/script-length/', '⏱', '대본 길이 계산기', '대본 글자 수와 내 말하기 속도로 영상 길이, 쇼츠 3분 맞추기'),
                      ('/thumbnail-preview/', '🖼', '썸네일 글자 미리보기', '휴대폰·작은 칸 크기에서 글자가 읽히는지 확인, PNG 저장'),
                      ('/compare/', '⚖️', 'AI 나란히 비교', 'AI 2~3개의 무료·요금·한국어를 한 표로'),
                      ('/vs/', '🥊', 'AI 삼자대면', '같은 질문을 AI 여러 개에 한 번에 보내고 답 비교·투표'),
@@ -1472,7 +1473,7 @@ print('yt features ok')
 _YT_FLOWS = {f['s']: f for f in FLOWS}
 _YTS = [
     ('💡', '기획·대본', '무슨 영상을 만들지 정하고, 끝까지 보게 만드는 대본을 써요.',
-     [('/how/youtube-script/#kit', '유튜브 대본 요청문 키트'), ('/how/shorts-script/#kit', '쇼츠 대본 요청문 키트'), ('/flow/faceless-explainer/', '얼굴 없이 내 해설로 정보 영상'), ('/task/youtube-summary/', '참고 영상 요약 AI')],
+     [('/how/youtube-script/#kit', '유튜브 대본 요청문 키트'), ('/how/shorts-script/#kit', '쇼츠 대본 요청문 키트'), ('/flow/faceless-explainer/', '얼굴 없이 내 해설로 정보 영상'), ('/task/youtube-summary/', '참고 영상 요약 AI'), ('/script-length/', '대본 길이 계산기')],
      ['chatgpt', 'claude', 'perplexity', 'lilys']),
     ('🎬', '제작·편집', '목소리·장면·자막을 붙이고 세로·가로로 편집해요.',
      [('/flow/youtube-shorts/', '쇼츠 한 편 만들기 5단계'), ('/flow/long-to-shorts/', '긴 영상을 쇼츠 여러 개로'), ('/task/subtitle/', '자막 다는 AI'), ('/task/tts/', 'AI 목소리'), ('/task/video-edit/', '영상 편집 AI'), ('/task/bgm/', '배경음악 AI'), ('/vs/capcut-vs-vrew/', '캡컷 vs 브루 비교'), ('/vs/typecast-vs-vrew/', '타입캐스트 vs 브루 비교')],
@@ -1560,3 +1561,49 @@ for _fp in ('flow/youtube-thumbnail/index.html', 'how/thumbnail/index.html', 'ta
         _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--TPV--><div class="box" style="margin:14px 0">🔍 만든 썸네일, 휴대폰에서 글자가 읽힐까? → <a href="/thumbnail-preview/"><b>썸네일 글자 미리보기 (무료, 사진은 기기 안에서만)</b></a></div><!--/TPV--><h2>자주 묻는 질문</h2>', 1)
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('thumb preview ok')
+
+# ── /script-length/ 대본 길이 계산기 (내 말하기 속도로, 쇼츠 3분 기준 확인) ──
+_SAMPLE = '안녕하세요. 오늘은 인공지능으로 영상 대본을 쓰는 방법을 알려 드릴게요. 처음에는 주제를 한 문장으로 정하고, 보는 사람이 궁금해할 질문을 세 개쯤 적어 봐요. 그다음 질문마다 짧게 답을 달면 대본의 뼈대가 생겨요. 마지막으로 내 경험과 의견을 한두 문장씩 넣으면, 다른 영상과 다른 나만의 대본이 완성돼요.'
+_sl = (CSS + PCSS + '<style>.slt{width:100%;box-sizing:border-box;min-height:170px;font-size:16px;line-height:1.6;padding:12px;border:1.5px solid #d9dcea;border-radius:14px;font-family:inherit}.slr{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.slr span{background:#eef0ff;color:#3b2fd0;border-radius:99px;padding:6px 12px;font-weight:800;font-size:14.5px}.slo{background:#1d1b3a;color:#fff;border-radius:14px;padding:14px 16px;margin:10px 0;line-height:1.7}.slo b{color:#ffd66b;font-size:1.15em}'
+       '.slf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.slf label{display:block;font-size:14px;font-weight:700}.slf input{width:100%;box-sizing:border-box;font-size:17px;padding:9px 11px;border:1.5px solid #d9dcea;border-radius:12px;margin-top:4px}.sls{border:1px dashed #c9cce0;border-radius:14px;padding:12px 14px;margin:12px 0;background:#fafaff}.sls p.q{font-size:16.5px;line-height:1.75;margin:8px 0}.sls button{border:0;background:#5b4cf0;color:#fff;border-radius:12px;padding:9px 15px;font-weight:800;font-size:15px;cursor:pointer}@media(max-width:520px){.slf{grid-template-columns:1fr}}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜버 도구</span><h1>대본 길이 계산기 — 몇 분짜리 영상이 될까?</h1>' + '%%DATES%%'
+       + '<p>대본을 붙여 넣으면 글자 수와 <b>내 말하기 속도로 읽었을 때의 길이</b>를 바로 계산해요. 말하는 속도는 사람마다 달라서, 아래 「내 속도 재기」로 한 번 맞춰 두면 정확해져요(이 기기에만 저장).</p>'
+       + '<textarea class="slt" id="slx" placeholder="여기에 대본을 붙여 넣으세요."></textarea>'
+       + '<div class="slr" id="slc"></div>'
+       + '<div class="slf"><div><label for="slv">내 속도 (공백 뺀 글자 / 1분)</label><input id="slv" type="number" min="60" max="900" value="300"></div><div><label for="slg">목표 길이 (초, 선택)</label><input id="slg" type="number" min="5" placeholder="예: 60"></div></div>'
+       + '<p class="small" style="color:#777;margin-top:-4px">처음 값 300은 예시예요. 「내 속도 재기」를 하면 내 속도로 바뀌어요.</p>'
+       + '<div class="slo" id="slo">대본을 넣으면 계산돼요.</div>'
+       + '<div class="sls"><b>⏱ 내 속도 재기</b><p class="small" style="color:#666;margin:4px 0">시작을 누르고 아래 글을 영상 찍을 때처럼 소리 내어 읽은 뒤 끝을 누르세요.</p><p class="q" id="slq">' + E(_SAMPLE) + '</p><button type="button" id="slb">시작</button> <span id="slm" class="small"></span></div>'
+       + '<h2>알아 두면 좋은 기준</h2><ul><li>유튜브 쇼츠는 2024년 10월 15일부터 <b>최대 3분</b>까지 올릴 수 있어요(세로 또는 정사각형 화면). 1분이 넘는 쇼츠에 저작권 주장이 걸린 음악·영상이 있으면 막힐 수 있어요.</li><li>대본 길이는 말만 센 거예요. 화면만 보여 주는 구간·효과음 구간은 따로 더하세요.</li><li>쇼츠는 첫 1~2초 안에 관심을 잡아야 한다고 유튜브가 안내해요. 첫 문장을 가장 짧고 궁금하게 쓰세요.</li></ul>'
+       + '<p class="src" style="font-size:13px;color:#777">출처: <a href="https://blog.youtube/intl/ko-kr/news-and-events/---/" rel="nofollow noopener" target="_blank">유튜브 공식 블로그 — 쇼츠 최대 3분</a> · <a href="https://www.youtube.com/yt/creators/ko/" rel="nofollow noopener" target="_blank">YouTube 크리에이터 안내</a></p>'
+       + '<p>대본을 AI로 쓰는 순서 → <a href="/how/youtube-script/#kit">유튜브 대본 키트</a> · <a href="/how/shorts-script/#kit">쇼츠 대본 키트</a> · <a href="/youtube/">유튜브 AI 센터</a></p>'
+       + '''<script>(function(){var K='am_sl';function g(i){return document.getElementById(i)}function f(n){return Math.round(n).toLocaleString('ko-KR')}function mmss(s){s=Math.round(s);return Math.floor(s/60)+'분 '+(s%60)+'초'}
+var SAMPLE=g('slq').textContent.replace(/\\s/g,'').length;
+function run(){var t=g('slx').value,c=t.replace(/\\s/g,'').length,ca=t.length,ss=(t.match(/[.!?…。]+|[다요죠까]\\s*\\n/g)||[]).length,v=+g('slv').value||300,gs=+g('slg').value||0;
+try{localStorage.setItem(K,JSON.stringify({v:v,g:gs,t:t.slice(0,20000)}))}catch(e){}
+g('slc').innerHTML='<span>공백 뺀 '+f(c)+'자</span><span>공백 포함 '+f(ca)+'자</span><span>문장 약 '+f(ss)+'개</span>';
+if(!c){g('slo').innerHTML='대본을 넣으면 계산돼요.'+(gs?'<br>목표 '+mmss(gs)+'에 맞추려면 공백 뺀 약 <b>'+f(gs/60*v)+'자</b>':'');return}
+var sec=c/v*60,h='예상 길이 <b>'+mmss(sec)+'</b> (내 속도 '+f(v)+'자/분 기준)';
+h+=sec<=180?'<br>✅ 쇼츠(최대 3분)에 들어가요.':'<br>쇼츠로 올리려면 약 '+mmss(sec-180)+' 줄여야 해요(공백 뺀 약 '+f((sec-180)/60*v)+'자).';
+if(gs){var d=sec-gs;h+='<br>목표 '+mmss(gs)+'까지 '+(d>0?'약 <b>'+f(d/60*v)+'자 줄이기</b>':'약 <b>'+f(-d/60*v)+'자 더 쓰기</b>')}g('slo').innerHTML=h}
+try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s){if(s.v)g('slv').value=s.v;if(s.g)g('slg').value=s.g;if(s.t)g('slx').value=s.t}}catch(e){}
+['slx','slv','slg'].forEach(function(i){g(i).addEventListener('input',run)});
+var T0=0;g('slb').onclick=function(){if(!T0){T0=Date.now();this.textContent='끝';g('slm').textContent='읽는 중…'}else{var m=(Date.now()-T0)/60000;T0=0;this.textContent='다시 재기';if(m<0.08){g('slm').textContent='너무 빨라요. 다시 읽어 보세요.';return}var v=Math.round(SAMPLE/m);g('slv').value=v;g('slm').textContent='내 속도: 1분에 약 '+v+'자로 맞췄어요.';run()}};run()})();</script>'''
+       + GCSS)
+page('/script-length/', '대본 길이 계산기 - 글자 수로 영상 몇 분? 내 말하기 속도로 쇼츠 3분 맞추기 (무료) | AI만렙',
+     '유튜브·쇼츠 대본을 붙여 넣으면 글자 수와 내 말하기 속도로 읽었을 때 몇 분짜리 영상이 되는지 계산해요. 내 속도 재기, 쇼츠 3분 기준, 목표 길이에 맞춰 줄일 글자 수까지.',
+     '대본 길이 계산기', _sl, [('대본 몇 글자면 1분이에요?', '말하는 속도는 사람마다 달라요. 이 도구의 「내 속도 재기」로 1분에 읽는 글자 수를 먼저 재면, 내 속도 기준으로 길이를 계산해 줘요.'),
+                            ('쇼츠는 몇 분까지 올릴 수 있어요?', '2024년 10월 15일부터 세로 또는 정사각형 영상은 최대 3분까지 쇼츠로 올릴 수 있어요.')],
+     '대본 길이 계산기')
+_put_ld('script-length/index.html', [_crumb([('홈', '/'), ('대본 길이 계산기', '/script-length/')])])
+_addsm('/script-length/')
+for _fp in ('how/youtube-script/index.html', 'how/shorts-script/index.html', 'flow/youtube-shorts/index.html', 'flow/faceless-explainer/index.html', 'task/shorts/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--SLN-->.*?<!--/SLN-->', '', _h, flags=re.S)
+    if '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--SLN--><div class="box" style="margin:14px 0">⏱ 이 대본, 읽으면 몇 분일까? → <a href="/script-length/"><b>대본 길이 계산기 (내 말하기 속도로)</b></a></div><!--/SLN--><h2>자주 묻는 질문</h2>', 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('script length ok')
