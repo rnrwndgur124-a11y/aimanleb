@@ -1438,9 +1438,9 @@ _AC = [  # 이름, 링크, 한국 이용, 쓰는 곳, 대신 하는 일, 무료 
 ]
 _ab = ('<span class="meta" style="color:var(--brand);font-weight:700">🤖 AI 비서 비교 · 2026년 12월</span><h1>AI 비서 비교 — 피클 · 제미나이 작업 모드 · 카나나 스페이스 · 시리 AI, 내 대신 어디까지 해 주나</h1>%%DATES%%'
        + '<p>요즘 AI는 대답만 하지 않고 <b>전화를 걸고, 예약하고, 결제까지</b> 해요. 이 표는 「얼마나 똑똑한가」가 아니라 <b>지금 한국에서 내 대신 무엇을 어디까지 해 주는가</b>를 비교해요. 발표만 된 기능과 지금 쓸 수 있는 기능을 나눠 적었어요.</p>'
-       + '<div class="tw"><table class="rt2"><tr><th>AI 비서</th><th>한국에서 지금</th><th>쓰는 곳</th><th>대신 하는 일</th><th>무료 범위</th><th>안전 장치</th></tr>'
-       + ''.join('<tr><td style="white-space:nowrap"><a href="%s"><b>%s</b></a></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class="small">%s</td></tr>' % (u, E(n), k, E(w), E(d), E(f), E(sf)) for n, u, k, w, d, f, sf in _AC)
-       + '</table></div><p class="small">%s 기준 · 각 회사 발표와 보도로 확인한 내용이에요. 기능과 무료 범위는 자주 바뀌어요.</p>' % TODAY
+       + '<style>.acg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.acc{border:1px solid #e6e8f2;border-radius:14px;padding:14px;background:#fff}.acc h3{margin:0 0 6px;font-size:19px}.acc dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:6px 10px;font-size:15px}.acc dt{color:#666}.acc dd{margin:0}</style><div class="acg">'
+       + ''.join('<div class="acc"><h3><a href="%s">%s</a></h3><dl><dt>한국에서 지금</dt><dd>%s</dd><dt>쓰는 곳</dt><dd>%s</dd><dt>대신 하는 일</dt><dd>%s</dd><dt>무료 범위</dt><dd>%s</dd><dt>안전 장치</dt><dd class="small">%s</dd></dl></div>' % (u, E(n), k, E(w), E(d), E(f), E(sf)) for n, u, k, w, d, f, sf in _AC)
+       + '</div><p class="small">%s 기준 · 각 회사 발표와 보도로 확인한 내용이에요. 기능과 무료 범위는 자주 바뀌어요.</p>' % TODAY
        + '<h2 id="pick">나한테 맞는 건?</h2><ul>'
        + '<li><b>카카오톡을 하루 종일 쓴다</b> → 카나나 스페이스(시범 신청) · 12월 15일 톡톡박사(모두의 AI)</li>'
        + '<li><b>아이폰을 쓴다</b> → 시리 AI부터. 설정에서 바로 켤 수 있어요</li>'
