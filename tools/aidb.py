@@ -667,6 +667,10 @@ TASKS = {
     'mobile-app': ('휴대폰 앱 만드는 AI', '코딩', '📲', '앱 만들기 AI 코딩 없이 앱 개발 안드로이드 아이폰 앱 제작', ''),
     'kids-english': ('아이 영어 공부 AI', '공부·검색', '🧒', '초등 영어 앱 아이 영어 회화 AI 유아 영어 스피킹', ''),
     'ad-image': ('광고 이미지·배너 만드는 AI', '이미지·디자인', '🪧', '광고 이미지 AI 배너 만들기 상세페이지 AI SNS 광고 소재', ''),
+    'photo-restore': ('옛날 사진 복원하는 AI', '이미지·디자인', '🖼️', '옛날 사진 복원 AI 흐린 사진 선명하게 오래된 사진 복원 앱', ''),
+    'cartoon-photo': ('사진을 만화·캐릭터로 바꾸는 AI', '이미지·디자인', '🎨', '사진 만화 변환 AI 캐릭터 프로필 지브리 스타일 사진 그림으로', ''),
+    'webtoon': ('웹툰·만화 만드는 AI', '이미지·디자인', '💭', 'AI 웹툰 만들기 만화 그리기 AI 같은 캐릭터 유지 컷 만화', ''),
+    'landing-page': ('홈페이지·랜딩 페이지 만드는 AI', '코딩', '🏠', 'AI 홈페이지 만들기 랜딩 페이지 제작 코딩 없이 가게 홈페이지', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -721,6 +725,10 @@ EXTRA_TASKS.update({
  'mobile-app': ['rork', 'emergent', 'flutterflow', 'glide', 'softr', 'bolt', 'replit', 'firebase-studio'],
  'kids-english': ['ai-pengtalk', 'malhaeboca', 'speak', 'praktika', 'cake', 'duolingo', 'elsa'],
  'ad-image': ['pippit', 'adcreative', 'canva', 'photoroom', 'getimg', 'adobe-express', 'miricanvas'],
+ 'photo-restore': ['remini', 'topaz', 'picwish', 'letsenhance', 'upscayl', 'magnific'],
+ 'cartoon-photo': ['snow', 'epik', 'b612', 'meitu', 'lensa', 'chatgpt', 'gemini'],
+ 'webtoon': ['tooning', 'openart', 'leonardo', 'midjourney', 'chatgpt'],
+ 'landing-page': ['framer', 'wix', 'durable', '10web', 'hostinger-ai', 'webflow', 'relume', 'lovable'],
 })
 _ix = {t[0]: t for t in TOOLS}
 for _k, _sl in EXTRA_TASKS.items():
