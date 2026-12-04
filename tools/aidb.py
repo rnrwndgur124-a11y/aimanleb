@@ -547,6 +547,21 @@ TOOLS = [
 ('pomelli','포멜리','Google','미국','Y','L','https://labs.google/pomelli','내 가게 홈페이지를 읽고 브랜드에 맞는 SNS 마케팅 이미지·문구를 만들어 주는 구글 실험 도구.','소상공인 SNS 홍보물',['sns', 'ad-video', 'design'],'2026-12-03','',''),
 ('opal','오팔','Google','미국','Y','L','https://opal.google','말로 설명하면 AI 작은 앱(미니 앱)을 코딩 없이 만들어 주는 구글 실험 도구.','코딩 없이 AI 미니 앱 만들기',['web-app', 'agent-builder', 'automation'],'2026-12-03','',''),
 ('skywork','스카이워크','Skywork','싱가포르','L','L','https://skywork.ai','조사·문서·슬라이드·엑셀을 한 번에 만들어 주는 AI 업무 에이전트.','보고서·발표 자료 통째로 맡기기',['agent', 'ppt', 'research'],'2026-12-03','',''),
+('alan', '앨런', '이스트소프트', '한국', 'Y', 'Y', 'https://alan.estsoft.ai', '검색·유튜브 요약·딥 리서치 보고서를 한국어로 해 주는 국산 AI 검색 에이전트.', '출처 있는 답이나 긴 유튜브 요약이 필요할 때', ['search', 'research', 'youtube-summary', 'korean'], '2026-12-04', '', ''),
+('malhaeboca', '말해보카', '이팝소프트', '한국', 'Y', 'Y', 'https://apps.apple.com/kr/app/id1460766549', '단어·문법·리스닝에 AI 말하기 피드백까지 게임처럼 익히는 영어 학습 앱.', '영단어부터 회화까지 매일 조금씩 영어를 하고 싶을 때', ['english', 'study', 'korean'], '2026-12-04', '', ''),
+('ai-pengtalk', 'AI 펭톡', 'EBS', '한국', 'Y', 'Y', 'https://apps.apple.com/kr/app/id1536912509', '펭수와 영어로 말하며 AI가 발음을 채점해 주는 EBS 초등 영어 말하기 앱.', '초등학생 아이가 무료로 영어 말하기를 연습할 때', ['english', 'study', 'korean'], '2026-12-04', '', ''),
+('hellobot', '헬로우봇', '뉴럴아케이드', '한국', 'Y', 'Y', 'https://apps.apple.com/kr/app/id1294957719', '사주·타로·꿈해몽을 챗봇과 대화하듯 보는 운세 상담 앱.', '재미로 사주·타로·꿈풀이를 대화로 보고 싶을 때', ['chat', 'character', 'korean'], '2026-12-04', '', ''),
+('dooray-ai', '두레이 AI', 'NHN두레이', '한국', 'L', 'Y', 'https://dooray.com', '메일·일정·업무·위키를 읽고 요약·업무 생성까지 해 주는 협업툴 속 AI 에이전트.', '회사 메일과 할 일을 AI에게 정리시키고 싶을 때', ['agent', 'email', 'meeting', 'korean'], '2026-12-04', '', ''),
+('fellou', 'Fellou', 'Fellou', '미국', 'L', 'L', 'https://fellou.ai', '웹 검색·자료 수집·반복 작업을 에이전트가 대신 실행하는 AI 브라우저.', '여러 사이트를 돌며 하는 조사를 맡기고 싶을 때', ['browser', 'agent', 'automation', 'research'], '2026-12-04', '', ''),
+('opera-neon', '오페라 네온', 'Opera', '노르웨이', 'N', 'L', 'https://operaneon.com', '채팅·작업 실행·만들기 에이전트와 딥 리서치가 들어간 구독형 AI 브라우저.', '최신 AI 모델을 브라우저 하나에서 묶어 쓰고 싶을 때', ['browser', 'agent', 'research'], '2026-12-04', '', ''),
+('pippit', '피핏', 'ByteDance(CapCut)', '중국', 'Y', 'L', 'https://www.pippit.ai', '상품 링크나 글만 넣으면 아바타·음성이 들어간 광고 영상과 이미지를 만드는 마케팅 AI.', '쇼핑몰 상품 홍보 영상을 빠르게 여러 개 뽑을 때', ['ad-video', 'avatar', 'product-photo', 'shorts'], '2026-12-04', '', ''),
+('todoist-assist', 'Todoist 어시스트', 'Doist', '미국', 'Y', 'Y', 'https://www.todoist.com/ko/todoist-assist', '말로 하거나 메일·사진을 넘기면 할 일 목록으로 정리해 주는 Todoist의 AI 기능.', '머릿속 할 일을 말로 쏟아내고 정리받고 싶을 때', ['automation', 'notes', 'meeting'], '2026-12-04', '', ''),
+('rork', 'Rork', 'Rork', '미국', 'Y', 'L', 'https://rork.com', '채팅으로 설명하면 iOS·안드로이드 모바일 앱을 만들어 주는 AI 앱 빌더.', '코딩 없이 내 앱 시제품을 만들어 보고 싶을 때', ['web-app', 'coding', 'agent'], '2026-12-04', '', ''),
+('emergent', 'Emergent', 'Emergent', '미국', 'L', 'L', 'https://emergent.sh', '말로 설명하면 웹·모바일 풀스택 앱을 만들어 주는 바이브 코딩 에이전트.', '로그인·DB가 있는 서비스를 빠르게 만들어 볼 때', ['web-app', 'coding', 'agent'], '2026-12-04', '', ''),
+('gizmo', 'Gizmo', 'Gizmo AI', '영국', 'Y', 'L', 'https://apps.apple.com/app/id1610516671', 'PDF·필기·유튜브를 넣으면 플래시카드와 퀴즈로 바꿔 주는 AI 암기 앱.', '시험 범위를 반복 암기 카드로 만들고 싶을 때', ['flashcard', 'study', 'pdf-chat'], '2026-12-04', '', ''),
+('tavus', 'Tavus', 'Tavus', '미국', 'Y', 'L', 'https://www.tavus.io', '실시간으로 얼굴 보며 대화하는 AI 아바타와 영상 API를 만드는 플랫폼.', '영상 통화하듯 말하는 AI 상담원·튜터를 만들 때', ['avatar', 'agent-builder', 'cs-bot'], '2026-12-04', '', ''),
+('getimg', 'getimg.ai', 'Webrockets', '폴란드', 'N', 'L', 'https://getimg.ai', '여러 최신 모델로 이미지 생성·편집·업스케일·배경 제거를 한곳에서 하는 이미지 AI.', '모델을 바꿔 가며 이미지를 만들고 다듬을 때', ['image', 'photo-edit', 'upscale', 'bg-remove'], '2026-12-04', '', ''),
+('elai', 'Elai', 'Elai.io', '미국', 'L', 'L', 'https://elai.io', '대본이나 발표 자료를 AI 아바타가 설명하는 영상으로 바꿔 주는 도구.', '교육·사내 안내 영상을 촬영 없이 만들 때', ['avatar', 'video', 'ppt'], '2026-12-04', '', ''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -632,11 +647,21 @@ TASKS = {
     'thumbnail': ('유튜브 썸네일 만드는 AI', '이미지·디자인', '🖼️', '유튜브 썸네일 만들기 AI 썸네일 디자인', ''),
     'ai-recorder': ('AI 녹음기·녹음 요약 AI', '업무', '🎙️', 'AI 녹음기 플라우드 녹음 요약 회의 녹음 기기', ''),
     'live-translate': ('실시간 통역 AI (말하면 바로 번역)', '공부·검색', '🗣️', '실시간 통역 앱 AI 통역 대화 번역 통화 통역', ''),
+    'quiz-make': ('퀴즈·시험 문제 만드는 AI', '공부·검색', '❓', 'AI 문제 만들기 퀴즈 만들기 시험 문제 생성 AI', ''),
+    'pronunciation': ('영어 발음 교정 AI', '공부·검색', '👄', '영어 발음 교정 앱 AI 발음 평가 스피킹 연습', ''),
+    'voice-change': ('목소리 바꾸는 AI (음성 변조)', '목소리·음악', '🎭', 'AI 목소리 변조 보이스 체인저 목소리 바꾸기', ''),
+    'ui-design': ('앱·웹 화면 디자인 AI', '이미지·디자인', '📱', '앱 디자인 AI UI 디자인 자동 와이어프레임 화면 설계', ''),
+    'schedule': ('일정·할 일 관리 AI', '업무', '🗓️', 'AI 일정 관리 할 일 앱 자동 스케줄 플래너', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
 # 할 일 추가분(12/3 저녁): 기존 AI에 새 할 일 연결
 EXTRA_TASKS = {
+ 'quiz-make': ['quizlet', 'kahoot', 'curipod', 'magicschool', 'diffit', 'knowt', 'gizmo', 'notebooklm'],
+ 'pronunciation': ['elsa', 'speak', 'praktika', 'ringle', 'cake', 'ai-pengtalk', 'malhaeboca'],
+ 'voice-change': ['voicemod', 'kits-ai', 'elevenlabs'],
+ 'ui-design': ['uizard', 'visily', 'stitch', 'figma', 'relume'],
+ 'schedule': ['motion', 'reclaim', 'todoist-assist', 'clickup'],
  'upscale': ['remini', 'topaz', 'letsenhance', 'magnific', 'clipdrop', 'krea', 'google-photos', 'epik', 'photoshop'],
  'bg-remove': ['photoroom', 'canva', 'clipdrop', 'picsart', 'meitu', 'photoshop', 'kinemaster', 'capcut'],
  'profile-photo': ['lensa', 'snow', 'b612', 'epik', 'remini'],
