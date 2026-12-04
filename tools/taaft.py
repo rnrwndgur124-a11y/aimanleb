@@ -602,8 +602,47 @@ CALC = (CSS + '<style>.cc table{width:100%;border-collapse:collapse;font-size:15
         'document.getElementById("ca").onclick=function(){var n=document.getElementById("cn").value.trim(),v=+document.getElementById("cv").value,c=document.getElementById("cc").value;if(!n||!v)return;var tr=document.createElement("tr");'
         'tr.innerHTML="<td><label><input type=\\"checkbox\\" class=\\"cp\\" checked> </label></td><td class=\\"r\\"></td><td class=\\"small\\" style=\\"color:#888\\">직접 입력</td>";var cb=tr.querySelector(".cp");cb.dataset.v=v;cb.dataset.c=c;tr.querySelector("label").appendChild(document.createTextNode(n));'
         'tr.querySelector(".r").textContent=c==="KRW"?v.toLocaleString("ko-KR")+"원":v+"달러";document.querySelector(".cc tbody").appendChild(tr);document.getElementById("cn").value="";document.getElementById("cv").value="";run()};run()})();</script>')
+# 공식 요금표 비교표(검증된 PRICE에서 자동 생성) — 원화 표시 / 외화 표시 구분
+def _cmp_rows():
+    kr, us = [], []
+    for sl, pl in PRICE.items():
+        if sl not in BY or BY[sl]['st'].startswith('서비스 종료'):
+            continue
+        ck = price_date(sl)
+        if not ck:
+            continue
+        for nm, pr, nt in pl:
+            m1 = re.match(r'^([\d,]+)원/월$', pr); m2 = re.match(r'^([\d.]+)달러/월$', pr)
+            if not (m1 or m2):
+                continue
+            v = float((m1 or m2).group(1).replace(',', ''))
+            if v <= 0:
+                continue
+            bs = '연 결제' if '연 결제 기준' in nt else ('월 결제' if '월 결제 기준' in nt or '월 결제)' in nt else '요금표 표시가')
+            (kr if m1 else us).append((v, sl, nm, bs, ck))
+    def _low(L):  # AI마다 가장 낮은 유료 요금제 하나만
+        d = {}
+        for r in L:
+            if r[1] not in d or r[0] < d[r[1]][0]:
+                d[r[1]] = r
+        return sorted(d.values())
+    kr = _low(kr); us = [r for r in _low(us) if r[1] not in {x[1] for x in kr}]
+    return kr, us
+_KR, _US = _cmp_rows()
+def _ctr(v, sl, nm, bs, ck, usd):
+    amt = ('%s달러' % (('%g' % v))) if usd else ('%s원' % format(int(v), ','))
+    return ('<tr><td><a href="/tool/%s/">%s</a><div class="small" style="color:#888">%s</div></td><td class="r">%s%s</td><td class="small">%s<br><span style="color:#888">%s 확인</span></td></tr>'
+            % (sl, E(BY[sl]['n']), E(nm), amt, ('<div class="small fxv" data-u="%s" style="font-weight:400;color:#666"></div>' % v) if usd else '', bs, ck))
+CMP = ('<h2 id="compare">🧾 공식 요금표로 확인한 AI 구독료 한눈에</h2>'
+       '<p class="small">AI만렙이 각 회사 공식 요금표를 직접 열어 확인한 <b>가장 싼 유료 요금제의 한 달 요금</b>이에요(싼 순서). 윗단계 요금은 AI 이름을 누르면 나와요. 「연 결제」는 1년치를 한 번에 낼 때의 월 환산 금액이라 월 결제보다 싸 보여요. 결제 전 공식 화면 금액이 정답이에요.</p>'
+       '<h3>원화로 표시된 요금 (%d개)</h3><div class="cc"><table><tbody>%s</tbody></table></div>'
+       '<h3>달러로 표시된 요금 (%d개)</h3><p class="small" style="color:#888">회색 원화는 위 계산기 환율로 바꾼 참고값이에요. 실제 결제는 카드사 환율과 해외 결제 수수료가 붙어요.</p><div class="cc"><table><tbody>%s</tbody></table></div>'
+       '<script>(function(){function u(){var r=+document.getElementById("fx").value||0;document.querySelectorAll(".fxv").forEach(function(x){x.textContent="약 "+(Math.round(x.dataset.u*r/100)*100).toLocaleString("ko-KR")+"원"})}document.addEventListener("input",function(e){if(e.target.id==="fx")u()});document.addEventListener("DOMContentLoaded",u);u()})();</script>'
+       % (len(_KR), ''.join(_ctr(*r, False) for r in _KR), len(_US), ''.join(_ctr(*r, True) for r in _US)))
+CALC = CALC + CMP
+print('calc compare', len(_KR), len(_US))
 out_c = page('/calc/', 'AI 구독료 계산기 - 챗GPT·클로드·제미나이 한 달 원화로 얼마? | AI만렙',
-              '챗GPT Plus·Go, 클로드 Pro, 제미나이 AI Pro, 그록, 미드저니, 수노 등 AI 구독을 체크하면 한 달·1년 요금을 원화로 계산. 환율 직접 입력, 서비스 추가 가능.',
+              '챗GPT Plus·Go, 클로드 Pro, 제미나이 AI Pro, 그록, 미드저니, 수노 등 AI 구독을 체크하면 한 달·1년 요금을 원화로 계산. 공식 요금표로 확인한 AI %d개의 가장 싼 유료 요금 비교표(원화·달러 구분) 포함.' % (len(_KR) + len(_US)),
               'AI 구독료 계산기', CALC, [('챗GPT Plus 원화로 얼마예요?', '미국 가격 월 20달러예요. 환율과 카드 해외 결제 수수료에 따라 원화 금액이 달라지니, 계산기에 내 카드 환율을 넣어 보세요. 한국 앱 결제는 원화 고정 가격이 따로 있어요.')], 'AI 구독료 계산기')
 sm = open('sitemap.xml').read()
 if '/calc/<' not in sm:
