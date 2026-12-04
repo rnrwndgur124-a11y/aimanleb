@@ -1865,6 +1865,9 @@ for pat in (r'(<meta name="description" content=")[^"]*(">)', r'(<meta property=
     s = re.sub(pat, lambda m: m.group(1) + E(TDESC) + m.group(2), s, count=1)
 open('tools/index.html', 'w').write(s)
 
+# 회사별·나라별 AI 등 (tools/parity.py)
+exec(open(os.path.join(HERE, 'parity.py'), encoding='utf-8').read())
+
 # ===== /menu/ 전체 메뉴 (자바스크립트 없이 모든 곳으로) =====
 DIRN = {'chat': '채팅·글쓰기', 'search': '검색·공부', 'image': '이미지', 'video': '영상', 'voice': '목소리·음악', 'work': '문서·PPT·회의', 'code': '코딩·앱', 'kr': '한국 AI 서비스'}
 def dcnt(d):
@@ -1872,7 +1875,7 @@ def dcnt(d):
     return ('%s가지' % m.group(1)) if m else None
 MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·뉴스·행사를 한 번에'), ('/tasks/', '할 일로 AI 찾기', '%d가지' % C['tasks'], ''), ('/tools/', 'AI 도구 전체', '%d개' % C['ai'], ''),
                       ('/for/', '직업별 AI', '%d개 직업' % C['roles'], ''), ('/free/', '무료 AI', '%d개' % C['free'], ''), ('/lists/', 'AI 모음집', '%d개' % C['lists'], ''),
-                      ('/new/', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], ''), ('/find/', '나한테 맞는 AI 찾기', None, '30초 테스트'), ('/saved/', '내 AI 보관함', None, '☆ 누른 AI 모아 보기')]
+                      ('/new/', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], ''), ('/companies/', '회사별 AI', '%d곳' % C['companies'], '구글·오픈AI·네이버…'), ('/countries/', '나라별 AI 지도', '%d개 나라' % C['countries'], '미국·한국·중국…'), ('/find/', '나한테 맞는 AI 찾기', None, '30초 테스트'), ('/saved/', '내 AI 보관함', None, '☆ 누른 AI 모아 보기')]
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
