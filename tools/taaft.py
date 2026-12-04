@@ -1238,6 +1238,52 @@ if '/modu-ai/' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/modu-ai/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('modu-ai ok')
 
+# ===== 마감이 있는 변경 안내 2개 (공식 도움말 기준) =====
+def _dday(y, m, d):
+    try:
+        n = (datetime.date(y, m, d) - TODAY_D).days
+        return ('D-%d' % n) if n > 0 else ('오늘' if n == 0 else '지났어요')
+    except Exception:
+        return ''
+def _addsm(path):
+    sm2 = open('sitemap.xml').read()
+    if path not in sm2:
+        open('sitemap.xml', 'w').write(sm2.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (path, TODAY)))
+_g1 = ('<span class="meta" style="color:var(--brand);font-weight:700">⏰ 제미나이 Gem 삭제 · %s</span><h1>제미나이 Gem이 12월 17일 사라져요 — 스킬로 옮기기와 파일 백업</h1>' % _dday(2026, 12, 17)
+       + '%%DATES%%'
+       + '<p>구글은 제미나이의 <b>Gem(맞춤 제미나이)</b>을 <b>스킬(skills)</b>로 바꾸고 있어요. 개인 구글 계정은 11월 17일에 Gem이 스킬로 옮겨지고 읽기 전용이 됐고, <b>2026년 12월 17일에는 Gem이 제미나이 앱에서 완전히 사라져요</b>.</p>'
+       + '<div class="box"><b>지금 할 일</b><ul><li><b>Gem에 올려 둔 파일을 12월 17일 전에 내려받으세요.</b> 일부 파일은 스킬로 함께 옮겨지지 않아요.</li><li>자동으로 만들어진 스킬이 원래 Gem처럼 동작하는지 한 번 써 보세요.</li><li>스킬은 채팅창에서 <b>/</b>를 입력해 골라 부를 수 있어요.</li></ul></div>'
+       + '<h2 id="when">계정별 일정</h2><div class="tw"><table class="rt2"><tr><th>계정</th><th>일정</th></tr>'
+       + '<tr><td>개인 구글 계정(만 18세 이상)</td><td>11월 17일 Gem → 스킬 전환, Gem은 읽기 전용 · <b>12월 17일 Gem 삭제</b></td></tr>'
+       + '<tr><td>개인 계정(만 18세 미만)</td><td>나중에 전환 — 날짜는 추후 안내</td></tr>'
+       + '<tr><td>워크스페이스(회사 · 비영리)</td><td>2027년 3월</td></tr></table></div>'
+       + '<h2 id="diff">Gem과 스킬, 뭐가 달라요?</h2><ul><li>Gem은 따로 떨어진 맞춤 챗봇이었다면, 스킬은 <b>아무 대화에서나 / 로 불러 쓰는</b> 작업 지시 묶음이에요.</li><li>이름 · 지시문 · 파일로 만드는 건 비슷해요.</li></ul>'
+       + '<p><a class="cta g" href="/tool/gemini/">제미나이 자세히</a> <a class="cta g" href="/ai-privacy/">제미나이 대화 기록 설정</a></p>'
+       + '<h2>출처</h2><ul class="small"><li><a href="https://support.google.com/gemini/answer/18560919" target="_blank" rel="noopener">Gemini 앱 도움말 — Gem에서 스킬로 전환 안내</a> (%s 확인)</li><li><a href="https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/" target="_blank" rel="noopener">구글 블로그 — 스킬 소개(2026년 9월 30일)</a></li></ul>' % TODAY)
+page('/gemini-gems-skills/', '제미나이 Gem 12월 17일 삭제 — 스킬로 옮기기·파일 백업 방법 (%s) | AI만렙' % _dday(2026, 12, 17),
+     '제미나이 Gem이 2026년 12월 17일 사라져요. 개인 계정은 11월 17일 스킬로 바뀌어 읽기 전용이 됐어요. 파일 백업, 스킬 쓰는 법, 계정별 일정을 구글 공식 도움말 기준으로 정리했어요.',
+     '제미나이 Gem 삭제', _g1,
+     [('제미나이 Gem은 언제 없어져요?', '개인 구글 계정(만 18세 이상)은 2026년 12월 17일에 Gem이 제미나이 앱에서 사라져요. 워크스페이스 계정은 2027년 3월이에요.'),
+      ('Gem에 올린 파일은 어떻게 해요?', '일부 파일은 스킬로 옮겨지지 않아요. 12월 17일 전에 내려받아 두세요.')],
+     '제미나이 Gem 삭제 안내')
+_addsm('/gemini-gems-skills/')
+_g2 = ('<span class="meta" style="color:var(--brand);font-weight:700">⏰ 챗GPT 음성 바뀜 · %s</span><h1>챗GPT 고급 음성·표준 음성 12월 11일 종료 — 「Live」로 자동 전환</h1>' % _dday(2026, 12, 11)
+       + '%%DATES%%'
+       + '<p>OpenAI는 챗GPT의 <b>고급 음성(Advanced)과 표준 음성(Standard)을 2026년 12월 11일에 종료</b>해요. 둘 중 하나를 쓰고 있었다면 그날 <b>Live 음성으로 자동으로 바뀌어요</b>. 설정 → 음성(Voice)에서 고를 수 있던 옛 음성이 사라지는 거예요.</p>'
+       + '<div class="box"><b>알아 둘 것</b><ul><li>Live는 GPT-Live 모델로 돌아가요. 말하는 도중에도 들을 수 있게 만든 새 음성이에요.</li><li>Live 대화 사용량은 최근 24시간 기준으로 계산돼요. 한도에 닿으면 챗GPT가 알려 줘요.</li><li>무료 플랜은 Live를 제한적으로 쓸 수 있고, 한도는 바뀔 수 있어요.</li></ul></div>'
+       + '<h2 id="plan">요금제별 Live 사용량 (공식 도움말 기준)</h2><div class="tw"><table class="rt2"><tr><th>요금제</th><th>Live 사용량(24시간 기준)</th></tr><tr><td>무료</td><td>GPT-Live-1.1 Quip 제한적 이용(한도 바뀔 수 있음)</td></tr><tr><td>Go</td><td>GPT-Live-1.1 Quip 3시간</td></tr><tr><td>Plus</td><td>GPT-Live-1.1 3시간</td></tr></table></div>'
+       + '<p class="small">Pro 등 다른 요금제와 최신 한도는 아래 공식 도움말에서 확인하세요.</p>'
+       + '<p><a class="cta g" href="/tool/chatgpt/">챗GPT 자세히</a> <a class="cta g" href="/how/english/">AI로 영어 회화 연습하기</a></p>'
+       + '<h2>출처</h2><ul class="small"><li><a href="https://help.openai.com/en/articles/8400625-voice-mode-faq" target="_blank" rel="noopener">OpenAI 도움말 — 음성 모드 FAQ</a> (%s 확인)</li><li><a href="https://help.openai.com/en/articles/20001274-gpt-live-faq" target="_blank" rel="noopener">OpenAI 도움말 — GPT-Live FAQ</a></li></ul>' % TODAY)
+page('/chatgpt-voice-live/', '챗GPT 음성 12월 11일 바뀜 — 고급·표준 음성 종료, Live 자동 전환·요금제별 사용량 (%s) | AI만렙' % _dday(2026, 12, 11),
+     '챗GPT 고급 음성·표준 음성이 2026년 12월 11일 종료되고 Live 음성으로 자동 전환돼요. 무료·Go·Plus 요금제별 Live 사용량을 OpenAI 공식 도움말 기준으로 정리했어요.',
+     '챗GPT 음성 전환', _g2,
+     [('챗GPT 고급 음성은 언제 없어져요?', '2026년 12월 11일에 고급 음성과 표준 음성이 종료되고, 쓰던 사람은 Live 음성으로 자동 전환돼요.'),
+      ('무료로도 Live 음성을 쓸 수 있어요?', '네, 무료 플랜도 제한적으로 쓸 수 있어요. 한도는 바뀔 수 있어요.')],
+     '챗GPT 음성 전환 안내')
+_addsm('/chatgpt-voice-live/')
+print('deadline pages ok')
+
 # ===== /training/ 기업·소상공인 AI 실무 교육 (초안: 가격은 회장님 확정 전이라 noindex·메뉴 미연결) =====
 BIZ_PRICE = {}  # 예: {'starter': '29만 원'} — 회장님이 확정하면 채우고 noindex 해제
 _BIZ = [('starter', '소상공인 입문', '90분 · 5명 이하', ['가게 홍보 문구·전단 문구 만들기', '리뷰 답글을 상황별로 쓰기', 'SNS 게시물 한 달 치 기획', '홍보 이미지 만들기와 상업적 이용 조건 확인'],
@@ -1391,6 +1437,8 @@ if _cu_ok:
     _wk.append(('0', '<li><b>상업적 이용 조건 확인</b> · %s 등 %d곳을 공식 도움말·약관으로 확인했어요 <span class="small">(AI만렙 확인 %s)</span></li>' % (', '.join('<a href="/commercial/#%s">%s</a>' % (a2, E(BY[a2]['n'])) for a2, _ in _cu_ok[:4]), len(_cu_ok), max(d2 for _, d2 in _cu_ok))))
 _wk.sort(key=lambda z: z[0], reverse=True)
 if TODAY <= '2026-12-20':
+    _wk.insert(0, ('9', '<li><b>⏰ 12/17</b> · <a href="/gemini-gems-skills/">제미나이 Gem 삭제 — 파일 백업하세요</a></li>'))
+    _wk.insert(0, ('9', '<li><b>⏰ 12/11</b> · <a href="/chatgpt-voice-live/">챗GPT 고급·표준 음성 종료 → Live 자동 전환</a></li>'))
     _wk.insert(0, ('9', '<li><b>🇰🇷 곧 나와요</b> · <a href="/modu-ai/">정부 무료 AI 「모두의 AI」 12월 15일 출시 — 카톡·전화·TV로 쓰는 법</a></li>'))
 _nw = len([t for t in LIVE if t['add'] and _dd(t['add']) <= 7])
 WEEK = ('<section class="hfeed"><h2>🔄 이번 주 바뀐 것</h2><p class="small">「공식 변경」은 서비스가 발표한 날, 「AI만렙 확인」은 우리가 공식 자료를 다시 확인한 날이에요. 이번 주 새로 들어온 AI는 <a href="/new/">%d개</a>예요.</p><ul>%s</ul>'
@@ -1452,7 +1500,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
