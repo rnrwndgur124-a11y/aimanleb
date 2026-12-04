@@ -264,6 +264,12 @@ LISTS = [
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
 # 상업적 이용: 공식 도움말·약관으로 확인한 것만 (slug: (요약, 출처 이름, 출처 주소, 확인일))
 CU = {
+    'leonardo': ('무료 플랜으로 만든 이미지·영상도 상업적으로 쓸 수 있다고 안내해요. 다만 무료로 만든 결과물은 공개되고, 레오나르도와의 관계에서 소유권은 레오나르도에 있어요. 유료 구독자는 결과물의 소유권을 가져요.', '레오나르도 공식 안내', 'https://www.leonardo.ai/news/can-you-use-ai-generated-images-commercially', '2026-12-04'),
+    'heygen': ('무료 플랜 결과물은 개인·비상업·내부 시험 용도만 돼요. Creator · Pro · Business 같은 유료 요금제에서 만든 영상부터 상업적으로 쓸 수 있고, 만들 때 유료 구독 중이어야 해요.', '헤이젠 공식 블로그', 'https://www.heygen.com/blog/can-i-use-ai-video-commercially', '2026-12-04'),
+    'photoroom': ('무료 계정은 개인·비상업 용도만 돼요. Pro · Max 같은 유료 계정은 포토룸 템플릿과 AI로 만든 결과물을 판매·광고 등 상업적으로 쓸 수 있어요(남의 저작권을 침해하지 않는 범위).', '포토룸 도움말', 'https://help.photoroom.com/en/articles/12395222-can-you-use-a-free-account-for-commercial-purposes', '2026-12-04'),
+    'd-id': ('체험판과 Lite는 개인 사용 라이선스예요. 상업적 이용은 Pro 이상(Advanced · Enterprise)에서 돼요.', 'D-ID 요금표(플랜별 라이선스)', 'https://www.d-id.com/pricing/studio/', '2026-12-04'),
+    'higgsfield': ('힉스필드에서 만든 영상의 상업적 이용은 유료 요금제에서 된다고 안내해요.', '힉스필드 공식 블로그', 'https://higgsfield.ai/blog/ai-video-commercial-use', '2026-12-04'),
+    'clipchamp': ('클립챔프 안의 스톡 영상·사진·음악은 클립챔프에서 저장한 영상에 넣어 유튜브 등에 올릴 수 있어요. 스톡 원본 파일만 따로 배포·판매하거나 다른 편집 프로그램에서 쓰는 건 안 돼요. 다이아몬드 표시 프리미엄 소재는 유료 요금제에서만 내보낼 수 있어요.', '마이크로소프트 클립챔프 지원', 'https://support.microsoft.com/en-us/clipchamp/why-does-my-clipchamp-video-get-a-copyright-warning-on-youtube-or-other-sites', '2026-12-04'),
     'luma': ('요금표에서 유료 Plus 이상 플랜에 상업적 이용이 포함된다고 안내해요. 무료로 만든 결과물의 상업적 이용 여부는 요금표에 따로 나오지 않아요.', '루마 요금 안내', 'https://lumalabs.ai/pricing', '2026-12-04'),
     'pika': ('무료 플랜은 상업적 이용이 안 되고, 유료 Starter부터 워터마크 없이 상업적으로 쓸 수 있다고 안내해요.', '피카 요금 안내', 'https://pika.art/pricing', '2026-12-03'),
     'krea': ('무료 플랜은 상업적 이용이 안 되고, 유료 Basic부터 상업적으로 쓸 수 있다고 안내해요.', '크레아 요금 안내', 'https://www.krea.ai/pricing', '2026-12-03'),
@@ -1266,7 +1272,10 @@ print('changes ok', len(CHANGES))
 _cu = [(BY[s], v) for s, v in CU.items() if s in BY]
 CU_FREE = {'suno': ('불가', '비상업만'), 'midjourney': ('-', '유료 구독자 기준 안내'), 'typecast': ('불가', '비상업만·출처 표기'), 'elevenlabs': ('불가', '상업 라이선스 없음'),
            'canva': ('허용', '약관 준수 조건'), 'chatgpt': ('허용', '권리는 이용자'), 'vrew': ('조건부', '법인·기관은 비즈니스 플랜'), 'firefly': ('조건부', '베타 기능 제외'),
-           'runway': ('허용', '모든 요금제'), 'ideogram': ('허용', '단, 무료 이미지는 공개됨'), 'recraft': ('불가', '소유권 리크래프트')}
+           'runway': ('허용', '모든 요금제'), 'ideogram': ('허용', '단, 무료 이미지는 공개됨'), 'recraft': ('불가', '소유권 리크래프트'),
+           'luma': ('-', '유료 Plus 이상 안내'), 'pika': ('불가', '유료 Starter부터'), 'krea': ('불가', '유료 Basic부터'), 'leonardo': ('허용', '단, 공개되고 소유권은 레오나르도'),
+           'heygen': ('불가', '비상업·내부 시험만'), 'photoroom': ('불가', '개인 용도만'), 'd-id': ('불가', '체험·Lite는 개인 사용'), 'higgsfield': ('불가', '유료 요금제부터'),
+           'clipchamp': ('조건부', '프리미엄 소재는 유료')}
 CU_AFTER = {'suno': '구독 중 만든 곡은 유지', 'elevenlabs': '구독 중 만든 음성은 계속 사용', 'suno_free': ''}
 _fc = {'허용': '#0a7d33', '조건부': '#a15c00', '불가': '#c0262d', '-': '#666'}
 _cub = ('<span class="meta" style="color:var(--brand);font-weight:700">⚖️ 상업적 이용 · %s 확인</span><h1>AI로 만든 그림·영상·노래·목소리, 돈 버는 데 써도 될까?</h1>' % TODAY
