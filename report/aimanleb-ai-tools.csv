@@ -1,19 +1,19 @@
 ﻿slug,이름,만든 곳,나라,무료(AI만렙 분류),한국어(AI만렙 자체 평가),할 일,공식 주소,AI만렙 주소,기준일
-chatgpt,챗GPT,OpenAI,미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 메일 써 주는 AI / 블로그 글 쓰는 AI / 자기소개서·이력서 AI / 번역 AI / PDF·문서 요약 AI / 공부·시험 준비 AI / 숙제 도와주는 AI / 그림·이미지 만드는 AI / 엑셀·데이터 AI / 코딩 도와주는 AI / 코딩 배우는 AI / 사진 속 글자 읽는 AI / 여행 일정 짜는 AI / 면접 연습 AI / 법률 정보 찾는 AI,https://chatgpt.com,https://aimanleb.com/tool/chatgpt/,2026-12-04
-gemini,제미나이,Google,미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 최신 정보 찾는 AI 검색 / PDF·문서 요약 AI / 공부·시험 준비 AI / 그림·이미지 만드는 AI / 사진 편집·배경 바꾸는 AI / 영상 만드는 AI / 번역 AI / 숙제 도와주는 AI / 사진 속 글자 읽는 AI / 여행 일정 짜는 AI / 면접 연습 AI,https://gemini.google.com,https://aimanleb.com/tool/gemini/,2026-12-04
-claude,클로드,Anthropic,미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 메일 써 주는 AI / 자기소개서·이력서 AI / PDF·문서 요약 AI / 논문·자료 조사 AI / 엑셀·데이터 AI / 코딩 도와주는 AI / 웹사이트·앱 만드는 AI / 코딩 배우는 AI / 일을 대신 해 주는 AI 에이전트 / 면접 연습 AI / 법률 정보 찾는 AI,https://claude.ai,https://aimanleb.com/tool/claude/,2026-12-04
+chatgpt,챗GPT,OpenAI,미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 메일 써 주는 AI / 블로그 글 쓰는 AI / 자기소개서·이력서 AI / 번역 AI / PDF·문서 요약 AI / 공부·시험 준비 AI / 숙제 도와주는 AI / 그림·이미지 만드는 AI / 엑셀·데이터 AI / 코딩 도와주는 AI / 코딩 배우는 AI / 사진 속 글자 읽는 AI / 여행 일정 짜는 AI / 면접 연습 AI / 법률 정보 찾는 AI / 사업계획서 쓰는 AI / 광고 문구·카피 쓰는 AI / 가사 쓰는 AI,https://chatgpt.com,https://aimanleb.com/tool/chatgpt/,2026-12-04
+gemini,제미나이,Google,미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 최신 정보 찾는 AI 검색 / PDF·문서 요약 AI / 공부·시험 준비 AI / 그림·이미지 만드는 AI / 사진 편집·배경 바꾸는 AI / 영상 만드는 AI / 번역 AI / 숙제 도와주는 AI / 사진 속 글자 읽는 AI / 여행 일정 짜는 AI / 면접 연습 AI / 유튜브 영상 요약 AI / 사업계획서 쓰는 AI / 가사 쓰는 AI,https://gemini.google.com,https://aimanleb.com/tool/gemini/,2026-12-04
+claude,클로드,Anthropic,미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 메일 써 주는 AI / 자기소개서·이력서 AI / PDF·문서 요약 AI / 논문·자료 조사 AI / 엑셀·데이터 AI / 코딩 도와주는 AI / 웹사이트·앱 만드는 AI / 코딩 배우는 AI / 일을 대신 해 주는 AI 에이전트 / 면접 연습 AI / 법률 정보 찾는 AI / 사업계획서 쓰는 AI / 광고 문구·카피 쓰는 AI / 가사 쓰는 AI,https://claude.ai,https://aimanleb.com/tool/claude/,2026-12-04
 copilot,마이크로소프트 코파일럿,Microsoft,미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 최신 정보 찾는 AI 검색 / 그림·이미지 만드는 AI / AI 브라우저,https://copilot.com,https://aimanleb.com/tool/copilot/,2026-12-04
 grok,그록,SpaceXAI (옛 xAI),미국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 최신 정보 찾는 AI 검색 / 그림·이미지 만드는 AI,https://grok.com,https://aimanleb.com/tool/grok/,2026-12-04
 meta-ai,메타 AI,Meta,미국,무료로 시작,한국어 일부,대화·질문하는 AI / 그림·이미지 만드는 AI,https://www.meta.ai,https://aimanleb.com/tool/meta-ai/,2026-12-04
 deepseek,딥시크,DeepSeek,중국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 공부·시험 준비 AI / 숙제 도와주는 AI / 코딩 도와주는 AI,https://chat.deepseek.com,https://aimanleb.com/tool/deepseek/,2026-12-04
 le-chat,미스트랄 바이브 (옛 르 샤),Mistral AI,프랑스,무료로 시작,한국어 일부,대화·질문하는 AI / 글쓰기 도와주는 AI,https://chat.mistral.ai,https://aimanleb.com/tool/le-chat/,2026-12-04
-wrtn,뤼튼,뤼튼테크놀로지스,한국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 한국 AI 서비스 / 블로그 글 쓰는 AI,https://wrtn.ai,https://aimanleb.com/tool/wrtn/,2026-12-04
+wrtn,뤼튼,뤼튼테크놀로지스,한국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 한국 AI 서비스 / 블로그 글 쓰는 AI / 유튜브 영상 요약 AI / 사업계획서 쓰는 AI / 광고 문구·카피 쓰는 AI,https://wrtn.ai,https://aimanleb.com/tool/wrtn/,2026-12-04
 perplexity,퍼플렉시티,Perplexity,미국,무료로 시작,한국어 잘 됨,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI / 숙제 도와주는 AI / 여행 일정 짜는 AI / 법률 정보 찾는 AI,https://www.perplexity.ai,https://aimanleb.com/tool/perplexity/,2026-12-04
 genspark,젠스파크,Genspark,미국,무료로 시작,한국어 잘 됨,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI / PPT 만드는 AI / 일을 대신 해 주는 AI 에이전트,https://www.genspark.ai,https://aimanleb.com/tool/genspark/,2026-12-04
 consensus,컨센서스,Consensus,미국,무료로 시작,한국어 일부,논문·자료 조사 AI,https://consensus.app,https://aimanleb.com/tool/consensus/,2026-12-04
 elicit,일리싯,Elicit,미국,무료 맛보기,한국어 일부,논문·자료 조사 AI / PDF·문서 요약 AI / 논문 요약 AI,https://elicit.com,https://aimanleb.com/tool/elicit/,2026-12-04
 liner,라이너,라이너,한국,무료로 시작,한국어 잘 됨,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI / 한국 AI 서비스 / 논문 요약 AI,https://liner.com/ko,https://aimanleb.com/tool/liner/,2026-12-04
-notebooklm,제미나이 노트북 (옛 노트북LM),Google,미국,무료로 시작,한국어 잘 됨,PDF·문서 요약 AI / 공부·시험 준비 AI / 메모·자료 정리 AI / 논문·자료 조사 AI / 팟캐스트 만드는 AI / 논문 요약 AI,https://notebook.google.com,https://aimanleb.com/tool/notebooklm/,2026-12-04
+notebooklm,제미나이 노트북 (옛 노트북LM),Google,미국,무료로 시작,한국어 잘 됨,PDF·문서 요약 AI / 공부·시험 준비 AI / 메모·자료 정리 AI / 논문·자료 조사 AI / 팟캐스트 만드는 AI / 논문 요약 AI / 유튜브 영상 요약 AI,https://notebook.google.com,https://aimanleb.com/tool/notebooklm/,2026-12-04
 khanmigo,칸미고,Khan Academy,미국,무료 맛보기,한국어 일부,공부·시험 준비 AI / 숙제 도와주는 AI / 수업 준비하는 교사용 AI,https://www.khanmigo.ai,https://aimanleb.com/tool/khanmigo/,2026-12-04
 quizlet,퀴즐렛,Quizlet,미국,무료로 시작,한국어 잘 됨,공부·시험 준비 AI / 영어 공부·회화 AI / 암기 카드·퀴즈 AI,https://quizlet.com,https://aimanleb.com/tool/quizlet/,2026-12-04
 speak,스픽,Speak,미국,무료 맛보기,한국어 잘 됨,영어 공부·회화 AI,https://www.speak.com,https://aimanleb.com/tool/speak/,2026-12-04
@@ -21,7 +21,7 @@ duolingo,듀오링고,Duolingo,미국,무료로 시작,한국어 잘 됨,영어 
 papago,파파고,네이버,한국,무료로 시작,한국어 잘 됨,번역 AI / 한국 AI 서비스,https://papago.naver.com,https://aimanleb.com/tool/papago/,2026-12-04
 deepl,딥엘,DeepL,독일,무료로 시작,한국어 잘 됨,번역 AI / 맞춤법·문장 다듬는 AI,https://www.deepl.com,https://aimanleb.com/tool/deepl/,2026-12-04
 google-translate,구글 번역,Google,미국,무료로 시작,한국어 잘 됨,번역 AI,https://translate.google.com,https://aimanleb.com/tool/google-translate/,2026-12-04
-notion-ai,노션 AI,Notion,미국,무료 맛보기,한국어 잘 됨,메모·자료 정리 AI / 회의록 써 주는 AI / 글쓰기 도와주는 AI / PDF·문서 요약 AI,https://www.notion.so,https://aimanleb.com/tool/notion-ai/,2026-12-04
+notion-ai,노션 AI,Notion,미국,무료 맛보기,한국어 잘 됨,메모·자료 정리 AI / 회의록 써 주는 AI / 글쓰기 도와주는 AI / PDF·문서 요약 AI / 사업계획서 쓰는 AI,https://www.notion.so,https://aimanleb.com/tool/notion-ai/,2026-12-04
 gamma,감마,Gamma,미국,무료 맛보기,한국어 잘 됨,PPT 만드는 AI / 카드뉴스·썸네일·포스터 AI / 수업 준비하는 교사용 AI,https://gamma.app,https://aimanleb.com/tool/gamma/,2026-12-04
 beautiful-ai,뷰티풀AI,Beautiful.ai,미국,무료 맛보기,한국어 일부,PPT 만드는 AI,https://www.beautiful.ai,https://aimanleb.com/tool/beautiful-ai/,2026-12-04
 napkin,냅킨,Napkin,미국,무료로 시작,한국어 일부,도표·인포그래픽 AI / PPT 만드는 AI / 마인드맵·생각 정리 AI,https://www.napkin.ai,https://aimanleb.com/tool/napkin/,2026-12-04
@@ -31,7 +31,7 @@ grammarly,그래머리,Grammarly,미국,무료로 시작,한국어 일부,맞춤
 clovanote,클로바노트,네이버,한국,무료로 시작,한국어 잘 됨,회의록 써 주는 AI / 녹음 받아쓰기 AI / 한국 AI 서비스,https://clovanote.naver.com,https://aimanleb.com/tool/clovanote/,2026-12-04
 daglo,다글로,액션파워,한국,무료 맛보기,한국어 잘 됨,녹음 받아쓰기 AI / 회의록 써 주는 AI / 한국 AI 서비스 / 자막 달아 주는 AI,https://daglo.ai,https://aimanleb.com/tool/daglo/,2026-12-04
 otter,오터,Otter.ai,미국,무료 맛보기,한국어 일부,회의록 써 주는 AI / 녹음 받아쓰기 AI,https://otter.ai,https://aimanleb.com/tool/otter/,2026-12-04
-canva,캔바,Canva,호주,무료로 시작,한국어 잘 됨,카드뉴스·썸네일·포스터 AI / PPT 만드는 AI / 그림·이미지 만드는 AI / 사진 편집·배경 바꾸는 AI / 로고·글자 넣은 이미지 AI / 배경 지우는 AI / SNS 마케팅 AI,https://www.canva.com,https://aimanleb.com/tool/canva/,2026-12-04
+canva,캔바,Canva,호주,무료로 시작,한국어 잘 됨,카드뉴스·썸네일·포스터 AI / PPT 만드는 AI / 그림·이미지 만드는 AI / 사진 편집·배경 바꾸는 AI / 로고·글자 넣은 이미지 AI / 배경 지우는 AI / SNS 마케팅 AI / 상품 사진 만드는 AI,https://www.canva.com,https://aimanleb.com/tool/canva/,2026-12-04
 midjourney,미드저니,Midjourney,미국,유료,한국어 일부,그림·이미지 만드는 AI / 캐릭터·일러스트 AI,https://www.midjourney.com,https://aimanleb.com/tool/midjourney/,2026-12-04
 firefly,어도비 파이어플라이,Adobe,미국,무료 맛보기,한국어 잘 됨,그림·이미지 만드는 AI / 사진 편집·배경 바꾸는 AI / 카드뉴스·썸네일·포스터 AI,https://firefly.adobe.com,https://aimanleb.com/tool/firefly/,2026-12-04
 ideogram,아이디어그램,Ideogram,미국,무료 맛보기,한국어 일부,로고·글자 넣은 이미지 AI / 그림·이미지 만드는 AI / 카드뉴스·썸네일·포스터 AI,https://ideogram.ai,https://aimanleb.com/tool/ideogram/,2026-12-04
@@ -39,8 +39,8 @@ leonardo,레오나르도,Leonardo.Ai,호주,무료 맛보기,한국어 일부,�
 krea,크레아,Krea,미국,무료 맛보기,한국어 일부,그림·이미지 만드는 AI / 사진 편집·배경 바꾸는 AI / 사진 화질 올리는 AI,https://www.krea.ai,https://aimanleb.com/tool/krea/,2026-12-04
 recraft,리크래프트,Recraft,미국,무료 맛보기,한국어 일부,로고·글자 넣은 이미지 AI / 카드뉴스·썸네일·포스터 AI / 캐릭터·일러스트 AI,https://www.recraft.ai,https://aimanleb.com/tool/recraft/,2026-12-04
 figma,피그마,Figma,미국,무료로 시작,한국어 잘 됨,카드뉴스·썸네일·포스터 AI / 웹사이트·앱 만드는 AI,https://www.figma.com,https://aimanleb.com/tool/figma/,2026-12-04
-capcut,캡컷,ByteDance,중국,무료로 시작,한국어 잘 됨,쇼츠·릴스 편집 AI / 자막 달아 주는 AI / 영상 만드는 AI / 사진 편집·배경 바꾸는 AI / 배경 지우는 AI / 잡음 제거 AI,https://www.capcut.com,https://aimanleb.com/tool/capcut/,2026-12-04
-vrew,브루,보이저엑스,한국,무료로 시작,한국어 잘 됨,자막 달아 주는 AI / 쇼츠·릴스 편집 AI / 한국 AI 서비스 / 녹음 받아쓰기 AI,https://vrew.ai,https://aimanleb.com/tool/vrew/,2026-12-04
+capcut,캡컷,ByteDance,중국,무료로 시작,한국어 잘 됨,쇼츠·릴스 편집 AI / 자막 달아 주는 AI / 영상 만드는 AI / 사진 편집·배경 바꾸는 AI / 배경 지우는 AI / 잡음 제거 AI / 영상 편집 AI 프로그램,https://www.capcut.com,https://aimanleb.com/tool/capcut/,2026-12-04
+vrew,브루,보이저엑스,한국,무료로 시작,한국어 잘 됨,자막 달아 주는 AI / 쇼츠·릴스 편집 AI / 한국 AI 서비스 / 녹음 받아쓰기 AI / 영상 편집 AI 프로그램,https://vrew.ai,https://aimanleb.com/tool/vrew/,2026-12-04
 runway,런웨이,Runway,미국,무료 맛보기,한국어 일부,영상 만드는 AI / 사진을 영상으로 바꾸는 AI / 광고 영상 만드는 AI,https://runwayml.com,https://aimanleb.com/tool/runway/,2026-12-04
 kling,클링,Kuaishou,중국,무료 맛보기,한국어 일부,영상 만드는 AI / 사진을 영상으로 바꾸는 AI / 광고 영상 만드는 AI,https://kling.ai,https://aimanleb.com/tool/kling/,2026-12-04
 veo,비오 → 제미나이 옴니 (구글),Google,미국,무료 맛보기,한국어 잘 됨,영상 만드는 AI / 사진을 영상으로 바꾸는 AI / 광고 영상 만드는 AI,https://flow.google.com,https://aimanleb.com/tool/veo/,2026-12-04
@@ -49,9 +49,9 @@ luma,루마 드림 머신,Luma AI,미국,무료 맛보기,한국어 일부,사�
 pika,피카,Pika,미국,무료 맛보기,한국어 일부,영상 만드는 AI / 쇼츠·릴스 편집 AI,https://pika.art,https://aimanleb.com/tool/pika/,2026-12-04
 higgsfield,힉스필드,Higgsfield,미국,무료 맛보기,한국어 일부,영상 만드는 AI / 사진을 영상으로 바꾸는 AI / 광고 영상 만드는 AI / 그림·이미지 만드는 AI,https://higgsfield.ai,https://aimanleb.com/tool/higgsfield/,2026-12-04
 heygen,헤이젠,HeyGen,미국,무료 맛보기,한국어 잘 됨,AI 아바타 영상 / 더빙·외국어 음성 AI / 광고 영상 만드는 AI,https://www.heygen.com,https://aimanleb.com/tool/heygen/,2026-12-04
-descript,디스크립트,Descript,미국,무료 맛보기,한국어 일부,자막 달아 주는 AI / 녹음 받아쓰기 AI / 쇼츠·릴스 편집 AI / 팟캐스트 만드는 AI,https://www.descript.com,https://aimanleb.com/tool/descript/,2026-12-04
-suno,수노,Suno,미국,무료 맛보기,한국어 잘 됨,노래 만드는 AI / 보컬·반주 분리 AI,https://suno.com,https://aimanleb.com/tool/suno/,2026-12-04
-udio,유디오,Udio,미국,무료 맛보기,한국어 일부,노래 만드는 AI,https://www.udio.com,https://aimanleb.com/tool/udio/,2026-12-04
+descript,디스크립트,Descript,미국,무료 맛보기,한국어 일부,자막 달아 주는 AI / 녹음 받아쓰기 AI / 쇼츠·릴스 편집 AI / 팟캐스트 만드는 AI / 영상 편집 AI 프로그램,https://www.descript.com,https://aimanleb.com/tool/descript/,2026-12-04
+suno,수노,Suno,미국,무료 맛보기,한국어 잘 됨,노래 만드는 AI / 보컬·반주 분리 AI / 가사 쓰는 AI,https://suno.com,https://aimanleb.com/tool/suno/,2026-12-04
+udio,유디오,Udio,미국,무료 맛보기,한국어 일부,노래 만드는 AI / 가사 쓰는 AI,https://www.udio.com,https://aimanleb.com/tool/udio/,2026-12-04
 elevenlabs,일레븐랩스,ElevenLabs,미국,무료 맛보기,한국어 잘 됨,글 읽어 주는 AI 목소리 / 더빙·외국어 음성 AI / 팟캐스트 만드는 AI,https://elevenlabs.io,https://aimanleb.com/tool/elevenlabs/,2026-12-04
 typecast,타입캐스트,네오사피엔스,한국,무료 맛보기,한국어 잘 됨,글 읽어 주는 AI 목소리 / 한국 AI 서비스,https://typecast.ai,https://aimanleb.com/tool/typecast/,2026-12-04
 ai-studio,구글 AI 스튜디오,Google,미국,무료로 시작,한국어 일부,웹사이트·앱 만드는 AI / 코딩 도와주는 AI,https://aistudio.google.com,https://aimanleb.com/tool/ai-studio/,2026-12-04
@@ -77,7 +77,7 @@ vidu,비두,Shengshu,중국,무료 맛보기,한국어 일부,영상 만드는 A
 opus-clip,오퍼스 클립,OpusClip,미국,무료 맛보기,한국어 일부,쇼츠·릴스 편집 AI / 자막 달아 주는 AI,https://www.opus.pro,https://aimanleb.com/tool/opus-clip/,2026-12-04
 synthesia,신세시아,Synthesia,영국,무료 맛보기,한국어 잘 됨,AI 아바타 영상 / 더빙·외국어 음성 AI,https://www.synthesia.io,https://aimanleb.com/tool/synthesia/,2026-12-04
 d-id,디아이디,D-ID,이스라엘,무료 맛보기,한국어 일부,AI 아바타 영상 / 사진을 영상으로 바꾸는 AI,https://www.d-id.com,https://aimanleb.com/tool/d-id/,2026-12-04
-photoroom,포토룸,Photoroom,프랑스,무료로 시작,한국어 잘 됨,사진 편집·배경 바꾸는 AI / 카드뉴스·썸네일·포스터 AI / 배경 지우는 AI,https://www.photoroom.com,https://aimanleb.com/tool/photoroom/,2026-12-04
+photoroom,포토룸,Photoroom,프랑스,무료로 시작,한국어 잘 됨,사진 편집·배경 바꾸는 AI / 카드뉴스·썸네일·포스터 AI / 배경 지우는 AI / 상품 사진 만드는 AI,https://www.photoroom.com,https://aimanleb.com/tool/photoroom/,2026-12-04
 remove-bg,리무브비지,remove.bg (Canva),독일,유료,한국어 일부,사진 편집·배경 바꾸는 AI,https://www.remove.bg,https://aimanleb.com/tool/remove-bg/,2026-12-04
 quillbot,퀼봇,QuillBot,미국,무료로 시작,한국어 일부,맞춤법·문장 다듬는 AI / 영어 공부·회화 AI / 글쓰기 도와주는 AI,https://quillbot.com,https://aimanleb.com/tool/quillbot/,2026-12-04
 wordtune,워드튠,AI21 Labs,이스라엘,무료 맛보기,한국어 일부,맞춤법·문장 다듬는 AI / 영어 공부·회화 AI / 메일 써 주는 AI,https://www.wordtune.com,https://aimanleb.com/tool/wordtune/,2026-12-04
@@ -85,17 +85,17 @@ speechify,스피치파이,Speechify,미국,무료 맛보기,한국어 일부,글
 qanda,콴다,매스프레소,한국,무료로 시작,한국어 잘 됨,숙제 도와주는 AI / 공부·시험 준비 AI / 한국 AI 서비스 / 수학 문제 풀어 주는 AI,https://qanda.ai,https://aimanleb.com/tool/qanda/,2026-12-04
 photomath,포토매스,Google,미국,무료로 시작,한국어 잘 됨,숙제 도와주는 AI / 공부·시험 준비 AI / 수학 문제 풀어 주는 AI,https://photomath.com,https://aimanleb.com/tool/photomath/,2026-12-04
 v0,v0,Vercel,미국,무료 맛보기,한국어 일부,웹사이트·앱 만드는 AI / 코딩 도와주는 AI / 카드뉴스·썸네일·포스터 AI,https://v0.app,https://aimanleb.com/tool/v0/,2026-12-04
-jasper,재스퍼,Jasper,미국,무료 맛보기,한국어 일부,글쓰기 도와주는 AI / 블로그 글 쓰는 AI / 검색 상위 노출(SEO) AI,https://www.jasper.ai,https://aimanleb.com/tool/jasper/,2026-12-04
-copy-ai,카피AI,Copy.ai,미국,무료로 시작,한국어 일부,글쓰기 도와주는 AI / 메일 써 주는 AI / 업무 자동화 AI,https://www.copy.ai,https://aimanleb.com/tool/copy-ai/,2026-12-04
+jasper,재스퍼,Jasper,미국,무료 맛보기,한국어 일부,글쓰기 도와주는 AI / 블로그 글 쓰는 AI / 검색 상위 노출(SEO) AI / 광고 문구·카피 쓰는 AI,https://www.jasper.ai,https://aimanleb.com/tool/jasper/,2026-12-04
+copy-ai,카피AI,Copy.ai,미국,무료로 시작,한국어 일부,글쓰기 도와주는 AI / 메일 써 주는 AI / 업무 자동화 AI / 광고 문구·카피 쓰는 AI,https://www.copy.ai,https://aimanleb.com/tool/copy-ai/,2026-12-04
 microsoft-designer,마이크로소프트 디자이너,Microsoft,미국,무료로 시작,한국어 잘 됨,그림·이미지 만드는 AI / 카드뉴스·썸네일·포스터 AI,https://designer.microsoft.com,https://aimanleb.com/tool/microsoft-designer/,2026-12-04
 poe,포,Quora,미국,무료로 시작,한국어 일부,대화·질문하는 AI / 글쓰기 도와주는 AI,https://poe.com,https://aimanleb.com/tool/poe/,2026-12-04
 character-ai,캐릭터닷AI,Character.AI,미국,무료로 시작,한국어 일부,캐릭터·일러스트 AI / 대화·질문하는 AI / 영어 공부·회화 AI,https://character.ai,https://aimanleb.com/tool/character-ai/,2026-12-04
 qwen,큐원,Alibaba,중국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 그림·이미지 만드는 AI,https://chat.qwen.ai,https://aimanleb.com/tool/qwen/,2026-12-04
 kimi,키미,Moonshot AI,중국,무료로 시작,한국어 일부,대화·질문하는 AI / PDF·문서 요약 AI,https://kimi.com,https://aimanleb.com/tool/kimi/,2026-12-04
 you,유닷컴,You.com,미국,무료로 시작,한국어 일부,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI,https://you.com,https://aimanleb.com/tool/you/,2026-12-04
-lilys,리드레이 (옛 릴리스AI),Readray (옛 LilysAI),한국,무료 맛보기,한국어 잘 됨,PDF·문서 요약 AI / 공부·시험 준비 AI / 메모·자료 정리 AI,https://readray.ai/ko,https://aimanleb.com/tool/lilys/,2026-12-04
+lilys,리드레이 (옛 릴리스AI),Readray (옛 LilysAI),한국,무료 맛보기,한국어 잘 됨,PDF·문서 요약 AI / 공부·시험 준비 AI / 메모·자료 정리 AI / 유튜브 영상 요약 AI,https://readray.ai/ko,https://aimanleb.com/tool/lilys/,2026-12-04
 clova-dubbing,클로바더빙,NAVER,한국,무료로 시작,한국어 잘 됨,글 읽어 주는 AI 목소리 / 더빙·외국어 음성 AI,https://clovadubbing.naver.com,https://aimanleb.com/tool/clova-dubbing/,2026-12-04
-clipchamp,클립챔프,Microsoft,미국,무료로 시작,한국어 잘 됨,영상 만드는 AI / 자막 달아 주는 AI / 쇼츠·릴스 편집 AI,https://clipchamp.com,https://aimanleb.com/tool/clipchamp/,2026-12-04
+clipchamp,클립챔프,Microsoft,미국,무료로 시작,한국어 잘 됨,영상 만드는 AI / 자막 달아 주는 AI / 쇼츠·릴스 편집 AI / 영상 편집 AI 프로그램,https://clipchamp.com,https://aimanleb.com/tool/clipchamp/,2026-12-04
 photoshop,포토샵 (생성형 채우기),Adobe,미국,무료 맛보기,한국어 잘 됨,사진 편집·배경 바꾸는 AI / 그림·이미지 만드는 AI / 사진 화질 올리는 AI / 배경 지우는 AI,https://www.adobe.com/kr/products/photoshop.html,https://aimanleb.com/tool/photoshop/,2026-12-04
 fireflies,파이어플라이즈,Fireflies.ai,미국,무료 맛보기,한국어 일부,회의록 써 주는 AI / 녹음 받아쓰기 AI,https://fireflies.ai,https://aimanleb.com/tool/fireflies/,2026-12-04
 tldv,tl;dv,tl;dv,독일,무료 맛보기,한국어 일부,회의록 써 주는 AI / 녹음 받아쓰기 AI,https://tldv.io,https://aimanleb.com/tool/tldv/,2026-12-04
@@ -120,9 +120,9 @@ topaz,토파즈,Topaz Labs,미국,유료,한국어 일부,사진 편집·배경 
 magnific,매그니픽,Freepik,스페인,무료 맛보기,한국어 일부,사진 편집·배경 바꾸는 AI / 그림·이미지 만드는 AI / 사진 화질 올리는 AI,https://www.magnific.com,https://aimanleb.com/tool/magnific/,2026-12-04
 submagic,서브매직,Submagic,프랑스,무료 맛보기,한국어 일부,쇼츠·릴스 편집 AI / 자막 달아 주는 AI,https://www.submagic.co,https://aimanleb.com/tool/submagic/,2026-12-04
 captions,캡션스,Captions,미국,무료 맛보기,한국어 일부,쇼츠·릴스 편집 AI / 자막 달아 주는 AI / AI 아바타 영상,https://www.captions.ai,https://aimanleb.com/tool/captions/,2026-12-04
-veed,비드,VEED,영국,무료 맛보기,한국어 일부,영상 만드는 AI / 자막 달아 주는 AI,https://www.veed.io,https://aimanleb.com/tool/veed/,2026-12-04
-kapwing,캡윙,Kapwing,미국,무료 맛보기,한국어 일부,영상 만드는 AI / 자막 달아 주는 AI / 쇼츠·릴스 편집 AI,https://www.kapwing.com,https://aimanleb.com/tool/kapwing/,2026-12-04
-filmora,필모라,Wondershare,중국,무료 맛보기,한국어 잘 됨,영상 만드는 AI / 자막 달아 주는 AI,https://filmora.wondershare.com,https://aimanleb.com/tool/filmora/,2026-12-04
+veed,비드,VEED,영국,무료 맛보기,한국어 일부,영상 만드는 AI / 자막 달아 주는 AI / 영상 편집 AI 프로그램,https://www.veed.io,https://aimanleb.com/tool/veed/,2026-12-04
+kapwing,캡윙,Kapwing,미국,무료 맛보기,한국어 일부,영상 만드는 AI / 자막 달아 주는 AI / 쇼츠·릴스 편집 AI / 영상 편집 AI 프로그램,https://www.kapwing.com,https://aimanleb.com/tool/kapwing/,2026-12-04
+filmora,필모라,Wondershare,중국,무료 맛보기,한국어 잘 됨,영상 만드는 AI / 자막 달아 주는 AI / 영상 편집 AI 프로그램,https://filmora.wondershare.com,https://aimanleb.com/tool/filmora/,2026-12-04
 pictory,픽토리,Pictory,미국,무료 맛보기,한국어 일부,영상 만드는 AI / 광고 영상 만드는 AI,https://pictory.ai,https://aimanleb.com/tool/pictory/,2026-12-04
 aiva,아이바,AIVA,룩셈부르크,무료 맛보기,한국어 일부,노래 만드는 AI,https://www.aiva.ai,https://aimanleb.com/tool/aiva/,2026-12-04
 soundraw,사운드로우,SOUNDRAW,일본,무료 맛보기,한국어 일부,노래 만드는 AI,https://soundraw.io,https://aimanleb.com/tool/soundraw/,2026-12-04
@@ -170,7 +170,7 @@ sudowrite,수도라이트,Sudowrite,미국,무료 맛보기,한국어 일부,글
 novelai,노벨AI,Anlatan,미국,유료,한국어 일부,글쓰기 도와주는 AI / 캐릭터·일러스트 AI,https://novelai.net,https://aimanleb.com/tool/novelai/,2026-12-04
 bing-image-creator,빙 이미지 크리에이터,Microsoft,미국,무료로 시작,한국어 잘 됨,그림·이미지 만드는 AI,https://www.bing.com/images/create,https://aimanleb.com/tool/bing-image-creator/,2026-12-04
 picsart,픽스아트,Picsart,미국,무료 맛보기,한국어 잘 됨,사진 편집·배경 바꾸는 AI / 카드뉴스·썸네일·포스터 AI / 그림·이미지 만드는 AI / 배경 지우는 AI,https://picsart.com,https://aimanleb.com/tool/picsart/,2026-12-04
-pixelcut,픽셀컷,Pixelcut,미국,무료 맛보기,한국어 일부,사진 편집·배경 바꾸는 AI,https://www.pixelcut.ai,https://aimanleb.com/tool/pixelcut/,2026-12-04
+pixelcut,픽셀컷,Pixelcut,미국,무료 맛보기,한국어 일부,사진 편집·배경 바꾸는 AI / 상품 사진 만드는 AI,https://www.pixelcut.ai,https://aimanleb.com/tool/pixelcut/,2026-12-04
 wan,완 (Wan),Alibaba,중국,무료로 시작,한국어 일부,영상 만드는 AI / 사진을 영상으로 바꾸는 AI,https://wan.video,https://aimanleb.com/tool/wan/,2026-12-04
 fliki,플리키,Fliki,미국,무료 맛보기,한국어 일부,영상 만드는 AI / 글 읽어 주는 AI 목소리,https://fliki.ai,https://aimanleb.com/tool/fliki/,2026-12-04
 lumen5,루멘5,Lumen5,캐나다,무료 맛보기,한국어 일부,영상 만드는 AI / 광고 영상 만드는 AI,https://lumen5.com,https://aimanleb.com/tool/lumen5/,2026-12-04
@@ -353,7 +353,7 @@ animoto,애니모토,Animoto,미국,무료 맛보기,한국어 일부,영상 만
 vyond,바이온드,Vyond,미국,유료,한국어 일부,영상 만드는 AI / AI 아바타 영상,https://www.vyond.com,https://aimanleb.com/tool/vyond/,2026-12-04
 renderforest,렌더포레스트,Renderforest,아르메니아,무료 맛보기,한국어 일부,영상 만드는 AI / 로고·글자 넣은 이미지 AI / 광고 영상 만드는 AI,https://www.renderforest.com,https://aimanleb.com/tool/renderforest/,2026-12-04
 videoleap,비디오립,Lightricks,이스라엘,무료 맛보기,한국어 일부,쇼츠·릴스 편집 AI / 영상 만드는 AI,https://www.videoleapapp.com,https://aimanleb.com/tool/videoleap/,2026-12-04
-kinemaster,키네마스터,키네마스터,한국,무료 맛보기,한국어 잘 됨,쇼츠·릴스 편집 AI / 자막 달아 주는 AI / 한국 AI 서비스 / 배경 지우는 AI / 잡음 제거 AI,https://www.kinemaster.com,https://aimanleb.com/tool/kinemaster/,2026-12-04
+kinemaster,키네마스터,키네마스터,한국,무료 맛보기,한국어 잘 됨,쇼츠·릴스 편집 AI / 자막 달아 주는 AI / 한국 AI 서비스 / 배경 지우는 AI / 잡음 제거 AI / 영상 편집 AI 프로그램,https://www.kinemaster.com,https://aimanleb.com/tool/kinemaster/,2026-12-04
 landr,랜더,LANDR,캐나다,무료 맛보기,한국어 일부,노래 만드는 AI / 보컬·반주 분리 AI,https://www.landr.com,https://aimanleb.com/tool/landr/,2026-12-04
 bandlab,밴드랩,BandLab,싱가포르,무료로 시작,한국어 일부,노래 만드는 AI / 보컬·반주 분리 AI,https://www.bandlab.com,https://aimanleb.com/tool/bandlab/,2026-12-04
 quadratic,쿼드라틱,Quadratic,미국,무료 맛보기,한국어 일부,엑셀·데이터 AI / 코딩 도와주는 AI,https://www.quadratichq.com,https://aimanleb.com/tool/quadratic/,2026-12-04
@@ -489,7 +489,7 @@ assemblyai,어셈블리AI,AssemblyAI,미국,무료 맛보기,한국어 일부,�
 taskade,태스케이드,Taskade,미국,무료 맛보기,한국어 일부,메모·자료 정리 AI / 마인드맵·생각 정리 AI / 일을 대신 해 주는 AI 에이전트,https://www.taskade.com,https://aimanleb.com/tool/taskade/,2026-12-04
 visily,비질리,Visily,미국,무료 맛보기,한국어 일부,카드뉴스·썸네일·포스터 AI / 웹사이트·앱 만드는 AI,https://www.visily.ai,https://aimanleb.com/tool/visily/,2026-12-04
 vectorizer-ai,벡터라이저 AI,Vectorizer.AI,미국,무료 맛보기,한국어 일부,로고·글자 넣은 이미지 AI / 카드뉴스·썸네일·포스터 AI,https://vectorizer.ai,https://aimanleb.com/tool/vectorizer-ai/,2026-12-04
-claid,클레이드,Claid.ai,우크라이나,무료 맛보기,한국어 일부,사진 편집·배경 바꾸는 AI / 사진 화질 올리는 AI / 배경 지우는 AI,https://claid.ai,https://aimanleb.com/tool/claid/,2026-12-04
+claid,클레이드,Claid.ai,우크라이나,무료 맛보기,한국어 일부,사진 편집·배경 바꾸는 AI / 사진 화질 올리는 AI / 배경 지우는 AI / 상품 사진 만드는 AI,https://claid.ai,https://aimanleb.com/tool/claid/,2026-12-04
 vizard,비자드,Vizard,싱가포르,무료 맛보기,한국어 일부,쇼츠·릴스 편집 AI / 자막 달아 주는 AI,https://vizard.ai,https://aimanleb.com/tool/vizard/,2026-12-04
 gling,글링,Gling,이스라엘,무료 맛보기,한국어 일부,영상 만드는 AI / 자막 달아 주는 AI,https://www.gling.ai,https://aimanleb.com/tool/gling/,2026-12-04
 kilo-code,킬로 코드,Kilo Code,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI,https://kilo.ai,https://aimanleb.com/tool/kilo-code/,2026-12-04

@@ -614,6 +614,12 @@ TASKS = {
     'paper-summary': ('논문 요약 AI', '공부·검색', '📑', '논문 요약 AI 논문 읽어 주는 AI PDF 논문 정리', ''),
     'agent-builder': ('AI 에이전트 만드는 노코드 도구', '업무', '🛠️', 'AI 에이전트 만들기 노코드 AI 직원 만들기', ''),
     'math': ('수학 문제 풀어 주는 AI', '공부·검색', '➗', '수학 문제 풀이 AI 사진 찍으면 풀이 수학 앱', '/how/math-solve/'),
+    'video-edit': ('영상 편집 AI 프로그램', '영상', '✂️', 'AI 영상 편집 앱 무료 영상 편집기 자동 컷편집', ''),
+    'youtube-summary': ('유튜브 영상 요약 AI', '공부·검색', '▶️', '유튜브 요약 AI 영상 내용 정리 노트', ''),
+    'product-photo': ('상품 사진 만드는 AI', '이미지·디자인', '🛍️', '상품 사진 AI 쇼핑몰 제품 사진 배경 바꾸기', '/how/detail-page/'),
+    'business-plan': ('사업계획서 쓰는 AI', '업무', '📑', '사업계획서 AI 작성 정부지원사업 지원서', ''),
+    'ad-copy': ('광고 문구·카피 쓰는 AI', '글쓰기·대화', '📣', 'AI 광고 문구 카피라이팅 마케팅 문구 홍보 문구', '/how/instagram-caption/'),
+    'lyrics': ('가사 쓰는 AI', '목소리·음악', '🎤', 'AI 작사 가사 만들기 노래 가사', '/how/song/'),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -635,6 +641,12 @@ EXTRA_TASKS = {
  'paper-summary': ['scispace', 'elicit', 'humata', 'chatpdf', 'notebooklm', 'liner'],
  'agent-builder': ['lindy', 'n8n', 'zapier', 'make', 'dify', 'botpress', 'voiceflow'],
  'math': ['qanda', 'photomath', 'gauth', 'mathway', 'symbolab', 'wolfram', 'mathpix'],
+ 'video-edit': ['capcut', 'vrew', 'kinemaster', 'clipchamp', 'descript', 'filmora', 'veed', 'kapwing'],
+ 'youtube-summary': ['lilys', 'notebooklm', 'gemini', 'wrtn'],
+ 'product-photo': ['photoroom', 'pixelcut', 'claid', 'canva'],
+ 'business-plan': ['chatgpt', 'claude', 'gemini', 'wrtn', 'notion-ai'],
+ 'ad-copy': ['jasper', 'copy-ai', 'chatgpt', 'claude', 'wrtn'],
+ 'lyrics': ['suno', 'udio', 'chatgpt', 'claude', 'gemini'],
 }
 _ix = {t[0]: t for t in TOOLS}
 for _k, _sl in EXTRA_TASKS.items():
