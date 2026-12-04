@@ -35,6 +35,7 @@
       var off = document.getElementById('amfreeoff');
       if (off) off.onclick = function (e) { e.preventDefault(); setOn(false); apply(); };
     } else if (note) { note.parentNode.removeChild(note); }
+    if (window.__amlfRun) window.__amlfRun();
   }
   function headSearch() {
     var nav = document.querySelector('header .nav');
@@ -47,9 +48,42 @@
     var navEl = nav.querySelector('nav');
     if (navEl) nav.insertBefore(f, navEl); else nav.appendChild(f);
   }
+  // 목록 거르기 (무료로 시작 · 한국어 잘 됨 · 요금 확인) — 줄이 8개 넘는 목록에만
+  function listFilter() {
+    var lists = [].slice.call(document.querySelectorAll('.tl2')).filter(function (u) { return u.querySelectorAll(':scope > li').length >= 8; });
+    if (!lists.length || document.getElementById('amlf')) return;
+    var st = document.createElement('style');
+    st.textContent = '#amlf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amlf button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amlf button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#amlf small{align-self:center;color:#777;margin-left:4px}';
+    document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.id = 'amlf'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '목록 거르기');
+    var F = [['all', '전체'], ['free', '💚 무료로 시작'], ['ko', '🇰🇷 한국어 잘 됨'], ['price', '💰 요금 확인됨']];
+    var cur = 'all';
+    F.forEach(function (f) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = f[1]; b.dataset.f = f[0]; if (f[0] === 'all') b.className = 'on';
+      b.onclick = function () { cur = f[0]; [].forEach.call(bar.querySelectorAll('button'), function (x) { x.className = x.dataset.f === cur ? 'on' : ''; }); run(); };
+      bar.appendChild(b);
+    });
+    var cnt = document.createElement('small'); bar.appendChild(cnt);
+    lists[0].parentNode.insertBefore(bar, lists[0]);
+    function ok(li) {
+      if (cur === 'free') return !!li.querySelector('.bg.f');
+      if (cur === 'ko') return li.textContent.indexOf('한국어 잘 됨') >= 0;
+      if (cur === 'price') return li.textContent.indexOf('💰') >= 0;
+      return true;
+    }
+    function run() {
+      var n = 0, freeOn = isOn();
+      lists.forEach(function (u) { [].forEach.call(u.querySelectorAll(':scope > li'), function (li) {
+        var show = ok(li) && !(freeOn && li.querySelector('.bg.p'));
+        li.style.display = show ? '' : 'none'; if (show) n++; }); });
+      cnt.textContent = cur === 'all' ? '' : n + '개';
+    }
+    window.__amlfRun = run;
+  }
   function init() {
     headSearch();
     if (!document.querySelector('.tl2')) return;
+    listFilter();
     var nav = document.querySelector('header .nav nav');
     if (nav && !document.getElementById('amfree')) {
       var st = document.createElement('style');
