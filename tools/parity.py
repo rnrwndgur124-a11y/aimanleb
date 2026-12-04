@@ -516,3 +516,27 @@ for _r in ROLES:
     if _put_ld(_f, [_crumb([('홈', '/'), ('직업별 AI', '/for/'), (_r[1], '/for/%s/' % _r[0])])]):
         _nld += 1
 print('ld+json pages', _nld)
+
+# ── 새로 들어온 AI RSS (/new/rss.xml) ──
+from email.utils import format_datetime as _fdt
+from xml.sax.saxutils import escape as _xe
+_NEWL = sorted([t for t in LIVE if t['add']], key=lambda t: (t['add'], t['s']), reverse=True)[:60]
+_items = []
+for _t in _NEWL:
+    _dt = datetime.datetime.fromisoformat(_t['add'] + 'T09:00:00+09:00')
+    _items.append('<item><title>%s</title><link>https://aimanleb.com/tool/%s/</link><guid isPermaLink="true">https://aimanleb.com/tool/%s/</guid><pubDate>%s</pubDate><description>%s</description><category>%s</category></item>'
+                  % (_xe(_t['n']), _t['s'], _t['s'], _fdt(_dt), _xe('%s · %s · %s — %s' % (_t['co'], _t['nat'], FREE[_t['fr']], _t['d'])), _xe(', '.join(TASKS[k][0] for k in tasks_of(_t)[:3] if k in TASKS))))
+_rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>AI만렙 — 새로 들어온 AI</title><link>https://aimanleb.com/new/</link>'
+        '<description>AI만렙에 새로 들어온 AI 서비스(무료 여부·한국어 지원·쓰임새)</description><language>ko</language><lastBuildDate>%s</lastBuildDate>%s</channel></rss>'
+        % (_fdt(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))), ''.join(_items)))
+os.makedirs('new', exist_ok=True)
+open('new/rss.xml', 'w', encoding='utf-8').write(_rss)
+_LNK = '<link rel="alternate" type="application/rss+xml" title="AI만렙 새로 들어온 AI" href="/new/rss.xml">'
+for _f in ('new/index.html', 'index.html'):
+    _h = open(_f, encoding='utf-8').read()
+    if _LNK not in _h and '</head>' in _h:
+        _h = _h.replace('</head>', _LNK + '</head>', 1)
+    if _f == 'new/index.html' and 'href="/new/rss.xml">📡' not in _h:
+        _h = _h.replace('</h1>', '</h1><p class="small"><a href="/new/rss.xml">📡 RSS로 새 AI 받아 보기</a> · <a href="/newsletter/">📮 매주 메일로 받기</a></p>', 1)
+    open(_f, 'w', encoding='utf-8').write(_h)
+print('new rss', len(_items))
