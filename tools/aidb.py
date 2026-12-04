@@ -571,6 +571,9 @@ TOOLS = [
 ('flowise','플로와이즈 (Flowise)','FlowiseAI (Workday)','오픈소스','Y','L','https://flowiseai.com','블록을 끌어다 놓아 AI 에이전트·챗봇·RAG 흐름을 만드는 오픈소스 노코드 도구. 내 서버에 무료로 설치하거나 클라우드로 써요. 2026년 8월 워크데이(Workday)가 인수했어요.','코딩 없이 회사 문서로 답하는 챗봇·AI 에이전트 만들기',['agent-builder', 'open-source', 'automation'],'2026-12-04','',''),
 ('lobehub','로브허브 (LobeHub, 옛 LobeChat)','LobeHub','오픈소스','Y','L','https://lobehub.com','챗GPT·클로드·제미나이·올라마 등 여러 AI를 한 화면에서 쓰는 오픈소스 AI 작업 공간. 파일·지식 베이스, 플러그인(MCP)을 붙일 수 있고 직접 설치하거나 클라우드 요금제로 써요.','여러 AI 모델을 한 화면에서 바꿔 가며 쓰기',['chat', 'open-source', 'agent'],'2026-12-04','',''),
 ('browser-use','브라우저 유즈 (Browser Use)','Browser Use','오픈소스','Y','L','https://browser-use.com','AI가 사람처럼 웹 브라우저를 열고 클릭·입력·양식 작성까지 하게 해 주는 오픈소스 파이썬 도구. 클라우드 브라우저·에이전트 API도 있어요. 개발자용이에요.','웹사이트 반복 작업을 AI 에이전트에게 맡기는 프로그램 만들기',['agent', 'open-source', 'web-scrape', 'automation'],'2026-12-04','',''),
+('yuanbao','위안바오 (텐센트 元宝)','Tencent','중국','Y','L','https://yuanbao.tencent.com','위챗을 만든 텐센트의 AI 비서 앱. 자체 훈위안 모델과 딥시크 R1을 골라 쓰고, 문서 요약·질문 답·글·그림 만들기를 해요. 중국 앱스토어 무료 1위를 한 적이 있어요.','중국어 자료·위챗 글을 요약하고 질문하기',['chat'],'2026-12-04','',''),
+('superhuman-docs','슈퍼휴먼 독스 (옛 Coda)','Superhuman (옛 Grammarly)','미국','L','L','https://docs.superhuman.com','문서·표·업무 흐름을 한곳에서 만드는 협업 도구 코다(Coda)가 2026년 7월 8일 이름을 바꿨어요. 문서 안 AI(Docs AI)가 초안·표 만들기·댓글 정리를 하고, 챗GPT·클로드에서 문서를 읽고 쓰게 연결할 수 있어요.','팀 문서·업무 표를 AI와 함께 만들고 관리하기',['notes', 'project', 'writing'],'2026-12-04','',''),
+('sesame','세서미 (Sesame) 음성 AI','Sesame AI','미국','L','L','https://www.sesame.com','사람처럼 자연스럽게 말하는 음성 대화 AI. 마야·마일스·시몬·찰리 네 캐릭터가 목소리·성격·기억을 갖고 대화하고, 웹 검색·메모·알림도 해요. 2026년 6월 아이폰 앱 공개 미리보기를 시작했어요.','영어로 자연스럽게 말하며 대화 연습·검색하기',['chat', 'character'],'2026-12-04','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
