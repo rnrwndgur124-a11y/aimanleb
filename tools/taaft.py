@@ -1875,7 +1875,7 @@ def dcnt(d):
     return ('%s가지' % m.group(1)) if m else None
 MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·뉴스·행사를 한 번에'), ('/tasks/', '할 일로 AI 찾기', '%d가지' % C['tasks'], ''), ('/tools/', 'AI 도구 전체', '%d개' % C['ai'], ''),
                       ('/for/', '직업별 AI', '%d개 직업' % C['roles'], ''), ('/free/', '무료 AI', '%d개' % C['free'], ''), ('/lists/', 'AI 모음집', '%d개' % C['lists'], ''),
-                      ('/new/', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], ''), ('/companies/', '회사별 AI', '%d곳' % C['companies'], '구글·오픈AI·네이버…'), ('/countries/', '나라별 AI 지도', '%d개 나라' % C['countries'], '미국·한국·중국…'), ('/find/', '나한테 맞는 AI 찾기', None, '30초 테스트'), ('/saved/', '내 AI 보관함', None, '☆ 누른 AI 모아 보기')]
+                      ('/new/', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], ''), ('/companies/', '회사별 AI', '%d곳' % C['companies'], '구글·오픈AI·네이버…'), ('/countries/', '나라별 AI 지도', '%d개 나라' % C['countries'], '미국·한국·중국…'), ('/mini-tools/', '미니 도구', '%d개' % C['mini'], '계산기·비교·답글·요청문'), ('/find/', '나한테 맞는 AI 찾기', None, '30초 테스트'), ('/saved/', '내 AI 보관함', None, '☆ 누른 AI 모아 보기')]
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
@@ -1927,3 +1927,22 @@ if _sm2 != _sm:
 print('sitemap urls', _sm2.count('<url>'))
 # 글 날짜 기록 저장(처음 올린 날 고정, 본문이 바뀐 날만 수정일)
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
+
+# 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
+_AMJS = '<script src="/assets/am.js?v=1" defer></script>'
+_inj = 0
+for _r, _ds, _fs in os.walk('.'):
+    if _r.startswith('./.git') or _r.startswith('./node_modules'):
+        continue
+    for _f in _fs:
+        if not _f.endswith('.html'):
+            continue
+        _p = os.path.join(_r, _f)
+        try:
+            _h = open(_p, encoding='utf-8').read()
+        except Exception:
+            continue
+        if '/assets/am.js' in _h or '</body>' not in _h:
+            continue
+        open(_p, 'w', encoding='utf-8').write(_h.replace('</body>', _AMJS + '</body>', 1)); _inj += 1
+print('am.js injected', _inj)

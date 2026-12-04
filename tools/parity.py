@@ -160,3 +160,41 @@ for _t in T:
         open(_f, 'w', encoding='utf-8').write(_h); _lk += 1
 C['companies'] = len(CO_T); C['company_pages'] = len(CO_PAGE); C['countries'] = len(NAT_T); C['country_pages'] = len(NAT_PAGE)
 print('parity companies', len(CO_T), 'pages', len(CO_PAGE), '| countries', len(NAT_T), 'pages', len(NAT_PAGE), '| tool links', _lk)
+
+# ---------- /mini-tools/ 미니 도구 모음 (사이트 안에서 바로 쓰는 도구) ----------
+_KIT_NAME = {'excel-formula': '엑셀 수식 만들기', 'email': '업무 메일 쓰기', 'report-write': '보고서 쓰기', 'ppt': 'PPT 목차 짜기', 'detail-page': '상세페이지 문구',
+             'instagram-caption': '인스타 글 쓰기', 'self-intro': '자기소개서 쓰기', 'meeting-notes': '회의록 정리', 'blog': '블로그 글 구조', 'english-email': '영어 이메일'}
+try:
+    from kits import KITS as _KITS
+except Exception:
+    _KITS = {}
+MINI = [
+    ('🧮 계산·비교', [('/calc/', '💰', 'AI 구독료 계산기', '쓰는 AI를 체크하면 한 달·1년 요금을 원화로. 공식 요금 비교표 포함'),
+                     ('/compare/', '⚖️', 'AI 나란히 비교', 'AI 2~3개의 무료·요금·한국어를 한 표로'),
+                     ('/vs/', '🥊', 'AI 삼자대면', '같은 질문을 AI 여러 개에 한 번에 보내고 답 비교·투표'),
+                     ('/models/', '🧠', 'AI 모델 가격표', '개발자용 API 요금 비교')]),
+    ('🧭 AI 찾기', [('/find/', '🎯', '나한테 맞는 AI 찾기', '질문 몇 개로 30초 만에 추천'),
+                   ('/search/', '🔍', '통합 검색', 'AI·활용법·뉴스·행사를 한 번에 (Ctrl+K)'),
+                   ('/tasks/', '✅', '할 일로 AI 찾기', '%d가지 할 일별 추천' % len(TASKS)),
+                   ('/saved/', '⭐', '내 AI 보관함', '☆ 누른 AI만 모아 보기')]),
+    ('🏪 사장님 도구', [('/review-reply/', '💬', '리뷰 답글 만들기', '가게 이름만 넣으면 상황별 답글 30개에 자동으로'),
+                     ('/bad-review-reply/', '🛡', '악성 리뷰 답글', '감정 상하지 않게 대응하는 문장'),
+                     ('/baemin-review-reply/', '🛵', '배민 리뷰 답글', '배달 앱 리뷰 상황별'),
+                     ('/biz-ai-templates/', '📋', '사장님 AI 템플릿', '리뷰·홍보·응대 요청문 복사')]),
+    ('✍️ 빈칸 채우면 완성되는 요청문', [('/how/%s/#kit' % k, '🧰', _KIT_NAME.get(k, k), _KITS[k].get('ready_title', '')) for k in _KITS if os.path.exists('how/%s/index.html' % k)]),
+    ('🎡 재미로', [('/playground/', '🔮', 'AI 놀이터', '운세·사주·궁합·타로·꿈해몽·MBTI·삼행시'), ('/prompts/', '📎', '프롬프트 모음', '복사해서 바로 쓰는 요청문')]),
+]
+_nm = sum(len(L) for _, L in MINI)
+_mb = (CSS + PCSS + '<style>.mtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:8px 0 20px}.mtg a{display:flex;gap:10px;align-items:flex-start;border:1px solid #e3e5f0;border-radius:14px;padding:12px;background:#fff;text-decoration:none;color:inherit}'
+       '.mtg a:hover{border-color:#5b4cf0;box-shadow:0 2px 10px rgba(91,76,240,.08)}.mtg .e{font-size:24px;line-height:1}.mtg b{display:block;font-size:16px}.mtg small{color:#666;font-size:13.5px;line-height:1.45}</style>'
+       + '<span class="meta" style="color:var(--brand);font-weight:700">🧰 미니 도구</span><h1>AI 미니 도구 %d개 — 가입 없이 바로 쓰는 계산기·비교·답글·요청문</h1>' % _nm + '%%DATES%%'
+       + '<p>AI만렙 안에서 <b>가입 없이 바로 쓰는 작은 도구</b>를 한곳에 모았어요. 요금 계산, AI 비교, 리뷰 답글, 빈칸만 채우면 완성되는 요청문까지 무료예요.</p>'
+       + ''.join('<h2>%s</h2><div class="mtg">%s</div>' % (g, ''.join('<a href="%s"><span class="e">%s</span><span><b>%s</b><small>%s</small></span></a>' % (u, e, E(n), E(d)) for u, e, n, d in L)) for g, L in MINI if L)
+       + NOTE)
+page('/mini-tools/', 'AI 미니 도구 %d개 - 구독료 계산기·AI 비교·리뷰 답글·요청문 만들기 무료 | AI만렙' % _nm,
+     '가입 없이 바로 쓰는 AI 미니 도구 %d개: AI 구독료 계산기, AI 나란히 비교, 같은 질문 여러 AI에 보내기, 리뷰 답글 만들기, 엑셀 수식·메일·PPT 요청문 키트.' % _nm,
+     '미니 도구', _mb, [('미니 도구는 무료예요?', '네, 모두 무료이고 가입하지 않아도 써요. AI 삼자대면만 각 AI 회사 로그인이 필요해요.'),
+                      ('요청문 키트는 어떻게 써요?', '빈칸(받는 사람, 목적 등)을 채우면 챗GPT·제미나이·클로드에 그대로 붙여 넣을 요청문이 완성돼요. 복사 버튼을 누르세요.')], 'AI 미니 도구')
+_addsm('/mini-tools/')
+C['mini'] = _nm
+print('mini-tools', _nm)
