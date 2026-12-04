@@ -46,7 +46,7 @@ json.dump(items, open('assets/search.json', 'w', encoding='utf-8'), ensure_ascii
 SYN = {"피피티": "ppt", "파워포인트": "ppt", "발표": "ppt", "이미지": "그림", "짤": "그림", "음악": "노래", "작곡": "노래", "bgm": "노래", "동영상": "영상", "비디오": "영상",
        "릴스": "쇼츠", "자소서": "자기소개서", "레포트": "요약", "리포트": "요약", "통역": "번역", "녹취": "받아쓰기", "stt": "받아쓰기", "tts": "목소리", "성우": "목소리",
        "누끼": "배경", "개발": "코딩", "홈페이지": "웹사이트", "공짜": "무료", "챗지피티": "챗gpt", "쳇gpt": "챗gpt", "지피티": "gpt", "재미나이": "제미나이", "제미니": "제미나이",
-       "컨퍼런스": "행사", "콘퍼런스": "행사", "전시회": "행사", "페스티벌": "행사", "세미나": "행사", "할인": "혜택", "무료체험": "혜택"}
+       "컨퍼런스": "행사", "콘퍼런스": "행사", "전시회": "행사", "페스티벌": "행사", "세미나": "행사", "할인": "혜택", "무료체험": "혜택", "나노바나나": "제미나이", "나노 바나나": "제미나이", "클로드코드": "클로드 코드", "코덱스": "codex", "커서ai": "커서", "퍼플": "퍼플렉시티", "딥씨크": "딥시크", "그록": "grok", "미드저니": "midjourney", "소라": "sora", "수노ai": "수노", "캡컷": "capcut", "브루": "vrew", "노션": "notion", "뤼튼": "wrtn", "웹툰": "웹툰", "증명사진": "프로필", "사진복원": "복원", "옛날사진": "복원", "콜봇": "전화", "크롤링": "웹 자료", "앱만들기": "앱 만드는", "랜딩페이지": "홈페이지"}
 body = ('<style>.sq{width:100%;padding:15px 16px;border:2px solid #5b4cf0;border-radius:16px;font-size:18px;box-sizing:border-box}.sk{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}'
         '.sk button{border:1px solid #d9dcef;background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer}.sk button.on{background:#5b4cf0;color:#fff;border-color:#5b4cf0}'
         '.sr{list-style:none;padding:0}.sr li{border-bottom:1px solid #eef0f6;padding:12px 2px}.sr a{font-size:17px;font-weight:700;text-decoration:none}.sr .kd{display:inline-block;background:#eef0fb;color:#5b4cf0;border-radius:99px;padding:1px 8px;font-size:12px;margin-right:6px}'
