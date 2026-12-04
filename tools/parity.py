@@ -1108,3 +1108,18 @@ _m = re.search(r'<div class="srch"', _wh) or re.search(r'<h2', _wh)
 if _m:
     _wh = _wh[:_m.start()] + '<!--WQZ--><div class="box" style="margin:8px 0 14px">🧠 외운 만큼 맞혀 보세요 → <a href="/quiz/"><b>오늘의 AI 상식 퀴즈(하루 5문제)</b></a></div><!--/WQZ-->' + _wh[_m.start():]
     open('words/index.html', 'w', encoding='utf-8').write(_wh)
+_hh = open('index.html', encoding='utf-8').read()
+_hh = re.sub(r'<!--HQZ-->.*?<!--/HQZ-->', '', _hh, flags=re.S)
+_hq = ('<!--HQZ--><a href="/quiz/" class="hqz" style="display:flex;align-items:center;gap:10px;max-width:980px;margin:-6px auto 16px;border:1px solid #e3e5f0;border-radius:14px;padding:10px 14px;background:#fff;color:#1d1d2b;text-decoration:none;box-sizing:border-box">'
+       '<span style="font-size:22px">🧠</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px">오늘의 AI 상식 퀴즈</b><small id="hqzs" style="color:#666">하루 5문제 · 1분</small></span><span style="color:#5b4cf0;font-weight:800;white-space:nowrap">풀기 →</span></a>'
+       '<script>(function(){try{var S=JSON.parse(localStorage.getItem("am_qz")||"{}"),D=new Date(Date.now()+324e5).toISOString().slice(0,10),e=document.getElementById("hqzs");if(!e)return;'
+       'if(S[D]!==undefined)e.textContent="오늘 "+S[D]+"/5 · 🔥 연속 "+(S.streak||1)+"일 — 내일 또 와요";else if(S.last)e.textContent="아직 안 풀었어요 · 🔥 연속 기록 "+(S.streak||0)+"일 이어 가기"}catch(x){}})();</script><!--/HQZ-->')
+if '<!--/DAILY-->' in _hh:
+    _hh = _hh.replace('<!--/DAILY-->', '<!--/DAILY-->' + _hq, 1)
+    open('index.html', 'w', encoding='utf-8').write(_hh)
+    print('home quiz ok')
+_dh = open('daily/index.html', encoding='utf-8').read()
+_dh = re.sub(r'<!--DQZ-->.*?<!--/DQZ-->', '', _dh, flags=re.S)
+if '<h2>자주 묻는 질문</h2>' in _dh:
+    _dh = _dh.replace('<h2>자주 묻는 질문</h2>', '<!--DQZ--><div class="box" style="margin:14px 0">🧠 매일 하나 더: <a href="/quiz/"><b>오늘의 AI 상식 퀴즈(5문제)</b></a> · 🎮 <a href="/level/">내 AI 레벨 진단</a></div><!--/DQZ--><h2>자주 묻는 질문</h2>', 1)
+    open('daily/index.html', 'w', encoding='utf-8').write(_dh)
