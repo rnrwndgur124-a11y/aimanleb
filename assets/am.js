@@ -2,7 +2,9 @@
 (function () {
   function typing(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable); }
   function goSearch() {
-    var i = document.querySelector('#q, input[type=search], input[name=q]');
+    var hq = document.getElementById('amhq');
+    if (hq && hq.offsetParent) { hq.focus(); hq.select && hq.select(); return; }
+    var i = document.querySelector('#sq, input[type=search], input[name=q]');
     if (i && location.pathname.indexOf('/search/') === 0) { i.focus(); i.select && i.select(); return; }
     location.href = '/search/';
   }
@@ -34,7 +36,19 @@
       if (off) off.onclick = function (e) { e.preventDefault(); setOn(false); apply(); };
     } else if (note) { note.parentNode.removeChild(note); }
   }
+  function headSearch() {
+    var nav = document.querySelector('header .nav');
+    if (!nav || document.getElementById('amhq') || location.pathname.indexOf('/search/') === 0) return;
+    var st = document.createElement('style');
+    st.textContent = '.amhs{display:none;margin-left:auto;margin-right:10px}.amhs input{width:220px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:14px;font-family:inherit}.amhs input::placeholder{color:#c9cbe6}@media(min-width:1100px){.amhs{display:block}}';
+    document.head.appendChild(st);
+    var f = document.createElement('form'); f.className = 'amhs'; f.action = '/search/'; f.method = 'get'; f.setAttribute('role', 'search');
+    f.innerHTML = '<input id="amhq" name="q" type="search" placeholder="🔍 AI 검색 (Ctrl+K)" aria-label="AI 검색">';
+    var navEl = nav.querySelector('nav');
+    if (navEl) nav.insertBefore(f, navEl); else nav.appendChild(f);
+  }
   function init() {
+    headSearch();
     if (!document.querySelector('.tl2')) return;
     var nav = document.querySelector('header .nav nav');
     if (nav && !document.getElementById('amfree')) {
