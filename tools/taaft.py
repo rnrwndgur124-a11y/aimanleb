@@ -1199,6 +1199,45 @@ if 'aimanleb.com/ai-privacy/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/ai-privacy/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('ai-privacy ok')
 
+# ===== /modu-ai/ 정부 무료 AI 「모두의 AI」 (12/15 출시 예정, 공개 보도 기준) =====
+_MD_SRC = [('과기정통부 발표 보도(ZDNet Korea, 12/2)', 'https://zdnet.co.kr/view/?no=20261202110001'),
+           ('연합뉴스(네이트 뉴스, 12/2)', 'https://m.news.nate.com/view/20261202n10247'),
+           ('파이낸셜뉴스(12/2)', 'https://www.fnnews.com/news/202612021814436102'),
+           ('KMJ(12/2)', 'https://www.kmjournal.net/news/articleView.html?idxno=14454')]
+try:
+    _dleft = (datetime.date(2026, 12, 15) - TODAY_D).days
+except Exception:
+    _dleft = None
+_md = ('<span class="meta" style="color:var(--brand);font-weight:700">🇰🇷 정부 무료 AI · %s</span><h1>모두의 AI 총정리 — 12월 15일 출시, 카톡·전화·TV로 쓰는 무료 국산 AI</h1>' % ('출시까지 D-%d' % _dleft if _dleft and _dleft > 0 else '출시 이후 정보는 공식 발표가 나오는 대로 고쳐요')
+       + '%%DATES%%'
+       + '<p><b>모두의 AI</b>는 정부(과학기술정보통신부)가 지원하는 <b>전 국민 무료 AI 서비스</b>의 공동 이름이에요. SK텔레콤 · 카카오 · KT가 국산 AI 모델로 만든 세 서비스가 <b>2026년 12월 15일(화)</b>에 함께 열려요. 새 앱을 배우지 않아도 이미 쓰는 <b>전화 · 카카오톡 · TV</b>로 쓸 수 있게 만든 게 특징이에요.</p>'
+       + '<div class="box"><b>한눈에</b><ul><li>출시: 2026년 12월 15일(화) — 몇 시에 열리는지는 아직 발표되지 않았어요</li><li>요금: 무료</li><li>입구 3가지: 전화·문자(SKT 에이닷올) · 카카오톡(카카오 톡톡박사) · TV(KT 이음큐브)</li><li>처음엔 기본 기능부터 시작해 기능을 단계적으로 늘리고, 완성은 내년 말을 목표로 한다고 밝혔어요</li></ul></div>'
+       + '<h2 id="three">세 가지 서비스 비교</h2><div class="tw"><table class="rt2"><tr><th>서비스</th><th>만든 곳</th><th>쓰는 곳</th><th>발표된 특징</th></tr>'
+       + '<tr><td><b>에이닷올</b></td><td>SK텔레콤</td><td>전화 · 문자</td><td>앱을 따로 깔지 않고 평소 쓰는 전화와 문자로 AI를 쓸 수 있게 만들었어요</td></tr>'
+       + '<tr><td><b>톡톡박사</b></td><td>카카오</td><td>카카오톡</td><td>카톡 대화창에서 캐릭터 「복심이」와 대화하며 묻고, 일정 관리와 각종 신청까지 처리하는 방식이에요</td></tr>'
+       + '<tr><td><b>이음큐브</b></td><td>KT</td><td>TV(IPTV) 등</td><td>부동산 · 쇼핑 같은 생활 정보를 다루고, 집 TV 화면에서도 쓸 수 있게 했어요</td></tr></table></div>'
+       + '<p class="small">서비스 화면에는 「모두의 AI」 공동 이름과 각 회사 서비스 이름이 함께 표시돼요.</p>'
+       + '<h2 id="howto">어떻게 시작하나요? (12월 4일 기준 발표 내용)</h2><ul>'
+       + '<li><b>카카오톡</b>: 카톡에서 「모두의 AI」를 찾아 대화하는 방식이 될 예정이에요. 정확한 친구 추가 방법은 출시 날 공식 안내가 나오면 고쳐 둘게요.</li>'
+       + '<li><b>전화 · 문자</b>: 앱 없이 전화 · 문자로 쓰는 방식이에요. 거는 번호와 요금(무료 범위)은 출시 때 확인해 적을게요.</li>'
+       + '<li><b>TV</b>: KT TV 화면에서 쓰는 방식이에요. 지원 셋톱박스 · 메뉴 위치는 출시 때 확인해 적을게요.</li></ul>'
+       + '<p class="small">아직 공개되지 않은 번호 · 메뉴 · 시각을 지어내지 않았어요. 확인되는 대로 이 페이지의 「수정」 날짜를 바꿔 알려요.</p>'
+       + '<h2 id="vs">챗GPT·제미나이 대신 써도 될까?</h2><p>정부는 해외 유료 AI의 90% 이상 성능이라고 밝혔고, 공공 · 민간 서비스를 연결한 기능을 차례로 붙이겠다고 했어요. 다만 연결할 공공 서비스 46개가 출시 날 모두 열리는 건 아니에요. 출시 뒤 직접 같은 질문을 넣어 비교해 보는 게 가장 정확해요.</p>'
+       + '<p><a class="cta g" href="/tool/adot/">SKT 에이닷 자세히</a> <a class="cta g" href="/ai-privacy/">AI에 넣은 대화, 학습에 쓰일까?</a> <a class="cta g" href="/free/">지금 바로 쓰는 무료 AI</a></p>'
+       + '<h2 id="care">쓰기 전에 알아 둘 것</h2><ul><li>주민등록번호 · 계좌번호 · 비밀번호는 어떤 AI 대화창에도 넣지 마세요.</li><li>개인정보가 어떻게 저장 · 활용되는지는 각 서비스 이용약관 · 개인정보 처리방침이 공개되면 확인하세요. AI만렙도 출시 후 정리해 둘게요.</li><li>「모두의 AI」를 사칭한 문자 · 링크가 나올 수 있어요. 공식 카카오톡 채널, 통신사 공식 안내로만 시작하세요.</li></ul>'
+       + '<h2>출처</h2><ul class="small">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(n)) for n, u in _MD_SRC) + '</ul>')
+page('/modu-ai/', '모두의 AI 총정리 — 12월 15일 출시, 톡톡박사·에이닷올·이음큐브 쓰는 법 (무료 국산 AI) | AI만렙',
+     '정부 무료 AI 「모두의 AI」가 12월 15일 출시돼요. 카카오 톡톡박사(카톡) · SKT 에이닷올(전화·문자) · KT 이음큐브(TV) 차이, 시작 방법, 주의할 점을 공식 발표 기준으로 정리했어요.',
+     '모두의 AI', _md,
+     [('모두의 AI는 언제 나와요?', '2026년 12월 15일(화)에 세 서비스가 함께 열려요. 몇 시에 열리는지는 12월 4일 기준 발표되지 않았어요.'),
+      ('모두의 AI는 무료예요?', '네, 정부가 지원하는 전 국민 무료 AI 서비스예요.'),
+      ('톡톡박사 · 에이닷올 · 이음큐브는 뭐가 달라요?', '톡톡박사는 카카오톡, 에이닷올은 전화 · 문자, 이음큐브는 TV 등에서 쓰는 서비스예요. 셋 다 「모두의 AI」 공동 이름으로 나와요.')],
+     '모두의 AI 총정리')
+sm = open('sitemap.xml').read()
+if '/modu-ai/' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/modu-ai/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+print('modu-ai ok')
+
 # ===== /training/ 기업·소상공인 AI 실무 교육 (초안: 가격은 회장님 확정 전이라 noindex·메뉴 미연결) =====
 BIZ_PRICE = {}  # 예: {'starter': '29만 원'} — 회장님이 확정하면 채우고 noindex 해제
 _BIZ = [('starter', '소상공인 입문', '90분 · 5명 이하', ['가게 홍보 문구·전단 문구 만들기', '리뷰 답글을 상황별로 쓰기', 'SNS 게시물 한 달 치 기획', '홍보 이미지 만들기와 상업적 이용 조건 확인'],
@@ -1351,6 +1390,8 @@ _cu_ok = [(a2, v2[3]) for a2, v2 in CU.items() if _dd(v2[3]) <= 7 and a2 in BY]
 if _cu_ok:
     _wk.append(('0', '<li><b>상업적 이용 조건 확인</b> · %s 등 %d곳을 공식 도움말·약관으로 확인했어요 <span class="small">(AI만렙 확인 %s)</span></li>' % (', '.join('<a href="/commercial/#%s">%s</a>' % (a2, E(BY[a2]['n'])) for a2, _ in _cu_ok[:4]), len(_cu_ok), max(d2 for _, d2 in _cu_ok))))
 _wk.sort(key=lambda z: z[0], reverse=True)
+if TODAY <= '2026-12-20':
+    _wk.insert(0, ('9', '<li><b>🇰🇷 곧 나와요</b> · <a href="/modu-ai/">정부 무료 AI 「모두의 AI」 12월 15일 출시 — 카톡·전화·TV로 쓰는 법</a></li>'))
 _nw = len([t for t in LIVE if t['add'] and _dd(t['add']) <= 7])
 WEEK = ('<section class="hfeed"><h2>🔄 이번 주 바뀐 것</h2><p class="small">「공식 변경」은 서비스가 발표한 날, 「AI만렙 확인」은 우리가 공식 자료를 다시 확인한 날이에요. 이번 주 새로 들어온 AI는 <a href="/new/">%d개</a>예요.</p><ul>%s</ul>'
         '<p style="text-align:center"><a class="cta g" href="/changes/">문 닫거나 바뀐 AI 전체</a> <a class="cta g" href="/commercial/">상업적 이용 정리</a></p></section>' % (_nw, ''.join(x[1] for x in _wk[:8]))) if _wk else ''
@@ -1411,7 +1452,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
