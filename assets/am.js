@@ -169,7 +169,21 @@
       if (!e.children.length && e.textContent.trim().length <= 8) e.style.whiteSpace = 'nowrap';
     });
   }
+  // 인기 AI 순위용 조회 수(날짜별 +1, 누가 봤는지는 저장 안 함)
+  function countView() {
+    var m = location.pathname.match(/^\/tool\/([a-z0-9-]+)\/$/);
+    if (!m || location.hostname !== 'aimanleb.com' || navigator.webdriver || /bot|crawl|spider|headless|preview/i.test(navigator.userAgent)) return;
+    var s = m[1], k = 'am_vw_' + s;
+    try { if (sessionStorage.getItem(k)) return; } catch (e) {}
+    setTimeout(function () {
+      if (document.hidden) return;
+      var d = new Date(Date.now() + 324e5).toISOString().slice(0, 10);
+      fetch('https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/' + d + '/' + s + '.json', { method: 'PUT', body: '{".sv":{"increment":1}}' })
+        .then(function (r) { if (r.ok) try { sessionStorage.setItem(k, '1'); } catch (e) {} }).catch(function () {});
+    }, 4000);
+  }
   function init() {
+    countView();
     keepShort();
     sideNav();
     headSearch();

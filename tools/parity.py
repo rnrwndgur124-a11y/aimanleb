@@ -201,7 +201,7 @@ C['mini'] = _nm
 print('mini-tools', _nm)
 
 # ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
-_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/for/', '👥', '직업별', len(ROLES)),
+_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/popular/', '🔥', '인기 AI', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/for/', '👥', '직업별', len(ROLES)),
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
        ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
@@ -703,3 +703,65 @@ if '<!--/DAILY-->' in _hh:
     _hh = _hh.replace('<!--/DAILY-->', '<!--/DAILY-->' + _GT, 1)
     open('index.html', 'w', encoding='utf-8').write(_hh)
 print('group top3', len(_GB))
+
+# ── AI 상세: 이용자 한마디(익명 후기) ──
+_RV_CSS = ('<style>.rvw{border:1px solid #e3e5f0;border-radius:14px;padding:12px 14px;margin:8px 0 18px;background:#fff}.rvl{list-style:none;padding:0;margin:0 0 10px}.rvl li{border-bottom:1px solid #f0f1f6;padding:7px 0;font-size:14.5px;line-height:1.55}'
+           '.rvl li b{color:#f5a623;letter-spacing:1px;margin-right:4px}.rvl li span{color:#999;font-size:12px;margin-left:4px}.rvl .em{color:#888}.rvf textarea{width:100%;box-sizing:border-box;border:1px solid #ccd;border-radius:10px;padding:8px;font:inherit;font-size:15px;min-height:64px}'
+           '.rvf .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.rvf select{font-size:15px;padding:6px;border-radius:9px;border:1px solid #ccd}.rvf button{border:0;background:#5b4cf0;color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}.rvf small{color:#888}</style>')
+_RV_JS = ('<script>(function(){var W=document.getElementById("rvw");if(!W)return;var S=W.dataset.s,B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/reviews/"+S,K="am_rv_"+S,L=W.querySelector(".rvl"),F=W.querySelector(".rvf"),M=W.querySelector(".rvm");'
+          'var BAD=["시발","씨발","씨빨","병신","븅신","좆","지랄","개새","새끼","ㅅㅂ","ㅂㅅ","fuck","shit"];'
+          'function esc(s){return String(s).replace(/[&<>"\\x27]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","\\x27":"&#39;"}[c]})}'
+          'function clean(s){BAD.forEach(function(w){s=s.split(w).join("**")});return s}'
+          'function dt(t){if(!t)return"";var d=new Date(t+324e5);return (d.getUTCMonth()+1)+"월 "+d.getUTCDate()+"일"}'
+          'function uid(){var u;try{u=localStorage.getItem("tw_uid");if(!u){u="u"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("tw_uid",u)}}catch(e){u="u"+Math.random().toString(36).slice(2,14)}return u}'
+          'function load(){fetch(B+".json").then(function(r){return r.json()}).then(function(d){var a=d?Object.keys(d).map(function(k){return d[k]}).filter(function(x){return x&&x.x&&x.s}):[];a.sort(function(p,q){return(q.t||0)-(p.t||0)});'
+          'L.innerHTML=a.length?a.slice(0,8).map(function(x){return"<li><b>"+"★★★★★".slice(0,x.s)+"</b>"+esc(clean(x.x))+"<span>"+dt(x.t)+"</span></li>"}).join(""):"<li class=\\"em\\">아직 한마디가 없어요. 써 보셨다면 첫 번째로 남겨 주세요.</li>";'
+          'W.querySelector(".rvn").textContent=a.length?" "+a.length+"개":""}).catch(function(){L.innerHTML="<li class=\\"em\\">한마디를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</li>"})}'
+          'var done=false;try{done=!!localStorage.getItem(K)}catch(e){}if(done){F.style.display="none";M.textContent="한마디를 남겨 주셔서 고마워요!"}'
+          'F.onsubmit=function(e){e.preventDefault();var x=F.querySelector("textarea").value.trim(),s=+F.querySelector("select").value;'
+          'if(x.length<5||x.length>150){M.textContent="5~150자로 써 주세요.";return}if(/https?:|www\\.|\\d{3,4}-?\\d{4}/.test(x)){M.textContent="링크·전화번호는 쓸 수 없어요.";return}'
+          'M.textContent="저장 중…";fetch(B+"/"+uid()+".json",{method:"PUT",body:JSON.stringify({s:s,x:x,t:{".sv":"timestamp"}})}).then(function(r){if(r.ok){try{localStorage.setItem(K,"1")}catch(e){}F.style.display="none";M.textContent="한마디를 남겨 주셔서 고마워요!";load()}else{M.textContent="이미 남기셨거나 저장할 수 없는 글이에요."}}).catch(function(){M.textContent="잠시 뒤 다시 시도해 주세요."})};'
+          'load()})();</script>')
+_nrv = 0
+for _t in LIVE:
+    _f = 'tool/%s/index.html' % _t['s']
+    try:
+        _h = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--RVW-->.*?<!--/RVW-->', '', _h, flags=re.S)
+    _anc = '<h2>🚀 처음 써 보기 (3분)</h2>' if '<h2>🚀 처음 써 보기 (3분)</h2>' in _h else ('<h2>💰 요금</h2>' if '<h2>💰 요금</h2>' in _h else None)
+    if not _anc:
+        continue
+    _blk = ('<!--RVW-->' + _RV_CSS + '<h2>💬 이용자 한마디<span class="rvn small" style="color:#888;font-weight:400"></span></h2>'
+            '<div class="rvw" id="rvw" data-s="%s"><ul class="rvl"><li class="em">불러오는 중…</li></ul>'
+            '<form class="rvf"><textarea maxlength="150" placeholder="%s 써 보니 어땠나요? 좋았던 점·아쉬운 점을 한 줄로 (5~150자)" aria-label="한마디"></textarea>'
+            '<div class="row"><select aria-label="별점"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>'
+            '<button>남기기</button><small>익명 · 한 번만 · 링크·전화번호 불가</small></div></form><p class="rvm small" style="margin:6px 0 0;color:#5b4cf0"></p>'
+            '<p class="small" style="color:#999;margin:4px 0 0">부적절한 글은 <a href="mailto:rnrwndgur124@naver.com?subject=%s">알려 주세요</a>. 확인 후 지워요.</p></div>' % (_t['s'], E(_t['n']), quote('[AI만렙 한마디 신고] ' + _t['s']))
+            + _RV_JS + '<!--/RVW-->')
+    _h = _h.replace(_anc, _blk + _anc, 1)
+    open(_f, 'w', encoding='utf-8').write(_h); _nrv += 1
+print('review blocks', _nrv)
+
+# ── /popular/ 인기 AI · 급상승 (AI만렙 조회 수 기준) ──
+_pb = (CSS + PCSS + '<style>.pop{list-style:none;padding:0;counter-reset:p}.pop li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eef0f6;padding:9px 2px}.pop li i{font-style:normal;font-weight:900;color:#5b4cf0;width:28px;text-align:right}'
+       '.pop .ic{width:30px;height:30px;border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}.pop a{font-weight:700;text-decoration:none;color:inherit}.pop small{margin-left:auto;color:#888;white-space:nowrap}.pop .up{color:#e5484d;font-weight:700}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">🔥 인기 AI</span><h1>이번 주 인기 AI · 급상승 AI — AI만렙 이용자가 많이 본 순서</h1>' + '%%DATES%%'
+       + '<p>AI만렙에서 최근 7일 동안 <b>많이 본 AI</b>와, 최근 이틀 사이 <b>갑자기 많이 보기 시작한 AI</b>예요. 누가 봤는지는 저장하지 않고 날짜별 조회 수만 세요. 광고로 순서를 바꾸지 않아요.</p>'
+       + '<h2>🔥 이번 주 많이 본 AI</h2><ol class="pop" id="pw"><li>불러오는 중…</li></ol>'
+       + '<h2>📈 급상승 AI</h2><ol class="pop" id="pu"><li>불러오는 중…</li></ol>'
+       + '<p class="small" style="color:#777">조회 수가 아직 적을 때는 순위가 크게 흔들릴 수 있어요. 별점 순위는 <a href="/rated/">이용자 별점 순위</a>, 투표 순위는 <a href="/rank/">한국인이 뽑은 AI 순위</a>에서 볼 수 있어요.</p>'
+       + '<script>(function(){var B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/",n=Math.floor((Date.now()+324e5)/864e5),ds=[];for(var i=0;i<7;i++)ds.push(new Date((n-i)*864e5).toISOString().slice(0,10));'
+       + 'Promise.all([fetch("/assets/ai-index.json").then(function(r){return r.json()})].concat(ds.map(function(d){return fetch(B+d+".json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})}))).then(function(R){var I=R[0],D=R.slice(1),wk={},rec={},old={};'
+       + 'D.forEach(function(m,i){if(!m)return;Object.keys(m).forEach(function(s){if(!I[s]||typeof m[s]!=="number")return;wk[s]=(wk[s]||0)+m[s];if(i<2)rec[s]=(rec[s]||0)+m[s];else old[s]=(old[s]||0)+m[s]})});'
+       + 'function row(s,i,note){var t=I[s];return"<li><i>"+(i+1)+"</i><span class=\\"ic\\" style=\\"background:"+t[6]+"\\">"+t[0].charAt(0)+"</span><a href=\\"/tool/"+s+"/\\">"+t[0].replace(/</g,"&lt;")+"</a><small>"+note+"</small></li>"}'
+       + 'var w=Object.keys(wk).sort(function(a,b){return wk[b]-wk[a]}).slice(0,20);document.getElementById("pw").innerHTML=w.length?w.map(function(s,i){return row(s,i,"조회 "+wk[s])}).join(""):"<li>아직 조회 기록이 쌓이는 중이에요. 내일 다시 와 보세요.</li>";'
+       + 'var u=Object.keys(rec).filter(function(s){return rec[s]>=2}).map(function(s){var base=(old[s]||0)/5*2;return[s,rec[s]-base]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,10);'
+       + 'document.getElementById("pu").innerHTML=u.length?u.map(function(x,i){return row(x[0],i,"<span class=\\"up\\">▲ 최근 2일 "+rec[x[0]]+"</span>")}).join(""):"<li>아직 급상승 AI가 없어요.</li>"})})();</script>'
+       + GCSS)
+page('/popular/', '인기 AI 순위 - 이번 주 많이 본 AI · 급상승 AI (매일 갱신) | AI만렙',
+     'AI만렙 이용자가 최근 7일 동안 많이 본 AI와 급상승 AI. 날짜별 조회 수만 세며 광고로 순서를 바꾸지 않아요.',
+     '인기 AI', _pb, [('순위는 어떻게 정해요?', 'AI만렙에서 각 AI 상세 페이지를 본 횟수를 날짜별로 세서 최근 7일을 합쳐요. 같은 사람이 같은 페이지를 여러 번 열어도 한 번 방문(세션)에 한 번만 세요.')], '인기 AI 순위')
+_addsm('/popular/')
+print('popular page ok')
