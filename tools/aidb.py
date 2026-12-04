@@ -708,6 +708,8 @@ TASKS = {
     'english-write': ('영어 글쓰기·영작 첨삭 AI', '글쓰기·대화', '🔤', '영작 AI 영어 첨삭 영어 이메일 교정 영문법 검사', ''),
     'browser-ext': ('크롬 확장으로 쓰는 AI', '업무', '🧩', 'AI 크롬 확장 프로그램 웹페이지 요약 유튜브 요약 확장', ''),
     'call-summary': ('통화 녹음 요약 AI', '업무', '📞', '통화 녹음 요약 AI 통화 내용 정리 전화 요약 앱', ''),
+    'hwp': ('한글(HWP) 문서 읽고 정리하는 AI', '업무', '📄', '한글 파일 AI HWP AI 요약 HWPX 챗GPT 한글 파일 공문서 요약 한컴 AI', ''),
+    'speech-practice': ('발표·말하기 연습 AI', '공부·검색', '🎤', '발표 연습 AI 스피치 연습 앱 면접 말하기 연습 말 속도 군말 피드백', ''),
     'floor-plan': ('평면도·집 꾸미기 AI', '이미지·디자인', '📐', '평면도 그리기 AI 3D 집 꾸미기 인테리어 배치 시뮬레이션', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
@@ -782,6 +784,8 @@ EXTRA_TASKS.update({
  'browser-ext': ['sider', 'maxai', 'harpa', 'monica', 'merlin', 'glasp'],
  'call-summary': ['adot', 'galaxy-ai', 'plaud'],
  'floor-plan': ['planner5d', 'homestyler', 'roomgpt', 'collov'],
+ 'hwp': ['chatgpt', 'gemini', 'hancom', 'polaris-office', 'gena'],
+ 'speech-practice': ['yoodli', 'chatgpt', 'gemini', 'speak', 'praktika'],
 })
 for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translate': ['ms-translator', 'reverso'], 'profile-photo': ['meitu', 'facetune'],
                  'flashcard': ['wayground', 'notebooklm', 'kahoot'], 'job': ['saramin-ai-interview', 'teal'], 'ad-copy': ['anyword', 'writer-ai', 'adcreative', 'pomelli'],

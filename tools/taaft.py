@@ -418,18 +418,21 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
-SEOK = {'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+SEOK = {'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
         'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
         'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
         'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',
         'search': 'AI 검색 엔진', 'research': '논문 검색 AI', 'character': 'AI 캐릭터 만들기', 'photo-to-video': '사진 움직이게', 'avatar': 'AI 아바타 영상',
         'dubbing': 'AI 더빙', 'ai-detect': 'GPT 탐지기', 'ocr': '사진 글자 추출', 'interior': 'AI 인테리어 시뮬레이션', 'travel': 'AI 여행 플래너', 'interview': 'AI 모의면접'}
-TASK_WARN = {'legal': 'AI 답은 법률 판단이 아니에요. 실제 계약·소송은 변호사나 대한법률구조공단(국번 없이 132) 상담을 받으세요. AI가 말한 판례·조문은 꼭 원문으로 확인하세요.',
+TASK_WARN = {
+    'hwp': 'AI가 한글 문서의 표·각주를 빠뜨리는 경우가 있어요. 제출·결재 전에 숫자와 표는 원문으로 꼭 확인하세요.','legal': 'AI 답은 법률 판단이 아니에요. 실제 계약·소송은 변호사나 대한법률구조공단(국번 없이 132) 상담을 받으세요. AI가 말한 판례·조문은 꼭 원문으로 확인하세요.',
              'ai-detect': 'AI 글 탐지 결과는 확률일 뿐이라 사람이 쓴 글도 AI로 나올 수 있어요. 결과만으로 단정하지 마세요.',
              'local': '내 컴퓨터 사양(메모리·그래픽카드)에 따라 쓸 수 있는 모델 크기가 달라요. 인터넷 없이 돌아가서 개인정보는 밖으로 나가지 않아요.',
              'interview': '없는 경험을 지어낸 답변은 면접에서 바로 드러나요. AI 답변은 내 경험으로 다시 쓰세요.',
              'agent': '전화 · 결제 · 예약을 맡기는 AI는 내 계정과 카드에 손이 닿아요. 결제 · 송금 확인은 「항상 허용」으로 두지 말고, 지출 한도를 먼저 정하고, 연결한 계정은 안 쓸 때 끊어 두세요.'}
 TASK_PICK = {
+    'hwp': ['챗GPT는 2026년 4월부터 HWP·HWPX 파일을 바로 올려 요약·질문할 수 있다고 공식 발표했고, 제미나이는 그보다 먼저 지원했어요. 클로드는 발표 당시 지원하지 않아 PDF로 바꿔 올려야 했어요.', '표·서식이 많은 문서는 AI가 표를 빠뜨리거나 잘못 읽을 수 있어요. 숫자·표는 원문과 대조하세요.', '정부가 권하는 HWPX(개방형 형식)로 저장하면 AI가 읽기 더 쉬워요.', '공문·내부 문서는 기관·회사가 허락한 AI에만 올리세요.'],
+    'speech-practice': ['녹화·녹음한 내 말을 분석해 말 속도·군말(음, 어)·반복을 짚어 주는지 보세요.', '실전처럼 질문을 던져 주는 기능(면접관·청중 역할)이 있으면 연습 효과가 커요.', '한국어 말하기 분석은 지원 범위가 다르니 짧게 먼저 시험해 보세요.'],
     'agent': ['어디서 쓰는지부터: 카카오톡 안(카나나 스페이스) · 휴대폰 비서(시리 AI · 제미나이 작업 모드) · 따로 앱(피클) · 챗GPT 안(챗GPT 닷, Plus 이상).', '전화를 대신 걸 때 AI라고 먼저 밝히는지, 걸기 전에 나에게 확인하는지 보세요.', '연결한 계정 · 저장한 정보를 앱 안에서 바로 끊고 지울 수 있는지 확인하세요.'],
     'video': ['결과물을 수익 영상·광고에 쓸지 먼저 정하세요. 영상 AI마다 무료 결과물의 상업적 이용 조건이 달라요.', '사실적인 사람·장소 영상은 유튜브에 올릴 때 AI 사용 표시가 필요해요.', '몇 초짜리 장면을 이어 붙이는 방식이라, 장면을 나눠 만들기 쉬운지가 중요해요.'],
     'image': ['그림 속 한글이 필요하면 글자를 잘 쓰는 AI를 고르거나, 글자는 편집기에서 넣으세요.', '무료 플랜 이미지가 다른 사람에게 공개되는지 확인하세요(공개되는 곳이 있어요).', '가게 홍보·판매용이면 상업적 이용 조건부터 보세요.'],
@@ -798,13 +801,13 @@ print('events', len(up), len(past))
 
 # ===== /for/ 직업별 AI =====
 ROLES = [
-    ('office', '직장인', '💼', '메일·보고서·회의록·엑셀처럼 매일 하는 일을 줄여 주는 AI예요.', ['email', 'summary', 'meeting', 'ppt', 'excel', 'translate', 'agent', 'work-search', 'inbox', 'contract', 'browser-ext'],
+    ('office', '직장인', '💼', '메일·보고서·회의록·엑셀처럼 매일 하는 일을 줄여 주는 AI예요.', ['email', 'summary', 'meeting', 'ppt', 'excel', 'translate', 'agent', 'work-search', 'inbox', 'contract', 'browser-ext', 'hwp'],
      ['회사 자료(고객 정보·내부 문서)는 회사가 허락한 AI에만 넣으세요.', '결과는 초안으로 쓰고, 숫자·이름은 꼭 다시 확인하세요.']),
-    ('student', '대학생', '🎓', '과제 조사·논문 찾기·발표 자료·시험 공부를 도와주는 AI예요.', ['research', 'summary', 'study', 'ppt', 'english', 'grammar', 'resume', 'plagiarism', 'paper-write'],
+    ('student', '대학생', '🎓', '과제 조사·논문 찾기·발표 자료·시험 공부를 도와주는 AI예요.', ['research', 'summary', 'study', 'ppt', 'english', 'grammar', 'resume', 'plagiarism', 'paper-write', 'speech-practice'],
      ['학교마다 과제에 AI를 써도 되는지 규칙이 달라요. 먼저 확인하세요.', 'AI가 찾은 논문·출처는 실제로 있는지 직접 열어 보세요.']),
     ('teen', '중고등학생', '📚', '모르는 문제 풀이, 영어 공부, 숙제 정리를 도와주는 AI예요.', ['homework', 'study', 'english', 'translate', 'summary'],
      ['답만 베끼면 실력이 안 늘어요. 풀이 과정을 따라 써 보세요.', '만 나이 제한이 있는 서비스는 보호자와 함께 쓰세요.']),
-    ('teacher', '선생님', '🧑‍🏫', '수업 자료·문제 만들기·가정통신문·발표 자료를 빠르게 만드는 AI예요.', ['ppt', 'study', 'writing', 'diagram', 'design', 'summary'],
+    ('teacher', '선생님', '🧑‍🏫', '수업 자료·문제 만들기·가정통신문·발표 자료를 빠르게 만드는 AI예요.', ['ppt', 'study', 'writing', 'diagram', 'design', 'summary', 'hwp'],
      ['학생 이름·성적 같은 개인정보는 AI에 넣지 마세요.', 'AI가 만든 문제는 정답을 한 번 더 풀어 확인하세요.']),
     ('marketer', '마케터', '📣', '광고 문구·카드뉴스·광고 영상·블로그 글을 빠르게 뽑는 AI예요.', ['writing', 'design', 'ad-video', 'blog', 'image', 'shorts', 'ad-image', 'card-news'],
      ['다른 회사 상표·연예인 얼굴이 들어간 AI 이미지는 광고에 쓰지 마세요.', '유료 요금제의 상업 이용 조건을 확인하세요.']),
@@ -820,11 +823,11 @@ ROLES = [
      ['AI 글을 그대로 올리면 검색에서 손해 볼 수 있어요. 내 경험·생각을 꼭 더하세요.', '사실·숫자는 출처를 확인하세요.']),
     ('researcher', '연구원·대학원생', '🔬', '논문 찾기·읽기·정리, 영어 논문 다듬기를 돕는 AI예요.', ['research', 'summary', 'grammar', 'english', 'excel', 'notes', 'paper-write', 'plagiarism'],
      ['AI가 만든 인용·참고문헌은 반드시 원문으로 확인하세요.', '미발표 연구 자료는 학습에 쓰이지 않는 설정·요금제에서만 쓰세요.']),
-    ('jobseeker', '취준생', '🧳', '자기소개서·이력서·면접 준비·영어 공부·포트폴리오를 돕는 AI예요.', ['job', 'resume', 'interview', 'grammar', 'english', 'ppt', 'ai-detect'],
+    ('jobseeker', '취준생', '🧳', '자기소개서·이력서·면접 준비·영어 공부·포트폴리오를 돕는 AI예요.', ['job', 'resume', 'interview', 'grammar', 'english', 'ppt', 'ai-detect', 'speech-practice'],
      ['AI가 쓴 자기소개서를 그대로 내면 비슷한 글로 걸릴 수 있어요. 내 경험으로 다시 쓰세요.', '회사 이름·직무는 꼭 내 지원서에 맞게 고치세요.']),
     ('seller', '쇼핑몰 운영자', '🛍️', '상품 사진·상세페이지·광고 영상·상품 설명 글을 만드는 AI예요.', ['photo-edit', 'design', 'ad-video', 'writing', 'translate', 'excel', 'ad-image', 'detail-page', 'card-news'],
      ['다른 브랜드 사진·로고를 AI로 바꿔 쓰면 문제가 돼요.', '상품 효능·성분 문구는 광고 규정을 지켜야 해요.']),
-    ('civil', '공무원·공공기관', '🏛️', '보고서·공문 초안·회의록·자료 요약·엑셀 정리를 돕는 AI예요.', ['summary', 'writing', 'meeting', 'excel', 'ppt', 'ocr'],
+    ('civil', '공무원·공공기관', '🏛️', '보고서·공문 초안·회의록·자료 요약·엑셀 정리를 돕는 AI예요.', ['summary', 'writing', 'meeting', 'excel', 'ppt', 'ocr', 'hwp'],
      ['개인정보·내부 문서는 기관이 허락한 AI에만 넣으세요.', '법령·수치는 원문으로 꼭 확인하세요.']),
     ('nurse', '간호사·의료인', '🩺', '교육 자료·영어 논문 읽기·인수인계 메모 정리·발표 자료를 돕는 AI예요.', ['summary', 'research', 'english', 'ppt', 'notes'],
      ['환자 정보는 절대 AI에 넣지 마세요.', '약 용량·치료 판단은 AI 답이 아니라 지침과 의사 판단을 따르세요.']),
@@ -838,7 +841,7 @@ ROLES = [
      ['합계·세율은 AI 답을 그대로 쓰지 말고 다시 계산하세요.', '세법은 해마다 바뀌어요. 국세청 등 공식 안내로 확인하세요.']),
     ('hr', '인사·채용 담당', '🧑‍💼', '채용 공고 쓰기, 면접 질문 만들기, 교육 자료·회의록을 도와주는 AI예요.', ['writing', 'interview', 'resume', 'meeting', 'ppt', 'excel'],
      ['지원자 이력서·개인정보는 회사가 허락한 AI에만 넣으세요.', 'AI 평가만으로 합격·불합격을 정하지 마세요. 차별 문제가 생길 수 있어요.']),
-    ('sales', '영업 담당', '🤝', '제안 메일, 고객 미팅 정리, 견적·실적 엑셀, 외국 고객 응대를 도와주는 AI예요.', ['email', 'meeting', 'excel', 'translate', 'ppt', 'cs-bot', 'sales-ai', 'call-summary'],
+    ('sales', '영업 담당', '🤝', '제안 메일, 고객 미팅 정리, 견적·실적 엑셀, 외국 고객 응대를 도와주는 AI예요.', ['email', 'meeting', 'excel', 'translate', 'ppt', 'cs-bot', 'sales-ai', 'call-summary', 'speech-practice'],
      ['고객 연락처·계약 조건은 회사가 허락한 AI에만 넣으세요.', '제안서 숫자·약속은 보내기 전에 직접 확인하세요.']),
     ('pm', '기획자·PM', '🗺️', '아이디어 정리, 순서도·화면 흐름, 기획 발표, 회의 정리와 일정 관리를 도와주는 AI예요.', ['mindmap', 'diagram', 'ppt', 'meeting', 'notes', 'agent', 'project'],
      ['회사 기밀 기획은 회사가 허락한 AI에만 넣으세요.', 'AI가 만든 일정·견적은 팀과 다시 맞춰 보세요.']),
@@ -880,11 +883,11 @@ ROLES = [
      ['고객 개인정보·계약 내용은 회사가 허락한 AI에만 넣으세요.', '상품 설명은 약관 원문과 꼭 맞춰 보세요.']),
     ('beauty', '미용실·뷰티 사장님', '💇', '시술 사진 보정, SNS 홍보 글, 예약 안내, 고객 응대 문구를 도와주는 AI예요.', ['sns', 'photo-edit', 'profile-photo', 'schedule', 'cs-bot', 'ad-copy'],
      ['손님 얼굴 사진을 홍보에 쓸 땐 꼭 허락을 받으세요.', '보정이 과하면 실제와 달라 보여 불만이 생길 수 있어요.']),
-    ('professor', '교수·대학 강사', '👨‍🏫', '강의 자료·시험 문제 만들기, 논문 정리, 학생 질문 답변 초안을 도와주는 AI예요.', ['ppt', 'quiz-make', 'paper-summary', 'research', 'summary', 'email'],
+    ('professor', '교수·대학 강사', '👨‍🏫', '강의 자료·시험 문제 만들기, 논문 정리, 학생 질문 답변 초안을 도와주는 AI예요.', ['ppt', 'quiz-make', 'paper-summary', 'research', 'summary', 'email', 'speech-practice'],
      ['학생 개인정보·성적은 학교가 허락한 AI에만 넣으세요.', 'AI가 만든 문제는 정답과 난이도를 직접 검토하세요.']),
     ('kinder', '유치원·어린이집 교사', '🧸', '알림장·가정통신문, 놀이 활동 아이디어, 동화·노래, 사진 정리를 도와주는 AI예요.', ['writing', 'image', 'song', 'tts', 'translate', 'photo-edit'],
      ['아이 얼굴 사진은 학부모 동의 없이 AI 서비스에 올리지 마세요.', '활동 아이디어는 안전한지 직접 확인하세요.']),
-    ('social-worker', '사회복지사', '🤲', '상담 기록 정리, 공문·보고서 초안, 다문화 가정 통번역, 안내문 쉽게 쓰기를 도와주는 AI예요.', ['summary', 'writing', 'translate', 'live-translate', 'meeting', 'excel'],
+    ('social-worker', '사회복지사', '🤲', '상담 기록 정리, 공문·보고서 초안, 다문화 가정 통번역, 안내문 쉽게 쓰기를 도와주는 AI예요.', ['summary', 'writing', 'translate', 'live-translate', 'meeting', 'excel', 'hwp'],
      ['대상자 이름·주민번호 같은 개인정보는 지우고 넣으세요.', '번역한 안내문은 중요한 부분을 사람이 다시 확인하세요.']),
     ('pharmacist', '약사', '💊', '복약 안내문을 쉬운 말로, 외국인 손님 통역, 논문·자료 요약, 매장 홍보 글을 도와주는 AI예요.', ['writing', 'live-translate', 'translate', 'paper-summary', 'sns', 'excel'],
      ['약 용량·상호작용은 AI 답이 아니라 공식 자료로 확인하세요.', '환자 정보는 넣지 마세요.']),
@@ -894,7 +897,7 @@ ROLES = [
      ['운동·식단 처방은 회원 건강 상태에 맞게 전문가가 판단하세요.', '회원 사진·영상은 허락받고 올리세요.']),
     ('journalist', '기자·에디터', '📰', '인터뷰 받아쓰기, 자료 조사, 기사 요약, 제목 아이디어, 외신 번역을 도와주는 AI예요.', ['transcribe', 'research', 'search', 'summary', 'translate', 'grammar'],
      ['AI가 찾은 사실·인용은 원문과 취재로 꼭 확인하세요.', '취재원 정보는 AI에 넣지 마세요.']),
-    ('secretary', '비서·사무 보조', '🗂️', '일정 정리, 메일 답장, 회의록, 문서 서식, 출장 준비를 도와주는 AI예요.', ['schedule', 'email', 'meeting', 'summary', 'excel', 'travel'],
+    ('secretary', '비서·사무 보조', '🗂️', '일정 정리, 메일 답장, 회의록, 문서 서식, 출장 준비를 도와주는 AI예요.', ['schedule', 'email', 'meeting', 'summary', 'excel', 'travel', 'hwp'],
      ['임원 일정·연락처는 회사가 허락한 AI에만 넣으세요.', '보내기 전에 받는 사람·날짜를 다시 확인하세요.']),
     ('engineer', '제조·생산 엔지니어', '⚙️', '데이터 분석, 작업 표준서·보고서, 외국 매뉴얼 번역, 도면 글자 읽기를 도와주는 AI예요.', ['data-analysis', 'excel', 'doc-translate', 'ocr', 'diagram', 'summary'],
      ['도면·공정 데이터 같은 회사 기밀은 허락된 AI에만 넣으세요.', '안전 관련 내용은 AI 답만으로 결정하지 마세요.']),
@@ -1385,6 +1388,7 @@ print('weekly ok', len(new_wk), len(ev_wk), len(dl_wk))
 
 # ===== /changes/ 문 닫거나 이름 바뀐 AI (확인된 것만) =====
 CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 slug들, 출처명, 출처 URL)
+    ('2026-04-17', '새 기능', '챗GPT, 한글(HWP·HWPX) 파일 지원', 'chatgpt', '한컴오피스 한글 문서(HWP·HWPX)를 변환 없이 올려 요약·질문할 수 있게 됐어요. 제미나이는 그보다 먼저 지원했고, 클로드는 발표 당시 지원하지 않았어요.', ['gemini', 'hancom'], '바이라인네트워크', 'https://byline.network/2026/04/17-563/'),
     ('2026-12-02', '새 모델', '제미나이 4 라이브 · 라이브 트랜스레이트', 'gemini', '음성 대화가 더 빨라진 제미나이 4 라이브는 제미나이 앱에서 바로 쓸 수 있고 구글 검색에 순차 도입돼요. 실시간 번역 모델(70개 이상 언어)은 구글 번역 · 구글 미트에 순차 적용돼요.', ['google-translate', 'chatgpt'], '구글코리아 블로그(2026-12-02)', 'https://blog.google/intl/ko-kr/company-news/technology/gemini-4-live-gemini-4-live-translate-kr/'),
     ('2026-12-02', '대상 확대', '챗GPT 닷(dot) → Plus에서도', 'chatgpt-dots', '먼저 나서서 일을 챙기는 개인 비서 dot을 전 세계 Plus 사용자도 써요. Pro · Business도 전 세계, Enterprise는 기본으로 켜짐. 무료 요금제는 대상 아님.', ['pickle', 'gemini'], 'OpenAI 공지(2026-12-02)', 'https://openai.com/ko-KR/index/bringing-dots-to-more-people-in-chatgpt/'),
     ('2026-11-18', '새 기능', '제미나이 작업 모드 발표', 'gemini', '전화 걸기 · 결제까지 맡기는 기능. 제미나이 4 하이드로젠 기반, 한국 포함 6개국 무료 순차 적용(일부 기능은 미국 먼저).', ['chatgpt', 'claude'], '구글 코리아 블로그', 'https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/'),
