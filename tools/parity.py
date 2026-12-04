@@ -1250,3 +1250,41 @@ page('/explain/', 'AI 궁금증 해결 - 유튜브 수익·AI 기본법·저작�
      'AI 궁금증', _eb, [], 'AI 궁금증 해결')
 _addsm('/explain/')
 print('explain hub', sum(len(L) for g, L in _EX))
+
+# ── /ai-scam/ AI 목소리·딥페이크 사기 막는 법 (금융위 10계명 기준) ──
+_sc = (CSS + PCSS + '<style>.scg{display:grid;gap:8px;margin:10px 0 16px}.scg div{border:1px solid #f3cdc4;background:#fff8f6;border-radius:14px;padding:11px 14px;line-height:1.6}.scg b{display:block}.src{font-size:13px;color:#777}.sos{border:2px solid #e5484d;border-radius:14px;padding:12px 14px;background:#fff;margin:12px 0}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">🛡 AI 사기 예방</span><h1>AI 목소리·딥페이크 사기 막는 법 — 가족 목소리도 의심하세요</h1>' + '%%DATES%%'
+       + '<p>AI로 목소리와 얼굴을 흉내 내기가 쉬워지면서, <b>가족·지인인 척하는 전화·영상</b> 사기가 늘고 있어요. 금융위원회·금융감독원이 2026년 2월 낸 「보이스피싱 피해예방 10계명」에도 「가족도 AI 조작을 의심하고 일단 끊고 직접 확인」이 들어갔어요.</p>'
+       + '<div class="sos"><b>🚨 지금 의심되는 전화를 받았다면</b><ol style="margin:6px 0 0"><li><b>일단 끊으세요.</b> 끊지 못하게 하면 그게 사기 신호예요.</li><li>가족·회사·기관에 <b>내가 아는 번호로 직접</b> 다시 걸어 확인하세요.</li><li>이미 돈을 보냈다면 <b>112</b>나 보낸 은행 고객센터에 바로 <b>지급정지</b>를 요청하세요.</li></ol></div>'
+       + '<h2>이런 말이 나오면 사기를 의심하세요</h2><div class="scg">'
+       + '<div><b>「엄마, 나야. 폰이 고장 나서…」</b>목소리가 똑같아도 AI일 수 있어요. 급하게 돈·인증번호·신분증 사진을 달라면 끊고 원래 번호로 확인해요.</div>'
+       + '<div><b>「수사 중이니 전화 끊지 마세요」</b>수사기관은 수사 중이라며 전화를 못 끊게 하지 않아요. 모텔 등에 혼자 있으라는 요구는 사기예요.</div>'
+       + '<div><b>「이 앱을 깔아 주세요 / 이 링크를 눌러 주세요」</b>앱 설치·삭제 지시는 거절하고, 모르는 링크는 누르지 마세요.</div>'
+       + '<div><b>「대출을 갚을 계좌는 여기예요」</b>금융회사는 회사 명의 공식 계좌만 써요. 개인·낯선 법인 계좌로 보내라면 사기예요.</div>'
+       + '<div><b>영상통화로 얼굴을 보여 주며 돈을 요구</b>얼굴도 딥페이크로 만들 수 있어요. 영상이 짧게 끊기거나, 질문에 엉뚱하게 답하면 더 의심하세요.</div></div>'
+       + '<p class="src">출처: <a href="https://www.fsc.go.kr/no010101/86250" rel="nofollow noopener" target="_blank">금융위원회·금융감독원 「보이스피싱 피해예방 10계명」(2026.2.10)</a></p>'
+       + '<h2>미리 해 두면 좋은 것</h2><ul><li><b>가족끼리 확인 질문 정하기</b> — 「우리 집 강아지 이름은?」처럼 남이 모르는 질문을 미리 정해 두면, 목소리를 흉내 내도 가려낼 수 있어요.</li>'
+       + '<li><b>안심차단서비스 가입</b> — 금융위가 10계명에서 권한 서비스예요. 내 이름으로 몰래 대출이 나가는 것을 막아 줘요.</li>'
+       + '<li><b>SNS에 목소리·얼굴 영상을 올릴 때 조심</b> — 짧은 음성으로도 목소리를 흉내 낼 수 있어요. 공개 범위를 줄이세요.</li>'
+       + '<li><b>부모님께 이 페이지 보내 드리기</b> — 아래 「링크 복사」로 가족 단톡방에 공유해 주세요.</li></ul>'
+       + '<h2>함께 보기</h2><ul><li><a href="/ai-basic-law/">AI 기본법 — 딥페이크 표시 규칙</a></li><li><a href="/ai-privacy/">AI 개인정보 설정</a></li><li><a href="/for/senior/">어르신·AI 입문자를 위한 AI</a></li></ul>'
+       + '<p class="small" style="color:#777">※ 최신 수법과 대응은 금융감독원·경찰청 공식 안내를 함께 확인하세요.</p>' + GCSS)
+page('/ai-scam/', 'AI 목소리·딥페이크 보이스피싱 막는 법 - 가족 목소리도 의심, 일단 끊고 확인 (2026) | AI만렙',
+     'AI로 가족 목소리·얼굴을 흉내 내는 보이스피싱 대처법. 금융위·금감원 10계명 기준: 일단 끊고 직접 확인, 앱 설치·링크 거절, 지급정지 요청, 가족 확인 질문 정하기.',
+     'AI 사기 예방', _sc, [('가족 목소리로 돈을 보내 달라는 전화가 왔어요.', '일단 끊고, 가족의 원래 번호로 직접 전화해 확인하세요. AI로 목소리를 흉내 낼 수 있어서 목소리만으로는 믿으면 안 돼요.'),
+                          ('이미 돈을 보냈어요.', '바로 112나 돈을 보낸 은행 고객센터에 연락해 지급정지를 요청하세요. 빠를수록 돌려받을 가능성이 커요.')],
+     'AI 목소리·딥페이크 사기 막는 법')
+_put_ld('ai-scam/index.html', [_crumb([('홈', '/'), ('AI 사기 예방', '/ai-scam/')])])
+_addsm('/ai-scam/')
+for _fp in ('for/senior/index.html', 'for/parent/index.html', 'explain/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--ASC-->.*?<!--/ASC-->', '', _h, flags=re.S)
+    if _fp.startswith('explain'):
+        _h = _h.replace('<h2>⚖️ 법·정책·돈</h2><div class="exg">', '<h2>⚖️ 법·정책·돈</h2><div class="exg"><!--ASC--><a href="/ai-scam/">AI 목소리·딥페이크 사기 막는 법</a><!--/ASC-->', 1)
+    elif '<h2>자주 묻는 질문</h2>' in _h:
+        _h = _h.replace('<h2>자주 묻는 질문</h2>', '<!--ASC--><div class="box" style="margin:14px 0">🛡 가족 목소리를 흉내 내는 AI 사기가 늘고 있어요 → <a href="/ai-scam/"><b>AI 목소리·딥페이크 사기 막는 법</b></a></div><!--/ASC--><h2>자주 묻는 질문</h2>', 1)
+    open(_fp, 'w', encoding='utf-8').write(_h)
+print('ai scam ok')
