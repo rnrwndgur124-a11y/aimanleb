@@ -1316,6 +1316,7 @@ _bp += ('<h2 id="all">전체 100개 목록</h2><p>' + ' · '.join('%s %d개' % (
         + '<tr><td style="white-space:nowrap">고객 응대</td><td>2개</td><td>30개 (예약 · 노쇼 · 환불 · 교환 · 무례한 손님 · 거래처 · 직원 공지)</td></tr>'
         + '<tr><td style="white-space:nowrap">받는 방법</td><td>복사 버튼</td><td>한 파일(PDF) — 인쇄해 계산대 옆에 두고 써요</td></tr></table></div>'
         + '<div class="box"><b>100개 전체를 한 파일로 받고 싶으세요?</b><p>업종별로 다듬은 전체 묶음(PDF)을 준비하고 있어요. 먼저 받아 보고 싶으면 업종을 적어 메일 주세요. 준비되는 대로 알려 드려요.</p><p><a class="cta" href="mailto:rnrwndgur124@naver.com?subject=%5B%EC%82%AC%EC%9E%A5%EB%8B%98%20AI%20%ED%85%9C%ED%94%8C%EB%A6%BF%5D%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%97%85%EC%A2%85%3A%20">메일로 신청하기</a></p></div>'
+        + '<p>완성된 답글이 바로 필요하면: <a href="/review-reply/">리뷰 답글 예시 30</a> · <a href="/bad-review-reply/">악성 리뷰 답글</a> · <a href="/baemin-review-reply/">배민</a> · <a href="/coupang-eats-review-reply/">쿠팡이츠</a> · <a href="/naver-place-review-reply/">네이버 플레이스</a></p>'
         + '<p><a class="cta g" href="/for/">직업별 AI</a> <a class="cta g" href="/prompts/">프롬프트 모음</a> <a class="cta g" href="/free/">무료 AI</a></p>')
 page('/biz-ai-templates/', '사장님 AI 템플릿 — 리뷰 답글·인스타 홍보·고객 응대 요청문 (무료 10개) | AI만렙',
      '챗GPT·제미나이에 붙여 넣으면 가게 리뷰 답글, 불만 리뷰 대응, 인스타 홍보 글, 예약·환불 응대 문자를 써 주는 요청문. 무료 10개 바로 복사, 전체 100개 목록.',
@@ -1326,6 +1327,89 @@ page('/biz-ai-templates/', '사장님 AI 템플릿 — 리뷰 답글·인스타 
      '사장님 AI 템플릿')
 _addsm('/biz-ai-templates/')
 print('biz templates ok')
+
+# ===== 사장님 리뷰 답글 검색 입구 5쪽 =====
+import reviewpages as _RV
+_RVJS = ('<div class="box" id="rvf"><b>우리 가게 정보 넣기</b> <span class="small">— 적으면 아래 답글의 [대괄호]가 바로 바뀌어요(이 기기에만 저장)</span><p>'
+         '<input id="rv1" placeholder="가게 이름 (예: 행복분식)" style="padding:8px;margin:3px;width:46%"><input id="rv2" placeholder="연락 방법 (예: 가게 전화 031-000-0000)" style="padding:8px;margin:3px;width:46%"></p></div>'
+         '<script>(function(){var P=[],O=[];function g(k){try{return localStorage.getItem(k)||""}catch(e){return""}}'
+         'function f(){var a=document.getElementById("rv1").value.trim(),b=document.getElementById("rv2").value.trim();try{localStorage.setItem("bz_n",a);localStorage.setItem("rv_c",b)}catch(e){}'
+         'P.forEach(function(e,i){var t=O[i];if(a)t=t.split("[가게 이름]").join(a);if(b)t=t.split("[연락 방법]").join(b);e.textContent=t})}'
+         'document.addEventListener("DOMContentLoaded",function(){P=[].slice.call(document.querySelectorAll(".rvt"));O=P.map(function(e){return e.textContent});'
+         'document.getElementById("rv1").value=g("bz_n");document.getElementById("rv2").value=g("rv_c");["rv1","rv2"].forEach(function(id){document.getElementById(id).addEventListener("input",f)});f()})})();</script>')
+def _rvcard(sit, txt, extra=''):
+    return ('<div class="box" style="margin:8px 0"><b>%s</b><p class="rvt" style="white-space:pre-wrap;background:var(--bg2,#f6f6f8);padding:10px;border-radius:8px;margin:6px 0">%s</p>%s'
+            '<button class="cta g" onclick="navigator.clipboard.writeText(this.parentNode.querySelector(\'.rvt\').innerText);this.textContent=\'복사됐어요 ✓\'">복사</button></div>') % (_h.escape(sit), _h.escape(txt), extra)
+_RVTAIL = ('<h2 id="avoid">답글에 쓰면 안 되는 것</h2><ul>' + ''.join('<li>%s</li>' % _h.escape(x) for x in _RV.AVOID) + '</ul>'
+           + '<h2 id="ai">더 필요하면 AI로 만들기</h2><p>아래 요청문을 챗GPT · 제미나이 · 클로드에 붙여 넣고 리뷰를 함께 넣으면, 우리 가게 말투로 답글 3가지를 받아요. 손님 닉네임·연락처는 지우고 넣으세요.</p>'
+           + '<pre class="rvt" style="white-space:pre-wrap;background:var(--bg2,#f6f6f8);padding:10px;border-radius:8px">너는 [가게 이름] 사장이야. 아래 리뷰에 달 답글을 써 줘. 리뷰에 나온 내용 한 가지를 꼭 짚고, 변명·손님 탓·지킬 수 없는 약속 없이 3~4문장으로. 말투는 [친근하게/정중하게]. 다른 표현으로 3가지.\n\n[리뷰 붙여 넣기]</pre>'
+           + '<div class="box"><b>📝 리뷰 답글 40개 + SNS 홍보 30개 + 고객 응대 30개</b><p>상황별 요청문 100개를 모은 <a href="/biz-ai-templates/"><b>사장님 AI 템플릿</b></a> — 무료 10개는 바로 복사할 수 있어요.</p></div>'
+           + '<p class="small">AI만렙이 독립적으로 만든 자료이며, 배달의민족 · 쿠팡이츠 · 네이버의 공식 서비스나 제휴 자료가 아니에요. 리뷰 신고·숨김 기준은 각 플랫폼 고객센터에서 최신 내용을 확인하세요.</p>')
+_RVNAV = '<p class="small">리뷰 답글 모음: <a href="/review-reply/">상황별 예시 30</a> · <a href="/bad-review-reply/">악성 리뷰</a> · <a href="/baemin-review-reply/">배민</a> · <a href="/coupang-eats-review-reply/">쿠팡이츠</a> · <a href="/naver-place-review-reply/">네이버 플레이스</a></p>'
+_RVLAW = '<li><a href="https://www.law.go.kr/법령/정보통신망이용촉진및정보보호등에관한법률" target="_blank" rel="noopener">정보통신망법 제44조의2(정보의 삭제요청 등 · 임시조치)</a></li>'
+
+# 1) 상황별 예시 30
+_b = ('<h1>리뷰 답글 예시 30개 — 좋은 리뷰 · 아쉬운 리뷰 · 불만 리뷰, 사장님 답글 복사해서 쓰기</h1>%%DATES%%' + _RVNAV
+      + '<p>리뷰 답글은 <b>리뷰에 적힌 내용 한 가지를 짚고, 고마움이나 사과 → 바꿀 점 → 다음 방문</b> 순서로 3~4문장이면 충분해요. 아래 30개는 상황별로 바로 쓸 수 있게 완성해 둔 답글이에요. [대괄호]만 우리 가게 내용으로 바꾸세요.</p>' + _RVJS)
+_last = None
+for c, sit, txt in _RV.EXAMPLES:
+    if c != _last:
+        _b += '<h2 id="%s">%s 답글</h2>' % ({'좋은 리뷰': 'good', '아쉬운 리뷰': 'mid', '불만 리뷰': 'bad'}[c], c); _last = c
+    _b += _rvcard(sit, txt)
+_b += _RVTAIL
+page('/review-reply/', '리뷰 답글 예시 30개 — 좋은 리뷰·불만 리뷰 사장님 답글 모음 (복사) | AI만렙',
+     '사장님 리뷰 답글 예시 30개: 별 5개 칭찬, 단골, 별 3개, 양·가격·대기 불만, 이물질·누락·불친절 불만까지 상황별 완성 답글. 가게 이름 넣고 바로 복사.',
+     '리뷰 답글 예시', _b,
+     [('리뷰 답글은 얼마나 길게 써야 해요?', '3~4문장이면 충분해요. 리뷰에 나온 내용 한 가지를 짚어 주면 복사 답글처럼 보이지 않아요.'),
+      ('모든 리뷰에 답글을 달아야 해요?', '가능하면 다는 게 좋지만, 시간이 없으면 불만 리뷰와 정성껏 쓴 리뷰부터 다세요.')], '리뷰 답글 예시')
+_addsm('/review-reply/')
+
+# 2) 악성 리뷰
+_b = ('<h1>악성 리뷰 답글 — 욕설 · 별점 테러 · 허위 리뷰, 유형별 답글과 숨김(게시 중단) 요청</h1>%%DATES%%' + _RVNAV
+      + '<p>악성 리뷰에 답글을 다는 건 <b>그 손님이 아니라 다음에 볼 손님</b>을 위한 거예요. 맞서 싸우기보다 차분하게 사실을 적고, 따로 연락할 길을 열어 두는 답글이 가게를 지켜요.</p>'
+      + '<div class="box"><b>숨김(게시 중단) 요청은 따로</b><p>명예훼손 · 사생활 침해처럼 권리를 침해하는 리뷰는 정보통신망법 제44조의2에 따라 플랫폼에 삭제나 임시 조치(일정 기간 숨김)를 요청할 수 있어요. 단순한 불만이나 감정 표현만으로는 숨겨지지 않을 수 있어요. 요청 방법은 각 플랫폼 사장님 고객센터에서 확인하세요.</p></div>' + _RVJS
+      + '<h2 id="types">유형별 답글 12개</h2>')
+for t, txt, av in _RV.MALICE:
+    _b += _rvcard(t, txt, '<p class="small">❌ 피할 표현: %s</p>' % _h.escape(av))
+_b += _RVTAIL + '<h2>출처</h2><ul class="small">' + _RVLAW + '</ul>'
+page('/bad-review-reply/', '악성 리뷰 답글 — 욕설·별점 테러·허위 리뷰 유형별 사장님 답글 12개 | AI만렙',
+     '악성 리뷰 답글 예시 12개: 욕설, 주문 안 한 리뷰, 별점 테러, 리뷰로 환불 요구, 협박성 리뷰까지. 피해야 할 표현과 게시 중단(임시 조치) 요청 기준도 함께.',
+     '악성 리뷰 답글', _b,
+     [('악성 리뷰는 지울 수 있어요?', '권리를 침해하는 리뷰는 플랫폼에 삭제나 임시 조치를 요청할 수 있어요(정보통신망법 제44조의2). 단순 불만만으로는 어려울 수 있어요.'),
+      ('악성 리뷰에도 답글을 다는 게 좋아요?', '다른 손님이 보는 곳이라 차분한 답글 한 번은 다는 게 좋아요. 같은 말투로 맞서는 건 피하세요.')], '악성 리뷰 답글')
+_addsm('/bad-review-reply/')
+
+# 3~5) 플랫폼
+_PLAT = [
+ ('/baemin-review-reply/', '배민', '배달의민족', _RV.BAEMIN,
+  '배민 리뷰 답글 예시 — 배달 음식점 사장님 답글 12개 (재주문 · 배달 지연 · 누락) | AI만렙',
+  '배달의민족 리뷰 사장님 답글 예시 12개: 재주문, 포장 칭찬, 리뷰 이벤트, 배달 지연, 식은 음식, 국물 샘, 메뉴 누락. 배민 리뷰 게시 중단(블라인드) 기준도 정리.',
+  '<div class="box"><b>배민 리뷰 숨김(블라인드)</b><p>보도에 따르면 배달의민족은 리뷰로 피해를 입은 당사자(업주 포함)가 게시 중단을 신청하면 <b>임시로 30일간 게시를 중단</b>하는 정책을 운영하고 있어요. 신청 방법과 최신 기준은 배민 사장님 고객센터에서 확인하세요.</p></div>',
+  '<li><a href="https://news.bizwatch.co.kr/article/consumer/2025/02/14/0045" target="_blank" rel="noopener">비즈워치 — 배민 리뷰 블라인드 정책(2025년 2월)</a></li>'),
+ ('/coupang-eats-review-reply/', '쿠팡이츠', '쿠팡이츠', _RV.COUPANG,
+  '쿠팡이츠 리뷰 답글 예시 — 사장님 답글 10개 (첫 주문 · 조리 상태 · 주문 취소) | AI만렙',
+  '쿠팡이츠 리뷰 사장님 답글 예시 10개: 빠른 배달, 첫 주문, 사진 리뷰, 조리 상태 불만, 용기 파손, 주문 취소. 쿠팡이츠 게시 중단 요청 기준과 2025년 11월 리뷰 정책 개정도 함께.',
+  '<div class="box"><b>쿠팡이츠 게시 중단 요청</b><p>쿠팡이츠는 2021년 점주 답글 제도를 도입했어요. 「게시 중단 요청하기」를 하면 리뷰가 <b>30일간 게시 중단</b>되고, 그동안 이의 신청이 없으면 삭제돼요. 다만 <b>별점만 있는 리뷰, 다시 올린 리뷰, 글 · 사진 없이 의미 없는 기호만 있는 리뷰</b>는 조치 대상이 아니에요(2023년 7월 약관 개정). 2025년 11월 25일에는 리뷰 운영 정책을 전면 개정해 숨김 · 삭제 기준을 더 구체적으로 정했어요.</p></div>',
+  '<li><a href="https://biz.sbs.co.kr/amp/article/20000128332" target="_blank" rel="noopener">SBS Biz — 쿠팡이츠 악성 리뷰 삭제 기준(2023년 7월)</a></li><li><a href="https://biz.newdaily.co.kr/site/data/html/2025/11/27/2025112700131.html" target="_blank" rel="noopener">뉴데일리 — 쿠팡이츠 리뷰 운영정책 전면 개정(2025년 11월)</a></li>'),
+ ('/naver-place-review-reply/', '네이버 플레이스', '네이버', _RV.NAVER,
+  '네이버 플레이스 리뷰 답글 예시 — 방문 · 영수증 리뷰 사장님 답글 10개 | AI만렙',
+  '네이버 플레이스(스마트플레이스) 방문·영수증 리뷰 사장님 답글 예시 10개: 만점, 재방문, 예약, 주차, 대기 불만, 단체·반려동물. 네이버 AI 리뷰 관리 기능 소개도 함께.',
+  '<div class="box"><b>네이버도 AI 답글 기능이 있어요</b><p>네이버는 스마트플레이스 사업자를 위한 <b>AI 리뷰 관리 솔루션</b>을 운영하고 있고(2025년 12월 네이버 발표), 2026년 4월부터는 「플레이스 플러스 베타」를 쓰는 음식점에 AI 리뷰 관리를 적용할 수 있게 했어요. 자동 답글을 쓰더라도 불만 리뷰는 직접 읽고 고쳐서 올리는 게 좋아요.</p></div>',
+  '<li><a href="https://navercorp.com/media/pressReleasesDetail?seq=34203" target="_blank" rel="noopener">네이버 보도자료 — 리뷰 관리 솔루션 등 온서비스 AI 사례(2025년 12월 22일)</a></li><li><a href="https://biz.sbs.co.kr/amp/article/20000303863" target="_blank" rel="noopener">SBS Biz — 네이버 플레이스 AI 리뷰 관리 도입(2026년 4월 13일)</a></li>'),
+]
+for path, short, brand, items, title, desc, factbox, src in _PLAT:
+    _b = ('<h1>%s 리뷰 답글 예시 %d개 — 사장님 답글 복사해서 쓰기</h1>%%%%DATES%%%%' % (short, len(items)) + _RVNAV
+          + '<p>%s 리뷰는 다음 손님이 주문 · 방문 전에 꼭 보는 곳이에요. 상황별 완성 답글을 [대괄호]만 바꿔 쓰세요. 더 많은 상황은 <a href="/review-reply/">리뷰 답글 예시 30</a>, 험한 리뷰는 <a href="/bad-review-reply/">악성 리뷰 답글</a>을 보세요.</p>' % short
+          + factbox + _RVJS + '<h2 id="list">%s 상황별 답글</h2>' % short)
+    for sit, txt in items:
+        _b += _rvcard(sit, txt)
+    _b += _RVTAIL + '<h2>출처</h2><ul class="small">' + src + _RVLAW + '</ul>'
+    page(path, title, desc, '%s 리뷰 답글' % short, _b,
+         [('%s 리뷰 답글은 어떻게 쓰면 좋아요?' % short, '리뷰에 나온 내용 한 가지를 짚고, 고마움이나 사과 → 바꿀 점 → 다음 방문 순서로 3~4문장이면 충분해요.'),
+          ('이 자료는 %s 공식 자료예요?' % brand, '아니요. AI만렙이 독립적으로 만든 예시예요. 리뷰 정책은 %s 사장님 고객센터에서 최신 내용을 확인하세요.' % brand)],
+         '%s 리뷰 답글' % short)
+    _addsm(path)
+print('review pages ok')
 
 # ===== /training/ 기업·소상공인 AI 실무 교육 (초안: 가격은 회장님 확정 전이라 noindex·메뉴 미연결) =====
 BIZ_PRICE = {}  # 예: {'starter': '29만 원'} — 회장님이 확정하면 채우고 noindex 해제
@@ -1543,7 +1627,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
-                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
+                       ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
         ('📚 배우기', [('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
                      ('/chatgpt-free-vs-paid/', '챗GPT 무료 vs 유료', None, ''), ('/chatgpt-not-working/', '챗GPT 안 될 때', None, '')]),
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
