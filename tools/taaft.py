@@ -657,7 +657,7 @@ CALC = CALC + CMP
 print('calc compare', len(_KR), len(_US))
 out_c = page('/calc/', 'AI 구독료 계산기 - 챗GPT·클로드·제미나이 한 달 원화로 얼마? | AI만렙',
               '챗GPT Plus·Go, 클로드 Pro, 제미나이 AI Pro, 그록, 미드저니, 수노 등 AI 구독을 체크하면 한 달·1년 요금을 원화로 계산. 공식 요금표로 확인한 AI %d개의 가장 싼 유료 요금 비교표(원화·달러 구분) 포함.' % (len(_KR) + len(_US)),
-              'AI 구독료 계산기', CALC, [('챗GPT Plus 원화로 얼마예요?', '미국 가격 월 20달러예요. 환율과 카드 해외 결제 수수료에 따라 원화 금액이 달라지니, 계산기에 내 카드 환율을 넣어 보세요. 한국 앱 결제는 원화 고정 가격이 따로 있어요.')], 'AI 구독료 계산기')
+              'AI 구독료 계산기', CALC, [('챗GPT Plus 원화로 얼마예요?', '챗GPT 한국 요금표 기준 Plus는 월 29,000원, Go는 월 13,000원이에요(2026-12-03 AI만렙 확인). 결제 화면에 나오는 금액이 최종이에요. 달러로 결제하는 다른 AI는 위 계산기에 내 카드 환율을 넣어 원화로 바꿔 보세요.')], 'AI 구독료 계산기')
 sm = open('sitemap.xml').read()
 if '/calc/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/calc/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
