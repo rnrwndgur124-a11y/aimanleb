@@ -677,6 +677,21 @@ TASKS = {
     'cartoon-photo': ('사진을 만화·캐릭터로 바꾸는 AI', '이미지·디자인', '🎨', '사진 만화 변환 AI 캐릭터 프로필 지브리 스타일 사진 그림으로', ''),
     'webtoon': ('웹툰·만화 만드는 AI', '이미지·디자인', '💭', 'AI 웹툰 만들기 만화 그리기 AI 같은 캐릭터 유지 컷 만화', ''),
     'landing-page': ('홈페이지·랜딩 페이지 만드는 AI', '코딩', '🏠', 'AI 홈페이지 만들기 랜딩 페이지 제작 코딩 없이 가게 홈페이지', ''),
+    'talking-photo': ('사진을 말하게 하는 AI', '영상', '🗣️', '사진 말하는 영상 AI 토킹 포토 사진 립싱크 아바타 영상', ''),
+    'music-video': ('뮤직비디오 만드는 AI', '영상', '🎞️', 'AI 뮤직비디오 만들기 노래 영상 만들기 음악 영상 AI', ''),
+    'inbox': ('메일함 정리해 주는 AI', '업무', '📥', '메일 정리 AI 받은편지함 자동 분류 메일 답장 초안 이메일 앱', ''),
+    'paper-write': ('논문 쓰기 도와주는 AI', '공부·검색', '🎓', '논문 작성 AI 영어 논문 교정 참고문헌 정리 연구 글쓰기', ''),
+    'plagiarism': ('표절 검사 AI', '공부·검색', '🔍', '표절 검사 사이트 카피킬러 유사도 검사 과제 표절 확인', ''),
+    'ai-api': ('AI API 쓰는 개발 플랫폼', '코딩', '🔌', 'AI API 저렴한 LLM API 모델 API 플랫폼 이미지 생성 API', ''),
+    'clip': ('긴 영상을 쇼츠로 잘라 주는 AI', '영상', '✂️', '쇼츠 자동 생성 롱폼 쇼츠 변환 하이라이트 자르기 AI 클립', ''),
+    'audiobook': ('오디오북·읽어 주는 AI', '목소리·음악', '🎧', '오디오북 만들기 AI 책 읽어주는 AI 문서 음성 변환 듣기', ''),
+    'card-news': ('카드뉴스 만드는 AI', '이미지·디자인', '🗂️', '카드뉴스 만들기 AI 인스타 카드뉴스 템플릿 자동', ''),
+    'detail-page': ('상세페이지 만드는 AI', '이미지·디자인', '🛒', '상세페이지 제작 AI 스마트스토어 상세페이지 쇼핑몰 상품 소개 이미지', ''),
+    'contract': ('계약서 읽고 정리해 주는 AI', '업무', '📝', '계약서 검토 AI 계약서 요약 독소 조항 찾기 PDF 계약서', ''),
+    'english-write': ('영어 글쓰기·영작 첨삭 AI', '글쓰기·대화', '🔤', '영작 AI 영어 첨삭 영어 이메일 교정 영문법 검사', ''),
+    'browser-ext': ('크롬 확장으로 쓰는 AI', '업무', '🧩', 'AI 크롬 확장 프로그램 웹페이지 요약 유튜브 요약 확장', ''),
+    'call-summary': ('통화 녹음 요약 AI', '업무', '📞', '통화 녹음 요약 AI 통화 내용 정리 전화 요약 앱', ''),
+    'floor-plan': ('평면도·집 꾸미기 AI', '이미지·디자인', '📐', '평면도 그리기 AI 3D 집 꾸미기 인테리어 배치 시뮬레이션', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -735,6 +750,21 @@ EXTRA_TASKS.update({
  'cartoon-photo': ['snow', 'epik', 'b612', 'meitu', 'lensa', 'chatgpt', 'gemini'],
  'webtoon': ['tooning', 'openart', 'leonardo', 'midjourney', 'chatgpt'],
  'landing-page': ['framer', 'wix', 'durable', '10web', 'hostinger-ai', 'webflow', 'relume', 'lovable'],
+ 'talking-photo': ['d-id', 'hedra', 'heygen', 'vidnoz', 'aistudios'],
+ 'music-video': ['kaiber', 'runway', 'pika', 'kling', 'hailuo', 'luma'],
+ 'inbox': ['superhuman', 'shortwave', 'spark-mail', 'fyxer'],
+ 'paper-write': ['jenni', 'paperpal', 'scispace', 'wordvice', 'scite', 'scholarcy'],
+ 'plagiarism': ['copykiller', 'copyleaks', 'turnitin', 'scribbr', 'gptzero'],
+ 'ai-api': ['together-ai', 'replicate', 'fal', 'huggingface', 'google-ai-studio', 'openrouter'],
+ 'clip': ['opus-clip', 'klap', 'vizard', 'submagic'],
+ 'audiobook': ['elevenlabs', 'naturalreader', 'speechify', 'typecast', 'murf'],
+ 'card-news': ['miricanvas', 'canva', 'tooning', 'mangoboard', 'adobe-express'],
+ 'detail-page': ['miricanvas', 'canva', 'pippit', 'photoroom'],
+ 'contract': ['adobe-acrobat-ai', 'claude', 'chatgpt', 'harvey'],
+ 'english-write': ['wordvice', 'grammarly', 'quillbot', 'languagetool', 'deepl'],
+ 'browser-ext': ['sider', 'maxai', 'harpa', 'monica', 'merlin', 'glasp'],
+ 'call-summary': ['adot', 'galaxy-ai', 'plaud'],
+ 'floor-plan': ['planner5d', 'homestyler', 'roomgpt', 'collov'],
 })
 _ix = {t[0]: t for t in TOOLS}
 for _k, _sl in EXTRA_TASKS.items():
