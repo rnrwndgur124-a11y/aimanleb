@@ -369,9 +369,34 @@ import hashlib as _hl, json as _js
 _DP = [t for t in LIVE if t['s'] in GUIDE and t['fr'] in ('Y', 'L') and not t['st'] and '줘' in (GUIDE[t['s']].get('q') or '') and not set(tasks_of(t)) & {'coding', 'code-review', 'agent-builder', 'open-source', 'local'}]
 _DP.sort(key=lambda t: _hl.md5(('d' + t['s']).encode()).hexdigest())
 _DJ = [[t['s'], t['n'], t['d'], (GUIDE[t['s']].get('good') or [''])[0], GUIDE[t['s']]['q'], color(t['s']), FREE[t['fr']]] for t in _DP]
-_js.dump(_DJ, open('assets/daily.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-_dn = (datetime.date.today() - datetime.date(1970, 1, 1)).days
-_d0 = _DJ[_dn % len(_DJ)] if _DJ else None
+_DBY = {x[0]: x for x in _DJ}
+# 날짜별 「오늘의 AI」 일정: 한 번 정한 날은 바뀌지 않게 저장
+_SF = os.path.join(HERE, 'daily_sched.json')
+try:
+    _SCH = _js.load(open(_SF, encoding='utf-8'))
+except Exception:
+    _SCH = {}
+_today = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
+_today = _today.date()
+if not _SCH:
+    _SCH[_today.isoformat()] = 'submagic' if 'submagic' in _DBY else _DJ[0][0]
+_used = list(_SCH.values())
+_cyc = [x[0] for x in _DJ]
+for _k in range(-30, 61):
+    _ds = (_today + datetime.timedelta(days=_k)).isoformat()
+    if _ds in _SCH and _SCH[_ds] in _DBY:
+        continue
+    if _k < 0 and _ds not in _SCH:
+        continue
+    _recent = set(_used[-120:])
+    _pick = next((c for c in _cyc if c not in _recent), None) or _cyc[(_today.toordinal() + _k) % len(_cyc)]
+    _SCH[_ds] = _pick; _used.append(_pick)
+_SCH = dict(sorted(_SCH.items()))
+_js.dump(_SCH, open(_SF, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+_DOUT = {d: _DBY[sl] for d, sl in _SCH.items() if sl in _DBY and d >= (_today - datetime.timedelta(days=1)).isoformat()}
+_js.dump(_DOUT, open('assets/daily.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_d0 = _DBY.get(_SCH.get(_today.isoformat()))
+_dn = _today.toordinal()
 if _d0:
     _DB = ('<!--DAILY--><section id="daily" style="max-width:980px;margin:0 auto 18px;padding:0 2px"><style>#daily .dc,#daily .dc p{white-space:normal;text-align:left}#daily .dc{border:1px solid #e3e5f0;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#fff,#f7f5ff);color:#1d1d2b}'
            '#daily .dk{font-size:13px;font-weight:800;color:#5b4cf0;letter-spacing:.02em}#daily .dn{display:flex;align-items:center;gap:10px;margin:6px 0 4px}#daily .di{width:38px;height:38px;border-radius:11px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}'
@@ -385,11 +410,11 @@ if _d0:
            '<button type="button" id="dcp">첫 질문 복사</button><a class="dl p" id="dgo" href="/tool/%s/">쓰는 법 보기 →</a><a class="dl" href="/daily/">지난 오늘의 AI</a>'
            '<p style="margin:6px 0 0"><small>매일 자정에 다른 AI로 바뀌어요. 내일 또 와서 확인하세요.</small></p></div>'
            '<script>(function(){var n=Math.floor((Date.now()+324e5)/864e5),D=new Date(n*864e5);document.getElementById("ddate").textContent=(D.getUTCMonth()+1)+"월 "+D.getUTCDate()+"일";'
-           'if(n!==%d){fetch("/assets/daily.json").then(function(r){return r.json()}).then(function(A){var x=A[n%%A.length];if(!x)return;'
+           'var ds=D.toISOString().slice(0,10);if(ds!=="%s"){fetch("/assets/daily.json").then(function(r){return r.json()}).then(function(A){var x=A[ds];if(!x)return;'
            'var $=function(i){return document.getElementById(i)};$("dic").style.background=x[5];$("dic").textContent=x[1].charAt(0);$("dnm").textContent=x[1];$("dnm").href=$("dgo").href="/tool/"+x[0]+"/";'
            '$("dfr").textContent=x[6];$("dds").textContent=x[2];$("dgd").textContent="👍 "+x[3];$("dqq").textContent=x[4]}).catch(function(){})}'
            'document.getElementById("dcp").onclick=function(){var t=document.getElementById("dqq").textContent,b=this;try{navigator.clipboard.writeText(t)}catch(e){}b.textContent="복사됨 ✓";setTimeout(function(){b.textContent="첫 질문 복사"},1500)}})();</script></section><!--/DAILY-->'
-           % (_d0[5], E(_d0[1][0]), _d0[0], E(_d0[1]), E(_d0[6]), E(_d0[2]), E(_d0[3]), E(_d0[4]), _d0[0], _dn))
+           % (_d0[5], E(_d0[1][0]), _d0[0], E(_d0[1]), E(_d0[6]), E(_d0[2]), E(_d0[3]), E(_d0[4]), _d0[0], _today.isoformat()))
     _hh = open('index.html', encoding='utf-8').read()
     _hh = re.sub(r'<!--DAILY-->.*?<!--/DAILY-->', '', _hh, flags=re.S)
     if '<!--/ETABS-->' in _hh:
@@ -398,18 +423,20 @@ if _d0:
     # 지난 오늘의 AI (최근 30일 + 다음 7일은 숨김)
     _rows = []
     for _k in range(0, 30):
-        _x = _DJ[(_dn - _k) % len(_DJ)]
-        _dt = datetime.date(1970, 1, 1) + datetime.timedelta(days=_dn - _k)
+        _dt = _today - datetime.timedelta(days=_k)
+        _x = _DBY.get(_SCH.get(_dt.isoformat()))
+        if not _x:
+            continue
         _rows.append('<li><b>%d월 %d일</b> <a href="/tool/%s/">%s</a> — %s</li>' % (_dt.month, _dt.day, _x[0], E(_x[1]), E(_x[2])))
     _dly = (CSS + PCSS + '<span class="meta" style="color:var(--brand);font-weight:700">🌟 오늘의 AI</span><h1>오늘의 AI — 매일 하나씩, 바로 써 보는 AI 소개</h1>' + '%%DATES%%'
-            + '<p>AI만렙 첫 화면에는 매일 자정마다 <b>무료로 써 볼 수 있는 AI 하나</b>가 바뀌어 나와요. 잘하는 것 한 줄과 복사해서 바로 넣는 첫 질문까지 함께. 아래는 최근 30일 동안 소개한 AI예요.</p>'
+            + '<p>AI만렙 첫 화면에는 매일 자정마다 <b>무료로 써 볼 수 있는 AI 하나</b>가 바뀌어 나와요. 잘하는 것 한 줄과 복사해서 바로 넣는 첫 질문까지 함께. 아래는 지금까지 소개한 AI예요(최근 30일).</p>'
             + '<ul class="rel3" style="list-style:none;padding-left:0">%s</ul>' % ''.join(_rows)
             + '<p><a class="cta" href="/">오늘의 AI 보러 가기 →</a> <a class="cta g" href="/newsletter/">📮 매주 메일로 받기</a></p>' + GCSS)
     page('/daily/', '오늘의 AI - 매일 하나씩 소개하는 무료로 써 보는 AI (최근 30일) | AI만렙',
          '매일 자정 바뀌는 「오늘의 AI」: 무료로 써 볼 수 있는 AI 하나와 잘하는 것, 복사해서 바로 쓰는 첫 질문. 최근 30일 목록.',
          '오늘의 AI', _dly, [('오늘의 AI는 어떻게 고르나요?', 'AI만렙이 쓰는 법을 정리해 둔 AI 중 무료로 시작할 수 있는 것을 날마다 돌아가며 소개해요. 광고를 받고 고르지 않아요.')], '오늘의 AI')
     _addsm('/daily/')
-    print('daily pool', len(_DJ), 'today', _d0[0])
+    print('daily pool', len(_DJ), 'today', _d0[0], 'sched', len(_SCH))
 
 # ── AI 상세: 이 AI를 많이 쓰는 직업 (직업별 AI로 연결) ──
 _ri = 0
