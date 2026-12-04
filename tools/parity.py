@@ -188,7 +188,7 @@ MINI = [
                      ('/baemin-review-reply/', '🛵', '배민 리뷰 답글', '배달 앱 리뷰 상황별'),
                      ('/biz-ai-templates/', '📋', '사장님 AI 템플릿', '리뷰·홍보·응대 요청문 복사')]),
     ('✍️ 빈칸 채우면 완성되는 요청문', [('/how/%s/#kit' % k, '🧰', _KIT_NAME.get(k, k), _KITS[k].get('ready_title', '')) for k in _KITS if os.path.exists('how/%s/index.html' % k)]),
-    ('🎡 재미로', [('/playground/', '🔮', 'AI 놀이터', '운세·사주·궁합·타로·꿈해몽·MBTI·삼행시'), ('/prompts/', '📎', '프롬프트 모음', '복사해서 바로 쓰는 요청문')]),
+    ('🎡 재미로', [('/quiz/', '🧠', '오늘의 AI 상식 퀴즈', '하루 5문제, 연속 기록·결과 공유'), ('/playground/', '🔮', 'AI 놀이터', '운세·사주·궁합·타로·꿈해몽·MBTI·삼행시'), ('/prompts/', '📎', '프롬프트 모음', '복사해서 바로 쓰는 요청문')]),
 ]
 _nm = sum(len(L) for _, L in MINI)
 _mb = (CSS + PCSS + '<style>.mtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:8px 0 20px}.mtg a{display:flex;gap:10px;align-items:flex-start;border:1px solid #e3e5f0;border-radius:14px;padding:12px;background:#fff;text-decoration:none;color:inherit}'
@@ -206,7 +206,7 @@ C['mini'] = _nm
 print('mini-tools', _nm)
 
 # ---------- 첫 화면: 종류별 탭 줄 (도구·할 일·회사·나라·모음·모델·뉴스…) ----------
-_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/popular/', '🔥', '인기 AI', None), ('/ai-ranking/', '🏅', 'AI 성능 순위', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/for/', '👥', '직업별', len(ROLES)),
+_ET = [('/new/', '🆕', '새로 나온 AI', C.get('new_week')), ('/daily/', '🌟', '오늘의 AI', None), ('/level/', '🎮', '내 AI 레벨', None), ('/quiz/', '🧠', '오늘의 퀴즈', None), ('/popular/', '🔥', '인기 AI', None), ('/ai-ranking/', '🏅', 'AI 성능 순위', None), ('/tools/', '🧠', 'AI 도구', C.get('ai')), ('/tasks/', '✅', '할 일', C.get('tasks')), ('/flow/', '🧩', 'AI 조합', None), ('/for/', '👥', '직업별', len(ROLES)),
        ('/companies/', '🏢', '회사', C.get('companies')), ('/countries/', '🌍', '나라', C.get('countries')), ('/lists/', '📚', '모음집', C.get('lists')),
        ('/free/', '💚', '무료 AI', C.get('free')), ('/models/', '🧩', 'AI 모델', C.get('models')), ('/news/', '📰', '뉴스', C.get('news')),
        ('/prompts/', '📎', '프롬프트', C.get('prompts')), ('/deals/', '🎁', '혜택', C.get('deals')), ('/events/', '📅', '행사', C.get('events')),
@@ -1060,3 +1060,51 @@ if '<h2>자주 묻는 질문</h2>' in _lh:
     _lh = _lh.replace('<h2>자주 묻는 질문</h2>', '<!--LFL--><h2>🧩 레벨 올리기 좋은 AI 조합 레시피</h2><p>AI 하나만 쓰던 단계에서, 여러 AI를 이어 일 하나를 끝내 보면 레벨이 가장 빨리 올라요.</p><ul>' + ''.join('<li><a href="/flow/%s/">%s AI로 %s</a> <span class="small" style="color:#888;white-space:nowrap">— %d단계</span></li>' % (g['s'], g['e'], E(g['n']), len(g['_st'])) for g in _lp) + '</ul><!--/LFL--><h2>자주 묻는 질문</h2>', 1)
     open('level/index.html', 'w', encoding='utf-8').write(_lh)
     print('level flows ok')
+
+# ── /quiz/ 오늘의 AI 상식 퀴즈 (용어 사전으로 매일 5문제, 연속 기록은 이 기기에만) ──
+import html as _html
+_W = []
+for _m in re.finditer(r'<div class="wd" data-g="([^"]*)" data-k="[^"]*"><em>[^<]*</em><b>([^<]*)</b><span>([^<]*)</span>', open('words/index.html', encoding='utf-8').read()):
+    _g, _t, _d = (_html.unescape(x) for x in _m.groups())
+    _base = _t.split(' (')[0].strip()
+    if _base and _base.lower() not in _d.lower():
+        _W.append([_t, _d, _g])
+_qzj = _js.dumps(_W, ensure_ascii=False)
+_qb = (CSS + PCSS + '<style>.qz2{border:1px solid #e3e5f0;border-radius:16px;padding:14px;background:#fff;margin:10px 0 16px}.qz2 .bar{height:6px;background:#eef0f6;border-radius:99px;overflow:hidden;margin-bottom:10px}.qz2 .bar i{display:block;height:100%;background:#5b4cf0}'
+       '.qz2 .df{font-size:17px;line-height:1.6;margin:6px 0 12px;font-weight:700}.qz2 .op{display:grid;gap:8px}.qz2 .op button{text-align:left;border:1px solid #d9dcef;background:#fafaff;border-radius:12px;padding:11px 12px;font-size:16px;cursor:pointer;font-family:inherit}'
+       '.qz2 .op button.ok{background:#e8f7ee;border-color:#1e9e6a;font-weight:800}.qz2 .op button.no{background:#fff0ee;border-color:#e5484d}.qz2 .ex{margin:10px 0 0;font-size:14.5px;color:#444}.qz2 .nx{margin-top:12px;border:0;background:#5b4cf0;color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}'
+       '.qz2 .big{font-size:34px;font-weight:900;color:#5b4cf0;margin:4px 0}.qz2 .em{font-size:26px;letter-spacing:2px}.qz2 .st{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.qz2 .st span{background:#eef0ff;color:#3b2fd0;border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">🧠 오늘의 퀴즈</span><h1>오늘의 AI 상식 퀴즈 — 하루 5문제, 1분이면 끝</h1>' + '%%DATES%%'
+       + '<p>AI 뉴스에 자주 나오는 말(LLM, 토큰, 할루시네이션…)을 매일 5문제로 익혀요. 문제는 <b>매일 자정에 바뀌고</b>, 연속 기록은 이 기기에만 저장돼요. 가입 없이 바로 풀어요.</p>'
+       + '<div class="qz2" id="qz2"><p>불러오는 중…</p></div>'
+       + '<p class="small" style="color:#777">문제는 <a href="/words/">AI 용어 사전 %d개</a>에서 나와요. 틀린 용어는 사전에서 다시 보면 오래 기억돼요.</p>' % len(_W)
+       + '<script>(function(){var W=' + _qzj + ',B=document.getElementById("qz2");'
+       'function day(){var d=new Date(Date.now()+324e5);return d.toISOString().slice(0,10)}var D=day(),N=Math.floor((Date.now()+324e5)/864e5);'
+       'function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}var R=rng(N*7919+13);'
+       'function pick(n,ex){var o=[];var g=0;while(o.length<n&&g<500){g++;var i=Math.floor(R()*W.length);if(o.indexOf(i)<0&&ex.indexOf(i)<0)o.push(i)}return o}'
+       'var Qs=pick(5,[]).map(function(i){var same=W.map(function(w,j){return j}).filter(function(j){return j!==i&&W[j][2]===W[i][2]});var ds=[];var g=0;while(ds.length<3&&g<300){g++;var pool=(same.length>=3&&R()<0.7)?same:W.map(function(w,j){return j});var j=pool[Math.floor(R()*pool.length)];if(j!==i&&ds.indexOf(j)<0)ds.push(j)}'
+       'var op=ds.concat([i]);for(var k=op.length-1;k>0;k--){var r=Math.floor(R()*(k+1));var t=op[k];op[k]=op[r];op[r]=t}return{a:i,op:op}});'
+       'var S={};try{S=JSON.parse(localStorage.getItem("am_qz")||"{}")||{}}catch(e){}var res=[],q=0;'
+       'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
+       'function show(){var Q=Qs[q];B.innerHTML="<div class=\\"bar\\"><i style=\\"width:"+(q/5*100)+"%\\"></i></div><div class=\\"small\\" style=\\"color:#888\\">"+(q+1)+" / 5 · "+esc(W[Q.a][2])+"</div><div class=\\"df\\">"+esc(W[Q.a][1])+"</div><p class=\\"small\\" style=\\"margin:0 0 8px;color:#666\\">이 뜻에 맞는 말은?</p><div class=\\"op\\">"+Q.op.map(function(j){return"<button type=\\"button\\" data-j=\\""+j+"\\">"+esc(W[j][0])+"</button>"}).join("")+"</div><div class=\\"ex\\"></div>";'
+       'B.querySelectorAll(".op button").forEach(function(b){b.onclick=function(){if(B.querySelector(".op .ok"))return;var j=+b.dataset.j,ok=j===Q.a;res.push(ok?1:0);B.querySelectorAll(".op button").forEach(function(x){if(+x.dataset.j===Q.a)x.className="ok";else if(x===b)x.className="no"});'
+       'B.querySelector(".ex").innerHTML=(ok?"⭕ 맞았어요!":"❌ 정답은 「"+esc(W[Q.a][0])+"」예요.")+" <button type=\\"button\\" class=\\"nx\\">"+(q<4?"다음 문제 →":"결과 보기")+"</button>";B.querySelector(".nx").onclick=function(){q++;q<5?show():done()}}})}'
+       'function done(){var sc=res.reduce(function(a,b){return a+b},0),y=new Date((N-1)*864e5).toISOString().slice(0,10);if(S.last!==D){S.streak=(S.last===y?(S.streak||0):0)+1;S.last=D;S.best=Math.max(S.best||0,S.streak);S.total=(S.total||0)+1}S[D]=sc;try{localStorage.setItem("am_qz",JSON.stringify(S))}catch(e){}'
+       'var em=res.map(function(x){return x?"🟩":"🟥"}).join(""),txt="AI만렙 오늘의 AI 퀴즈 "+D.slice(5).replace("-","/")+"\\n"+em+" "+sc+"/5 · 연속 "+S.streak+"일\\nhttps://aimanleb.com/quiz/";'
+       'var wrong=Qs.filter(function(Q,i){return!res[i]});B.innerHTML="<div class=\\"small\\" style=\\"color:#888\\">오늘의 결과</div><div class=\\"big\\">"+sc+" / 5</div><div class=\\"em\\">"+em+"</div><div class=\\"st\\"><span>🔥 연속 "+S.streak+"일</span><span>🏆 최고 "+S.best+"일</span><span>📅 푼 날 "+S.total+"일</span></div>"'
+       '+(wrong.length?"<p><b>다시 볼 말</b><br>"+wrong.map(function(Q){return"「"+esc(W[Q.a][0])+"」 — "+esc(W[Q.a][1])}).join("<br>")+"</p>":"<p>전부 맞혔어요! 🎉</p>")+"<button type=\\"button\\" class=\\"nx\\" id=\\"qsh\\">결과 복사해서 자랑하기</button><p class=\\"small\\" style=\\"color:#777;margin-top:10px\\">내일 자정에 새 문제가 나와요. 내일 또 와서 연속 기록을 이어 가세요!</p>";'
+       'document.getElementById("qsh").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="복사했어요 ✓"},function(){prompt("복사해서 보내세요",txt)})}}'
+       'if(S[D]!==undefined){res=[];B.innerHTML="<p>오늘 퀴즈는 이미 풀었어요: <b>"+S[D]+" / 5</b> · 🔥 연속 "+(S.streak||1)+"일</p><button type=\\"button\\" class=\\"nx\\" id=\\"qre\\">한 번 더 풀기(기록은 그대로)</button><p class=\\"small\\" style=\\"color:#777;margin-top:10px\\">내일 자정에 새 문제가 나와요.</p>";document.getElementById("qre").onclick=function(){q=0;res=[];show();done=function(){var sc=res.reduce(function(a,b){return a+b},0);B.innerHTML="<div class=\\"big\\">"+sc+" / 5</div><p class=\\"small\\">다시 푼 결과는 기록에 넣지 않아요.</p>"}}}else show()})();</script>'
+       + GCSS)
+page('/quiz/', '오늘의 AI 상식 퀴즈 - 하루 5문제로 AI 용어 익히기 (매일 새 문제) | AI만렙',
+     'LLM·토큰·할루시네이션·에이전트 같은 AI 용어를 매일 5문제 퀴즈로 익혀요. 자정마다 새 문제, 연속 기록, 결과 공유. 가입 없이 무료.',
+     '오늘의 퀴즈', _qb, [('문제는 언제 바뀌어요?', '한국 시간 자정마다 새 5문제로 바뀌어요. 같은 날에는 누가 풀어도 같은 문제가 나와서 친구와 점수를 비교할 수 있어요.'),
+                       ('기록은 어디에 저장돼요?', '연속 기록과 점수는 이 기기의 브라우저에만 저장되고 AI만렙 서버로 보내지 않아요.')], '오늘의 AI 상식 퀴즈')
+_addsm('/quiz/')
+print('quiz words', len(_W))
+_wh = open('words/index.html', encoding='utf-8').read()
+_wh = re.sub(r'<!--WQZ-->.*?<!--/WQZ-->', '', _wh, flags=re.S)
+_m = re.search(r'<div class="srch"', _wh) or re.search(r'<h2', _wh)
+if _m:
+    _wh = _wh[:_m.start()] + '<!--WQZ--><div class="box" style="margin:8px 0 14px">🧠 외운 만큼 맞혀 보세요 → <a href="/quiz/"><b>오늘의 AI 상식 퀴즈(하루 5문제)</b></a></div><!--/WQZ-->' + _wh[_m.start():]
+    open('words/index.html', 'w', encoding='utf-8').write(_wh)
