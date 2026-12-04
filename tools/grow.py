@@ -656,6 +656,8 @@ out += how_paths
 # how 허브
 b = '<span class="meta" style="color:var(--brand);font-weight:700">🛠 AI 활용법 · %d가지</span><h1>AI로 이것까지 된다 — 상황별 사용법 %d가지</h1>' % (len(HOW), len(HOW))
 b += '<p>엑셀 수식, 자기소개서, 회의록, 시험 공부, 노래 만들기까지. 상황을 고르면 추천 AI와 바로 복사해 쓰는 프롬프트가 나와요.</p>'
+_kn = {x[0]: x[1] for x in HOW}
+b += '<div class="box"><b>🧰 실전 키트가 있는 활용법</b> <span class="small">— 칸만 채우면 요청문 완성 + 바로 쓰는 결과물</span><p class="chips">' + ''.join('<a href="/how/%s/#kit">%s</a>' % (k, _kn.get(k, k)) for k in KITS if k in _kn) + '</p></div>'
 groups = {}
 for slug, name, who, *_ in HOW: groups.setdefault(who.split(' · ')[0], []).append((slug, name))
 for g, L in groups.items():
