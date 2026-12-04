@@ -1123,3 +1123,41 @@ _dh = re.sub(r'<!--DQZ-->.*?<!--/DQZ-->', '', _dh, flags=re.S)
 if '<h2>자주 묻는 질문</h2>' in _dh:
     _dh = _dh.replace('<h2>자주 묻는 질문</h2>', '<!--DQZ--><div class="box" style="margin:14px 0">🧠 매일 하나 더: <a href="/quiz/"><b>오늘의 AI 상식 퀴즈(5문제)</b></a> · 🎮 <a href="/level/">내 AI 레벨 진단</a></div><!--/DQZ--><h2>자주 묻는 질문</h2>', 1)
     open('daily/index.html', 'w', encoding='utf-8').write(_dh)
+
+# ── /youtube-ai-monetization/ AI 영상 유튜브 수익 창출 정책 정리 ──
+_ym = (CSS + PCSS + '<style>.ymk{display:grid;gap:10px;margin:10px 0 16px}.ymk div{border-radius:14px;padding:12px 14px}.ymk .n{background:#fff5f3;border:1px solid #f3cdc4}.ymk .y{background:#effaf3;border:1px solid #bfe6cc}.ymk b{display:block;margin-bottom:4px;font-size:16px}.ymk p{margin:2px 0;line-height:1.6}.ymc{list-style:none;padding:0}.ymc li{padding:7px 0;border-bottom:1px solid #eef0f6}.ymc li:before{content:"☐ ";color:#5b4cf0;font-weight:900}.src{font-size:13px;color:#777}</style>'
+       '<span class="meta" style="color:var(--brand);font-weight:700">📺 유튜브 수익 창출</span><h1>AI로 만든 유튜브 영상, 수익 창출 될까? — 2026년 유튜브 정책 정리</h1>' + '%%DATES%%'
+       + '<div class="box"><b>결론 3줄</b><ul><li><b>AI를 썼다는 이유만으로 수익 창출이 막히지는 않아요.</b> 유튜브는 AI로 이야기를 더 잘 만드는 크리에이터는 계속 수익을 낼 수 있다고 밝혔어요.</li>'
+       + '<li>막히는 건 <b>틀로 찍어 낸 듯 비슷한 영상을 대량으로 올리는 채널</b>, <b>자극·불쾌감으로 조회수를 끄는 영상</b>, <b>실존 인물처럼 만든 AI가 건강·돈·법 조언을 하는 영상</b>이에요.</li>'
+       + '<li>그래서 핵심은 <b>영상마다 내 기획·해설·편집이 들어갔느냐</b>예요.</li></ul></div>'
+       + '<h2>유튜브가 「진정성 없는 콘텐츠」로 보는 3가지</h2><p>유튜브는 수익 창출 정책의 「반복적인 콘텐츠」를 2025년 7월 「진정성 없는 콘텐츠(inauthentic content)」로 이름을 바꿨고, 2026년 7월에는 수익을 낼 수 없는 유형을 세 가지로 더 자세히 설명했어요.</p>'
+       + '<div class="ymk"><div class="n"><b>① 틀로 찍어 낸 반복 영상</b><p>AI·CGI·템플릿으로 만들어 영상끼리 차이가 거의 없는 영상이 채널을 채운 경우. AI 목소리가 같은 틀의 글을 읽기만 하는 영상, 남의 글·기사를 그대로 읽어 주는 영상이 대표적이에요.</p></div>'
+       + '<div class="n"><b>② 자극·불쾌감으로 조회수를 끄는 영상</b><p>보는 사람을 불안하거나 불쾌하게 만들어 조회수를 노리는 영상. 위험에 빠진 동물을 구조하는 장면을 일부러 연출한 영상 같은 경우로, AI로 만들었는지와 관계없이 제한될 수 있어요.</p></div>'
+       + '<div class="n"><b>③ 실존 인물을 흉내 낸 AI가 민감한 조언을 하는 영상</b><p>실제 사람처럼 만든 AI 아바타가 의료·투자·법률 같은 민감한 주제를 조언하는 채널은 수익을 낼 수 없어요.</p></div></div>'
+       + '<p class="src">출처: <a href="https://support.google.com/youtube/answer/1311392?hl=ko" rel="nofollow noopener" target="_blank">YouTube 고객센터 — 채널 수익 창출 정책</a> · <a href="https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/" rel="nofollow noopener" target="_blank">TechCrunch(2026.7.20)</a> · <a href="https://mobile.newsis.com/view/NISX20260726_0003723647" rel="nofollow noopener" target="_blank">뉴시스(2026.7.26)</a></p>'
+       + '<h2>이렇게 만들면 괜찮아요</h2><div class="ymk"><div class="y"><b>✅ AI는 도구, 이야기는 내 것</b><p>AI로 자료 조사·대본 초안·자막·그림을 만들어도, 주제 선정과 내 의견·경험·해설이 들어가면 AI를 쓴 것 자체는 문제가 아니에요.</p></div>'
+       + '<div class="y"><b>✅ 영상마다 다른 구성</b><p>같은 틀이라도 영상마다 새 정보·새 장면·내 결론이 있어야 해요. 「제목만 바꾼 같은 영상」이 반복되면 채널 전체가 위험해져요.</p></div>'
+       + '<div class="y"><b>✅ 실제처럼 보이는 AI 장면은 표시</b><p>실제 사람·장소·사건처럼 보이는 AI 영상·목소리는 업로드할 때 「변경되거나 합성된 콘텐츠」 항목에 표시하라고 유튜브가 안내해요.</p></div></div>'
+       + '<p class="small" style="color:#666">참고: 해설·클립·모음·리액션 영상을 보는 「재사용된 콘텐츠」 정책은 이번 설명과 별개로 그대로예요. 남의 영상을 쓸 땐 내 해설이 중심이어야 해요.</p>'
+       + '<h2>올리기 전 체크리스트 10</h2><ul class="ymc"><li>이 영상에만 있는 내 의견·경험·결론이 1분 이상 들어갔나</li><li>지난 영상들과 구성·장면이 충분히 다른가(제목만 바꾼 건 아닌가)</li><li>대본을 AI가 썼다면 내가 고치고 사실을 확인했나(숫자·이름·날짜)</li><li>남의 기사·글·영상을 그대로 읽거나 붙이지 않았나</li>'
+       + '<li>실제처럼 보이는 AI 장면·목소리면 「변경되거나 합성된 콘텐츠」를 표시했나</li><li>실존 인물 얼굴·목소리를 허락 없이 쓰지 않았나</li><li>건강·투자·법률 이야기를 AI 아바타가 단정적으로 조언하지 않나</li><li>배경음악·효과음·그림이 상업적으로 써도 되는 것인가</li><li>썸네일·제목이 영상 내용과 맞나(낚시 아닌가)</li><li>자극적인 장면으로 불안·불쾌감을 노리지 않았나</li></ul>'
+       + '<h2>관련 도구·방법</h2><ul><li><a href="/flow/youtube-shorts/">AI로 유튜브 쇼츠 한 편 만들기(5단계 조합)</a></li><li><a href="/how/youtube-script/">유튜브 대본 쓰는 법 + 요청문 키트</a></li><li><a href="/commercial/">AI별 상업적 이용(수익 영상에 써도 되나) 정리</a></li><li><a href="/task/shorts/">쇼츠·릴스 편집 AI</a> · <a href="/task/tts/">AI 목소리</a> · <a href="/task/subtitle/">자막 AI</a></li></ul>'
+       + '<p class="small" style="color:#777">※ 이 글은 유튜브 공식 안내와 보도를 바탕으로 한 요약이에요. 수익 창출 심사는 유튜브가 채널 전체를 보고 판단하니, 최신 기준은 YouTube 고객센터에서 확인하세요.</p>' + GCSS)
+page('/youtube-ai-monetization/', 'AI 영상 유튜브 수익 창출 될까? 2026 정책 정리 - 막히는 3가지와 체크리스트 | AI만렙',
+     'AI로 만든 유튜브 영상도 수익 창출 가능할까? 유튜브 「진정성 없는 콘텐츠」 정책(2026년 7월 설명)의 막히는 3가지 — 틀로 찍은 반복 영상, 자극 영상, 실존 인물 AI의 민감 조언 — 와 올리기 전 체크리스트 10.',
+     'AI 영상 수익 창출', _ym, [('AI로 만든 영상도 수익 창출이 돼요?', '네, AI를 썼다는 이유만으로 막히지는 않아요. 다만 틀로 찍어 낸 듯 비슷한 영상을 대량으로 올리거나, 자극적인 연출로 조회수를 노리거나, 실존 인물처럼 만든 AI가 건강·투자·법률 조언을 하는 채널은 수익을 낼 수 없어요.'),
+                               ('AI 목소리(TTS)로 읽어 주는 영상은요?', 'AI 목소리 자체가 문제는 아니에요. 같은 틀의 글을 AI 목소리로 읽기만 하는 영상이 반복되면 「진정성 없는 콘텐츠」로 볼 수 있어요. 영상마다 내 해설과 새 정보를 넣으세요.')],
+     'AI로 만든 유튜브 영상, 수익 창출 될까?')
+_put_ld('youtube-ai-monetization/index.html', [_crumb([('홈', '/'), ('AI 영상 수익 창출', '/youtube-ai-monetization/')])])
+_addsm('/youtube-ai-monetization/')
+for _fp in ('flow/youtube-shorts/index.html', 'flow/long-to-shorts/index.html', 'for/youtuber/index.html', 'task/shorts/index.html'):
+    try:
+        _h = open(_fp, encoding='utf-8').read()
+    except Exception:
+        continue
+    _h = re.sub(r'<!--YMN-->.*?<!--/YMN-->', '', _h, flags=re.S)
+    _a = '<h2>자주 묻는 질문</h2>'
+    if _a in _h:
+        _h = _h.replace(_a, '<!--YMN--><div class="box" style="margin:14px 0">📺 AI로 만든 영상, 수익 창출 될까? → <a href="/youtube-ai-monetization/"><b>2026 유튜브 정책 정리와 올리기 전 체크리스트</b></a></div><!--/YMN-->' + _a, 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+print('yt monetization ok')
