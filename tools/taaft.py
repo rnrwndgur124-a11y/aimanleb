@@ -31,7 +31,7 @@ CSS = ('<style>.tl2{list-style:none;margin:10px 0 18px;padding:0;border:1px soli
        '.tl2 .ds{margin:3px 0 5px;font-size:14.5px;line-height:1.5;color:#333}.bg{display:inline-block;font-size:11.5px;border-radius:99px;padding:2px 8px;margin:2px 4px 2px 0;background:#f1f2f8;color:#444;text-decoration:none}'
        '.bg.f{background:#e6f7ee;color:#127a3e}.bg.l{background:#fff4dc;color:#8a5a00}.bg.p{background:#fde8e8;color:#a12121}.bg.t:hover{background:#e7e5ff}.bg.x{background:#ffe4e4;color:#b00020;font-weight:700}'
        '.tl2 .sv{flex:none;border:1px solid #dde;background:#fff;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer;color:#999}.tl2 .sv.on{color:#f59e0b;border-color:#f5c56b;background:#fff8e6}'
-       '.tl2 .ag{font-size:12px;color:#888}.th2{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.th2 .ic{width:60px;height:60px;border-radius:16px;font-size:26px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}'
+       '.tl2 .ag{font-size:12px;color:#888}.tl2 .ra{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.tl2 .go{display:inline-block;background:#5b4cf0;color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:9px 12px;text-decoration:none;white-space:nowrap}.tl2 .go:hover{background:#4a3bd8}.bg.kr{background:#eef6ff;color:#1d4ed8}@media(max-width:520px){.tl2 li:has(>.ra){display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px}.tl2 .ra{grid-column:2;flex-direction:row;align-items:center;margin-top:8px}}.th2{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.th2 .ic{width:60px;height:60px;border-radius:16px;font-size:26px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}'
        '.th2 h1{margin:0;font-size:28px}.svbig{border:1px solid #f5c56b;background:#fff8e6;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0;font-size:15px}'
        '.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 18px}.tgrid a{display:flex;justify-content:space-between;gap:8px;border:1px solid #e3e5f0;border-radius:12px;padding:11px 13px;text-decoration:none;color:inherit;background:#fff}'
        '.tgrid a:hover{border-color:#5b4cf0}.tgrid b{font-weight:700}.tgrid small{color:#5b4cf0;font-weight:800}.warn{background:#fff1f1;border:1px solid #f3c0c0;border-radius:12px;padding:12px 14px;margin:10px 0}'
@@ -86,14 +86,17 @@ def row(t, show_tasks=True):
     _lp = low_price(t['s']) if price_date(t['s']) else ''
     if _lp:
         b += '<span class="bg" title="AI만렙이 공식 요금표로 확인한 가장 싼 유료 요금">💰 유료 %s부터</span>' % E(_lp.replace('/월', '/월'))
+    if t['nat'] == '한국':
+        b += '<span class="bg kr">🇰🇷 국산</span>'
     if t['st']:
         b = '<span class="bg x">⚠ 주의</span>' + b
     _tk = tasks_of(t)
     tk = (''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:2]) + ('<a class="bg t more" href="/tool/%s/">+%d</a>' % (t['s'], len(_tk) - 2) if len(_tk) > 2 else '')) if show_tasks else ''
     a = ago(t['add'])
     return ('<li data-d="%s"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
-            '<p class="ds">%s</p>%s%s</div><button class="sv" data-sv="%s" aria-label="보관함">☆</button></li>'
-            % (t['add'] or '', color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk, t['s']))
+            '<p class="ds">%s</p>%s%s</div><div class="ra">%s<button class="sv" data-sv="%s" aria-label="보관함">☆</button></div></li>'
+            % (t['add'] or '', color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk,
+               ('<a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener">써 보기 ↗</a>' % t['s']) if not t['st'].startswith('서비스 종료') else '', t['s']))
 
 
 def rank(ts):
