@@ -223,6 +223,7 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>')
 
 from aiguide import G as GUIDE
+from videos_data import VIDEOS, CHECKED as VCHECK
 
 
 def guide(t):
@@ -390,6 +391,8 @@ def hero(t, sims):
     if not dead:
         meta.append('<a href="#rt" class="hrt">★ <b class="hrta">–</b></a>')
         meta.append('<a href="#ck6">✅ 확인 %d/6</a>' % n)
+        if t['s'] in VIDEOS:
+            meta.append('<a href="#video">🎬 공식 영상</a>')
     if t['add']:
         meta.append('AI만렙 등록 %s' % t['add'].replace('-', '.'))
     btn = ('<div class="thb"><a class="cta go" href="/go/%s/" target="_blank" rel="nofollow noopener%s">써 보기 ↗</a><button class="svbig" data-sv="%s">☆ 보관함에 저장</button></div>'
@@ -426,6 +429,19 @@ THCSS = ('<style>.th3{display:flex;gap:16px;align-items:flex-start;margin:4px 0 
          '.tpm{min-width:0}</style>'
          '<script>(function(){function f(){var a=document.querySelector(".rta"),b=document.querySelector(".hrta");if(a&&b){b.textContent=a.textContent;var n=document.querySelector(".rtn");if(n&&/없음/.test(n.textContent))b.textContent="별점 주기"}}'
          'document.addEventListener("DOMContentLoaded",function(){f();var a=document.querySelector(".rta");if(a&&window.MutationObserver)new MutationObserver(f).observe(a,{childList:true,characterData:true,subtree:true})})})();</script>')
+YVCSS = ('<style>.yv{margin:12px 0}.yv .yvb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;background:#111;cursor:pointer}'
+         '.yv .yvb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}.yv .yvb:hover img{opacity:1}.yv .yvp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#ff0033;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}'
+         '.yv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block}.yv .yvc{margin-top:6px;color:#555;line-height:1.5}</style>'
+         '<script>document.addEventListener("click",function(e){var b=e.target.closest(".yvb");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.v+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title=b.getAttribute("aria-label")||"영상";b.replaceWith(f)});</script>')
+def vid_html(t, small=False):
+    v = VIDEOS.get(t['s'])
+    if not v:
+        return ''
+    vid, ttl, ch = v
+    lang = '한국어' if re.search('[가-힣]', ttl) else '영어'
+    return ('<div class="yv" id="video"><button type="button" class="yvb" data-v="%s" aria-label="%s 공식 영상 재생"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yvp">▶</span></button>'
+            '<div class="yvc small">🎬 <b>공식 영상</b> · %s 공식 유튜브 · %s — 「%s」 <a href="/videos/">AI 영상관 →</a></div></div>'
+            % (vid, E(t['n']), vid, E(ch), lang, E(ttl)))
 CKI = {'ok': '✓', 'half': '△', 'no': '✗', 'na': '－'}
 def checks_html(t):
     L = checks(t); n = sum(1 for _, (k, _) in L if k == 'ok')
@@ -462,6 +478,7 @@ for t in T:
             + (('<div class="box" style="margin:8px 0">%s</div>' % _NOTE[t['s']]) if t['s'] in _NOTE and TODAY <= '2026-12-20' else '')
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + (CKCSS + checks_html(t) if not t['st'].startswith('서비스 종료') else '')
+            + ((YVCSS + vid_html(t)) if t['s'] in VIDEOS and not t['st'].startswith('서비스 종료') else '')
             + ('%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
@@ -1245,6 +1262,32 @@ fbody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">�
          + '<div class="gq" style="background:#f0fbf3;border:1px solid #c6ecd0;border-radius:14px;padding:12px"><b>⚡ 처음이면 이 5개</b><p>' + ' · '.join('<a href="/tool/%s/"><b>%s</b></a>' % (s_, E(n_)) for s_, n_ in [(t['s'], t['n']) for t in T if t['s'] in ('chatgpt', 'gemini', 'notebooklm', 'perplexity', 'papago')]) + '</p></div>'
          + ''.join(fsec)
          + '<p><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a><a class="cta g" href="/price/">💰 가격대별 AI</a><a class="cta g" href="/compare/">⚖️ 나란히 비교</a></p>' + NOTE + SAVEJS)
+_VT = [t for t in T if t['s'] in VIDEOS and not t['st'].startswith('서비스 종료')]
+_VG = [('💬 대화·검색·업무', {'chat', 'search', 'research', 'summary', 'email', 'notes', 'meeting', 'translate', 'live-translate', 'agent', 'coding', 'web-app', 'ppt', 'phone-ai'}),
+       ('🎬 영상·유튜브', {'video', 'video-edit', 'shorts', 'subtitle', 'avatar', 'thumbnail', 'dubbing', 'data-analysis'}),
+       ('🎨 그림·디자인·음악·목소리', {'image', 'design', 'photo-edit', 'song', 'tts', 'bgm', 'logo'})]
+def _vcard(t):
+    vid, ttl, ch = VIDEOS[t['s']]
+    return ('<div class="vgc"><div class="yv"><button type="button" class="yvb" data-v="%s" aria-label="%s 공식 영상 재생"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yvp">▶</span></button></div>'
+            '<div class="vgt"><a href="/tool/%s/"><b>%s</b></a> <span class="small" style="color:#888">%s 공식</span><div class="small" style="color:#555">%s</div></div></div>'
+            % (vid, E(t['n']), vid, t['s'], E(t['n']), E(ch), E(ttl)))
+_used = set(); _vb = ''
+for _gn, _gk in _VG:
+    _ts = [t for t in rank(_VT) if t['s'] not in _used and set(tasks_of(t)) & _gk]
+    _used |= {t['s'] for t in _ts}
+    if _ts:
+        _vb += '<h2>%s <span class="small" style="color:#888">%d개</span></h2><div class="vgr">%s</div>' % (_gn, len(_ts), ''.join(_vcard(t) for t in _ts))
+_rest = [t for t in rank(_VT) if t['s'] not in _used]
+if _rest:
+    _vb += '<h2>🧰 그 밖의 AI</h2><div class="vgr">%s</div>' % ''.join(_vcard(t) for t in _rest)
+vbody = (CSS + YVCSS + '<style>.vgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:8px 0 18px}.vgc{border:1px solid #e6e8f0;border-radius:16px;padding:8px;background:#fff}.vgc .yv{margin:0}.vgt{padding:6px 4px 2px}.vgt a{text-decoration:none;color:inherit}</style>'
+         + '<span class="meta" style="color:var(--brand);font-weight:700">🎬 AI 영상관</span><h1>AI 영상관 — 회사가 직접 올린 공식 소개 영상 %d편</h1>' % len(_VT)
+         + '<p>글로만 보면 감이 안 오는 AI를 <b>만든 회사의 공식 유튜브 영상</b>으로 바로 보세요. 남의 리뷰·광고 영상은 넣지 않고, 공식 채널 이름을 확인한 영상만 모았어요(%s 확인). 누르면 이 화면에서 재생돼요.</p>' % VCHECK
+         + _vb + '<p class="small" style="color:#777">영상 제목은 원문 그대로예요. 영상이 내려가거나 바뀌면 고쳐요. 영상에 나오는 요금·기능은 나라마다 다를 수 있으니 AI 상세 페이지의 확인 정보를 같이 보세요.</p>' + SAVEJS + GCSS)
+page('/videos/', 'AI 영상관 - 챗GPT·제미나이·클로드 등 AI 공식 소개 영상 %d편 모음 | AI만렙' % len(_VT),
+     'AI를 만든 회사가 직접 올린 공식 소개·사용법 영상을 한곳에서. 대화·검색, 영상·유튜브, 그림·음악 AI %d개의 공식 유튜브 영상.' % len(_VT),
+     'AI 영상관', vbody, [('리뷰 영상도 있어요?', '아니요. AI를 만든 회사의 공식 채널 영상만 넣어요. 사용 후기는 AI 상세 페이지의 이용자 별점을 보세요.'),
+                         ('영상이 영어예요.', '해외 AI는 공식 영상이 영어인 경우가 많아요. 유튜브 자막의 자동 번역(한국어)을 켜면 볼 수 있어요.')], 'AI 영상관')
 page('/free/', '무료 AI 사이트 %d개 모음 (%d) - 분야별 무료로 쓰는 AI 추천 | AI만렙' % (len(FREE_T), TODAY_D.year),
      '돈 안 내고 시작하는 무료 AI %d개를 글쓰기·검색·그림·영상·목소리·업무·코딩 분야별로. 한국어 잘 되는 무료 AI %d개 표시.' % (len(FREE_T), len(kfree)),
      '무료 AI 모음', fbody, [('완전 무료 AI도 있어요?', '가입만 하면 무료로 시작하는 AI가 %d개예요. 대부분 더 많이 쓰거나 고급 기능은 유료예요.' % len(FREE_T)),
@@ -2068,6 +2111,8 @@ if TODAY <= '2026-12-20':
     _wk.insert(0, ('9', '<li><b>🇰🇷 곧 나와요</b> · <a href="/modu-ai/">정부 무료 AI 「모두의 AI」 12월 15일 출시 — 카톡·전화·TV로 쓰는 법</a></li>'))
 if TODAY <= '2026-12-20':
     _wk.insert(1, ('9', '<li><b>🧰 유튜버 새 도구</b> · <a href="/script-length/">대본 길이 계산기</a> · <a href="/thumbnail-preview/">썸네일 글자 미리보기</a> · <a href="/upload-check/">업로드 전 챕터 검사기</a></li>'))
+if TODAY <= '2026-12-19':
+    _wk.insert(1, ('9', '<li><b>🎬 새로 생김</b> · <a href="/videos/">AI 영상관 — 회사가 직접 올린 공식 소개 영상 %d편</a> · AI 상세마다 「AI만렙 확인 6가지」</li>' % len([t for t in T if t['s'] in VIDEOS])))
 if TODAY < '2027-02-01':
     _wk.insert(1, ('9', '<li><b>📺 유튜버</b> · <a href="/youtube-monetization-check/">2027년 2월 1일부터 수익 창출 기준 두 배(8,000시간·쇼츠 2,000만) — 내 채널 남은 숫자 계산기</a></li>'))
 _nw = len([t for t in LIVE if t['add'] and _dd(t['add']) <= 7])
@@ -2134,7 +2179,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
         ('⚖️ 비교·순위', [('/ai-ranking/', 'AI 성능 순위', None, '사람들이 직접 뽑은 순위'), ('/popular/', '인기 AI', None, '많이 보는 AI'), ('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
                        ('/stats/', 'AI 순위·통계', None, '한국 이용자 수'), ('/report/', 'AI 도구 분석 리포트', None, '무료·한국어·국산 비율'), ('/commercial/', 'AI 상업적 이용 정리', None, '유튜브 수익화·판매 가능 여부'), ('/ai-privacy/', 'AI 개인정보·학습 설정 비교', None, '챗GPT·제미나이·클로드'), ('/modu-ai/', '모두의 AI 총정리', None, '12/15 출시 정부 무료 AI'), ('/chatgpt-voice-live/', '챗GPT 음성 12/11 바뀜', None, 'Live 자동 전환'), ('/gemini-gems-skills/', '제미나이 Gem 12/17 삭제', None, '스킬로 옮기기'), ('/gemini-tasks/', '제미나이 작업 모드', None, '전화·결제 맡기기'), ('/kanana-space/', '카나나 스페이스', None, '카톡 AI 비서 12월 시범'), ('/ai-assistant-compare/', 'AI 비서 비교', None, '피클·제미나이·카나나·시리'), ('/biz-ai-templates/', '사장님 AI 템플릿', None, '리뷰 답글·홍보 요청문'), ('/review-reply/', '리뷰 답글 예시 30', None, '사장님 답글 복사'), ('/rank/', '한국인이 뽑은 AI 순위', None, '이용자 투표'), ('/rated/', '이용자 별점 순위', None, '')]),
-        ('📺 유튜브·만들기', [('/youtube/', '유튜브 AI 센터', None, '기획·제작·썸네일·더빙·수익 창출'), ('/flow/', 'AI 조합 레시피', None, '쇼츠·상세페이지·보고서를 AI 여러 개로'), ('/mini-tools/', '미니 도구', None, '계산기·검사기·요청문'),
+        ('📺 유튜브·만들기', [('/youtube/', '유튜브 AI 센터', None, '기획·제작·썸네일·더빙·수익 창출'), ('/flow/', 'AI 조합 레시피', None, '쇼츠·상세페이지·보고서를 AI 여러 개로'), ('/mini-tools/', '미니 도구', None, '계산기·검사기·요청문'), ('/videos/', 'AI 영상관', None, '회사 공식 소개 영상'),
                           ('/youtube-monetization-check/', '유튜브 수익 창출 계산기', None, '2027년 2월 새 기준'), ('/hook-maker/', '쇼츠 첫 문장 만들기', None, ''), ('/script-length/', '대본 길이 계산기', None, ''),
                           ('/thumbnail-preview/', '썸네일 글자 미리보기', None, ''), ('/upload-check/', '업로드 전 챕터 검사기', None, '')]),
         ('📚 배우기', [('/explain/', 'AI 궁금증 해설', None, '법·정책·돈·쓰다가 막힐 때'), ('/quiz/', '오늘의 AI 퀴즈', None, '하루 5문제'), ('/level/', '내 AI 레벨 진단', None, '10문제'), ('/how/', 'AI 활용법', '%d가지' % C['how'], ''), ('/prompts/', '프롬프트 모음', '%d개' % C['prompts'], ''), ('/words/', 'AI 용어 사전', '%d개' % C['words'], ''),
