@@ -95,7 +95,7 @@ TOOLS = [
  ('copy-ai','카피AI','Copy.ai','미국','Y','L','https://www.copy.ai','영업·마케팅 글과 반복 업무 흐름을 자동으로 만들어 주는 AI.','광고 문구, 영업 메일',['writing','email','automation'],'2026-12-03','',''),
  ('microsoft-designer','마이크로소프트 디자이너','Microsoft','미국','Y','Y','https://designer.microsoft.com','글로 설명하면 SNS 그림·초대장·스티커를 만들어 주는 무료 디자인 AI.','무료로 SNS 이미지·초대장',['image','design'],'2026-12-03','',''),
  ('poe','포','Quora','미국','Y','L','https://poe.com','챗GPT·클로드·제미나이 등 여러 회사 AI를 한 앱에서 골라 쓰는 서비스.','여러 AI 답을 비교해 보고 싶을 때',['chat', 'writing'],'2026-12-03','',''),
- ('character-ai','캐릭터닷AI','Character.AI','미국','Y','L','https://character.ai','만화·영화 속 같은 캐릭터를 만들고 대화하는 AI.','캐릭터와 대화, 역할극, 외국어 대화 연습',['character', 'chat', 'english'],'2026-12-03','',''),
+ ('character-ai','캐릭터닷AI','Character.AI','미국','Y','L','https://character.ai','만화·영화 속 같은 캐릭터를 만들고 대화하는 AI.','캐릭터와 대화, 역할극, 외국어 대화 연습',['character', 'chat', 'english'],'2026-12-03','','주의: 2026년 10월 12일 미국 파산 보호(챕터 11)를 신청하고 법원 감독 아래 매각을 진행 중이에요. 매각 중에도 서비스는 그대로 운영한다고 밝혔지만, 운영을 이어 갈 인수자가 없으면 문을 닫을 수 있다고 했어요. 아끼는 대화·캐릭터는 미리 내보내 두세요.'),
  ('qwen','큐원','Alibaba','중국','Y','Y','https://chat.qwen.ai','알리바바가 만든 무료 AI 챗봇. 글·그림·영상 기능까지.','무료로 여러 기능을 써 보고 싶을 때',['chat', 'writing', 'image'],'2026-12-03','',''),
  ('kimi','키미','Moonshot AI','중국','Y','L','https://kimi.com','긴 문서를 한 번에 읽는 데 강한 중국 AI 챗봇.','긴 자료 요약, 무료 대안이 필요할 때',['chat', 'summary'],'2026-12-03','',''),
  ('you','유닷컴','You.com','미국','Y','L','https://you.com','검색 결과와 AI 답을 함께 보여 주는 AI 검색.','출처를 보며 찾아보고 싶을 때',['search', 'research'],'2026-12-03','',''),

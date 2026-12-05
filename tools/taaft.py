@@ -550,6 +550,7 @@ for t in T:
             + (lambda ms: ('<h2>📚 이 AI가 들어간 모음집</h2><p>' + ''.join('<a class="bg t" href="/lists/%s/">%s</a>' % (x[0], E(x[1])) for x in ms) + '</p>') if ms else '')([l for l in LISTS if not t['st'].startswith('서비스 종료') and l[3](t)])
             + (lambda fs: ('<div class="box" style="margin:10px 0"><b>🆓 무료로 시작할 수 있는 비슷한 AI</b><p class="small" style="color:#666;margin:4px 0 8px">%s은(는) 유료로만 써요. 먼저 무료로 해 보고 싶다면:</p><p>' % E(t['n'].split(' (')[0]) + ''.join('<a class="bg t" href="/tool/%s/">%s</a>' % (u['s'], E(u['n'])) for u in fs) + '</p></div>') if fs and t['fr'] == 'N' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['fr'] == 'Y' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
             + (lambda ks: ('<h2>🇰🇷 비슷한 국산 AI</h2><p class="small" style="color:#666;margin:-4px 0 8px">한국 회사가 만들어 한국어 고객센터·원화 결제가 편한 AI예요.</p><p>' + ''.join('<a class="bg t" href="/tool/%s/">🇰🇷 %s</a>' % (u['s'], E(u['n'])) for u in ks) + '</p>') if ks and t['nat'] != '한국' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['nat'] == '한국' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
+            + '<!--chg-->'
             + _ytbox(t)
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
@@ -1672,6 +1673,10 @@ CHANGES = [  # (날짜 또는 '', 종류, 이름, slug, 내용, 대신 쓸 것 s
     ('2026-12-02', '대상 확대', '챗GPT 닷(dot) → Plus에서도', 'chatgpt-dots', '먼저 나서서 일을 챙기는 개인 비서 dot을 전 세계 Plus 사용자도 써요. Pro · Business도 전 세계, Enterprise는 기본으로 켜짐. 무료 요금제는 대상 아님.', ['pickle', 'gemini'], 'OpenAI 공지(2026-12-02)', 'https://openai.com/ko-KR/index/bringing-dots-to-more-people-in-chatgpt/'),
     ('2026-11-18', '새 기능', '제미나이 작업 모드 발표', 'gemini', '전화 걸기 · 결제까지 맡기는 기능. 제미나이 4 하이드로젠 기반, 한국 포함 6개국 무료 순차 적용(일부 기능은 미국 먼저).', ['chatgpt', 'claude'], '구글 코리아 블로그', 'https://blog.google/intl/ko-kr/company-news/technology/tasks-in-gemini-free-new-features-kr/'),
     ('2026-11-30', '이름 변경', '커서 → 그록 빌드(Grok Build)', 'cursor', '스페이스X가 인수한 AI 코드 편집기 커서의 데스크톱 앱 이름이 그록 빌드로 바뀌었어요. 기존 기능은 그대로이고, 깃허브 · 슬랙 호출 이름은 12월 7일부터 @Build예요.', ['github-copilot', 'claude-code', 'windsurf'], 'The Next Web(스페이스XSI 블로그 인용)', 'https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window'),
+    ('2026-12-18', '종료 예정', '멤 (Mem) — 12/18 읽기 전용', 'mem', 'AI 노트 앱 멤이 12월 18일부터 새 노트·편집·AI 기능을 멈추고, 2027년 1월 15일 완전히 닫아요. 결제는 이미 멈췄어요. 그 전에 노트를 내보내세요.', ['notion-ai', 'reflect', 'capacities'], 'Unite.AI(멤 공지 인용)', 'https://unite.ai/mem-announces-ai-note-taking-shutdown-and-pauses-customer-billing'),
+    ('2026-11-13', '종료', '흄 AI 목소리·음성 대화 API', 'hume', '감정 있는 목소리(Octave TTS)와 음성 대화(EVI) API가 끝났어요. 계정 데이터도 지운다고 안내했어요. 음성 분석 API만 남아요.', ['elevenlabs', 'cartesia', 'typecast'], 'Hume 개발자 공지(10/2) 인용 보도', 'https://www.voiceaispace.com/news/voice-ai-news-2026-10-04-w40'),
+    ('2026-10-12', '주의', '캐릭터닷AI 파산 보호 신청', 'character-ai', '미국 법원에 챕터 11을 신청하고 매각을 진행 중이에요. 서비스는 계속 운영 중이지만, 인수자가 없으면 문을 닫을 수 있다고 밝혔어요.', ['zeta', 'caveduck', 'crack'], 'Decrypt', 'https://decrypt.co/380894'),
+    ('2026-08-09', '종료', '챗GPT 아틀라스 (브라우저)', 'atlas', 'OpenAI의 AI 브라우저가 1년도 안 돼 끝났어요. 브라우저 속 AI 기능은 새 챗GPT 데스크톱 앱(ChatGPT Work·코덱스)으로 옮겨졌어요.', ['comet', 'dia', 'chatgpt'], 'OpenAI 도움말 센터', 'https://help-lb.openai.com/en/articles/20001371-evolving-atlas-into-chatgpt-for-browser-based-agentic-work'),
     ('2026-12-01', '종료', 'remove.bg (리무브비지)', 'remove-bg', '배경 지우기 단독 사이트를 닫고 캔바로 합쳤어요. 개발자 API는 레오나르도 AI로 옮겨졌어요.', ['canva', 'photoroom', 'pixelcut'], 'remove.bg 안내(12/3 접속 시 캔바로 연결)', 'https://www.remove.bg'),
     ('2026-10-15', '종료', '카나나 (카카오)', 'kanana', '카카오가 따로 냈던 AI 메이트 앱·PC 서비스가 끝났어요. 카카오 AI는 카카오톡 안에서 써요.', ['chatgpt-kakao'], '카카오 AI 소식', 'https://www.kakaocorp.com/page/detail/11850'),
     ('2026-09', '통합', '젯브레인스 AI → 젯브레인스 에어', 'jetbrains-ai', '여러 코딩 에이전트를 함께 부리는 「에어(Air)」로 묶였어요. 기존 AI 어시스턴트도 계속 쓸 수 있어요.', ['github-copilot', 'claude-code'], 'JetBrains 블로그', 'https://blog.jetbrains.com/blog/2026/09/22/introducing-jetbrains-air/'),
@@ -1721,6 +1726,26 @@ cbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🔄 AI 
          + '<style>.wl{padding-left:20px}.wl li{margin:0 0 14px;line-height:1.65}.mw{font-size:13px;color:#5f6475}.ck{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px}.cke{background:#fde8e8;color:#b42318}.ckr{background:#eef0ff;color:#4338ca}</style>')
 page('/changes/', '문 닫거나 이름 바뀐 AI 모음 (2026) - 노트북LM·소라·remove.bg·윈드서프 등', '서비스가 끝났거나 이름·주소가 바뀐 AI %d곳을 날짜·공식 출처·대신 쓸 AI와 함께 정리했어요. 노트북LM→제미나이 노트북, 소라 종료, remove.bg 종료, 르 샤→바이브 등.' % len(CHANGES),
      'AI 변경 기록', cbody, [('노트북LM이 없어졌나요?', '아니요. 2026년 7월 16일 「제미나이 노트북」으로 이름만 바뀌었어요. notebook.google.com에서 그대로 써요.'), ('remove.bg가 안 열려요', '2026년 12월 1일 단독 사이트를 닫고 캔바로 합쳤어요. 캔바 배경 제거나 포토룸을 쓰세요.'), ('소라(Sora)는 이제 못 쓰나요?', '웹·앱은 2026년 4월 26일, API는 9월 24일 끝났어요. 영상 AI는 비오·클링·런웨이를 보세요.')], '문 닫거나 이름 바뀐 AI 모음')
+# AI 상세에 「📢 이 AI 소식」(변경 기록에 있는 것만)
+_CB = {}
+for _c in CHANGES:
+    _CB.setdefault(_c[3], []).append(_c)
+_chn = 0
+for _sl, _L in _CB.items():
+    _fp = 'tool/%s/index.html' % _sl
+    if not os.path.exists(_fp):
+        continue
+    _h = open(_fp, encoding='utf-8').read()
+    if '<!--chg-->' not in _h:
+        continue
+    _bx = ('<div class="chg"><b>📢 이 AI 소식</b><ul>' + ''.join(
+        '<li><span class="cd">%s</span> <b>%s</b> · %s <a href="%s" rel="nofollow noopener" target="_blank">출처</a></li>' % (E(_c[0].replace('-', '.')) if _c[0] else '', E(_c[1]), E(_c[4]), E(_c[7]))
+        for _c in sorted(_L, key=lambda c: c[0], reverse=True)[:3])
+        + '</ul><a href="/changes/">문 닫거나 바뀐 AI 전체 →</a></div>'
+        '<style>.chg{background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14.5px}.chg ul{margin:6px 0 6px 0;padding-left:18px}.chg li{margin:4px 0}.chg .cd{color:#0369a1;font-weight:700;white-space:nowrap}.chg>a{font-weight:700}</style>')
+    open(_fp, 'w', encoding='utf-8').write(_h.replace('<!--chg-->', _bx, 1))
+    _chn += 1
+print('changes box', _chn)
 sm = open('sitemap.xml').read()
 if 'aimanleb.com/changes/<' not in sm:
     sm = sm.replace('</urlset>', '<url><loc>https://aimanleb.com/changes/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY)
