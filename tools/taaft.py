@@ -357,6 +357,27 @@ ALT_INDEX = {s for s in ALT_INDEX_SEED if s in ALT_OK}
 out = []
 # --- 도구 상세
 VS = set(os.listdir('vs')) if os.path.isdir('vs') else set()
+def checks(t):
+    """AI만렙 확인 6가지: 공식 자료·우리 데이터로만 판단 (✓ 충족 · △ 일부 · ✗ 아님 · － 아직 확인 전)"""
+    pr = PRICE.get(t['s']) or []
+    krw = any('원' in str(p[1]) for p in pr)
+    cu = CU.get(t['s'])
+    L = [('무료로 시작', {'Y': ('ok', '가입하면 무료로 시작'), 'L': ('ok', '무료 맛보기(횟수·크레딧 제한)'), 'N': ('no', '무료로는 못 써요')}[t['fr']]),
+         ('한국어', {'Y': ('ok', '한국어로 묻고 답하기 잘 됨'), 'L': ('half', '화면이나 결과 일부만 한국어')}.get(t['ko'], ('no', '한국어 거의 안 됨'))),
+         ('원화 요금', ('ok', '원화 요금표가 있어요(국내 카드 결제가 편해요)') if krw else (('no', '달러 결제 — 카드 해외 결제 수수료가 붙어요') if pr else ('na', '요금표 아직 확인 전'))),
+         ('상업적 이용 확인', ('ok', '공식 약관·도움말로 확인 (%s)' % cu[3]) if cu else ('na', '아직 확인 전')),
+         ('국산', ('ok', '국내 회사 — 한국어 고객센터·국내 결제') if t['nat'] == '한국' else ('no', '%s 회사' % t['nat'])),
+         ('쓰는 법', ('ok', '처음 써 보기 3단계·첫 요청문 있음') if GUIDE.get(t['s']) else ('na', '아직 준비 중'))]
+    return L
+CKI = {'ok': '✓', 'half': '△', 'no': '✗', 'na': '－'}
+def checks_html(t):
+    L = checks(t); n = sum(1 for _, (k, _) in L if k == 'ok')
+    return ('<div class="ck6"><div class="ckh"><b>✅ AI만렙 확인 6가지 — %d/6</b> <a href="/criteria/#check" class="small">기준 보기</a></div><ul>' % n
+            + ''.join('<li class="%s"><i>%s</i><b>%s</b><span>%s</span></li>' % (k, CKI[k], E(a), E(d)) for a, (k, d) in L) + '</ul></div>')
+CKCSS = ('<style>.ck6{border:1px solid #e3e5f0;border-radius:16px;padding:12px 14px;margin:12px 0;background:#fbfbff}.ck6 .ckh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}'
+         '.ck6 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}@media(max-width:560px){.ck6 ul{grid-template-columns:1fr}}'
+         '.ck6 li{display:flex;gap:8px;align-items:baseline;font-size:14.5px;line-height:1.45}.ck6 li i{font-style:normal;font-weight:900;width:18px;flex:none;text-align:center}.ck6 li b{flex:none;min-width:92px}.ck6 li span{color:#555}'
+         '.ck6 .ok i{color:#17803d}.ck6 .half i{color:#b7791f}.ck6 .no i{color:#b42318}.ck6 .na i{color:#999}</style>')
 VSKEY = {'chatgpt': 'chatgpt', 'claude': 'claude', 'gemini': 'gemini', 'grok': 'grok', 'deepseek': 'deepseek', 'copilot': 'copilot', 'perplexity': 'perplexity', 'wrtn': 'wrtn', 'notebooklm': 'notebooklm', 'midjourney': 'midjourney', 'suno': 'suno', 'elevenlabs': 'elevenlabs', 'typecast': 'typecast', 'udio': 'udio', 'heygen': 'heygen', 'synthesia': 'synthesia', 'ideogram': 'ideogram', 'notion-ai': 'notion-ai', 'descript': 'descript', 'vrew': 'vrew', 'runway': 'runway', 'gamma': 'gamma'}
 for t in T:
     sims = sorted([u for u in T if u['s'] != t['s'] and not u['st'] and set(u['tasks']) & set(t['tasks'])],
@@ -385,6 +406,7 @@ for t in T:
             + (('<div class="box" style="margin:8px 0">%s</div>' % _NOTE[t['s']]) if t['s'] in _NOTE and TODAY <= '2026-12-20' else '')
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + '<p style="font-size:17px">%s</p>' % E(t['d'])
+            + (CKCSS + checks_html(t) if not t['st'].startswith('서비스 종료') else '')
             + ('<p><a class="cta" href="/go/%s/" target="_blank" rel="nofollow noopener%s">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'], AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
