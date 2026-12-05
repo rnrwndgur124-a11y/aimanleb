@@ -613,6 +613,13 @@ SRTBAR = ('<div class="srt" role="group" aria-label="정렬"><span>정렬</span>
           'b.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;[].forEach.call(b.querySelectorAll("button"),function(y){y.classList.toggle("on",y===x)});var s=x.getAttribute("data-s");'
           'function v(li){var i=+li.getAttribute("data-i");if(s==="new")return[-(+(li.getAttribute("data-d")||"0").replace(/-/g,"")),i];if(s==="free")return[+li.getAttribute("data-f"),i];if(s==="ko")return[-(+li.getAttribute("data-k")),i];if(s==="kr")return[-(+li.getAttribute("data-n")),i];if(s==="ck")return[-(+li.getAttribute("data-c")||0),i];return[i,0]}'
           'L.slice().sort(function(p,q){var a=v(p),c=v(q);return a[0]-c[0]||a[1]-c[1]}).forEach(function(li){u.appendChild(li)})})}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go)})();</script>')
+def _tstat(live):
+    import datetime as _dt
+    _w = (_dt.date.fromisoformat(TODAY) - _dt.timedelta(days=6)).isoformat()
+    c = [('🆓 무료로 시작', len([t for t in live if t['fr'] == 'Y'])), ('🇰🇷 국산', len([t for t in live if t['nat'] == '한국'])),
+         ('한국어 잘 됨', len([t for t in live if ko_lv(t) >= 2])), ('🆕 최근 7일 새로', len([t for t in live if t['add'] >= _w]))]
+    return ('<div class="tst">' + ''.join('<span><b>%d</b>%s</span>' % (n, l) for l, n in c if n) + '</div>'
+            '<style>.tst{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.tst span{background:#f4f3ff;border:1px solid #e3e0ff;border-radius:10px;padding:5px 10px;font-size:13px;color:#444}.tst b{color:#5b4cf0;font-size:15px;margin-right:4px}</style>')
 def _pick_tbl(k, live):
     rows = live[:8]
     h = '<h2>한눈에 비교 (상위 %d개)</h2><div class="tw"><table class="rt2"><tr><th>AI</th><th>무료</th><th>한국어</th><th>만든 곳</th><th>상업적 이용</th></tr>' % len(rows)
@@ -626,7 +633,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
     live = [t for t in L if not t['st'].startswith('서비스 종료')]
     free = [t['n'] for t in live if t['fr'] == 'Y']
     rel = [(k2, v) for k2, v in TASKS.items() if v[1] == grp and k2 != k]
-    body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live))
+    body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live)) + _tstat(live)
             + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 ' + ', '.join((('<b style="white-space:nowrap">%s</b>' if len(x.split(' (')[0]) <= 14 else '<b>%s</b>') % E(x.split(' (')[0])) for x in free[:4]) + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
             + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
