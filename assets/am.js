@@ -239,6 +239,21 @@
     anchor.parentNode.insertBefore(w, anchor.nextSibling);
   }
   // 요즘 많이 보는 AI(해외 1등식 인기 목록): 최근 3일 AI 상세 조회 수 합계 순, 3개 이상일 때만
+  // AI 상세: 최근 7일 AI만렙 조회 수(5회 이상일 때만, 실제 집계)
+  function viewCount() {
+    var m = location.pathname.match(/^\/tool\/([a-z0-9-]+)\/$/), h1 = document.querySelector('main h1');
+    if (!m || !h1) return;
+    var R = 'https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/', now = Date.now() + 324e5, q = [];
+    for (var i = 0; i < 7; i++) q.push(fetch(R + new Date(now - i * 864e5).toISOString().slice(0, 10) + '/' + m[1] + '.json').then(function (r) { return r.ok ? r.json() : 0; }).catch(function () { return 0; }));
+    Promise.all(q).then(function (a) {
+      var n = a.reduce(function (x, v) { return x + (+v || 0); }, 0);
+      if (n < 5) return;
+      var p = document.createElement('p'); p.className = 'amvc';
+      p.style.cssText = 'margin:4px 0 8px;font-size:13.5px;color:#c2410c;font-weight:700';
+      p.textContent = '👀 최근 7일 AI만렙에서 ' + n.toLocaleString('ko-KR') + '번 봤어요';
+      h1.parentNode.insertBefore(p, h1.nextSibling);
+    });
+  }
   // 목록 카드에 「🔥 인기」 표시: 최근 3일 AI만렙 방문자 조회가 많은 AI(3회 이상, 상위 12개)
   function trend() {
     var lis = [].slice.call(document.querySelectorAll('.tl2 > li'));
@@ -452,6 +467,7 @@
     dice();
     hot();
     trend();
+    viewCount();
     keepShort();
     sideNav();
     headSearch();
