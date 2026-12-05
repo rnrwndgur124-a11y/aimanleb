@@ -67,7 +67,7 @@
     var hasD = lists.some(function (u) { return u.querySelector(':scope > li[data-d]'); });
     if (hasD && location.pathname !== '/new/') {
       var sel = document.createElement('select'); sel.id = 'amsort'; sel.setAttribute('aria-label', '정렬');
-      [['', '↕ 추천순'], ['new', '🆕 최근 추가순'], ['abc', '가나다순']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+      [['', '↕ 추천순'], ['new', '🆕 최근 추가순'], ['chk', '✅ 확인 많은 순'], ['abc', '가나다순']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
       lists.forEach(function (u) { [].forEach.call(u.querySelectorAll(':scope > li'), function (li, i) { li.dataset.o = i; }); });
       sel.onchange = function () {
         var m = sel.value;
@@ -75,6 +75,7 @@
           var a = [].slice.call(u.querySelectorAll(':scope > li'));
           a.sort(function (x, y) {
             if (m === 'new') return (y.dataset.d || '').localeCompare(x.dataset.d || '') || (x.dataset.o - y.dataset.o);
+            if (m === 'chk') return (+(y.dataset.c || 0)) - (+(x.dataset.c || 0)) || (x.dataset.o - y.dataset.o);
             if (m === 'abc') { var p = x.querySelector('.nm'), q = y.querySelector('.nm'); return (p ? p.textContent : '').localeCompare(q ? q.textContent : '', 'ko'); }
             return x.dataset.o - y.dataset.o;
           });

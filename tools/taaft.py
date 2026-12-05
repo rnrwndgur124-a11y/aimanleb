@@ -27,6 +27,11 @@ def ko_badge(t):
 def ko_kv(t):
     lv = ko_lv(t)
     return ko_badge(t) + ((' <span class="small" style="color:#666">3단계 중 %d단계 · %s · <a href="/criteria/#ko">한국어 3단계란?</a></span>' % (lv, KO3[lv][1])) if lv else '')
+def ck_n(t):
+    try:
+        return sum(1 for _, (k, _) in checks(t) if k == 'ok')
+    except NameError:
+        return -1
 def ko_faq(t):
     return {3: '네. 한국에서 만든 서비스라 화면과 답이 한국어 기본이에요(AI만렙 한국어 3단계 중 3단계).', 2: '네, 해외 서비스지만 한국어로 묻고 답하기가 잘 돼요(AI만렙 한국어 3단계 중 2단계).', 1: '한국어 입력은 대부분 되지만 화면이나 결과 일부가 영어예요(AI만렙 한국어 3단계 중 1단계).'}.get(ko_lv(t), '한국어는 거의 지원하지 않아요.')
 T = [dict(zip(['s', 'n', 'co', 'nat', 'fr', 'ko', 'url', 'd', 'use', 'tasks', 'add', 'ours', 'st'], x)) for x in TOOLS]
@@ -50,7 +55,7 @@ CSS = ('<style>.tl2{list-style:none;margin:10px 0 18px;padding:0;border:1px soli
        '.th2 h1{margin:0;font-size:28px}.svbig{border:1px solid #f5c56b;background:#fff8e6;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0;font-size:15px}'
        '.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 18px}.tgrid a{display:flex;justify-content:space-between;gap:8px;border:1px solid #e3e5f0;border-radius:12px;padding:11px 13px;text-decoration:none;color:inherit;background:#fff}'
        '.tgrid a:hover{border-color:#5b4cf0}.tgrid b{font-weight:700}.tgrid small{color:#5b4cf0;font-weight:800}.warn{background:#fff1f1;border:1px solid #f3c0c0;border-radius:12px;padding:12px 14px;margin:10px 0}'
-       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}.kv dd a{display:inline-block;max-width:100%}.lesson .cta{max-width:100%;box-sizing:border-box;white-space:normal}.lesson table.at td{min-width:8.5em}.bg.km{white-space:nowrap}.bg.km i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#cfd3e4;margin-left:3px;vertical-align:1px}.bg.km i:first-of-type{margin-left:6px}.bg.km.k1 i:nth-of-type(1),.bg.km.k2 i:nth-of-type(-n+2),.bg.km.k3 i{background:#2563eb}.bg.km.k3{background:#eef6ff;color:#1d4ed8;font-weight:700}</style>')
+       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}.kv dd a{display:inline-block;max-width:100%}.lesson .cta{max-width:100%;box-sizing:border-box;white-space:normal}.lesson table.at td{min-width:8.5em}.bg.km{white-space:nowrap}.bg.km i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#cfd3e4;margin-left:3px;vertical-align:1px}.bg.km i:first-of-type{margin-left:6px}.bg.km.k1 i:nth-of-type(1),.bg.km.k2 i:nth-of-type(-n+2),.bg.km.k3 i{background:#2563eb}.bg.km.k3{background:#eef6ff;color:#1d4ed8;font-weight:700}.bg.ck{background:#fff;border:1px solid #bfe6cd;color:#127a3e;font-weight:700;text-decoration:none;padding:1px 7px}.bg.ck:hover{background:#eefbf3}</style>')
 SAVEJS = ('<script>(function(){var K="am_saved";function g(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}function s(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}'
           'function paint(){var a=g();document.querySelectorAll("[data-sv]").forEach(function(b){var on=a.indexOf(b.dataset.sv)>=0;b.classList.toggle("on",on);if(b.classList.contains("svbig"))b.textContent=on?"★ 저장됨":"☆ 보관함에 저장";else{b.textContent=on?"★":"☆";b.title=on?"보관함에서 빼기":"보관함에 저장"}})}'
           'document.addEventListener("click",function(e){var b=e.target.closest("[data-sv]");if(!b)return;e.preventDefault();var a=g(),i=a.indexOf(b.dataset.sv);if(i>=0)a.splice(i,1);else a.unshift(b.dataset.sv);s(a.slice(0,200));paint()});paint()})();</script>')
@@ -103,14 +108,17 @@ def row(t, show_tasks=True):
         b += '<span class="bg" title="AI만렙이 공식 요금표로 확인한 가장 싼 유료 요금">💰 유료 %s부터</span>' % E(_lp.replace('/월', '/월'))
     if t['nat'] == '한국':
         b += '<span class="bg kr">🇰🇷 국산</span>'
+    _cn = -1 if t['st'].startswith('서비스 종료') else ck_n(t)
+    if _cn >= 0:
+        b += '<a class="bg ck" href="/tool/%s/#ck6" title="AI만렙 확인 6가지(무료로 시작·한국어·원화 요금·상업적 이용·국산·쓰는 법) 중 %d가지 확인">✅ 확인 %d/6</a>' % (t['s'], _cn, _cn)
     if t['st']:
         b = '<span class="bg x">⚠ 주의</span>' + b
     _tk = tasks_of(t)
     tk = (''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:2]) + ('<a class="bg t more" href="/tool/%s/">+%d</a>' % (t['s'], len(_tk) - 2) if len(_tk) > 2 else '')) if show_tasks else ''
     a = ago(t['add'])
-    return ('<li data-d="%s" data-f="%d" data-k="%d" data-n="%d"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
+    return ('<li data-d="%s" data-f="%d" data-k="%d" data-n="%d" data-c="%d"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
             '<p class="ds">%s</p>%s%s</div><div class="ra">%s<button class="sv" data-sv="%s" aria-label="보관함">☆</button></div></li>'
-            % (t['add'] or '', {'Y': 0, 'L': 1, 'N': 2}[t['fr']], ko_lv(t), 1 if t['nat'] == '한국' else 0, color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk,
+            % (t['add'] or '', {'Y': 0, 'L': 1, 'N': 2}[t['fr']], ko_lv(t), 1 if t['nat'] == '한국' else 0, max(_cn, 0), color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk,
                ('<a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener">써 보기 ↗</a>' % t['s']) if not t['st'].startswith('서비스 종료') else '', t['s']))
 
 
@@ -527,13 +535,14 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
-SEOK = {'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+SEOK = {'health-ai': '건강 관리 AI 앱·식단 칼로리 AI·혈당 관리 앱', 'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
         'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
         'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
         'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',
         'search': 'AI 검색 엔진', 'research': '논문 검색 AI', 'character': 'AI 캐릭터 만들기', 'photo-to-video': '사진 움직이게', 'avatar': 'AI 아바타 영상',
         'dubbing': 'AI 더빙', 'ai-detect': 'GPT 탐지기', 'ocr': '사진 글자 추출', 'interior': 'AI 인테리어 시뮬레이션', 'travel': 'AI 여행 플래너', 'interview': 'AI 모의면접'}
 TASK_WARN = {
+    'health-ai': 'AI 건강 정보는 참고용이에요. 진단·처방을 대신하지 않으니 증상이 심하거나 오래가면 병원에 가세요. 당뇨·고혈압 약은 AI 말만 듣고 바꾸지 말고 꼭 의사와 상의하세요.',
     'home-ai': 'AI가 추천한 매물·시세는 참고용이에요. 계약 전에는 등기부등본·건축물대장으로 권리관계를 직접 확인하고, 시세는 국토교통부 실거래가 공개시스템과 비교하세요. 계약금은 집주인 본인 계좌로 보내는지 꼭 확인하세요.',
     'money-ai': 'AI가 알려 주는 소비 분석·투자 정보는 참고용이에요. 송금·투자 전에 받는 사람·금액·상품 내용을 직접 확인하세요. 은행·카드사를 사칭한 「AI 상담」 문자·링크는 누르지 말고 공식 앱으로만 들어가세요.',
     'place-ai': 'AI가 알려 준 영업시간·주차·휴무 정보는 바뀔 수 있어요. 가기 전에 지도 앱의 가게 정보나 전화로 한 번 더 확인하고, 예약은 확정 알림이 왔는지 꼭 보세요.',
@@ -552,11 +561,12 @@ TASK_WARN = {
              'interview': '없는 경험을 지어낸 답변은 면접에서 바로 드러나요. AI 답변은 내 경험으로 다시 쓰세요.',
              'agent': '전화 · 결제 · 예약을 맡기는 AI는 내 계정과 카드에 손이 닿아요. 결제 · 송금 확인은 「항상 허용」으로 두지 말고, 지출 한도를 먼저 정하고, 연결한 계정은 안 쓸 때 끊어 두세요.'}
 TASK_PICK = {
-    'home-ai': ['직방: 「AI중개사」에 조건을 말로 하면 실거래가·학군·교통·거주자 리뷰를 모아 단지를 추천해요. 2026년 2월부터 원룸·오피스텔·빌라도 돼요.', '호갱노노: 같은 「AI중개사」가 1,000만 건 넘는 거주자 리뷰로 단지 장단점을 함께 알려 줘요.', '다방: 「AI방찾기」 채팅으로 동네·예산·층 같은 조건을 보내면 방을 골라 줘요. 매물 권리관계 「AI 분석」도 있어요.', '부동산플래닛: 「플래닛AI」(베타)에 동네나 주소를 물으면 실거래가와 AI 추정 시세를 대화로 알려 줘요.', '카카오톡: 「챗GPT 포 카카오」 대화창에서도 직방 매물·시세·실거래가를 볼 수 있어요(2026년 6월).'],
-    'money-ai': ['카카오뱅크: 앱의 「카카오뱅크 AI」에 말로 부탁하면 AI 이체로 이어지고, 이자·환율·월 상환액은 AI 금융 계산기로 바로 계산해요.', '카카오페이: 「AI코치」가 최근 3개월 소비를 보고 절약 목표를 제안하고, 예산을 넘을 것 같으면 미리 알려 줘요(2026년 8월 베타).', '토스증권: 해외 기업 실적 발표를 실시간 번역·요약하는 「AI 어닝콜」, 시장에 영향이 큰 뉴스를 골라 주는 「AI 시그널」이 있어요. 투자 결정은 꼭 스스로 하세요.', 'KB국민은행: KB스타뱅킹의 「KB AI」는 평소 말로 물으면 메뉴를 찾아 주고 이체까지 대화로 이어져요(2026년 9월, 외국인용 16개 언어).', '신한: 통합 앱 「신한 슈퍼SOL」의 AI 에이전트가 이체 한도 변경·주식 동향·보험료 계좌 변경 같은 50여 개 업무를 말로 도와요(2026년 6월).'],
+    'health-ai': ['파스타: 음식 사진(푸드샷)으로 영양 정보와 혈당 반응을 기록하고, 연속혈당측정기를 연결하면 실시간 혈당을 봐요. 2026년 4월부터 혈압 관리도 돼요.', '필라이즈: AI 카메라로 칼로리·탄단지를 계산하고, AI 코치가 식사 피드백과 다음 식사를 추천해요. 먹는 영양제 조합 분석도 있어요.', '닥터나우: 「실시간 상담」에 증상을 적으면 AI가 바로 답하고, 필요하면 비대면 진료로 이어져요.', '삼성 헬스: 갤럭시 워치 기록으로 AI 에너지 점수를 보고, 4~8주 수면 코칭·러닝 코치를 받을 수 있어요(2026년 10월 개편).'],
+    'home-ai': ['직방: 「AI중개사」에 조건을 말로 하면 실거래가·학군·교통·거주자 리뷰를 모아 단지를 추천해요. 2026년 2월부터 원룸·오피스텔·빌라도 돼요.', '호갱노노: 같은 「AI중개사」가 1,000만 건 넘는 거주자 리뷰로 단지 장단점을 함께 알려 줘요.', '다방: 「AI방찾기」 채팅으로 동네·예산·층 같은 조건을 보내면 방을 골라 줘요. 매물 권리관계 「AI 분석」도 있어요.', '부동산플래닛: 「플래닛AI」(베타)에 동네나 주소를 물으면 실거래가와 AI 추정 시세를 대화로 알려 줘요.', '카카오톡: 「챗GPT 포 카카오」 대화창에서도 직방 매물·시세·실거래가를 볼 수 있어요(2026년 6월).', '네이버페이 부동산: 「AI 집찾기」 챗봇과 대화하며 조건에 맞는 매물을 추천받아요.'],
+    'money-ai': ['카카오뱅크: 앱의 「카카오뱅크 AI」에 말로 부탁하면 AI 이체로 이어지고, 이자·환율·월 상환액은 AI 금융 계산기로 바로 계산해요.', '카카오페이: 「AI코치」가 최근 3개월 소비를 보고 절약 목표를 제안하고, 예산을 넘을 것 같으면 미리 알려 줘요(2026년 8월 베타).', '토스증권: 해외 기업 실적 발표를 실시간 번역·요약하는 「AI 어닝콜」, 시장에 영향이 큰 뉴스를 골라 주는 「AI 시그널」이 있어요. 투자 결정은 꼭 스스로 하세요.', 'KB국민은행: KB스타뱅킹의 「KB AI」는 평소 말로 물으면 메뉴를 찾아 주고 이체까지 대화로 이어져요(2026년 9월, 외국인용 16개 언어).', '신한: 통합 앱 「신한 슈퍼SOL」의 AI 에이전트가 이체 한도 변경·주식 동향·보험료 계좌 변경 같은 50여 개 업무를 말로 도와요(2026년 6월).', '토스뱅크: 앱 상담의 AI 채팅 에이전트가 카드 배송·결제 거절 이유 확인과 분실 신고까지 처리해요(2026년 10월).', '핀다: 한도 조회 없이 나와 비슷한 사람들이 실제로 받은 대출 조건을 AI로 미리 보여 줘요.'],
     'place-ai': ['네이버지도 앱: 검색창을 누르면 오른쪽에 나오는 「에이전트」 버튼으로 시작해요. 조건을 한 문장에 몰아 써도 되고, 네이버 예약을 쓰는 가게는 날짜·시간·인원까지 말하면 예약 신청으로 이어져요(만 14세 이상 로그인).', '카카오맵 앱: 위쪽 「AI 추천」 메뉴에서 맛집·숙소·관광지를 함께 추천받고, 동선을 생각한 여행 코스도 받아요.', '카카오톡: 「카나나 인 카카오톡」을 켜 두면 약속 잡는 대화를 보고 장소를 먼저 추천하고, 카카오톡 예약하기 가게는 바로 예약 버튼이 떠요.', '배민: 「메뉴뚝딱AI」에 「치킨」처럼 막연하게 넣으면 리뷰를 분석해 바삭한·매콤한 같은 맛 취향별로 가게를 나눠 보여 줘요.', '요기요: 챗GPT 대화창에서 요기요를 불러 맛집을 찾을 수 있어요(2026년 2월).'],
     'bookkeeping-ai': ['머니핀: 홈택스·카드·통장을 연결하면 매출·비용을 불러와 AI가 장부를 만들어요. 제로 요금제(0원)로 시작하고, 세금 신고는 할 때만 따로 내요(부가세 33,000원부터, 앱스토어 안내).', '페이히어: 「AI 지출장부」로 영수증·거래명세서를 찍기만 하면 거래처·품목별로 정리돼요(업종·기간 제한 없이 무료).', '캐시노트: 카드 매출·배달앱을 연결해 매출과 입금을 한눈에 보고, AI 비서 「캐시니」에게 물어봐요.', '개인사업자 부가가치세 확정신고 기한은 1월 25일(주말·공휴일이면 다음 평일)이에요. 12월에 장부를 미리 정리해 두면 편해요.', '토스포스 AI: 토스 포스를 쓰는 카페·음식점은 토스비즈니스 앱에서 무료로 「오늘 장사 브리핑」과 동네 매출 비교를 봐요(2026년 11월 30일).'],
-    'shopping-ai': ['네이버플러스 스토어 앱: 쇼핑 AI 에이전트에게 조건을 말하면 상품을 요약·비교해 주고, 배송지 기준 「내일 도착」 상품과 주문 마감 시간도 알려 줘요.', '당근: 판매글을 쓸 때 사진만 올리면 AI가 이름·상태·설명을 채워 주고, 「내 물건 가격 찾기」로 팔 가격을 가늠해요.', '중고나라: 「AI 상품 등록」으로 사진에서 제목·카테고리·설명을 자동으로 써요.', '쿠팡: 비슷한 상품을 AI가 나란히 비교하고 후기를 요약해 줘요. 무신사는 약 2,100만 건 후기 요약과 AI 트렌드 추천이 있어요.'],
+    'shopping-ai': ['네이버플러스 스토어 앱: 쇼핑 AI 에이전트에게 조건을 말하면 상품을 요약·비교해 주고, 배송지 기준 「내일 도착」 상품과 주문 마감 시간도 알려 줘요.', '당근: 판매글을 쓸 때 사진만 올리면 AI가 이름·상태·설명을 채워 주고, 「내 물건 가격 찾기」로 팔 가격을 가늠해요.', '중고나라: 「AI 상품 등록」으로 사진에서 제목·카테고리·설명을 자동으로 써요.', '쿠팡: 비슷한 상품을 AI가 나란히 비교하고 후기를 요약해 줘요. 무신사는 약 2,100만 건 후기 요약과 AI 트렌드 추천이 있어요.', '에이블리·지그재그: 코디 사진이나 캡처 한 장으로 비슷한 옷을 찾는 AI 사진 검색(에이블리 「AI 사진 검색」, 지그재그 「직잭렌즈」)이 있어요.', '올리브영: 얼굴 사진 한 장으로 피부를 분석하는 「스킨스캔」과 AI 쇼핑 도우미 「올영 티키」(시범)가 있어요.'],
     'review-reply-ai': ['가입 없이 바로: AI만렙 무료 답글 도구(/review-reply/)로 배민·쿠팡이츠·네이버 플레이스 답글 초안을 만들 수 있어요.', '캐시노트를 쓰고 있다면 「AI 리뷰 관리」로 여러 플랫폼의 부정 리뷰를 한곳에서 모아 보고 추천 답글을 받을 수 있어요.', '네이버 스마트플레이스는 답글 초안·부정 리뷰 알림을 주는 AI 리뷰 관리 솔루션을 시범 운영해 왔어요. 내 가게에 열렸는지 스마트플레이스 앱에서 확인하세요.', '챗GPT·제미나이로 쓸 땐 가게 말투, 손님이 시킨 메뉴, 꼭 하고 싶은 말을 같이 주면 복사한 티가 덜 나요.'],
     'tax-ai': ['홈택스·손택스의 AI 챗봇(국세청)은 24시간 무료이고, 최신 개정 세법·예규를 반영한다고 밝혀요. 연말정산·부가세·종합소득세·장려금 질문은 여기서 먼저 해 보세요.', '전화가 편하면 국세상담센터 126에서도 AI 상담사가 24시간 받아요(연말정산 기간 안내: 126 → 0번 → 0번).', '민간 환급앱(삼쩜삼 등)은 조회는 무료지만 신고를 맡기면 수수료가 있어요. 결제 전 앱에서 금액을 꼭 확인하세요.', '챗GPT·제미나이 같은 일반 AI는 바뀐 세법을 모를 수 있어요. 「2026년 귀속」처럼 연도를 붙여 묻고, 답에 나온 금액·한도는 국세청 자료로 확인하세요.'],
     'kids-story': ['무료로 어디까지 되는지, 자동 갱신 구독인지 먼저 보세요(예: 스톨라는 기본 콘텐츠 무료, Pro 월 9,900원).', '사진 없이 이름·좋아하는 것만으로도 만들 수 있는지 확인하세요. 제미나이 「스토리북」은 글로 설명만 해도 10쪽짜리 그림 동화를 만들어 줘요.', '읽어 주는 목소리가 AI 성우인지 사람 성우인지, 한국어·영어를 고를 수 있는지 보세요.'],
@@ -579,11 +589,11 @@ TASK_PICK = {
     'automation': ['내가 쓰는 앱(메일·시트·메신저)과 연결되는지 먼저 확인하세요.', '무료 플랜의 월 실행 횟수 제한을 보세요.', '고객 정보가 지나가는 자동화는 보관 위치와 권한을 확인하세요.'],
 }
 SRTBAR = ('<div class="srt" role="group" aria-label="정렬"><span>정렬</span><button type="button" class="on" data-s="rec">추천순</button><button type="button" data-s="new">새로 나온 순</button>'
-          '<button type="button" data-s="free">무료 먼저</button><button type="button" data-s="ko">한국어 먼저</button><button type="button" data-s="kr">국산 먼저</button></div>'
+          '<button type="button" data-s="free">무료 먼저</button><button type="button" data-s="ko">한국어 먼저</button><button type="button" data-s="kr">국산 먼저</button><button type="button" data-s="ck">✅ 확인 많은 순</button></div>'
           '<style>.srt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;font-size:13px}.srt span{color:#888;margin-right:2px}.srt button{border:1px solid #dde;background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:#444}.srt button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}</style>'
           '<script>(function(){function go(){var u=document.getElementById("tl"),b=document.querySelector(".srt");if(!u||!b)return;var L=[].slice.call(u.children);L.forEach(function(li,i){li.setAttribute("data-i",i)});'
           'b.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;[].forEach.call(b.querySelectorAll("button"),function(y){y.classList.toggle("on",y===x)});var s=x.getAttribute("data-s");'
-          'function v(li){var i=+li.getAttribute("data-i");if(s==="new")return[-(+(li.getAttribute("data-d")||"0").replace(/-/g,"")),i];if(s==="free")return[+li.getAttribute("data-f"),i];if(s==="ko")return[-(+li.getAttribute("data-k")),i];if(s==="kr")return[-(+li.getAttribute("data-n")),i];return[i,0]}'
+          'function v(li){var i=+li.getAttribute("data-i");if(s==="new")return[-(+(li.getAttribute("data-d")||"0").replace(/-/g,"")),i];if(s==="free")return[+li.getAttribute("data-f"),i];if(s==="ko")return[-(+li.getAttribute("data-k")),i];if(s==="kr")return[-(+li.getAttribute("data-n")),i];if(s==="ck")return[-(+li.getAttribute("data-c")||0),i];return[i,0]}'
           'L.slice().sort(function(p,q){var a=v(p),c=v(q);return a[0]-c[0]||a[1]-c[1]}).forEach(function(li){u.appendChild(li)})})}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go)})();</script>')
 def _pick_tbl(k, live):
     rows = live[:8]
@@ -2299,7 +2309,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=13" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=14" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):
