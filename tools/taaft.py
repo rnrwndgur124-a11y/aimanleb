@@ -2446,6 +2446,8 @@ for _f in ('saved/index.html', 'search/index.html'):
             open(_f, 'w').write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1))
     except Exception:
         pass
+# 고유한 글이 적은 목록형 페이지는 검색 색인에서 뺀다(tools/quality.py, 글을 보강하면 자동 해제)
+_sp.run(['python3', os.path.join(HERE, 'quality.py')], check=False)
 # noindex 페이지는 사이트맵에서 뺀다(검색 제외 페이지가 사이트맵에 남지 않게)
 _sm = open('sitemap.xml').read()
 def _keep(m):
