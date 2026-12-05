@@ -196,8 +196,8 @@ PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'firefly': [('무료', '0원', '매일 무료 생성 · adobe.com 한국 요금표, 2026-12-03 확인'), ('Standard', '15,200원/월', '부가세 포함 · 월 2,000크레딧'), ('Pro', '30,300원/월', '부가세 포함 · 월 4,000크레딧 · 할인은 /deals/ 참고'), ('Pro Plus', '75,800원/월', '부가세 포함 · 월 10,000크레딧')],
     'hailuo': [('무료', '0원', '가입 크레딧으로 체험'), ('유료', '9.99달러/월부터', 'hailuoai.video 공식 사이트 표시가, 2026-12-03 확인 · 요금제별 크레딧은 결제 화면에서')],
     'grok': [('무료', '0원', '사용량 제한'), ('Plus', '8달러/월', 'grok.com 요금표, 2026-12-03 확인'), ('Premium', '30달러/월', '같은 곳'), ('Super', '100달러/월', '같은 곳'), ('Ultra', '200달러/월', '같은 곳')],
-    'midjourney': [('Basic', '10달러/월', '연 결제 시 월 8달러 · 미드저니 공식 도움말, 2026-12-03 저녁 재확인'), ('Standard', '30달러/월', '연 결제 시 월 24달러'), ('Pro', '60달러/월', '연 결제 시 월 48달러'), ('Mega', '120달러/월', '연 결제 시 월 96달러')],
-    'suno': [('무료', '0원', '하루 50곡 크레딧, 상업 이용·다운로드 불가'), ('Pro', '15,000원/월', '연 결제 시 월 12,000원 · suno.com 한국 요금표, 2026-12-03 확인'), ('Premier', '45,000원/월', '연 결제 시 월 36,000원'), ('Platinum', '공식 요금표 확인', '새 최상위 요금제 · 웹에서만 가입 (Suno 도움말 2026-11-17 수정)')],
+    'midjourney': [('Basic', '10달러/월', '연 결제 시 월 8달러 · 미드저니 공식 요금 안내, 2026-12-05 저녁 재확인(변동 없음)'), ('Standard', '30달러/월', '연 결제 시 월 24달러'), ('Pro', '60달러/월', '연 결제 시 월 48달러'), ('Mega', '120달러/월', '연 결제 시 월 96달러')],
+    'suno': [('무료', '0원', '하루 50곡 크레딧, 상업 이용·다운로드 불가'), ('Pro', '15,000원/월', '연 결제 시 월 12,000원 · suno.com 한국 요금표, 2026-12-03 확인(미국 요금표 12-05 재확인: Pro 10달러·Premier 30달러, 변동 없음)'), ('Premier', '45,000원/월', '연 결제 시 월 36,000원'), ('Platinum', '120달러/월', '연 결제 시 월 100달러 · 미국 요금표 기준(원화 가격은 한국 요금표 확인) · 2026-11-23 새로 생긴 최상위 요금제 · 2026-12-05 확인')],
     'miricanvas': [('무료', '0원', '평생 무료 · 템플릿 5만 개 이상 · 저장 공간 1GB'), ('Pro', '160,800원/년', '1인당 · 월 13,400원꼴 · 부가세 포함 · 무제한 배경 제거 · miricanvas.com 요금표, 2026-12-03 확인')],
     'runway': [('무료', '0원', '처음 한 번 125크레딧'), ('Standard', '15달러/월', '연 결제 시 월 12달러 · 월 625크레딧 · runway.com 요금표, 2026-12-03 확인'), ('Pro', '35달러/월', '연 결제 시 월 28달러 · 월 2,250크레딧')],
     'heygen': [('무료', '0원', '월 3개 영상, 1분 이하, 워터마크'), ('Creator', '29달러/월', '월 600크레딧 · 1080p · 워터마크 없음 · heygen.com 요금표, 2026-12-03 확인'), ('Pro', '49달러/월', '월 1,000크레딧 · 4K')],
@@ -578,7 +578,7 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
-SEOK = {'form-builder': 'AI 설문지 만들기·무료 폼 빌더', 'screen-record': '화면 녹화 프로그램·튜토리얼 영상 AI', 'yt-plan': '유튜브 영상 아이디어 AI·유튜브 제목 AI·채널 분석', 'car-ai': '운전 AI·주차 AI·내비 AI 에이전트', 'gov-ai': 'AI 국민비서·카톡 등본 발급·공공시설 예약', 'book-rec': 'AI 책 추천·읽을 책 추천', 'music-rec': 'AI 음악 추천·플레이리스트 AI·AI DJ', 'streaming-ai': '스트리머 AI·방송 자막 번역·하이라이트 클립', 'health-ai': '건강 관리 AI 앱·식단 칼로리 AI·혈당 관리 앱', 'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+SEOK = {'ai-friend': 'AI 친구·캐릭터 채팅 앱', 'game-make': 'AI 게임 만들기·코딩 없이 게임 제작', 'face-filter': '헤어스타일 AI·얼굴 변환 앱', 'recipe': '레시피 추천 AI·냉장고 재료로 요리', 'form-builder': 'AI 설문지 만들기·무료 폼 빌더', 'screen-record': '화면 녹화 프로그램·튜토리얼 영상 AI', 'yt-plan': '유튜브 영상 아이디어 AI·유튜브 제목 AI·채널 분석', 'car-ai': '운전 AI·주차 AI·내비 AI 에이전트', 'gov-ai': 'AI 국민비서·카톡 등본 발급·공공시설 예약', 'book-rec': 'AI 책 추천·읽을 책 추천', 'music-rec': 'AI 음악 추천·플레이리스트 AI·AI DJ', 'streaming-ai': '스트리머 AI·방송 자막 번역·하이라이트 클립', 'health-ai': '건강 관리 AI 앱·식단 칼로리 AI·혈당 관리 앱', 'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
         'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
         'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
         'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',
@@ -749,6 +749,17 @@ out.append(page('/new/', '새로 들어온 AI - 최신 AI 서비스 매일 업�
 # --- 보관함
 IDX = {t['s']: [t['n'], t['co'], t['d'], t['fr'], t['ko'], t['nat'], color(t['s']), t['add'] or ''] for t in T}
 json.dump(IDX, open('assets/ai-index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+# 🧭 내가 본 AI와 비슷한 AI(첫 화면 맞춤 추천용): 할 일이 많이 겹치는 서비스 중 AI 6개, 이 브라우저의 최근 본 AI 기록으로만 계산
+_live = [t for t in T if not t['st'].startswith('서비스 종료')]
+_ts = {t['s']: set(k for k in t['tasks'] if k in TASKS and k != 'korean') for t in T}
+SIM = {}
+for t in T:
+    a_ = _ts[t['s']]
+    if not a_:
+        continue
+    sc = sorted(((len(a_ & _ts[u['s']]) / len(a_ | _ts[u['s']]), u['s']) for u in _live if u['s'] != t['s'] and a_ & _ts[u['s']]), reverse=True)[:6]
+    SIM[t['s']] = [x for _, x in sc]
+json.dump(SIM, open('assets/sim.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 sv = (CSS + '<h1>☆ 내 AI 보관함</h1><p>AI 이름 옆 ☆를 누르면 여기에 모여요. 이 휴대폰·브라우저에만 저장돼요(가입 필요 없음).</p><ul class="tl2" id="svl"></ul><p id="sve"></p>'
       '<p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/tools/">🧰 AI 도구 모음</a></p>'
       '<script>(function(){var F={Y:["f","무료로 시작"],L:["l","무료 맛보기"],N:["p","유료"]};function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
@@ -928,6 +939,10 @@ print('calc ok')
 
 # ===== /deals/ AI 혜택 (공식 확인된 것만) =====
 DEALS = [  # (제목, 대상, 내용, 마감 ISO 또는 '', 주의, 출처명, 출처 URL, 확인일)
+    ('깃허브 코파일럿 학생 무료', '깃허브 에듀케이션 인증을 받은 학생(만 13세 이상 재학생)', 'AI 코딩 도우미 깃허브 코파일럿을 학생은 무료로 써요. github.com/settings/education/benefits에서 학생 인증을 신청한 뒤 Copilot Student를 켜면 돼요.', '',
+     '학생 자격을 주기적으로 다시 확인해서 졸업하면 혜택이 끝나요. 승인 뒤 적용까지 며칠 걸릴 수 있어요. 결제 화면이 나와도 결제하지 말고 기다리세요.', 'GitHub 공식 문서', 'https://docs.github.com/copilot/how-tos/manage-your-account/free-access-with-copilot-student', '2026-12-05'),
+    ('제미나이 3.8 Flash API 출시 특가(12월 31일까지)', '제미나이 API를 쓰는 개발자(유료 등급)', '입력 100만 토큰당 0.75달러, 출력 3.75달러인 출시 특가가 12월 31일까지예요. 1월 1일부터 입력 1.50달러, 출력 7.50달러로 올라요.', '2026-12-31',
+     '개발자용 API 요금이에요. 일반 제미나이 앱 구독과는 관계없어요. 결제 전 공식 요금표를 확인하세요.', '9to5Google', 'https://9to5google.com/2026/09/02/gemini-3-8-flash-launch/', '2026-12-05'),
     ('SKT 수험생 고객 구글 AI 플러스 2개월 무료', 'SKT 수험생 고객 선착순 5,000명', "T 우주 앱에서 'T 우주 Google AI Plus(400GB)' 2개월 이용 쿠폰을 등록해 제미나이 유료 요금제를 써요.", '2027-01-31', '선착순 5,000명 한정이에요. 쿠폰이 끝난 뒤 유료로 바뀌는지 T 우주 앱에서 확인하세요.', 'SK텔레콤 뉴스룸', 'https://news.sktelecom.com/233220', '2026-12-04'),
     ('KT 초이스 더블: 구글 AI 플러스 포함 요금제', 'KT 모바일 요금제 가입(변경) 고객', '월 120,000원 요금제에 Google AI Plus(400GB, 가족 최대 5명 공유)가 들어 있어요. 월 21,500원을 더 내면 Google AI Pro로 올릴 수 있어요.', '', '월 12만 원 요금제 결합 상품이라 AI만 필요하면 단독 구독이 더 싸요.', '머니투데이방송', 'https://news.mtn.co.kr/article/2026112409212513131', '2026-12-04'),
     ('퀼봇 프리미엄 40% 할인', '퀼봇 프리미엄을 결제하는 사람(영어 글 바꿔 쓰기 · 문법 교정)', '연 결제 기준 월 8.33달러인 프리미엄을 월 5달러로 표시해요. 12월 6일까지.', '2026-12-06',
@@ -946,8 +961,8 @@ DEALS = [  # (제목, 대상, 내용, 마감 ISO 또는 '', 주의, 출처명, �
      '선착순이라 일찍 끝날 수 있어요. 신청 방법·마감은 T 우주·T 멤버십 공식 안내를 확인하세요. 무료 기간 뒤 자동 결제 여부도 확인하세요.', '서울신문(2026-11-20)', 'https://m.seoul.co.kr/news/newsView.php?id=20261120031001', '2026-12-03'),
     ('KT Y수능 페스타 구글 AI 플러스 1개월 무료', '2006~2008년생 KT 고객', '12월에 구글 AI 플러스 1개월 무료 체험을 지원해요.', '2026-12-31',
      '정확한 신청 기간은 KT 공식 안내(마이케이티 앱)를 확인하세요. 체험 뒤 자동 결제 여부를 꼭 확인하세요.', '서울신문(2026-11-20)', 'https://m.seoul.co.kr/news/newsView.php?id=20261120031001', '2026-12-03'),
-    ('정부 무료 AI 「모두의 AI」 출시 예정', '모든 국민', 'SKT는 전화·문자, 카카오는 카카오톡, KT는 다음·TV로 쓰는 무료 AI가 12월 15일 나올 예정이에요.', '',
-     '기본 기능은 무료, 고급 기능 일부는 유료가 될 수 있어요. 출시 전 「먼저 써 보기」를 내세우는 광고·대기 명단은 조심하세요.', '파이낸셜뉴스', 'https://www.fnnews.com/news/202612021113451821', '2026-12-03'),
+    ('정부 무료 AI 「모두의 AI」 출시 예정', '모든 국민', 'SKT 에이닷올(전화·문자), 카카오 톡톡박사(카카오톡), KT 이음큐브(TV 등) 세 무료 AI가 12월 15일 정식으로 함께 열려요.', '',
+     '기본 기능은 무료, 고급 기능 일부는 유료가 될 수 있어요. 출시 전 「먼저 써 보기」를 내세우는 광고·대기 명단은 조심하세요.', '머니투데이방송', 'https://news.mtn.co.kr/article/2026120209471939755', '2026-12-05'),
 ]
 ALWAYS = [('notebooklm', '구글 계정만 있으면 무료 — 내 자료로 공부·정리'), ('ai-studio', '구글 최신 모델을 무료로 시험'), ('perplexity', '가입 없이 출처 달린 검색'),
           ('papago', '가입 없이 번역·사진 번역'), ('copilot', '가입 없이 대화·그림 만들기'), ('clovanote', '네이버 아이디로 한국어 받아쓰기(월 한도 안)'), ('miricanvas', '매일 무료 AI 크레딧')]
@@ -2374,7 +2389,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=21" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=22" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):

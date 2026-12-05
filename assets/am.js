@@ -216,6 +216,32 @@
       if (home) anchor.parentNode.insertBefore(box, anchor.nextSibling); else anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }).catch(function () {});
   }
+  // 🧭 내가 본 AI와 비슷한 AI(해외 1등식 맞춤 추천): 이 브라우저의 최근 본 AI 기록만으로 계산, 서버에 안 보냄
+  function foryou() {
+    if (location.pathname !== '/') return;
+    var L = [];
+    try { L = JSON.parse(localStorage.getItem('am_recent') || '[]') || []; } catch (e) { L = []; }
+    if (!L.length) return;
+    Promise.all([fetch('/assets/sim.json').then(function (r) { return r.json(); }), fetch('/assets/ai-index.json').then(function (r) { return r.json(); })]).then(function (R) {
+      var S = R[0], I = R[1], sc = {}, seen = {};
+      L.forEach(function (s) { seen[s] = 1; });
+      L.slice(0, 6).forEach(function (s, i) { (S[s] || []).forEach(function (u, j) { if (!seen[u] && I[u]) sc[u] = (sc[u] || 0) + (6 - i) * (6 - j); }); });
+      var top = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; }).slice(0, 8);
+      if (top.length < 3) return;
+      var anchor = document.querySelector('section.amrc') || document.querySelector('nav.etabs');
+      if (!anchor) return;
+      var box = document.createElement('section');
+      box.className = 'amfy'; box.setAttribute('aria-label', '내가 본 AI와 비슷한 AI');
+      var st = '<style>.amfy{max-width:980px;margin:0 auto 14px;padding:0 2px}.amfy .h{margin:0 2px 6px;font-size:15px;font-weight:800}.amfy .h small{color:#8a8fa3;font-weight:500;font-size:12px;margin-left:6px}'
+        + '.amfy .r{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.amfy a{display:flex;gap:8px;align-items:flex-start;border:1px solid #e1e3ee;border-radius:12px;padding:8px 10px;background:#fff;color:#1d1d2b;text-decoration:none;min-width:0}'
+        + '.amfy a i{flex:none;width:26px;height:26px;border-radius:8px;color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center}.amfy a b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.amfy a span{display:block;color:#666;font-size:12.5px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.amfy a div{min-width:0}@media(max-width:600px){.amfy a:nth-child(n+5){display:none}}</style>';
+      box.innerHTML = st + '<div class="h">🧭 내가 본 AI와 비슷한 AI<small>최근 본 AI와 쓰임새가 겹치는 AI · 이 기기에서만 계산</small></div><div class="r">' + top.map(function (s) {
+        var t = I[s], n = String(t[0]).split(' (')[0].replace(/</g, '&lt;'), d = String(t[2]).replace(/</g, '&lt;');
+        return '<a href="/tool/' + s + '/"><i style="background:' + t[6] + '">' + n.charAt(0) + '</i><div><b>' + n + (t[3] === 'Y' ? ' · 무료' : '') + '</b><span>' + d + '</span></div></a>';
+      }).join('') + '</div>';
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    }).catch(function () {});
+  }
   // 🎲 아무 AI나 구경하기(해외 1등식 '랜덤'): 서비스 중인 AI 하나로 바로 이동
   function dice() {
     var p = location.pathname;
@@ -464,6 +490,7 @@
   function init() {
     countView();
     recent();
+    foryou();
     dice();
     hot();
     trend();

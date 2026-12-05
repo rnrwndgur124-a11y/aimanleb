@@ -838,6 +838,21 @@ TOOLS = [
 ('sajuping','사주핑','사주핑','한국','L','Y','https://www.sajuping.ai','생년월일로 사주를 풀고, 나눈 대화와 기록을 기억해 갈수록 나에게 맞춘 운세·연애·커리어 조언을 해 주는 AI 사주 앱. 기본은 무료, 일부 풀이는 유료.','대화로 이어 가는 AI 사주',['chat', 'korean'],'2026-12-05','',''),
 ('sajutight','타이트사주','사이버네틱스','한국','L','Y','https://sajutight.me','연애·재회·궁합처럼 구체적인 고민을 상품으로 나눠 AI가 풀이해 주는 2030용 사주 서비스. 웹·모바일로 쓰고, 상세 리포트는 유료.','연애·궁합 고민을 사주로',['chat', 'korean'],'2026-12-05','',''),
 ('cheoneul-manse','만세력 천을귀인','개인 개발자','한국','Y','Y','https://apps.apple.com/kr/app/id1506536946','썸머타임·경도까지 보정해 사주 여덟 글자·대운·세운을 계산하고, 그 결과로 챗GPT·제미나이에 바로 붙여 넣을 「사주 풀이 요청문」을 만들어 주는 만세력 앱. 궁합용 요청문도 만들어요.','챗GPT에 정확한 사주 정보 넣기',['chat', 'korean'],'2026-12-05','',''),
+ ('gaudio-studio', '가우디오 스튜디오 (Gaudio Studio)', '가우디오랩', '한국', 'L', 'L', 'https://www.gaudiolab.com/gaudio-studio', '노래에서 보컬과 악기(최대 6가지)를 AI로 따로 뽑아 주는 음원 분리 서비스예요. 앱에서는 잡음 제거, 영상 속 소리 추출, 키·빠르기 조절도 할 수 있어요.', '노래방 반주(MR)나 보컬만 뽑고 싶을 때', ['stem', 'noise', 'korean'], '2026-12-05', '', ''),
+ ('zep-quiz', '젭 퀴즈 (ZEP QUIZ)', '젭(ZEP)', '한국', 'L', 'Y', 'https://quiz.zep.us', '선생님이 수업용 퀴즈를 만들고 학생들이 게임처럼 함께 푸는 서비스예요. 유료 플랜에서는 파일·주제·유튜브 영상으로 AI가 문제를 만들어 줘요.', '수업 자료로 바로 퀴즈를 만들고 싶을 때', ['quiz-make', 'teacher', 'korean'], '2026-12-05', '', ''),
+ ('callabo', '콜라보 (Callabo)', '리턴제로', '한국', 'N', 'Y', 'https://callabo.ai/ko', '회의를 실시간으로 녹음·받아쓰기 하고 AI가 요약해 주는 회의록 서비스예요. 한국어·영어·일본어를 지원하고 누가 얼마나 말했는지도 보여 줘요.', '회사 회의록을 자동으로 남기고 싶을 때', ['meeting', 'transcribe', 'ai-recorder', 'korean'], '2026-12-05', '', ''),
+ ('caveduck', '케이브덕 (Caveduck)', '워프스페이스', '한국', 'L', 'Y', 'https://caveduck.io', '16만 개가 넘는 AI 캐릭터와 대화하는 캐릭터 채팅 서비스예요. 대화 중에 AI 모델을 바꿀 수 있고, 나만의 캐릭터와 세계관도 만들어 공유할 수 있어요.', '여러 AI 모델로 캐릭터 대화를 즐기고 싶을 때', ['ai-friend', 'korean'], '2026-12-05', '', ''),
+ ('babechat', '베이비챗 (BabeChat)', '일레븐', '한국', 'L', 'Y', 'https://babechat.ai', '로맨스·판타지·RPG 등 장르별 AI 캐릭터와 역할극 대화를 하는 앱이에요. 긴 대화를 기억하는 기능과 캐릭터 제작·공유 기능이 있어요.', '장르별 캐릭터와 긴 역할극을 하고 싶을 때', ['ai-friend', 'korean'], '2026-12-05', '', ''),
+ ('ttcare', '티티케어 (TTcare)', '에이아이포펫', '한국', 'L', 'Y', 'https://apps.apple.com/kr/app/id6743926079', '반려동물 사진을 찍으면 AI가 눈 건강 등을 살펴보고 관리 방법을 알려 주는 앱이에요. 증상을 말로 설명하면 AI가 정리해 수의사 상담에 활용할 수 있어요.', '강아지·고양이 건강이 걱정될 때', ['korean'], '2026-12-05', '', ''),
+ ('samsung-food', '삼성 푸드 (Samsung Food)', '삼성전자', '한국', 'Y', 'L', 'https://samsungfood.com', '블로그·SNS 등 어디서 본 레시피든 저장해 정리해 주고, AI가 내 취향과 재료에 맞춰 레시피와 식단을 추천해 주는 앱이에요. 칼로리 목표 설정과 장보기 목록도 만들 수 있어요.', '오늘 뭐 해 먹을지, 식단을 짜고 싶을 때', ['recipe', 'health-ai', 'korean'], '2026-12-05', '', ''),
+ ('rosebud', '로즈버드 AI (Rosebud AI)', 'Rosebud AI', '미국', 'L', 'L', 'https://www.rosebud.ai', '만들고 싶은 게임을 말로 설명하면 코드·그림·소리를 만들어 바로 플레이할 수 있는 2D·3D 게임으로 만들어 주는 서비스예요. 만든 게임은 링크로 공유할 수 있어요.', '코딩 없이 나만의 게임을 만들고 싶을 때', ['game-make', 'learn-code'], '2026-12-05', '', ''),
+ ('faceapp', '페이스앱 (FaceApp)', 'FaceApp Technology', '키프로스', 'L', 'Y', 'https://www.faceapp.com', '사진 속 얼굴의 헤어스타일·머리색·화장을 바꾸거나 나이 든 모습, 다른 성별 모습을 보여 주는 AI 얼굴 편집 앱이에요. 잡티 제거 같은 보정 기능도 있어요.', '나에게 어울리는 헤어스타일이 궁금할 때', ['face-filter', 'photo-edit'], '2026-12-05', '', ''),
+ ('dzine', '디자인 (Dzine)', 'Dzine (옛 Stylar AI)', '미국', 'L', 'L', 'https://www.dzine.ai', 'AI로 이미지를 만들고 원하는 부분만 고치거나 스타일을 바꿀 수 있는 이미지 생성·편집 도구예요. 가입하면 무료 크레딧 100개를 줘요.', '이미지를 만들고 부분 수정까지 한 곳에서 할 때', ['image', 'photo-edit'], '2026-12-05', '', ''),
+ ('fish-audio', '피시 오디오 (Fish Audio)', 'Hanabi AI (Fish Audio)', '미국', 'L', 'Y', 'https://fish.audio', '한국어를 포함한 여러 언어로 글을 자연스러운 목소리로 읽어 주는 AI 음성 서비스예요. 약 10초 녹음으로 목소리를 복제할 수 있어요.', '한국어 AI 내레이션이나 목소리 복제가 필요할 때', ['tts', 'audiobook'], '2026-12-05', '', ''),
+ ('photoleap', '포토립 (Photoleap)', 'Lightricks', '이스라엘', 'L', 'Y', 'https://www.photoleapapp.com', '글로 AI 이미지를 만들고, 사진에서 고르고 싶은 부분을 글로 바꾸는 생성형 채우기 기능이 있는 휴대폰 사진 편집 앱이에요. 사진을 움직이는 3D 효과도 만들 수 있어요.', '휴대폰으로 사진을 AI로 꾸미고 싶을 때', ['photo-edit', 'image'], '2026-12-05', '', ''),
+ ('anything', '애니싱 (Anything)', 'Create, Inc.', '미국', 'L', 'L', 'https://www.createanything.com', '만들고 싶은 앱을 글로 설명하면 로그인·결제·데이터베이스까지 갖춘 휴대폰 앱과 웹앱을 만들어 주는 AI 앱 빌더예요. 앱스토어 제출까지 돕는 것이 특징이에요.', '코딩 없이 휴대폰 앱을 만들고 싶을 때', ['mobile-app', 'web-app'], '2026-12-05', '', ''),
+ ('civitai', '시비타이 (Civitai)', 'Civitai', '미국', 'L', 'L', 'https://civitai.com', '사용자들이 만든 이미지 AI 모델과 LoRA를 찾아 내려받고, 사이트 안에서 바로 그림을 만들어 볼 수 있는 플랫폼이에요. 내 그림체·캐릭터로 LoRA를 학습시킬 수도 있어요.', '원하는 그림체 모델(LoRA)을 찾을 때', ['image', 'character', 'open-source'], '2026-12-05', '', ''),
+ ('coconote', '코코노트 (Coconote)', 'Coconote (퀴즐렛)', '미국', 'L', 'Y', 'https://coconote.app', '강의를 녹음하면 AI가 노트·요약과 함께 퀴즈와 암기 카드까지 만들어 주는 공부 앱이에요. 한국어를 포함해 30개가 넘는 언어를 지원해요.', '수업 녹음을 공부 자료로 바꾸고 싶을 때', ['ai-recorder', 'study', 'flashcard'], '2026-12-05', '', ''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -979,6 +994,10 @@ TASKS = {
     'hwp': ('한글(HWP) 문서 읽고 정리하는 AI', '업무', '📄', '한글 파일 AI HWP AI 요약 HWPX 챗GPT 한글 파일 공문서 요약 한컴 AI', ''),
     'speech-practice': ('발표·말하기 연습 AI', '공부·검색', '🎤', '발표 연습 AI 스피치 연습 앱 면접 말하기 연습 말 속도 군말 피드백', ''),
     'floor-plan': ('평면도·집 꾸미기 AI', '이미지·디자인', '📐', '평면도 그리기 AI 3D 집 꾸미기 인테리어 배치 시뮬레이션', ''),
+    'ai-friend': ('AI 친구·캐릭터와 대화하는 AI', '글쓰기·대화', '🫶', 'AI친구 AI캐릭터 캐릭터채팅 AI채팅 롤플레잉 역할극 대화상대 말동무 제타 크랙', ''),
+    'game-make': ('게임 만드는 AI', '코딩', '🎮', 'AI게임만들기 게임제작 게임개발 바이브코딩 코딩없이게임 웹게임 2D게임 3D게임', ''),
+    'face-filter': ('얼굴 변환·헤어스타일 바꿔 보는 AI', '이미지·디자인', '💇', '헤어스타일AI 머리스타일 어울리는머리 나이변환 노화필터 성별바꾸기 얼굴보정 얼굴변환', ''),
+    'recipe': ('요리·레시피 추천 AI', '공부·검색', '🍳', '레시피AI 요리AI 냉장고파먹기 냉털 식단추천 오늘뭐먹지 메뉴추천 재료로요리', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -1063,6 +1082,11 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
                  'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
                  'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao'], 'review-reply-ai': ['chatgpt', 'gemini'], 'bookkeeping-ai': ['cashnote'], 'shopping-ai': ['chatgpt', 'perplexity'], 'home-ai': ['chatgpt-kakao'], 'streaming-ai': ['streamladder', 'opus-clip', 'vizard'], 'car-ai': ['tmap-ai'], 'yt-plan': ['vidiq', 'tubebuddy'], 'screen-record': ['loom', 'scribe', 'arcade'], 'book-rec': ['millie-ai']}.items():
+    EXTRA_TASKS.setdefault(_k, [])
+    for _s in _add:
+        if _s not in EXTRA_TASKS[_k]:
+            EXTRA_TASKS[_k].append(_s)
+for _k, _add in {'ai-friend': ['zeta', 'caveduck', 'babechat', 'crack', 'character-ai', 'replika', 'pi'], 'game-make': ['rosebud', 'ai-studio', 'claude', 'replit', 'lovable'], 'face-filter': ['faceapp', 'facetune', 'snow', 'b612', 'meitu', 'epik'], 'recipe': ['samsung-food', 'chatgpt', 'gemini']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:
