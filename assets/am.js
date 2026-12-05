@@ -214,6 +214,28 @@
       if (home) anchor.parentNode.insertBefore(box, anchor.nextSibling); else anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }).catch(function () {});
   }
+  // 🎲 아무 AI나 구경하기(해외 1등식 '랜덤'): 서비스 중인 AI 하나로 바로 이동
+  function dice() {
+    var p = location.pathname;
+    if (p !== '/' && p !== '/tools/' && p !== '/new/') return;
+    var anchor = p === '/' ? document.querySelector('nav.etabs') : document.querySelector('main h1');
+    if (!anchor) return;
+    var w = document.createElement('div'); w.className = 'amdice';
+    w.innerHTML = '<style>.amdice{max-width:980px;margin:0 auto 10px;padding:0 2px}.amdice button{border:1px dashed #b9c0e6;background:#f7f8ff;color:#3b44a8;border-radius:12px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}.amdice button:hover{background:#eef0ff}.amdice small{color:#8a8fa3;margin-left:8px;font-size:12px}</style>'
+      + '<button type="button">🎲 아무 AI나 구경하기</button><small>모르는 AI를 하나씩 만나 보세요</small>';
+    w.querySelector('button').onclick = function () {
+      var b = this; b.disabled = true;
+      fetch('/assets/ai-index.json').then(function (r) { return r.json(); }).then(function (I) {
+        var ks = Object.keys(I), last = '';
+        try { last = sessionStorage.getItem('am_dice') || ''; } catch (e) {}
+        var k = ks[Math.floor(Math.random() * ks.length)];
+        if (k === last && ks.length > 1) k = ks[(ks.indexOf(k) + 1) % ks.length];
+        try { sessionStorage.setItem('am_dice', k); } catch (e) {}
+        location.href = '/tool/' + k + '/';
+      }).catch(function () { b.disabled = false; });
+    };
+    anchor.parentNode.insertBefore(w, anchor.nextSibling);
+  }
   // 요즘 많이 보는 AI(해외 1등식 인기 목록): 최근 3일 AI 상세 조회 수 합계 순, 3개 이상일 때만
   function hot() {
     var p = location.pathname;
@@ -399,6 +421,7 @@
   function init() {
     countView();
     recent();
+    dice();
     hot();
     keepShort();
     sideNav();

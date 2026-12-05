@@ -755,6 +755,20 @@ TOOLS = [
 ('yes24-crema-ai', '예스24 크레마 AI', '예스24', '한국', 'Y', 'Y', 'https://www.yes24.com', '예스24의 대화형 책 추천 챗봇(2026년 10월 개편). "지치고 힘들 때 읽기 좋은 소설"처럼 상황을 말하면 20년 넘게 쌓인 도서 데이터로 책을 추천하고 웹 검색도 해 줘요. 도서 상세에는 AI 리뷰 요약, 앱에는 AI 표지 검색도 있어요.', '상황에 맞는 책 추천', ['book-rec', 'shopping-ai'], '2026-12-05', '', ''),
 ('yes24-ai-audiobook', '예스24 AI 오디오북', '예스24', '한국', 'N', 'Y', 'https://www.yes24.com', '예스24의 AI 내레이션 오디오북. 0.6~4배속, 자동 종료 타이머, 구간 반복이 있고 출퇴근·운동·잠들기 전에 듣기 좋아요. 오디오북은 구매해서 들어요.', 'AI 목소리로 책 듣기', ['audiobook', 'book-rec'], '2026-12-05', '', ''),
 ('spotter-studio', '스포터 스튜디오 (Spotter Studio)', 'Spotter', '미국', 'N', 'L', 'https://spotterstudio.com', '유튜브 크리에이터 전용 AI 기획 도구(2024년 9월). 내 공개 영상과 비슷한 채널의 인기 영상을 분석해 영상 아이디어·제목·썸네일 콘셉트를 제안하고, 기획 일정도 관리해요. 무료 체험 뒤 유료 구독, 롱폼 채널 대상.', '유튜브 다음 영상 아이디어', ['yt-plan', 'thumbnail'], '2026-12-05', '', ''),
+('recall-ai', '리콜 (Recall)', 'Recall', '미국', 'L', 'L', 'https://www.recall.it', '유튜브·기사·PDF·팟캐스트를 한 번에 저장하면 AI가 요약해 개인 지식창고에 자동으로 정리·연결해 주는 AI. 저장한 내용과 대화하고 복습 퀴즈도 만들 수 있어요. 무료로 시작, 많이 쓰면 유료.', '본 영상·글 요약해 모아 두기', ['summary', 'notes', 'youtube-summary'], '2026-12-05', '', ''),
+('tally', '탈리 (Tally)', 'Tally', '벨기에', 'Y', 'L', 'https://tally.so', '문서 쓰듯 입력하면 신청서·설문지가 되는 폼 빌더. 무료로 폼·응답 개수 제한 없이 쓸 수 있고(공정 사용 범위), 말로 설명하면 폼을 만들어 주는 Tally AI도 모든 요금제에서 무료예요.', '무료 설문지·신청서 만들기', ['form-builder'], '2026-12-05', '', ''),
+('typeform', '타입폼 (Typeform)', 'Typeform', '스페인', 'L', 'L', 'https://www.typeform.com', '한 화면에 질문 하나씩 나오는 대화형 설문 폼. Typeform AI로 설명만 하면 폼을 만들고 고쳐요. 무료 요금제는 폼은 무제한이지만 응답은 한 달 10개까지.', '예쁜 대화형 설문 만들기', ['form-builder'], '2026-12-05', '', ''),
+('jotform-ai', '잣폼 AI 에이전트 (Jotform)', 'Jotform', '미국', 'L', 'L', 'https://www.jotform.com/ai/agents/', '폼 빌더 잣폼의 AI 상담원 만들기 도구(2025년 2월). 코딩 없이 홈페이지 챗봇·전화·문자·왓츠앱 상담원을 만들어 질문에 답하고 폼 작성을 도와요. 무료(Starter) 요금제로 시작 가능.', '고객 상담 AI 상담원 만들기', ['cs-bot', 'form-builder'], '2026-12-05', '', ''),
+('tldraw', '티엘드로 (tldraw)', 'tldraw', '영국', 'Y', 'L', 'https://www.tldraw.com', '무료 온라인 화이트보드. 손그림 화면을 실제 웹사이트로 바꿔 주는 「make real」, 프롬프트를 이어 붙이는 「tldraw computer」 같은 AI 실험으로 유명해요.', '화이트보드·손그림을 화면으로', ['diagram', 'ui-design'], '2026-12-05', '', ''),
+('sintra', '신트라 (Sintra)', 'Sintra', '리투아니아', 'N', 'L', 'https://sintra.ai', '작은 가게·1인 사업자용 「AI 직원」 12명 세트. SNS 게시물·고객 응대·이메일·기획 같은 일을 역할별 AI 도우미가 나눠 맡아요. 무료 체험 뒤 유료 구독.', '1인 사업자용 AI 직원 팀', ['sns', 'automation'], '2026-12-05', '', ''),
+('metricool', '메트리쿨 (Metricool)', 'Metricool', '스페인', 'L', 'L', 'https://metricool.com', 'SNS 예약 발행·분석 도구. 주제·말투·채널을 고르면 AI가 게시글·해시태그를 제안해요. 무료 요금제는 브랜드 1개·월 20개 예약(링크드인·X 제외).', 'SNS 예약 발행·분석', ['sns'], '2026-12-05', '', ''),
+('publer', '퍼블러 (Publer)', 'Publer', '알바니아', 'L', 'L', 'https://publer.com', 'SNS 예약 발행 도구. 여러 SNS에 한 번에 올리고, AI Assist가 캡션·해시태그를 도와요. 무료 요금제는 SNS 계정 3개·계정당 예약 10개(X 제외).', '여러 SNS 한 번에 예약', ['sns'], '2026-12-05', '', ''),
+('later', '레이터 (Later)', 'Later', '캐나다', 'N', 'L', 'https://later.com', '인스타그램·틱톡 등 SNS 일정 관리 도구. AI가 캡션·콘텐츠 아이디어를 만들어 주고, 비주얼 플래너로 피드를 미리 짜요. 14일 무료 체험 뒤 유료.', '인스타 피드 미리 짜고 예약', ['sns'], '2026-12-05', '', ''),
+('taplio', '탭리오 (Taplio)', 'lempire', '프랑스', 'N', 'L', 'https://taplio.com', '링크드인 성장 전용 AI. 잘된 글에서 아이디어를 찾고, 내 말투로 글 초안을 쓰고, 좋은 시간에 예약 발행해요. 7일 무료 체험 뒤 유료.', '링크드인 글쓰기·예약', ['sns', 'writing'], '2026-12-05', '', ''),
+('castmagic', '캐스트매직 (Castmagic)', 'Magic Studios', '미국', 'N', 'L', 'https://www.castmagic.io', '팟캐스트·영상·회의 녹음을 올리면 대본·쇼노트·타임스탬프·제목·SNS 글·뉴스레터까지 뽑아 주는 AI. 무료 체험 뒤 유료.', '녹음 하나로 쇼노트·SNS 글', ['podcast', 'summary', 'transcribe'], '2026-12-05', '', ''),
+('restream', '리스트림 (Restream)', 'Restream', '미국', 'L', 'L', 'https://restream.io', '유튜브·트위치 등 여러 곳에 동시에 라이브 방송하는 도구. 채팅을 한곳에서 보고, AI 클립(유료 추가)이 긴 방송을 세로 쇼츠로 잘라 줘요. 무료는 2곳 동시 송출(로고 표시).', '여러 플랫폼 동시 라이브', ['streaming-ai', 'clip'], '2026-12-05', '', ''),
+('screen-studio', '스크린 스튜디오 (Screen Studio)', 'Screen Studio', '폴란드', 'N', 'L', 'https://screen.studio', '맥용 화면 녹화 앱. 커서를 따라 자동으로 확대·부드러운 움직임을 넣어 바로 쓸 수 있는 데모·강의 영상을 만들어요. 녹화·편집은 되지만 내보내기는 유료.', '깔끔한 화면 녹화 영상', ['screen-record', 'video-edit'], '2026-12-05', '', ''),
+('akiflow', '아키플로 (Akiflow)', 'Akiflow', '이탈리아', 'N', 'L', 'https://akiflow.com', '할 일과 캘린더를 한 화면에 모아 시간 단위로 배치하는 플래너. AI 비서 「Aki」가 말로 일정 잡기·우선순위·하루 요약을 도와요. 7일 무료 체험 뒤 유료.', '할 일·일정 한곳에 정리', ['schedule'], '2026-12-05', '', ''),
 ('creatify','크리에이티파이 (Creatify)','Creatify Labs','해외','L','L','https://creatify.ai','상품 페이지 주소를 넣으면 대본·AI 배우·편집을 붙여 광고 영상 여러 개를 만들어 주는 광고 영상 AI. 무료는 매달 10크레딧(영상 광고 약 2개, 워터마크), 유료 Starter는 월 39달러.','상품 링크로 광고 영상 여러 개',['ad-video', 'avatar', 'ad-image'],'2026-12-05','',''),
 ('arcads','아케이즈 (Arcads)','Arcads','해외','N','L','https://www.arcads.ai','대본을 넣으면 실제 사람 영상으로 만든 AI 배우가 리뷰하듯 말하는 UGC 스타일 광고를 만드는 서비스. 무료 체험·공개 요금표가 없고 가입 뒤 크레딧 요금제(월 100달러 안팎으로 알려짐)로 써요.','사람이 직접 리뷰하는 듯한 광고',['ad-video', 'avatar'],'2026-12-05','',''),
 ('steve-ai','스티브 AI (Steve AI)','Animaker','해외','L','L','https://www.steve.ai','글·대본·블로그 글을 넣으면 애니메이션이나 실사 영상으로 만들어 주는 영상 AI. 무료 플랜은 워터마크·저화질이고 내려받기에 제한이 있어요.','대본을 애니메이션 영상으로',['video', 'shorts'],'2026-12-05','',''),
@@ -834,6 +848,8 @@ TASKS = {
     'car-ai': ('운전·이동 AI (내비·주차·퀵)', '한국 AI', '🚗', '운전 AI 내비 AI 에이전트 말로 길안내 주차 AI 주차권 퀵 접수 AI 티맵 카카오내비', ''),
     'gov-ai': ('공공·민원 AI (등본 발급·시설 예약)', '한국 AI', '🏛️', 'AI 국민비서 등본 발급 카톡 전자증명서 공공시설 예약 민원 AI 정부 AI 서비스', ''),
     'book-rec': ('책 추천·독서 AI', '공부·검색', '📚', 'AI 책 추천 읽을 책 추천 독서 AI 책 요약 전자책 AI 서점 AI', ''),
+    'form-builder': ('설문·신청서 만드는 AI (폼 빌더)', '업무', '📝', 'AI 설문지 만들기 신청서 만들기 구글 폼 대신 무료 폼 빌더 설문조사 AI', ''),
+    'screen-record': ('화면 녹화·튜토리얼 영상 AI', '영상', '🖥️', '화면 녹화 프로그램 AI 튜토리얼 영상 강의 녹화 데모 영상 만들기', ''),
     'phishing-guard': ('보이스피싱 막는 AI (통화 중 탐지)', '한국 AI', '🛡️', 'AI 보이스피싱 탐지 보이스피싱 차단 앱 딥보이스 탐지 부모님 폰 설정 스팸 전화 사기 전화', ''),
     'smart-learning': ('AI 학습지·스마트러닝 (유아·초중등)', '공부·검색', '📚', 'AI 학습지 비교 스마트러닝 초등 인강 학습 태블릿 홈스쿨링 무료체험', ''),
     'image-detect': ('AI 이미지·딥페이크 판별', '이미지·디자인', '🕵️', 'AI 이미지 판별 딥페이크 탐지 AI 사진 확인 가짜 사진 판별기 워터마크', ''),
@@ -990,7 +1006,7 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
                  'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
-                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao'], 'review-reply-ai': ['chatgpt', 'gemini'], 'bookkeeping-ai': ['cashnote'], 'shopping-ai': ['chatgpt', 'perplexity'], 'home-ai': ['chatgpt-kakao'], 'streaming-ai': ['streamladder', 'opus-clip', 'vizard'], 'car-ai': ['tmap-ai'], 'yt-plan': ['vidiq', 'tubebuddy'], 'book-rec': ['millie-ai']}.items():
+                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao'], 'review-reply-ai': ['chatgpt', 'gemini'], 'bookkeeping-ai': ['cashnote'], 'shopping-ai': ['chatgpt', 'perplexity'], 'home-ai': ['chatgpt-kakao'], 'streaming-ai': ['streamladder', 'opus-clip', 'vizard'], 'car-ai': ['tmap-ai'], 'yt-plan': ['vidiq', 'tubebuddy'], 'screen-record': ['loom', 'scribe', 'arcade'], 'book-rec': ['millie-ai']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:
