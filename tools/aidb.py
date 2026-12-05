@@ -655,6 +655,13 @@ TOOLS = [
 ('affinity','어피니티 (Affinity by Canva)','캔바 (Canva)','호주','Y','L','https://www.canva.com/help/free-affinity-access/','사진 편집·벡터 그림·편집 디자인을 한 프로그램에서 하는 전문가용 디자인 앱. 2025년 10월 캔바가 무료로 풀었고(캔바 무료 계정 필요), 생성형 채우기·확장·배경 지우기 같은 AI 기능은 캔바 유료 요금제에서 열려요. 맥·윈도용.','포토샵·일러스트레이터 대신 무료로',['photo-edit', 'design'],'2026-12-05','',''),
 ('grokipedia','그로키피디아 (Grokipedia)','xAI','미국','Y','L','https://grokipedia.com','xAI가 그록으로 글을 쓰는 AI 백과사전. 2025년 10월 0.1판이 약 88만 5천 개 글로 시작했고 무료예요. 이용자는 직접 고치지 못하고 수정 제안만 할 수 있으며, 정확성·치우침 논란이 있어 중요한 내용은 다른 출처와 꼭 비교해야 해요.','AI가 쓴 백과사전 찾아보기',['search', 'research'],'2026-12-05','',''),
 ('chatrtx','챗RTX (ChatRTX)','엔비디아 (NVIDIA)','미국','Y','L','https://www.nvidia.com/ko-kr/ai-on-rtx/chatrtx/','엔비디아 그래픽카드(VRAM 8GB 이상 RTX 30·40 시리즈, RTX 5080·5090)를 단 윈도 11 PC에서 인터넷 없이 내 문서·사진을 AI에 물어보는 무료 프로그램. 파일이 PC 밖으로 나가지 않아요. 설치 파일이 수십 GB로 커요.','내 PC 문서에 AI로 질문 (오프라인)',['local', 'pdf-chat'],'2026-12-05','',''),
+('hometax-ai','홈택스 AI 챗봇','국세청','한국','Y','Y','https://www.hometax.go.kr','국세청 홈택스·손택스에 들어 있는 세금 상담 AI 챗봇. 최신 개정 세법·예규를 반영해 부가가치세·연말정산·종합소득세·근로·자녀장려금 질문에 답하고, PC·모바일에서 24시간 무료로 써요. 국세청은 2026년 상반기 약 25만 명이 47만 건을 물어봤다고 밝혔어요.','연말정산·종합소득세가 궁금할 때',['tax-ai'],'2026-12-05','',''),
+('samjjeomsam','삼쩜삼 (삼쩜삼Q·AI 상담)','자비스앤빌런즈','한국','L','Y','https://3o3.co.kr','종합소득세 환급 조회·신고를 도와주는 세금 앱. 2026년 3월 세무 AI 질의응답 「삼쩜삼Q」와 AI 전화 상담 「점삼이」를 내놨고, 삼쩜삼Q는 카카오톡 「챗GPT 포 카카오」에서도 불러 써요. 앱과 환급 조회는 무료이고, 환급 신고를 맡기면 환급액의 일부를 수수료로 내요(결제 전 앱에서 금액 확인).','숨은 세금 환급 찾기',['tax-ai'],'2026-12-05','',''),
+('whale-ai','웨일 AI Chat','네이버','한국','Y','Y','https://whale.naver.com','네이버 웨일 브라우저 옆 칸에서, 보고 있는 웹페이지·유튜브 영상을 요약·번역하고 질문하는 AI. 드래그한 문장을 바로 물어보거나 열린 탭을 정리하고, 네이버 캘린더에 일정도 넣어요(일정 등록은 실행 전에 확인을 받아요). 2026년 10월 정식 출시.','보던 페이지 바로 요약·번역',['browser', 'summary', 'youtube-summary'],'2026-12-05','',''),
+('clova-studio','클로바 스튜디오 (CLOVA Studio)','네이버클라우드','한국','N','Y','https://www.ncloud.com/product/aiService/clovaStudio','네이버 하이퍼클로바X 모델로 우리 회사 챗봇·요약·분류 기능을 만드는 개발 도구. 코딩 없이 프롬프트로 시험해 보고 API 키를 받아 서비스에 붙여요. 플레이그라운드·테스트 앱까지 쓴 토큰만큼 요금이 나가요(네이버 클라우드 플랫폼).','한국어 AI를 우리 서비스에 붙이기',['ai-api', 'agent-builder'],'2026-12-05','',''),
+('vllo','블로 (VLLO)','비모소프트','한국','Y','Y','https://www.vllo.io','초보자도 1분이면 익히는 국산 휴대폰 영상 편집 앱. 한 번 누르면 말자막을 만들어 주는 「AI 자동 자막」, 무음 구간 삭제, 배경 제거, 모자이크까지 들어 있어요. 기본은 무료이고, 프리미엄은 월 4,900원·연 15,000원(앱스토어 한국 기준), AI 목소리 같은 기능은 별도 AI 구독이에요.','폰으로 브이로그·유튜브 편집',['video-edit', 'subtitle', 'shorts'],'2026-12-05','',''),
+('gemini-chrome','제미나이 인 크롬 (Gemini in Chrome)','구글 (Google)','미국','Y','Y','https://blog.google/intl/ko-kr/products/android-play-hardware/gemini-in-chrome-launch-korea/','크롬 브라우저 오른쪽 위 아이콘을 누르면 옆 칸에서 제미나이가 보고 있는 페이지·유튜브 영상을 요약하고, 여러 탭의 상품 정보를 표로 비교하고, 메일도 써 주는 기능. 2026년 4월 한국에 정식 출시됐고, 만 18세 이상·크롬에 구글 계정 로그인이 필요해요.','크롬에서 바로 요약·탭 비교',['browser', 'summary', 'youtube-summary'],'2026-12-05','',''),
+('ernie','어니 봇 (ERNIE·문심일언)','바이두 (Baidu)','중국','Y','L','https://ernie.baidu.com','중국 바이두의 대화형 AI. 글·이미지·음성·영상을 이해하는 어니(ERNIE) 5 계열 모델을 개인은 웹·앱에서 무료로 써요. 중국어에 특히 강하고, 해외에서는 계정 인증이나 속도에 제약이 있을 수 있어요.','중국어 질문·중국 정보 찾기',['chat'],'2026-12-05','',''),
 ('creatify','크리에이티파이 (Creatify)','Creatify Labs','해외','L','L','https://creatify.ai','상품 페이지 주소를 넣으면 대본·AI 배우·편집을 붙여 광고 영상 여러 개를 만들어 주는 광고 영상 AI. 무료는 매달 10크레딧(영상 광고 약 2개, 워터마크), 유료 Starter는 월 39달러.','상품 링크로 광고 영상 여러 개',['ad-video', 'avatar', 'ad-image'],'2026-12-05','',''),
 ('arcads','아케이즈 (Arcads)','Arcads','해외','N','L','https://www.arcads.ai','대본을 넣으면 실제 사람 영상으로 만든 AI 배우가 리뷰하듯 말하는 UGC 스타일 광고를 만드는 서비스. 무료 체험·공개 요금표가 없고 가입 뒤 크레딧 요금제(월 100달러 안팎으로 알려짐)로 써요.','사람이 직접 리뷰하는 듯한 광고',['ad-video', 'avatar'],'2026-12-05','',''),
 ('steve-ai','스티브 AI (Steve AI)','Animaker','해외','L','L','https://www.steve.ai','글·대본·블로그 글을 넣으면 애니메이션이나 실사 영상으로 만들어 주는 영상 AI. 무료 플랜은 워터마크·저화질이고 내려받기에 제한이 있어요.','대본을 애니메이션 영상으로',['video', 'shorts'],'2026-12-05','',''),
@@ -720,6 +727,7 @@ TASKS = {
     'interview': ('면접 연습 AI', '글쓰기·대화', '🎤', 'AI 모의면접 면접 질문 연습 피드백', '/how/interview/'),
     'fortune': ('사주·운세 AI', '글쓰기·대화', '🔮', 'AI 사주 무료 AI 운세 사주풀이 궁합 타로 신년운세 만세력', ''),
     'kids-story': ('AI 동화 만들기 (아이가 주인공)', '글쓰기·대화', '📖', 'AI 동화 만들기 AI 동화책 아이 주인공 잠자리 동화 동화 읽어주기 맞춤 동화', ''),
+    'tax-ai': ('세금·연말정산 물어보는 AI', '한국 AI', '🧾', '연말정산 AI 종합소득세 AI 세금 질문 AI 홈택스 AI 챗봇 세금 환급 조회 부가세 신고 AI 근로장려금 손택스', ''),
     'phishing-guard': ('보이스피싱 막는 AI (통화 중 탐지)', '한국 AI', '🛡️', 'AI 보이스피싱 탐지 보이스피싱 차단 앱 딥보이스 탐지 부모님 폰 설정 스팸 전화 사기 전화', ''),
     'smart-learning': ('AI 학습지·스마트러닝 (유아·초중등)', '공부·검색', '📚', 'AI 학습지 비교 스마트러닝 초등 인강 학습 태블릿 홈스쿨링 무료체험', ''),
     'image-detect': ('AI 이미지·딥페이크 판별', '이미지·디자인', '🕵️', 'AI 이미지 판별 딥페이크 탐지 AI 사진 확인 가짜 사진 판별기 워터마크', ''),
@@ -876,7 +884,7 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
                  'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
-                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini']}.items():
+                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:

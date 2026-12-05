@@ -415,7 +415,7 @@ deepai,딥AI,DeepAI,미국,무료로 시작,한국어 일부,그림·이미지 �
 scribbr,스크리버,Scribbr,네덜란드,무료 맛보기,한국어 일부,논문·자료 조사 AI / AI 글 탐지 AI / 맞춤법·문장 다듬는 AI / 표절 검사 AI,https://www.scribbr.com,https://aimanleb.com/tool/scribbr/,2026-12-05
 mentimeter,멘티미터,Mentimeter,스웨덴,무료 맛보기,한국어 일부,PPT 만드는 AI / 공부·시험 준비 AI,https://www.mentimeter.com,https://aimanleb.com/tool/mentimeter/,2026-12-05
 slido,슬라이도,Cisco,슬로바키아,무료 맛보기,한국어 일부,회의록 써 주는 AI,https://www.slido.com,https://aimanleb.com/tool/slido/,2026-12-05
-chatgpt-kakao,챗GPT 포 카카오,카카오 · OpenAI,한국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 한국 AI 서비스,https://www.kakaocorp.com/page/detail/11780,https://aimanleb.com/tool/chatgpt-kakao/,2026-12-05
+chatgpt-kakao,챗GPT 포 카카오,카카오 · OpenAI,한국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 한국 AI 서비스 / 세금·연말정산 물어보는 AI,https://www.kakaocorp.com/page/detail/11780,https://aimanleb.com/tool/chatgpt-kakao/,2026-12-05
 edibot,에디봇,카페24,한국,무료 맛보기,한국어 잘 됨,카드뉴스·썸네일·포스터 AI / 한국 AI 서비스,https://www.cafe24.com,https://aimanleb.com/tool/edibot/,2026-12-05
 cafe24-builder,카페24 AI 홈페이지 빌더,카페24,한국,무료 맛보기,한국어 잘 됨,웹사이트·앱 만드는 AI / 한국 AI 서비스,https://www.cafe24.com,https://aimanleb.com/tool/cafe24-builder/,2026-12-05
 trello,트렐로,Atlassian,호주,무료 맛보기,한국어 잘 됨,업무 자동화 AI / 메모·자료 정리 AI / 프로젝트·업무 관리 AI,https://trello.com,https://aimanleb.com/tool/trello/,2026-12-05
@@ -648,6 +648,13 @@ lumo,루모 (Lumo),Proton AG,스위스,무료로 시작,한국어 일부,대화�
 affinity,어피니티 (Affinity by Canva),캔바 (Canva),호주,무료로 시작,한국어 일부,사진 편집·배경 바꾸는 AI / 카드뉴스·썸네일·포스터 AI,https://www.canva.com/help/free-affinity-access/,https://aimanleb.com/tool/affinity/,2026-12-05
 grokipedia,그로키피디아 (Grokipedia),xAI,미국,무료로 시작,한국어 일부,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI,https://grokipedia.com,https://aimanleb.com/tool/grokipedia/,2026-12-05
 chatrtx,챗RTX (ChatRTX),엔비디아 (NVIDIA),미국,무료로 시작,한국어 일부,내 컴퓨터에서 돌리는 AI / PDF에 물어보는 AI,https://www.nvidia.com/ko-kr/ai-on-rtx/chatrtx/,https://aimanleb.com/tool/chatrtx/,2026-12-05
+hometax-ai,홈택스 AI 챗봇,국세청,한국,무료로 시작,한국어 잘 됨,세금·연말정산 물어보는 AI,https://www.hometax.go.kr,https://aimanleb.com/tool/hometax-ai/,2026-12-05
+samjjeomsam,삼쩜삼 (삼쩜삼Q·AI 상담),자비스앤빌런즈,한국,무료 맛보기,한국어 잘 됨,세금·연말정산 물어보는 AI,https://3o3.co.kr,https://aimanleb.com/tool/samjjeomsam/,2026-12-05
+whale-ai,웨일 AI Chat,네이버,한국,무료로 시작,한국어 잘 됨,AI 브라우저 / PDF·문서 요약 AI / 유튜브 영상 요약 AI,https://whale.naver.com,https://aimanleb.com/tool/whale-ai/,2026-12-05
+clova-studio,클로바 스튜디오 (CLOVA Studio),네이버클라우드,한국,유료,한국어 잘 됨,AI API 쓰는 개발 플랫폼 / AI 에이전트 만드는 노코드 도구,https://www.ncloud.com/product/aiService/clovaStudio,https://aimanleb.com/tool/clova-studio/,2026-12-05
+vllo,블로 (VLLO),비모소프트,한국,무료로 시작,한국어 잘 됨,영상 편집 AI 프로그램 / 자막 달아 주는 AI / 쇼츠·릴스 편집 AI,https://www.vllo.io,https://aimanleb.com/tool/vllo/,2026-12-05
+gemini-chrome,제미나이 인 크롬 (Gemini in Chrome),구글 (Google),미국,무료로 시작,한국어 잘 됨,AI 브라우저 / PDF·문서 요약 AI / 유튜브 영상 요약 AI,https://blog.google/intl/ko-kr/products/android-play-hardware/gemini-in-chrome-launch-korea/,https://aimanleb.com/tool/gemini-chrome/,2026-12-05
+ernie,어니 봇 (ERNIE·문심일언),바이두 (Baidu),중국,무료로 시작,한국어 일부,대화·질문하는 AI,https://ernie.baidu.com,https://aimanleb.com/tool/ernie/,2026-12-05
 creatify,크리에이티파이 (Creatify),Creatify Labs,해외,무료 맛보기,한국어 일부,광고 영상 만드는 AI / AI 아바타 영상 / 광고 이미지·배너 만드는 AI,https://creatify.ai,https://aimanleb.com/tool/creatify/,2026-12-05
 arcads,아케이즈 (Arcads),Arcads,해외,유료,한국어 일부,광고 영상 만드는 AI / AI 아바타 영상,https://www.arcads.ai,https://aimanleb.com/tool/arcads/,2026-12-05
 steve-ai,스티브 AI (Steve AI),Animaker,해외,무료 맛보기,한국어 일부,영상 만드는 AI / 쇼츠·릴스 편집 AI,https://www.steve.ai,https://aimanleb.com/tool/steve-ai/,2026-12-05

@@ -513,13 +513,14 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
-SEOK = {'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+SEOK = {'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
         'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
         'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
         'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',
         'search': 'AI 검색 엔진', 'research': '논문 검색 AI', 'character': 'AI 캐릭터 만들기', 'photo-to-video': '사진 움직이게', 'avatar': 'AI 아바타 영상',
         'dubbing': 'AI 더빙', 'ai-detect': 'GPT 탐지기', 'ocr': '사진 글자 추출', 'interior': 'AI 인테리어 시뮬레이션', 'travel': 'AI 여행 플래너', 'interview': 'AI 모의면접'}
 TASK_WARN = {
+    'tax-ai': 'AI의 세금 답은 참고용이에요. 실제 신고 전에 홈택스 안내문이나 국세상담센터(126)로 확인하세요. 환급앱에 신고를 맡기면 환급액의 일부를 수수료로 내니, 국세청 「모두채움」 대상이면 홈택스에서 직접 신고해 수수료 없이 끝낼 수 있어요.',
     'kids-story': '아이 사진·이름·목소리를 올리기 전에 개인정보 처리방침에서 보관 기간과 삭제 방법을 꼭 확인하세요. AI가 만든 이야기와 그림은 어른이 먼저 훑어본 뒤 보여 주세요.',
     'phishing-guard': 'AI 탐지가 모든 보이스피싱을 잡지는 못해요. 가족·지인 목소리라도 돈 이야기가 나오면 일단 끊고, 원래 알던 번호로 직접 다시 걸어 확인하세요. 가족끼리만 아는 확인 질문(암구호)을 정해 두면 가짜 목소리를 가려내는 데 도움이 돼요. 돈을 보냈다면 바로 112(경찰)나 1332(금융감독원)에 신고하고 은행에 지급정지를 요청하세요.',
     'smart-learning': '무료 체험은 보통 학습 기기를 빌려 써 보고 반납하는 방식이고, 신청하면 상담 연락이 와요. 정식 가입 전에 약정 기간, 중도 해지 위약금, 기기값이 요금에 들어 있는지 꼭 물어보세요.',
@@ -531,6 +532,7 @@ TASK_WARN = {
              'interview': '없는 경험을 지어낸 답변은 면접에서 바로 드러나요. AI 답변은 내 경험으로 다시 쓰세요.',
              'agent': '전화 · 결제 · 예약을 맡기는 AI는 내 계정과 카드에 손이 닿아요. 결제 · 송금 확인은 「항상 허용」으로 두지 말고, 지출 한도를 먼저 정하고, 연결한 계정은 안 쓸 때 끊어 두세요.'}
 TASK_PICK = {
+    'tax-ai': ['홈택스·손택스의 AI 챗봇(국세청)은 24시간 무료이고, 최신 개정 세법·예규를 반영한다고 밝혀요. 연말정산·부가세·종합소득세·장려금 질문은 여기서 먼저 해 보세요.', '전화가 편하면 국세상담센터 126에서도 AI 상담사가 24시간 받아요(연말정산 기간 안내: 126 → 0번 → 0번).', '민간 환급앱(삼쩜삼 등)은 조회는 무료지만 신고를 맡기면 수수료가 있어요. 결제 전 앱에서 금액을 꼭 확인하세요.', '챗GPT·제미나이 같은 일반 AI는 바뀐 세법을 모를 수 있어요. 「2026년 귀속」처럼 연도를 붙여 묻고, 답에 나온 금액·한도는 국세청 자료로 확인하세요.'],
     'kids-story': ['무료로 어디까지 되는지, 자동 갱신 구독인지 먼저 보세요(예: 스톨라는 기본 콘텐츠 무료, Pro 월 9,900원).', '사진 없이 이름·좋아하는 것만으로도 만들 수 있는지 확인하세요. 제미나이 「스토리북」은 글로 설명만 해도 10쪽짜리 그림 동화를 만들어 줘요.', '읽어 주는 목소리가 AI 성우인지 사람 성우인지, 한국어·영어를 고를 수 있는지 보세요.'],
     'phishing-guard': ['갤럭시: 기본 「전화」 앱 → 메뉴(≡) → 설정 → 「보이스피싱 의심 전화 알림」. One UI 8.0 이상은 처음부터 켜져 있으니 꺼져 있지 않은지만 확인하세요.', 'SKT: 안드로이드는 「에이닷 전화」 앱 → 설정 → AI 보안 → 「AI 보이스피싱 탐지」, 아이폰은 iOS 17 이상 SKT 가입자만 「에이닷」 앱 → 전화 → 설정 → AI 보안에서 켜요.', 'KT: 안드로이드 9 이상이면 통신사와 상관없이 「후후」와 「후후 통화녹음」 앱을 함께 깔아 쓸 수 있어요. 2026년 보도 기준으로 KT 아이폰용 통신사 탐지 앱은 없어요.', 'LG유플러스: 「익시오」 앱에서 켜요. AI로 만든 가짜 목소리(안티딥보이스)와 신고된 범죄자 목소리도 함께 확인해요.', '통화 내용 분석은 네 곳 모두 폰 안(온디바이스)에서 해서 대화가 밖으로 나가지 않는다고 밝혔어요. 부모님 폰엔 기능을 켜 드리고, 경찰청과 함께 만든 악성 앱 검사 앱 「시티즌코난」(안드로이드)으로 가끔 검사해 주세요.'],
     'smart-learning': ['체험 기간에 아이가 혼자서도 매일 켜고 앉는지 보세요. 콘텐츠 양보다 습관이 붙는지가 먼저예요.', 'AI 진단·오답 분석이 학부모 앱에 어떻게 보이는지(약한 단원, 주간 리포트) 체험 때 확인하세요.', '관리 선생님의 전화·화상 코칭이 있는지, 얼마나 자주인지는 회사·상품마다 달라요. 상담 때 같이 물어보세요.'],
@@ -601,6 +603,25 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
 hub = CSS + '<span class="meta" style="color:var(--brand);font-weight:700">✅ 할 일로 AI 찾기</span><h1>그 일엔 AI가 있어요: 할 일 %d가지로 찾기</h1>' % len(TASKS)
 hub += '<p><strong>하고 싶은 일</strong>을 고르면 그 일에 맞는 AI를 무료 여부·한국어 지원과 함께 보여 드려요. 지금 AI <b>%d개</b>, 할 일 <b>%d가지</b>.</p>' % (len([t for t in T if not t['st'].startswith('서비스 종료')]), len(TASKS))
 hub += '<div class="dfil" style="margin:10px 0"><input id="tq" type="search" placeholder="예) PPT, 자막, 번역, 노래" style="width:100%;padding:12px 14px;border:1px solid #ccd;border-radius:12px;font-size:16px" aria-label="할 일 찾기"></div>'
+# 이맘때 챙기면 좋은 일(달마다 편집해 고른 할 일, 인기 순위 아님)
+MONTH_PICKS = {
+    1: [('tax-ai', '연말정산 챙기기'), ('resume', '새해 이직·자소서'), ('english', '새해 영어 공부'), ('schedule', '새해 계획 세우기')],
+    2: [('resume', '상반기 채용 준비'), ('smart-learning', '새 학기 학습 준비'), ('ppt', '발표 자료 만들기'), ('travel', '봄 여행 계획')],
+    3: [('homework', '새 학기 숙제 도움'), ('study', '공부 계획'), ('resume', '상반기 공채 자소서'), ('photo-edit', '봄 사진 보정')],
+    4: [('interview', '면접 연습'), ('photo-edit', '봄나들이 사진 보정'), ('blog', '블로그 글쓰기'), ('travel', '여행 계획')],
+    5: [('tax-ai', '종합소득세 신고 질문'), ('kids-story', '가정의 달 아이 동화'), ('card-news', '가정의 달 카드뉴스'), ('travel', '연휴 여행 계획')],
+    6: [('paper-write', '기말 과제·리포트'), ('summary', '시험 공부 요약'), ('travel', '여름휴가 계획'), ('resume', '하반기 채용 준비')],
+    7: [('travel', '여름휴가 계획'), ('live-translate', '해외여행 통역'), ('video-edit', '여행 영상 편집'), ('tax-ai', '부가세 신고 질문')],
+    8: [('video-edit', '여행 영상 편집'), ('shorts', '쇼츠 만들기'), ('resume', '하반기 공채 자소서'), ('english', '방학 영어 공부')],
+    9: [('resume', '하반기 공채 자소서'), ('interview', '면접 연습'), ('card-news', '명절 인사 카드뉴스'), ('travel', '연휴 여행 계획')],
+    10: [('interview', '면접 연습'), ('ppt', '발표 자료'), ('excel', '업무 엑셀 정리'), ('photo-edit', '가을 사진 보정')],
+    11: [('summary', '시험 공부 요약'), ('ppt', '연말 보고서 준비'), ('tax-ai', '연말정산 미리보기'), ('meeting', '회의록 정리')],
+    12: [('tax-ai', '연말정산 미리 준비'), ('ppt', '연말 보고서·발표'), ('card-news', '연말 인사 카드뉴스'), ('travel', '겨울 여행 계획')],
+}
+_mon = datetime.date.today().month
+_mp = [(k, lab) for k, lab in MONTH_PICKS.get(_mon, []) if k in TASKS]
+if _mp:
+    hub += '<h2 id="season" style="scroll-margin-top:80px">📅 이맘때 챙기면 좋은 일 <small style="font-size:14px;color:#667;font-weight:400">%d월 · AI만렙이 고른 주제</small></h2><div class="tgrid">' % _mon + ''.join('<a href="/task/%s/"><b>%s %s</b><small>%d</small></a>' % (k, TASKS[k][2], E(lab), len([t for t in T if k in t['tasks']])) for k, lab in _mp) + '</div>'
 for g in GROUPS:
     ks = [(k, v) for k, v in TASKS.items() if v[1] == g]
     hub += '<h2 data-g id="%s" style="scroll-margin-top:80px">%s</h2><div class="tgrid">' % (E(g), E(g)) + ''.join('<a href="/task/%s/" data-t="%s"><b>%s %s</b><small>%d</small></a>' % (k, E((v[0] + ' ' + v[3]).lower()), v[2], E(v[0]), len([t for t in T if k in t['tasks']])) for k, v in ks) + '</div>'
