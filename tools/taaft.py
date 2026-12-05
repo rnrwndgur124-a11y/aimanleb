@@ -688,13 +688,24 @@ out.append(page('/tasks/', '할 일로 AI 찾기 - PPT·자막·번역·그림·
 # --- 새로 들어온 AI
 NEW = sorted([t for t in T if not t['st'].startswith('서비스 종료')], key=lambda t: (t['add'], t['n']), reverse=True)
 nb = CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🆕 매일 업데이트</span><h1>새로 들어온 AI</h1><p>AI만렙이 새로 확인해 추가한 AI예요. 매일 늘어나요.</p>'
+_nc = {}
+for t in NEW:
+    _nc[t['add']] = _nc.get(t['add'], 0) + 1
+_td = datetime.date.fromisoformat(TODAY)
+_dd = [(_td - datetime.timedelta(days=i)).isoformat() for i in range(13, -1, -1)]
+_mx = max([_nc.get(d, 0) for d in _dd] + [1])
+nb += ('<style>.nwc{display:flex;align-items:flex-end;gap:4px;height:120px;margin:10px 0 4px;padding:8px 8px 0;border:1px solid var(--line,#e6e6ee);border-radius:12px;background:#fffaf6}.nwc a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%%;text-decoration:none;color:#555;min-width:0}'
+       '.nwc a i{display:block;width:100%%;max-width:26px;background:#f97316;border-radius:5px 5px 0 0;min-height:2px}.nwc a b{font-size:11px;color:#c2410c}.nwc a small{font-size:10px;color:#999;margin:2px 0 4px;white-space:nowrap}.nwc a.z i{background:#e5e7eb}@media(max-width:480px){.nwc a:nth-child(odd) small{visibility:hidden}}</style>'
+       '<p class="small" style="margin:12px 0 0;color:#555"><b>📈 최근 14일 새로 들어온 AI %d개</b> · 막대를 누르면 그날로 가요</p><div class="nwc" role="img" aria-label="최근 14일 날짜별 새 AI 수">' % sum(_nc.get(d, 0) for d in _dd)
+       + ''.join('<a href="#d-%s" class="%s" title="%s %d개"><b>%s</b><i style="height:%d%%"></i><small>%s</small></a>' % (d, '' if _nc.get(d) else 'z', d, _nc.get(d, 0), _nc.get(d, '') or '', max(2, round(_nc.get(d, 0) * 78 / _mx)), datetime.date.fromisoformat(d).strftime('%-m/%-d')) for d in _dd)
+       + '</div>')
 cur = None
 for t in NEW:
     if t['add'] != cur:
         if cur:
             nb += '</ul>'
         cur = t['add']
-        nb += '<h2>%s</h2><ul class="tl2">' % datetime.date.fromisoformat(cur).strftime('%Y년 %-m월 %-d일')
+        nb += '<h2 id="d-%s">%s <span class="small" style="color:#888;font-weight:600">· %d개</span></h2><ul class="tl2">' % (cur, datetime.date.fromisoformat(cur).strftime('%Y년 %-m월 %-d일'), _nc[cur])
     nb += row(t)
 nb += '</ul><p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/submit/">➕ AI 등록 신청</a></p>' + SAVEJS
 out.append(page('/new/', '새로 들어온 AI - 최신 AI 서비스 매일 업데이트 | AI만렙', '새로 나온 AI와 AI만렙에 새로 추가된 AI 서비스를 날짜별로. 무료 여부·한국어 지원·쓰임새까지.', '새로 들어온 AI', nb, [], '새로 들어온 AI'))
