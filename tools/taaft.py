@@ -2373,7 +2373,7 @@ print('menu ok')
 
 # 마지막: 통합 검색 색인·공유 이미지 자동 갱신 (따로 실행하지 않아도 됨)
 # 같은 AI가 두 번 들어갔던 주소 → 남긴 주소로 옮김(검색엔진용 canonical + 바로 이동)
-MOVED = {'you-com': 'you', 'google-ai-studio': 'ai-studio', 'myrealtrip-luckyglide': 'luckyglide', 'elevenst-ai': '11st-ai-search', 'daangn-ai': 'danggn-ai'}
+MOVED = {'you-com': 'you', 'google-ai-studio': 'ai-studio', 'myrealtrip-luckyglide': 'luckyglide', 'elevenst-ai': '11st-ai-search', 'daangn-ai': 'danggn-ai', 'ai-gukmin-biseo': 'kakao-ai-gov'}
 for _o, _n in MOVED.items():
     for _d in ('tool', 'alt'):
         _p = '%s/%s/index.html' % (_d, _o)
