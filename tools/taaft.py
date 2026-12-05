@@ -408,6 +408,18 @@ def checks(t):
          ('국산', ('ok', '국내 회사 — 한국어 고객센터·국내 결제') if t['nat'] == '한국' else ('no', '%s 회사' % t['nat'])),
          ('쓰는 법', ('ok', '처음 써 보기 3단계·첫 요청문 있음') if GUIDE.get(t['s']) else ('na', '아직 준비 중'))]
     return L
+_YTK = {'yt-plan', 'thumbnail', 'video-edit', 'clip', 'subtitle', 'dubbing', 'tts', 'voice-change', 'video', 'avatar', 'photo-to-video', 'music-video', 'ad-video', 'screen-record', 'song'}
+def _ytbox(t):
+    """유튜브 영상에 쓰는 AI 상세에: 수익 영상에 쓸 때 3가지 확인"""
+    if not (set(t['tasks']) & _YTK) or t['st'].startswith('서비스 종료'):
+        return ''
+    cu = ('<a href="/commercial/#%s">이 AI의 상업적 이용 조건</a>을 확인했어요(공식 안내).' % t['s']) if CU.get(t['s']) else '무료 요금제로 만든 결과물을 수익 영상에 써도 되는지 <b>공식 약관</b>에서 먼저 확인하세요.'
+    return ('<div class="ytx"><b>📺 유튜브 수익 영상에 쓸 때 3가지</b><ol>'
+            '<li>%s</li>'
+            '<li>실제 사람·장소처럼 보이는 AI 장면·목소리는 업로드할 때 「변경되거나 합성된 콘텐츠」에 표시해요.</li>'
+            '<li>틀만 같은 영상을 반복하지 말고 영상마다 <b>내 기획·해설·편집</b>을 넣어요(유튜브 「진정성 없는 콘텐츠」 기준).</li></ol>'
+            '<a href="/youtube-ai-monetization/">AI 영상 수익 창출 정책 정리 →</a></div>'
+            '<style>.ytx{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14.5px}.ytx ol{margin:6px 0 6px 18px;padding:0}.ytx li{margin:3px 0}.ytx>a{font-weight:700}</style>') % cu
 _RK = {}
 def _rkchip(t):
     """대표 할 일(첫 번째)의 추천순 3위 안이면 칩 하나"""
@@ -538,6 +550,7 @@ for t in T:
             + (lambda ms: ('<h2>📚 이 AI가 들어간 모음집</h2><p>' + ''.join('<a class="bg t" href="/lists/%s/">%s</a>' % (x[0], E(x[1])) for x in ms) + '</p>') if ms else '')([l for l in LISTS if not t['st'].startswith('서비스 종료') and l[3](t)])
             + (lambda fs: ('<div class="box" style="margin:10px 0"><b>🆓 무료로 시작할 수 있는 비슷한 AI</b><p class="small" style="color:#666;margin:4px 0 8px">%s은(는) 유료로만 써요. 먼저 무료로 해 보고 싶다면:</p><p>' % E(t['n'].split(' (')[0]) + ''.join('<a class="bg t" href="/tool/%s/">%s</a>' % (u['s'], E(u['n'])) for u in fs) + '</p></div>') if fs and t['fr'] == 'N' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['fr'] == 'Y' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
             + (lambda ks: ('<h2>🇰🇷 비슷한 국산 AI</h2><p class="small" style="color:#666;margin:-4px 0 8px">한국 회사가 만들어 한국어 고객센터·원화 결제가 편한 AI예요.</p><p>' + ''.join('<a class="bg t" href="/tool/%s/">🇰🇷 %s</a>' % (u['s'], E(u['n'])) for u in ks) + '</p>') if ks and t['nat'] != '한국' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['nat'] == '한국' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
+            + _ytbox(t)
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
             + (lambda hs: ('<h2>따라 하는 글</h2><ul>' + ''.join('<li><a href="/how/%s/">%s</a></li>' % (h, E(_HOWT[h])) for h in hs) + '</ul>') if hs else '')(list(dict.fromkeys(h for k in tasks_of(t) for h in _HOWBY.get(k, [])))[:3])
