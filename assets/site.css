@@ -32,7 +32,7 @@ section h2{font-size:30px;letter-spacing:-.8px;margin:0 0 20px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600;color:#3A4058;box-shadow:0 2px 10px rgba(15,18,34,.05)}
 .pill b{background:var(--brand);color:#fff;border-radius:99px;padding:2px 10px;font-size:12.5px}
 .hero3 h1{font-size:60px;line-height:1.16;letter-spacing:-2.4px;margin:22px 0 20px;font-weight:800}
-.grad{background:linear-gradient(90deg,#4F46E5,#9333EA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(90deg,#4F46E5,#9333EA);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
 .hero3 .lead{font-size:19px;color:var(--sub);margin:0 0 32px;max-width:540px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .stats{display:flex;gap:36px;margin-top:40px;padding-top:28px;border-top:1px solid var(--ln)}

@@ -35,7 +35,7 @@ CSS = ('<style>.tl2{list-style:none;margin:10px 0 18px;padding:0;border:1px soli
        '.th2 h1{margin:0;font-size:28px}.svbig{border:1px solid #f5c56b;background:#fff8e6;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0;font-size:15px}'
        '.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 18px}.tgrid a{display:flex;justify-content:space-between;gap:8px;border:1px solid #e3e5f0;border-radius:12px;padding:11px 13px;text-decoration:none;color:inherit;background:#fff}'
        '.tgrid a:hover{border-color:#5b4cf0}.tgrid b{font-weight:700}.tgrid small{color:#5b4cf0;font-weight:800}.warn{background:#fff1f1;border:1px solid #f3c0c0;border-radius:12px;padding:12px 14px;margin:10px 0}'
-       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}.kv dd a{display:inline-block;max-width:100%}</style>')
+       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}.kv dd a{display:inline-block;max-width:100%}.lesson .cta{max-width:100%;box-sizing:border-box;white-space:normal}.lesson table.at td{min-width:8.5em}</style>')
 SAVEJS = ('<script>(function(){var K="am_saved";function g(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}function s(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}'
           'function paint(){var a=g();document.querySelectorAll("[data-sv]").forEach(function(b){var on=a.indexOf(b.dataset.sv)>=0;b.classList.toggle("on",on);if(b.classList.contains("svbig"))b.textContent=on?"★ 저장됨":"☆ 보관함에 저장";else{b.textContent=on?"★":"☆";b.title=on?"보관함에서 빼기":"보관함에 저장"}})}'
           'document.addEventListener("click",function(e){var b=e.target.closest("[data-sv]");if(!b)return;e.preventDefault();var a=g(),i=a.indexOf(b.dataset.sv);if(i>=0)a.splice(i,1);else a.unshift(b.dataset.sv);s(a.slice(0,200));paint()});paint()})();</script>')
@@ -1198,9 +1198,9 @@ for t in T:
         why = '<div class="warn">⚠ %s</div>' % E(t['st']) + why
     body = (CSS + '<style>.at{width:100%%;border-collapse:collapse;font-size:14.5px}.at th,.at td{border-bottom:1px solid #eef0f6;padding:9px 6px;text-align:left;vertical-align:top}.at th{color:#666;font-weight:600}.at td:nth-child(2),.at td:nth-child(3){white-space:nowrap;font-size:13px}</style>'
             '<span class="meta" style="color:var(--brand);font-weight:700">🔁 대안 찾기</span><h1>%s 대안 AI %d가지</h1>' % (E(t['n']), len(alts)) + why
-            + '<div style="overflow-x:auto"><table class="at"><tr><th>AI</th><th>무료</th><th>한국어</th><th>겹치는 일</th></tr>' + trs + '</table></div>'
+            + '<style>.lesson table.at td:nth-child(4){width:10em;min-width:10em}</style><div style="overflow-x:auto"><table class="at"><tr><th>AI</th><th>무료</th><th>한국어</th><th>겹치는 일</th></tr>' + trs + '</table></div>'
             + '<h2>자세히 보기</h2><ul class="tl2">' + ''.join(row(u) for u in alts[:5]) + '</ul>'
-            + '<p><a class="cta g" href="/compare/?a=%s">⚖️ %s · %s · %s 나란히 비교</a><a class="cta g" href="/tool/%s/">%s 자세히</a></p>' % (','.join([t['s']] + [u['s'] for u in alts[:2]]), E(t['n']), E(alts[0]['n']), E(alts[1]['n']), t['s'], E(t['n']))
+            + '<p><a class="cta g" href="/compare/?a=%s">⚖️ %s · %s · %s 나란히 비교</a><a class="cta g" href="/tool/%s/">%s 자세히</a></p>' % (','.join([t['s']] + [u['s'] for u in alts[:2]]), E(t['n'].split(' (')[0]), E(alts[0]['n'].split(' (')[0]), E(alts[1]['n'].split(' (')[0]), t['s'], E(t['n'].split(' (')[0]))
             + NOTE + SAVEJS)
     page('/alt/%s/' % t['s'], ('%s 종료·변경 — 대신 쓸 AI %d가지 (2026) | AI만렙' if _ended(t) else '%s 대안 AI %d가지 - 무료·한국어로 비슷한 AI 추천 | AI만렙') % (t['n'], len(alts)),
          ('%s 말고 쓸 만한 AI: %s. 무료 여부·한국어 지원·겹치는 기능 비교.' % (t['n'], ', '.join(u['n'] for u in alts[:5])))[:150],
