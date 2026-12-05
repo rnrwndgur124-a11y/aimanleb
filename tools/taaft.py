@@ -408,6 +408,21 @@ def checks(t):
          ('국산', ('ok', '국내 회사 — 한국어 고객센터·국내 결제') if t['nat'] == '한국' else ('no', '%s 회사' % t['nat'])),
          ('쓰는 법', ('ok', '처음 써 보기 3단계·첫 요청문 있음') if GUIDE.get(t['s']) else ('na', '아직 준비 중'))]
     return L
+_RK = {}
+def _rkchip(t):
+    """대표 할 일(첫 번째)의 추천순 3위 안이면 칩 하나"""
+    if not _RK:
+        for k in TASKS:
+            L = rank([x for x in T if k in x['tasks'] and not x['st'].startswith('서비스 종료')])
+            if len(L) >= 5:
+                for i, x in enumerate(L[:3]):
+                    if x['tasks'][0] == k:
+                        _RK[x['s']] = (k, i + 1, len(L))
+        _RK['_'] = None
+    r = _RK.get(t['s'])
+    if not r or t['st'].startswith('서비스 종료'):
+        return ''
+    return '<a class="bg rk" href="/task/%s/" title="AI만렙 추천순 (%d개 중)">🏅 %s 추천 %d위</a>' % (r[0], r[2], E(TASKS[r[0]][0]), r[1])
 def hero(t, sims):
     """해외 1등식 머리: 아이콘·이름·한 줄 설명·칩·별점·확인 수 + 오른쪽 큰 써 보기 버튼"""
     dead = t['st'].startswith('서비스 종료')
@@ -420,6 +435,7 @@ def hero(t, sims):
         ch += '<span class="bg">💰 %s부터</span>' % E(_lp)
     if t['nat'] == '한국':
         ch += '<span class="bg kr">🇰🇷 국산</span>'
+    ch += _rkchip(t)
     n = sum(1 for _, (k, _) in checks(t) if k == 'ok')
     meta = [E(t['co']) + ' · ' + E(t['nat'])]
     if not dead:
@@ -451,7 +467,7 @@ def side(t, sims, vsl):
     return h + '</aside>'
 THCSS = ('<style>.th3{display:flex;gap:16px;align-items:flex-start;margin:4px 0 14px}.th3>.ic,.tps li .ic{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}.th3>.ic{width:72px;height:72px;border-radius:18px;flex:none;font-size:30px}'
          '.th3 .thm{flex:1;min-width:0}.th3 h1{margin:0 0 4px;font-size:32px;line-height:1.2;overflow-wrap:anywhere}.th3 .thd{margin:0 0 8px;font-size:17px;color:#333}'
-         '.th3 .thc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.th3 .thc .bg{margin:0}.th3 .bg.kr{background:#eef6ff;color:#1d4ed8}'
+         '.th3 .thc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.th3 .thc .bg{margin:0}.th3 .bg.rk{background:#fffbeb;color:#92400e;border:1px solid #fde68a;font-weight:700;text-decoration:none}.th3 .bg.kr{background:#eef6ff;color:#1d4ed8}'
          '.th3 .thx{font-size:13.5px;color:#666}.th3 .thx a{display:inline-block}.th3 .thc .bg{max-width:100%;white-space:normal;overflow-wrap:anywhere}.th3 .thx a{color:#5b4cf0;text-decoration:none}.th3 .hrt{color:#b7791f!important}'
          '.th3 .thb{display:flex;flex-direction:column;gap:8px;flex:none;min-width:170px}.th3 .thb .cta{margin:0;text-align:center;font-size:18px;padding:14px 22px}.th3 .thb .svbig{margin:0}'
          '@media(max-width:700px){.th3{flex-wrap:wrap}.th3>.ic{width:56px;height:56px;font-size:24px}.th3 h1{font-size:26px}.th3 .thm{flex-basis:calc(100% - 72px)}.th3 .thb{flex-direction:row;width:100%}.th3 .thb .cta{flex:1}.th3 .thb .svbig{flex:none}}'
