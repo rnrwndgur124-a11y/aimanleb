@@ -131,7 +131,7 @@ def row(t, show_tasks=True):
     return ('<li data-d="%s" data-f="%d" data-k="%d" data-n="%d" data-c="%d"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
             '<p class="ds">%s</p>%s%s</div><div class="ra">%s<button class="sv" data-sv="%s" aria-label="보관함">☆</button></div></li>'
             % (t['add'] or '', {'Y': 0, 'L': 1, 'N': 2}[t['fr']], ko_lv(t), 1 if t['nat'] == '한국' else 0, max(_cn, 0), color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk,
-               ('<a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener">써 보기 ↗</a>' % t['s']) if not t['st'].startswith('서비스 종료') else '', t['s']))
+               ('<a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener"%s>%s</a>' % (t['s'], ' title="아이폰 앱스토어로 연결돼요"' if 'apps.apple.com' in t['url'] else '', '📱 앱 받기 ↗' if 'apps.apple.com' in t['url'] else '써 보기 ↗')) if not t['st'].startswith('서비스 종료') else '', t['s']))
 
 
 def rank(ts):
@@ -457,8 +457,9 @@ def hero(t, sims):
             meta.append('<a href="#video">🎬 공식 영상</a>')
     if t['add']:
         meta.append('AI만렙 등록 %s' % t['add'].replace('-', '.'))
-    btn = ('<div class="thb"><a class="cta go" href="/go/%s/" target="_blank" rel="nofollow noopener%s">써 보기 ↗</a><button class="svbig" data-sv="%s">☆ 보관함에 저장</button></div>'
-           % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'])) if not dead else ''
+    btn = ('<div class="thb"><a class="cta go" href="/go/%s/" target="_blank" rel="nofollow noopener%s">%s</a><button class="svbig" data-sv="%s">☆ 보관함에 저장</button></div>%s'
+           % (t['s'], ' sponsored' if AFF.get(t['s']) else '', '📱 앱스토어에서 받기 ↗' if 'apps.apple.com' in t['url'] else '써 보기 ↗', t['s'],
+              '<p class="small" style="margin:4px 0 0;color:#666">📱 아이폰 앱스토어로 연결돼요. 안드로이드 버전은 플레이스토어에서 같은 이름으로 찾아 확인하세요.</p>' if 'apps.apple.com' in t['url'] else '')) if not dead else ''
     return ('<div class="th3"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span><div class="thm"><h1>%s</h1><p class="thd">%s</p><div class="thc">%s</div><div class="thx">%s</div></div>%s</div>'
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['d']), ch, ' · '.join(meta), btn))
 def side(t, sims, vsl):
