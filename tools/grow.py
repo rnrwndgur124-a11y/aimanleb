@@ -120,7 +120,8 @@ AI = {
    free='가입하면 400크레딧을 한 번 줘요. 한 번에 슬라이드 10장까지 만들 수 있어요.',
    price='Plus 월 10달러 · Pro 월 20달러 · Ultra 월 99달러', good=['주제만 넣으면 발표 자료 완성', 'PPT · PDF · 구글 슬라이드로 내보내기', '문서 · 웹페이지 · SNS 게시물도'], who='발표 자료를 빨리 만들어야 하는 사람',
    since='2020년 창업 · AI 발표 기능 2023년', plans=[('무료', '0원', '가입 시 400크레딧, 한 번에 10장까지'), ('Plus', '월 10달러 (연 결제 시 할인)', '월 1,500크레딧 · 100장까지 · 감마 로고 제거'), ('Pro', '월 20달러', '월 4,000크레딧 · 고급 이미지 모델 · 내 도메인'), ('Ultra', '월 99달러', '월 20,000크레딧 · 최신 모델')],
-   warn=['무료 크레딧은 한 번만 줘요. 아껴 쓰세요', '한국어 글꼴 · 문장은 내보낸 뒤 한 번 다듬으세요'], src=('Gamma 요금', 'https://gamma.app/pricing')),
+   warn=['무료 크레딧은 한 번만 줘요. 아껴 쓰세요', '한국어 글꼴 · 문장은 내보낸 뒤 한 번 다듬으세요'], steps=['주제를 한 줄로 쓰고, 슬라이드 장 수(무료는 한 번에 10장까지)와 언어(한국어)를 고르세요.', '먼저 나오는 목차(개요)를 보고 빼거나 순서를 바꾼 뒤 만들면 크레딧이 덜 아까워요.', '테마를 고른 다음, 슬라이드마다 글을 직접 고치거나 AI에게 「더 짧게」 「표로 바꿔 줘」처럼 부탁해 다듬어요.', '다 되면 PPT·PDF로 내보내고, 파워포인트에서 한글 글꼴과 줄바꿈이 깨지지 않았는지 한 번 확인하세요.'], notfit='회사 양식(정해진 템플릿)에 꼭 맞춰야 하는 보고 자료라면, 감마로 내용 뼈대만 뽑고 실제 슬라이드는 회사 파워포인트 양식에 옮겨 붙이는 쪽이 빨라요.',
+   src=('Gamma 요금', 'https://gamma.app/pricing')),
  'elevenlabs': dict(ko='일레븐랩스', en='ElevenLabs', co='ElevenLabs (미국)', kind='목소리', url='https://elevenlabs.io',
    free='무료로 매달 1만 크레딧. 상업 이용은 유료부터예요.',
    price='Starter 월 6달러 · Creator 월 22달러 · Pro 월 99달러', good=['사람 같은 AI 목소리(한국어 포함)', '내 목소리 복제', '영상 더빙 · 효과음 · 음악'], who='영상 내레이션 · 오디오북을 만드는 사람',
@@ -165,7 +166,8 @@ AI = {
    free='무료로 매월 200크레딧(음성 분석 최대 200분 등).',
    price='Light 월 15,900원 · Standard 월 36,000원 (연 구독 시 할인)', good=['말을 자동 자막으로', '문서 고치듯 영상 컷 편집', 'AI 목소리 · 이미지 · 영상'], who='말하는 영상 · 강의 영상에 자막을 넣는 사람',
    since='2019년', plans=[('Free', '0원', '월 200크레딧'), ('Light', '월 15,900원 (연 127,000원)', '월 2,000크레딧 · 워터마크 삭제'), ('Standard', '월 36,000원 (연 280,000원)', '월 10,000크레딧 · AI 내 목소리 5개'), ('Business', '월 75,900원 (연 605,000원)', '월 20,000크레딧 · 기업용')],
-   warn=['크레딧은 다음 달로 넘어가지 않아요', '자동 자막은 고유명사를 한 번 확인하세요'], src=('Vrew 요금', 'https://vrew.ai/ko/payment/pricepolicy')),
+   warn=['크레딧은 다음 달로 넘어가지 않아요', '자동 자막은 고유명사를 한 번 확인하세요'], steps=['PC용 브루를 설치하고 새 프로젝트에서 내 영상 파일을 불러오세요.', '음성 분석을 돌리면 말한 내용이 자막 글로 나와요. 글줄을 지우면 그 부분 영상이 같이 잘려서, 문서 고치듯 컷 편집이 돼요.', '말 사이 빈 구간과 말 실수를 찾아 지우고, 사람 이름·제품명 같은 고유명사 자막은 한 번 훑어 고치세요.', '자막 글꼴·위치를 정하고 영상(MP4)이나 자막 파일(SRT)로 내보내세요.'], notfit='화려한 효과·템플릿으로 쇼츠를 꾸미는 게 중심이라면 브루로 자막·컷을 먼저 끝내고, 효과는 다른 편집 앱에서 입히는 조합이 편해요.',
+   src=('Vrew 요금', 'https://vrew.ai/ko/payment/pricepolicy')),
  'descript': dict(ko='디스크립트', en='Descript', co='Descript (미국)', kind='영상', url='https://www.descript.com',
    free='무료로 시작할 수 있어요(기능 · 시간 제한).',
    price='Hobbyist 월 24달러 · Creator 월 35달러 · Business 월 65달러', good=['대본 글을 지우면 영상도 잘림', '「음」 「어」 자동 삭제 · 음질 보정', '팟캐스트 · 인터뷰 편집'], who='말 많은 영상 · 팟캐스트를 편집하는 사람',
@@ -221,6 +223,8 @@ for s, a in AI.items():
     b += '<table><tr><th>만든 곳</th><td>%s</td></tr><tr><th>처음 나온 때</th><td>%s</td></tr><tr><th>공식 주소</th><td><a href="%s" rel="nofollow noopener" target="_blank">%s</a></td></tr></table>' % (a['co'], a['since'], a['url'], a['url'].replace('https://', ''))
     b += '<h2>%s 무료로 쓰는 법</h2><p>%s</p>' % (ko, a['free'])
     b += '<h2>%s 요금제 (%s 기준)</h2><div class="tw"><table><thead><tr><th>요금제</th><th>가격</th><th>이런 사람에게</th></tr></thead><tbody>' % (ko, AT) + ''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % p for p in a['plans']) + '</tbody></table></div><p style="font-size:14px;color:#777">요금은 자주 바뀌고 나라 · 결제 수단마다 달라요. 결제 직전 화면 금액이 정답이에요.</p>'
+    if a.get('steps'):
+        b += '<h2>%s 처음 써 보기</h2><ol>' % ko + ''.join('<li>%s</li>' % x for x in a['steps']) + '</ol>' + (('<p>%s</p>' % a['notfit']) if a.get('notfit') else '')
     b += '<h2>%s가 잘하는 일</h2><ul>' % ko + ''.join('<li>%s</li>' % x for x in a['good']) + '</ul>'
     b += '<h2>쓸 때 주의할 점</h2><ul>' + ''.join('<li>%s</li>' % x for x in a['warn']) + '</ul>'
     b += '<h2>다른 AI와 비교</h2><p class="chips" id="vsl-%s"></p>' % s
@@ -242,6 +246,9 @@ pairs += [(a_, b_, '%s-vs-%s' % (a_, b_)) for a_, b_ in [('elevenlabs', 'typecas
 pairs += [('notebooklm', 'chatgpt', 'notebooklm-vs-chatgpt'), ('notebooklm', 'claude', 'notebooklm-vs-claude'), ('perplexity', 'notebooklm', 'perplexity-vs-notebooklm'),
           ('midjourney', 'gemini', 'midjourney-vs-gemini'), ('midjourney', 'chatgpt', 'midjourney-vs-chatgpt'), ('suno', 'gemini', 'suno-vs-gemini')]
 SPECIAL = {
+ ('deepseek', 'wrtn'): '둘 다 무료로 채팅할 수 있어요. 한국 회사가 만든 뤼튼은 한국어 화면과 자기소개서·블로그 같은 한국형 글쓰기 도구가 편하고, 중국 회사 딥시크는 수학·코딩처럼 단계를 밟아 푸는 질문에 많이 써요. 딥시크는 개인정보처리방침에 대화가 중국 서버에 저장된다고 적혀 있으니 회사 자료·개인정보는 넣지 마세요.',
+ ('grok', 'deepseek'): '그록은 xAI가 만들어 X(옛 트위터)의 글을 찾아 요즘 화제를 빠르게 알려 주는 게 강점이고, 딥시크는 무료로 수학·코딩 같은 풀이형 질문에 많이 쓰여요. 최신 이슈·반응은 그록, 차근차근 풀어야 하는 문제는 딥시크로 나눠 써 보세요. 둘 다 해외 회사 서버라 민감한 자료는 넣지 마세요.',
+ ('gemini', 'deepseek'): '제미나이는 구글 계정만 있으면 바로 쓰고 지메일·구글 드라이브·유튜브와 이어지며 사진·문서도 잘 읽어요. 딥시크는 글 대화 중심의 무료 AI라 수학·코딩 풀이에 많이 써요. 구글 서비스를 쓰고 있다면 제미나이부터, 풀이 과정을 길게 보고 싶을 땐 딥시크도 같이 넣어 비교해 보세요.',
  ('elevenlabs', 'typecast'): '한국어 성우 느낌과 원화 결제는 타입캐스트, 여러 나라 말 · 효과음 · 내 목소리 복제를 폭넓게 쓰려면 일레븐랩스가 편해요.',
  ('suno', 'udio'): '노래 한 곡을 빠르게 뽑기는 수노, 곡을 부분부분 고치며 다듬기는 유디오를 쓰는 사람이 많아요. 둘 다 무료로 먼저 들어 보세요.',
  ('heygen', 'synthesia'): '유튜브 · 마케팅 영상과 영상 번역은 헤이젠, 회사 교육 · 사내 안내 영상은 신세시아가 잘 맞아요.',
