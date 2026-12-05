@@ -53,7 +53,7 @@
     var lists = [].slice.call(document.querySelectorAll('.tl2')).filter(function (u) { return u.querySelectorAll(':scope > li').length >= 8; });
     if (!lists.length || document.getElementById('amlf')) return;
     var st = document.createElement('style');
-    st.textContent = '#amlf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amlf button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amlf button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#amlf small{align-self:center;color:#777;margin-left:4px}#amsort{margin-left:auto;border:1px solid #dfe1ee;border-radius:99px;padding:6px 10px;font-size:13.5px;background:#fff;font-family:inherit;color:#333}';
+    st.textContent = '#amlf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amlf button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amlf button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#amlf small{align-self:center;color:#777;margin-left:4px}#amlf button .c{font-size:12px;opacity:.7;font-weight:600}#amsort{margin-left:auto;border:1px solid #dfe1ee;border-radius:99px;padding:6px 10px;font-size:13.5px;background:#fff;font-family:inherit;color:#333}';
     document.head.appendChild(st);
     var bar = document.createElement('div'); bar.id = 'amlf'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '목록 거르기');
     var F = [['all', '전체'], ['free', '💚 무료로 시작'], ['ko', '🗣️ 한국어 잘 됨'], ['kr', '🇰🇷 국산'], ['price', '💰 요금 확인됨'], ['new', '🆕 NEW']];
@@ -84,6 +84,8 @@
       };
       bar.appendChild(sel);
     }
+    var allLi = []; lists.forEach(function (u) { allLi = allLi.concat([].slice.call(u.querySelectorAll(':scope > li'))); });
+    [].forEach.call(bar.querySelectorAll('button'), function (b) { var keep = cur; cur = b.dataset.f; var c = allLi.filter(ok).length; cur = keep; if (b.dataset.f !== 'all' && !c) b.style.display = 'none'; var sp = document.createElement('span'); sp.className = 'c'; sp.textContent = ' ' + c; b.appendChild(sp); });
     lists[0].parentNode.insertBefore(bar, lists[0]);
     function ok(li) {
       if (cur === 'free') return !!li.querySelector('.bg.f');
