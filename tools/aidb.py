@@ -72,7 +72,7 @@ TOOLS = [
  ('make','메이크','Make','체코','L','L','https://www.make.com','블록을 이어 붙여 업무 자동화를 만드는 도구.','복잡한 업무 흐름 자동화',['automation'],'2026-11-23','',''),
  ('n8n','n8n','n8n','독일','L','L','https://n8n.io','직접 설치해서도 쓰는 오픈소스 자동화 도구.','내 서버에서 자동화, AI 에이전트 흐름',['automation','agent'],'2026-11-23','',''),
  ('manus','마누스','Manus (Meta)','싱가포르','L','Y','https://manus.im','목표를 주면 여러 단계를 스스로 처리하는 범용 AI 에이전트. 2025년 12월 메타가 인수.','조사·정리·문서 만들기를 통째로 맡길 때',['agent','research','ppt'],'2026-11-23','',''),
- ('adot','에이닷','SK텔레콤','한국','Y','Y','https://adot.ai','SK텔레콤 AI 비서. 통화 요약·일정 관리 같은 생활 기능.','통화 녹음 요약, 생활 비서',['korean','chat','transcribe'],'2026-12-03','',''),
+ ('adot','에이닷','SK텔레콤','한국','Y','Y','https://adot.ai','SK텔레콤 AI 비서. 통화 녹음·요약(통화 요약은 다른 통신사 사용자도 가능), 「에이닷 노트」 녹음 정리, 일정 관리, 통화 중 AI 보이스피싱 탐지(안드로이드는 「에이닷 전화」, 아이폰은 iOS 17 이상 SKT 가입자)까지 해요.','통화 녹음 요약, 생활 비서',['korean','chat','transcribe'],'2026-12-03','',''),
  ('naver-ai-tab','네이버 AI탭','네이버','한국','Y','Y','https://search.naver.com','네이버 검색창에서 대화하듯 묻고 쇼핑·예약까지 이어지는 AI 검색(2026년 6월 정식 출시).','맛집·쇼핑·생활 정보를 네이버에서 바로',['korean','search'],'2026-12-03','',''),
  ('sora','소라','OpenAI','미국','N','L','https://openai.com','글로 설명하면 영상을 만들어 주던 OpenAI의 영상 AI.','—',['video'],'2026-11-23','','서비스 종료: 웹·앱은 2026년 4월 26일, API는 2026년 9월 24일 종료(OpenAI 도움말 센터). 대신 비오·클링·런웨이를 쓰세요.'),
  ('miricanvas','미리캔버스','미리디','한국','Y','Y','https://www.miricanvas.com','카드뉴스·PPT·썸네일 템플릿이 많은 국산 디자인 도구. AI 그림·PPT 기능은 매일 받는 무료 크레딧으로 써요.','한국어 카드뉴스·PPT·상세페이지',['design','ppt','image','korean'],'2026-12-03','',''),
@@ -306,7 +306,7 @@ TOOLS = [
  ('opera-aria', '오페라 AI (옛 아리아)', 'Opera', '노르웨이', 'Y', 'L', 'https://www.opera.com/ko/features/opera-ai', '오페라 브라우저에 들어 있는 무료 AI 비서. 웹페이지 요약·질문. 「아리아」에서 「오페라 AI」로 이름이 바뀌었어요.', '브라우저 무료 AI', ['browser', 'chat'], '2026-12-03', '', ''),
  ('mindtrip', '마인드트립', 'Mindtrip', '미국', 'Y', 'L', 'https://mindtrip.ai', '대화로 여행지 추천·일정·지도를 한 번에 만들어 주는 여행 AI.', '여행 일정 짜기', ['travel'], '2026-12-03', '', ''),
  ('wanderlog', '원더로그', 'Wanderlog', '미국', 'L', 'L', 'https://wanderlog.com', '여행 일정·지도·예산 앱. AI가 장소 추천과 일정 정리를 도움.', '여행 일정·지도', ['travel'], '2026-12-03', '', ''),
- ('galaxy-ai', '갤럭시 AI', '삼성전자', '한국', 'Y', 'Y', 'https://www.samsung.com/sec/galaxy-ai/', '갤럭시 폰에 들어 있는 AI. 통화 통역·실시간 번역·사진 편집·서클 투 서치.', '폰에서 통역·사진 편집', ['translate', 'photo-edit', 'korean'], '2026-12-03', '', ''),
+ ('galaxy-ai', '갤럭시 AI', '삼성전자', '한국', 'Y', 'Y', 'https://www.samsung.com/sec/galaxy-ai/', '갤럭시 폰에 들어 있는 AI. 통화 통역·실시간 번역·사진 편집·서클 투 서치에, 모르는 번호 전화를 AI가 먼저 받아 용건을 묻는 통화 스크리닝과 통화 중 「보이스피싱 의심 전화 알림」(One UI 8.0 이상은 처음부터 켜짐)도 있어요.', '폰에서 통역·사진 편집', ['translate', 'photo-edit', 'korean'], '2026-12-03', '', ''),
  ('apple-intelligence', '애플 인텔리전스', 'Apple', '미국', 'Y', 'Y', 'https://www.apple.com/kr/apple-intelligence/', '아이폰·맥에 들어 있는 AI. 글 다듬기·요약·사진 지우기·알림 요약. 새 AI 비서 「시리 AI」도 이 위에서 돌아가요(2026년 10월 26일부터 한국어 베타).', '아이폰에서 글·사진 정리', ['writing', 'photo-edit', 'summary'], '2026-12-03', '', ''),
  ('solar', '솔라 (Solar)', '업스테이지', '한국', 'L', 'Y', 'https://console.upstage.ai', '업스테이지가 만든 한국어에 강한 언어 모델. 문서 읽기(OCR) API도 제공.', '한국어 AI 모델·문서 인식', ['chat', 'ocr', 'korean'], '2026-12-03', '', ''),
  ('exaone', '엑사원 (EXAONE)', 'LG AI연구원', '한국', 'Y', 'Y', 'https://www.lgresearch.ai', 'LG가 만든 한국어·영어 언어 모델. 공개 모델은 내 컴퓨터에서도 실행.', '한국어 공개 AI 모델', ['chat', 'local', 'korean'], '2026-12-03', '', ''),
@@ -617,6 +617,10 @@ TOOLS = [
 ('wanted','원티드 AI 커리어','원티드랩','한국','Y','Y','https://www.wanted.co.kr','내 경력·스킬을 분석해 맞는 포지션을 추천하고, 지원할 포지션에 맞춰 AI가 이력서를 고칠 곳을 짚어 주며, 예상 면접 질문과 답변 피드백까지 주는 취업·이직 앱.','이직용 이력서 코칭·포지션 추천',['resume', 'job', 'interview', 'korean'],'2026-12-05','',''),
 ('jobkorea-ai','잡코리아 AI 이력서 에이전트','웍스피어 (잡코리아)','한국','Y','Y','https://www.jobkorea.co.kr','2026년 11월 30일 나온 잡코리아의 AI 이력서 도우미. 기존 이력서나 PDF·워드·이미지 파일을 올리면 양식에 맞게 정리하고, 진단·코칭·다시 쓰기까지 해 줘요. 개인회원 무료.','갖고 있던 이력서를 빠르게 정리·첨삭',['resume', 'job', 'korean'],'2026-12-05','',''),
 ('jeomsin','점신','테크랩스','한국','L','Y','https://apps.apple.com/kr/app/id960571015','오늘의 운세·사주·궁합·타로를 보는 국내 대표 운세 앱. 생성형 AI로 내 사주에 맞춘 풀이와 대화형 상담 기능을 넣었어요. 기본 운세는 무료, 상세 풀이·상담은 유료.','재미로 사주·운세를 대화로',['chat', 'character', 'korean'],'2026-12-05','',''),
+('jandi-ai','잔디 AI 스프링클러 (JANDI)','토스랩','한국','L','Y','https://www.jandi.com','국내 협업 메신저 잔디에 들어 있는 AI. 토픽·채팅방 대화와 올린 문서를 요약하고, 회사 자료로 만든 지식 베이스를 바탕으로 질문에 답하며, 메시지 번역·문장 다듬기도 한 번에 해요. AI는 최상위 「인텔리전스」 플랜(도입 문의) 기능이고, 잔디 메신저 자체는 무료 플랜이 있어요.','팀 메신저 대화 요약·사내 자료 질문',['work-search', 'summary', 'project', 'korean'],'2026-12-05','',''),
+('milkt','밀크T','천재교과서','한국','L','Y','https://www.milkt.co.kr','교과서 회사 천재교과서의 스마트 학습(유아·초등·중학·고등). AI가 푼 문제를 분석해 약한 단원을 찾고 맞춤 문제와 공부 순서를 추천해요. 중학은 암기 과목 AI 트레이닝도 있어요. 학습 기기로 10일 무료 체험 뒤 유료 구독이고, 초등은 웹에서 바로 해 보는 「바로체험」도 있어요.','초중고 교과 공부·약점 분석',['smart-learning', 'study', 'homework', 'korean'],'2026-12-05','',''),
+('homerun','아이스크림 홈런','아이스크림에듀','한국','L','Y','https://www.home-learn.co.kr','유아(리틀홈런)·초등·중등 스마트 학습. 지식추적 AI가 아이가 아는 것과 모르는 것을 따라가며 필요한 개념과 문제만 골라 주고(수학의 세포들), 학부모 앱 「홈런좋은부모」에서 매달 「AI생활기록부」로 학습 유형과 성장 전략을 보여 줘요. 무료 체험 뒤 유료 구독.','초등 전과목 공부·학습 습관',['smart-learning', 'study', 'homework', 'korean'],'2026-12-05','',''),
+('smartall','웅진스마트올','웅진씽크빅','한국','L','Y','https://msmartall.wjthinkbig.com','유아·초등·중학 전과목 AI 학습. 공부 습관을 분석해 단원평가 예상 점수를 알려 주고, 틀린 문제로 AI 오답 노트를 자동으로 만들며, 자주 틀리는 유형은 「AI 유형 클리어」로 다시 풀게 해요. 서술형 답을 AI가 바로 채점하고 고칠 점을 알려 주는 기능도 있어요. 무료 체험 뒤 유료 구독.','초등 전과목 공부·오답 관리',['smart-learning', 'study', 'homework', 'korean'],'2026-12-05','',''),
 ('creatify','크리에이티파이 (Creatify)','Creatify Labs','해외','L','L','https://creatify.ai','상품 페이지 주소를 넣으면 대본·AI 배우·편집을 붙여 광고 영상 여러 개를 만들어 주는 광고 영상 AI. 무료는 매달 10크레딧(영상 광고 약 2개, 워터마크), 유료 Starter는 월 39달러.','상품 링크로 광고 영상 여러 개',['ad-video', 'avatar', 'ad-image'],'2026-12-05','',''),
 ('arcads','아케이즈 (Arcads)','Arcads','해외','N','L','https://www.arcads.ai','대본을 넣으면 실제 사람 영상으로 만든 AI 배우가 리뷰하듯 말하는 UGC 스타일 광고를 만드는 서비스. 무료 체험·공개 요금표가 없고 가입 뒤 크레딧 요금제(월 100달러 안팎으로 알려짐)로 써요.','사람이 직접 리뷰하는 듯한 광고',['ad-video', 'avatar'],'2026-12-05','',''),
 ('steve-ai','스티브 AI (Steve AI)','Animaker','해외','L','L','https://www.steve.ai','글·대본·블로그 글을 넣으면 애니메이션이나 실사 영상으로 만들어 주는 영상 AI. 무료 플랜은 워터마크·저화질이고 내려받기에 제한이 있어요.','대본을 애니메이션 영상으로',['video', 'shorts'],'2026-12-05','',''),
@@ -681,6 +685,8 @@ TASKS = {
     'travel': ('여행 일정 짜는 AI', '공부·검색', '✈️', 'AI 여행 계획 일정 추천 코스 동선', '/how/travel/'),
     'interview': ('면접 연습 AI', '글쓰기·대화', '🎤', 'AI 모의면접 면접 질문 연습 피드백', '/how/interview/'),
     'fortune': ('사주·운세 AI', '글쓰기·대화', '🔮', 'AI 사주 무료 AI 운세 사주풀이 궁합 타로 신년운세 만세력', ''),
+    'phishing-guard': ('보이스피싱 막는 AI (통화 중 탐지)', '한국 AI', '🛡️', 'AI 보이스피싱 탐지 보이스피싱 차단 앱 딥보이스 탐지 부모님 폰 설정 스팸 전화 사기 전화', ''),
+    'smart-learning': ('AI 학습지·스마트러닝 (유아·초중등)', '공부·검색', '📚', 'AI 학습지 비교 스마트러닝 초등 인강 학습 태블릿 홈스쿨링 무료체험', ''),
     'image-detect': ('AI 이미지·딥페이크 판별', '이미지·디자인', '🕵️', 'AI 이미지 판별 딥페이크 탐지 AI 사진 확인 가짜 사진 판별기 워터마크', ''),
     'legal': ('법률 정보 찾는 AI', '공부·검색', '⚖️', '법률 AI 법률 상담 계약서 임대차 법률구조', '/how/contract-read/'),
     'local': ('내 컴퓨터에서 돌리는 AI', '코딩', '🖥️', '로컬 AI 오프라인 AI 설치형 무료 LLM', ''),
@@ -835,7 +841,7 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
                  'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
-                 'image-detect': ['gemini']}.items():
+                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:

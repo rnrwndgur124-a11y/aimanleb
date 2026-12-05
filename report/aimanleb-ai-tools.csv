@@ -519,7 +519,7 @@ pollo,폴로 AI,Pollo AI,미국,무료 맛보기,한국어 일부,영상 만드�
 munch,먼치 스튜디오,Munch Studio,이스라엘,무료 맛보기,한국어 일부,쇼츠·릴스 편집 AI / 자막 달아 주는 AI,https://www.munchstudio.com,https://aimanleb.com/tool/munch/,2026-12-05
 junie,주니,JetBrains Junie,체코,무료 맛보기,한국어 일부,코딩 도와주는 AI / 일을 대신 해 주는 AI 에이전트,https://junie.jetbrains.com,https://aimanleb.com/tool/junie/,2026-12-05
 narration-box,내레이션 박스,Narration Box,미국,무료 맛보기,한국어 일부,글 읽어 주는 AI 목소리,https://narrationbox.com,https://aimanleb.com/tool/narration-box/,2026-12-05
-classting,클래스팅 AI,클래스팅,한국,무료 맛보기,한국어 잘 됨,수업 준비하는 교사용 AI / 공부·시험 준비 AI / 한국 AI 서비스,https://www.classting.com,https://aimanleb.com/tool/classting/,2026-12-05
+classting,클래스팅 AI,클래스팅,한국,무료 맛보기,한국어 잘 됨,수업 준비하는 교사용 AI / 공부·시험 준비 AI / 한국 AI 서비스 / AI 학습지·스마트러닝 (유아·초중등),https://www.classting.com,https://aimanleb.com/tool/classting/,2026-12-05
 cake,케이크,케이크,한국,무료 맛보기,한국어 잘 됨,영어 공부·회화 AI / 한국 AI 서비스 / 영어 발음 교정 AI / 아이 영어 공부 AI,https://cake.day,https://aimanleb.com/tool/cake/,2026-12-05
 askup,아숙업 (AskUp),업스테이지,한국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 사진 속 글자 읽는 AI / 한국 AI 서비스,https://pf.kakao.com/_BhxkWxj/chat,https://aimanleb.com/tool/askup/,2026-12-05
 varco,바르코,엔씨소프트,한국,무료 맛보기,한국어 잘 됨,3D 모델 만드는 AI / 노래 만드는 AI / 한국 AI 서비스,https://www.varco.ai/home/ko,https://aimanleb.com/tool/varco/,2026-12-05
@@ -596,7 +596,7 @@ topview,탑뷰 AI (Topview),TOPVIEW PTE. LTD.,싱가포르,무료 맛보기,한�
 carat,캐럿 (Carat),패러닷,한국,무료 맛보기,한국어 잘 됨,그림·이미지 만드는 AI / 영상 만드는 AI / 사진 편집·배경 바꾸는 AI / 한국 AI 서비스,https://carat.im,https://aimanleb.com/tool/carat/,2026-12-05
 videostew,비디오스튜 (Videostew),비디오스튜,한국,무료 맛보기,한국어 잘 됨,영상 만드는 AI / 영상 편집 AI 프로그램 / 쇼츠·릴스 편집 AI / 한국 AI 서비스,https://videostew.com,https://aimanleb.com/tool/videostew/,2026-12-05
 imweb-ai,아임웹 AI 웹빌더,아임웹,한국,무료 맛보기,한국어 잘 됨,웹사이트·앱 만드는 AI / 홈페이지·랜딩 페이지 만드는 AI / 한국 AI 서비스,https://imweb.me,https://aimanleb.com/tool/imweb-ai/,2026-12-05
-mathking,수학대왕,튜링,한국,무료로 시작,한국어 잘 됨,수학 문제 풀어 주는 AI / 숙제 도와주는 AI / 공부·시험 준비 AI / 한국 AI 서비스,https://apps.apple.com/kr/app/id1501165233,https://aimanleb.com/tool/mathking/,2026-12-05
+mathking,수학대왕,튜링,한국,무료로 시작,한국어 잘 됨,수학 문제 풀어 주는 AI / 숙제 도와주는 AI / 공부·시험 준비 AI / 한국 AI 서비스 / AI 학습지·스마트러닝 (유아·초중등),https://apps.apple.com/kr/app/id1501165233,https://aimanleb.com/tool/mathking/,2026-12-05
 orzo,오르조 (ORZO),슬링,한국,무료 맛보기,한국어 잘 됨,숙제 도와주는 AI / 공부·시험 준비 AI / 한국 AI 서비스,https://apps.apple.com/kr/app/id1529046013,https://aimanleb.com/tool/orzo/,2026-12-05
 invokeai,인보크AI (InvokeAI),InvokeAI 오픈소스 커뮤니티,오픈소스,무료로 시작,한국어 일부,그림·이미지 만드는 AI / 내 컴퓨터에서 돌리는 AI / 무료 공개(오픈소스) AI,https://invoke.ai,https://aimanleb.com/tool/invokeai/,2026-12-05
 tensor-art,텐서아트 (Tensor.Art),Tensor.Art,해외,무료 맛보기,한국어 일부,그림·이미지 만드는 AI / 캐릭터·일러스트 AI,https://tensor.art,https://aimanleb.com/tool/tensor-art/,2026-12-05
@@ -610,6 +610,10 @@ jobda,잡다 (JOBDA) AI역량검사,자인원 (검사 개발: 마이다스인),�
 wanted,원티드 AI 커리어,원티드랩,한국,무료로 시작,한국어 잘 됨,자기소개서·이력서 AI / 취업 준비 AI (이력서·면접·지원 관리) / 면접 연습 AI / 한국 AI 서비스,https://www.wanted.co.kr,https://aimanleb.com/tool/wanted/,2026-12-05
 jobkorea-ai,잡코리아 AI 이력서 에이전트,웍스피어 (잡코리아),한국,무료로 시작,한국어 잘 됨,자기소개서·이력서 AI / 취업 준비 AI (이력서·면접·지원 관리) / 한국 AI 서비스,https://www.jobkorea.co.kr,https://aimanleb.com/tool/jobkorea-ai/,2026-12-05
 jeomsin,점신,테크랩스,한국,무료 맛보기,한국어 잘 됨,대화·질문하는 AI / 캐릭터·일러스트 AI / 한국 AI 서비스 / 사주·운세 AI,https://apps.apple.com/kr/app/id960571015,https://aimanleb.com/tool/jeomsin/,2026-12-05
+jandi-ai,잔디 AI 스프링클러 (JANDI),토스랩,한국,무료 맛보기,한국어 잘 됨,회사 자료 찾아 주는 AI (사내 검색) / PDF·문서 요약 AI / 프로젝트·업무 관리 AI / 한국 AI 서비스,https://www.jandi.com,https://aimanleb.com/tool/jandi-ai/,2026-12-05
+milkt,밀크T,천재교과서,한국,무료 맛보기,한국어 잘 됨,AI 학습지·스마트러닝 (유아·초중등) / 공부·시험 준비 AI / 숙제 도와주는 AI / 한국 AI 서비스,https://www.milkt.co.kr,https://aimanleb.com/tool/milkt/,2026-12-05
+homerun,아이스크림 홈런,아이스크림에듀,한국,무료 맛보기,한국어 잘 됨,AI 학습지·스마트러닝 (유아·초중등) / 공부·시험 준비 AI / 숙제 도와주는 AI / 한국 AI 서비스,https://www.home-learn.co.kr,https://aimanleb.com/tool/homerun/,2026-12-05
+smartall,웅진스마트올,웅진씽크빅,한국,무료 맛보기,한국어 잘 됨,AI 학습지·스마트러닝 (유아·초중등) / 공부·시험 준비 AI / 숙제 도와주는 AI / 한국 AI 서비스,https://msmartall.wjthinkbig.com,https://aimanleb.com/tool/smartall/,2026-12-05
 creatify,크리에이티파이 (Creatify),Creatify Labs,해외,무료 맛보기,한국어 일부,광고 영상 만드는 AI / AI 아바타 영상 / 광고 이미지·배너 만드는 AI,https://creatify.ai,https://aimanleb.com/tool/creatify/,2026-12-05
 arcads,아케이즈 (Arcads),Arcads,해외,유료,한국어 일부,광고 영상 만드는 AI / AI 아바타 영상,https://www.arcads.ai,https://aimanleb.com/tool/arcads/,2026-12-05
 steve-ai,스티브 AI (Steve AI),Animaker,해외,무료 맛보기,한국어 일부,영상 만드는 AI / 쇼츠·릴스 편집 AI,https://www.steve.ai,https://aimanleb.com/tool/steve-ai/,2026-12-05
