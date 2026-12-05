@@ -28,14 +28,14 @@ CSS = ('<style>.tl2{list-style:none;margin:10px 0 18px;padding:0;border:1px soli
        '.tl2 li{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-top:1px solid #eef0f6}.tl2 li:first-child{border-top:0}'
        '.tl2 .ic{flex:none;width:40px;height:40px;border-radius:11px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}'
        '.tl2 .bd{flex:1;min-width:0}.tl2 .nm{font-weight:800;font-size:16.5px;text-decoration:none;color:inherit;white-space:normal;overflow-wrap:anywhere}.tl2 .nm:hover{color:#5b4cf0}'
-       '.tl2 .ds{margin:3px 0 5px;font-size:14.5px;line-height:1.5;color:#333}.bg{display:inline-block;font-size:11.5px;border-radius:99px;padding:2px 8px;margin:2px 4px 2px 0;background:#f1f2f8;color:#444;text-decoration:none}'
+       '.tl2 .ds{margin:3px 0 5px;font-size:14.5px;line-height:1.5;color:#333}.bg{display:inline-block;font-size:11.5px;border-radius:99px;padding:2px 8px;margin:2px 4px 2px 0;background:#f1f2f8;color:#444;text-decoration:none;max-width:100%;box-sizing:border-box}'
        '.bg.f{background:#e6f7ee;color:#127a3e}.bg.l{background:#fff4dc;color:#8a5a00}.bg.p{background:#fde8e8;color:#a12121}.bg.t:hover{background:#e7e5ff}.bg.x{background:#ffe4e4;color:#b00020;font-weight:700}'
        '.tl2 .sv{flex:none;border:1px solid #dde;background:#fff;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer;color:#999}.tl2 .sv.on{color:#f59e0b;border-color:#f5c56b;background:#fff8e6}'
        '.tl2 .ag{font-size:12px;color:#888}.tl2 .ra{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.tl2 .go{display:inline-block;background:#5b4cf0;color:#fff;font-weight:800;font-size:14px;border-radius:10px;padding:9px 12px;text-decoration:none;white-space:nowrap}.tl2 .go:hover{background:#4a3bd8}.bg.kr{background:#eef6ff;color:#1d4ed8}@media(max-width:520px){.tl2 li:has(>.ra){display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px}.tl2 .ra{grid-column:2;flex-direction:row;align-items:center;margin-top:8px}}.th2{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.th2 .ic{width:60px;height:60px;border-radius:16px;font-size:26px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}'
        '.th2 h1{margin:0;font-size:28px}.svbig{border:1px solid #f5c56b;background:#fff8e6;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0;font-size:15px}'
        '.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 18px}.tgrid a{display:flex;justify-content:space-between;gap:8px;border:1px solid #e3e5f0;border-radius:12px;padding:11px 13px;text-decoration:none;color:inherit;background:#fff}'
        '.tgrid a:hover{border-color:#5b4cf0}.tgrid b{font-weight:700}.tgrid small{color:#5b4cf0;font-weight:800}.warn{background:#fff1f1;border:1px solid #f3c0c0;border-radius:12px;padding:12px 14px;margin:10px 0}'
-       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}</style>')
+       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}.kv dd a{display:inline-block;max-width:100%}</style>')
 SAVEJS = ('<script>(function(){var K="am_saved";function g(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}function s(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}'
           'function paint(){var a=g();document.querySelectorAll("[data-sv]").forEach(function(b){var on=a.indexOf(b.dataset.sv)>=0;b.classList.toggle("on",on);if(b.classList.contains("svbig"))b.textContent=on?"★ 저장됨":"☆ 보관함에 저장";else{b.textContent=on?"★":"☆";b.title=on?"보관함에서 빼기":"보관함에 저장"}})}'
           'document.addEventListener("click",function(e){var b=e.target.closest("[data-sv]");if(!b)return;e.preventDefault();var a=g(),i=a.indexOf(b.dataset.sv);if(i>=0)a.splice(i,1);else a.unshift(b.dataset.sv);s(a.slice(0,200));paint()});paint()})();</script>')
@@ -418,7 +418,7 @@ def side(t, sims, vsl):
 THCSS = ('<style>.th3{display:flex;gap:16px;align-items:flex-start;margin:4px 0 14px}.th3>.ic,.tps li .ic{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}.th3>.ic{width:72px;height:72px;border-radius:18px;flex:none;font-size:30px}'
          '.th3 .thm{flex:1;min-width:0}.th3 h1{margin:0 0 4px;font-size:32px;line-height:1.2;overflow-wrap:anywhere}.th3 .thd{margin:0 0 8px;font-size:17px;color:#333}'
          '.th3 .thc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.th3 .thc .bg{margin:0}.th3 .bg.kr{background:#eef6ff;color:#1d4ed8}'
-         '.th3 .thx{font-size:13.5px;color:#666}.th3 .thx a{color:#5b4cf0;text-decoration:none}.th3 .hrt{color:#b7791f!important}'
+         '.th3 .thx{font-size:13.5px;color:#666}.th3 .thx a{display:inline-block}.th3 .thc .bg{max-width:100%;white-space:normal;overflow-wrap:anywhere}.th3 .thx a{color:#5b4cf0;text-decoration:none}.th3 .hrt{color:#b7791f!important}'
          '.th3 .thb{display:flex;flex-direction:column;gap:8px;flex:none;min-width:170px}.th3 .thb .cta{margin:0;text-align:center;font-size:18px;padding:14px 22px}.th3 .thb .svbig{margin:0}'
          '@media(max-width:700px){.th3{flex-wrap:wrap}.th3>.ic{width:56px;height:56px;font-size:24px}.th3 h1{font-size:26px}.th3 .thm{flex-basis:calc(100% - 72px)}.th3 .thb{flex-direction:row;width:100%}.th3 .thb .cta{flex:1}.th3 .thb .svbig{flex:none}}'
          '.tps{display:none}.tps .sbx{border:1px solid #e3e5f0;border-radius:16px;padding:12px 14px;margin-bottom:14px;background:#fff}.tps h3{margin:0 0 8px;font-size:16px}'
@@ -479,7 +479,7 @@ for t in T:
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
             + (CKCSS + checks_html(t) if not t['st'].startswith('서비스 종료') else '')
             + ((YVCSS + vid_html(t)) if t['s'] in VIDEOS and not t['st'].startswith('서비스 종료') else '')
-            + ('%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
+            + ('%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n'].split(' (')[0]))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
@@ -558,7 +558,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
     free = [t['n'] for t in live if t['fr'] == 'Y']
     rel = [(k2, v) for k2, v in TASKS.items() if v[1] == grp and k2 != k]
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live))
-            + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 ' + ', '.join('<b style="white-space:nowrap">%s</b>' % E(x) for x in free[:4]) + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
+            + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 ' + ', '.join((('<b style="white-space:nowrap">%s</b>' if len(x.split(' (')[0]) <= 14 else '<b>%s</b>') % E(x.split(' (')[0])) for x in free[:4]) + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
             + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
             + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
