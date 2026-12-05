@@ -617,6 +617,11 @@ TOOLS = [
 ('wanted','원티드 AI 커리어','원티드랩','한국','Y','Y','https://www.wanted.co.kr','내 경력·스킬을 분석해 맞는 포지션을 추천하고, 지원할 포지션에 맞춰 AI가 이력서를 고칠 곳을 짚어 주며, 예상 면접 질문과 답변 피드백까지 주는 취업·이직 앱.','이직용 이력서 코칭·포지션 추천',['resume', 'job', 'interview', 'korean'],'2026-12-05','',''),
 ('jobkorea-ai','잡코리아 AI 이력서 에이전트','웍스피어 (잡코리아)','한국','Y','Y','https://www.jobkorea.co.kr','2026년 11월 30일 나온 잡코리아의 AI 이력서 도우미. 기존 이력서나 PDF·워드·이미지 파일을 올리면 양식에 맞게 정리하고, 진단·코칭·다시 쓰기까지 해 줘요. 개인회원 무료.','갖고 있던 이력서를 빠르게 정리·첨삭',['resume', 'job', 'korean'],'2026-12-05','',''),
 ('jeomsin','점신','테크랩스','한국','L','Y','https://apps.apple.com/kr/app/id960571015','오늘의 운세·사주·궁합·타로를 보는 국내 대표 운세 앱. 생성형 AI로 내 사주에 맞춘 풀이와 대화형 상담 기능을 넣었어요. 기본 운세는 무료, 상세 풀이·상담은 유료.','재미로 사주·운세를 대화로',['chat', 'character', 'korean'],'2026-12-05','',''),
+('hive-detect','하이브 AI 판별기 (Hive AI Detector)','Hive','미국','Y','L','https://thehive.ai','사진·영상·글·소리가 AI로 만든 것인지 확률로 보여 주는 무료 판별 도구. 크롬 확장을 깔면 웹에서 이미지를 오른쪽 클릭해 바로 검사하고, 어떤 AI로 만들었을지도 추정해요. 가입 없이 써요.','이 사진 AI로 만든 거야? 바로 확인',['image-detect', 'ai-detect', 'browser-ext'],'2026-12-05','',''),
+('aiornot','AI or Not','AI or Not','해외','L','L','https://www.aiornot.com','사진·음성이 AI로 만든 것인지 판별해 주는 사이트. 무료는 매달 이미지 10번, 더 쓰려면 Base(연간 결제 시 월 5달러, 100번)나 사용량 결제.','AI 사진·가짜 음성 판별',['image-detect'],'2026-12-05','',''),
+('synthid-detector','신스ID 디텍터 (SynthID Detector)','구글 딥마인드','미국','Y','L','https://synthid.com','구글·오픈AI·엔비디아·카카오 등이 AI로 만든 사진·영상·소리에 넣는 보이지 않는 워터마크(신스ID)를 찾아 주는 구글 사이트. 2026년 10월 7일 누구나 쓰게 열렸어요(영어, 구글·오픈AI·애플 계정 로그인). 워터마크를 넣지 않는 AI가 만든 건 못 잡아요.','구글·오픈AI·카카오 AI로 만든 건지 확인',['image-detect'],'2026-12-05','',''),
+('content-credentials','콘텐츠 자격 증명 확인 (Content Credentials Verify)','C2PA·콘텐츠 진위 이니셔티브','미국','Y','L','https://contentcredentials.org/verify','사진·영상 파일에 남은 「콘텐츠 자격 증명(C2PA)」 기록을 열어 누가·어떤 프로그램으로 만들었는지, 생성형 AI를 썼는지 보여 주는 무료 확인 페이지. 기록이 지워진 파일은 확인이 안 될 수 있어요.','파일에 남은 제작 기록 확인',['image-detect'],'2026-12-05','',''),
+('illuminarty','일루미나티 (Illuminarty)','Illuminarty','해외','Y','L','https://illuminarty.ai','이미지·글이 AI로 만든 것인지 판별하는 도구. 기본 판별은 계속 무료이고, 유료(월 10달러)에서는 그림의 어느 부분이 AI로 만들어졌는지 표시하고 어떤 모델로 만들었는지도 추정해요.','AI로 고친 부분까지 찾아보기',['image-detect', 'ai-detect'],'2026-12-05','',''),
 ('sajuping','사주핑','사주핑','한국','L','Y','https://www.sajuping.ai','생년월일로 사주를 풀고, 나눈 대화와 기록을 기억해 갈수록 나에게 맞춘 운세·연애·커리어 조언을 해 주는 AI 사주 앱. 기본은 무료, 일부 풀이는 유료.','대화로 이어 가는 AI 사주',['chat', 'korean'],'2026-12-05','',''),
 ('sajutight','타이트사주','사이버네틱스','한국','L','Y','https://sajutight.me','연애·재회·궁합처럼 구체적인 고민을 상품으로 나눠 AI가 풀이해 주는 2030용 사주 서비스. 웹·모바일로 쓰고, 상세 리포트는 유료.','연애·궁합 고민을 사주로',['chat', 'korean'],'2026-12-05','',''),
 ('cheoneul-manse','만세력 천을귀인','개인 개발자','한국','Y','Y','https://apps.apple.com/kr/app/id1506536946','썸머타임·경도까지 보정해 사주 여덟 글자·대운·세운을 계산하고, 그 결과로 챗GPT·제미나이에 바로 붙여 넣을 「사주 풀이 요청문」을 만들어 주는 만세력 앱. 궁합용 요청문도 만들어요.','챗GPT에 정확한 사주 정보 넣기',['chat', 'korean'],'2026-12-05','',''),
@@ -671,6 +676,7 @@ TASKS = {
     'travel': ('여행 일정 짜는 AI', '공부·검색', '✈️', 'AI 여행 계획 일정 추천 코스 동선', '/how/travel/'),
     'interview': ('면접 연습 AI', '글쓰기·대화', '🎤', 'AI 모의면접 면접 질문 연습 피드백', '/how/interview/'),
     'fortune': ('사주·운세 AI', '글쓰기·대화', '🔮', 'AI 사주 무료 AI 운세 사주풀이 궁합 타로 신년운세 만세력', ''),
+    'image-detect': ('AI 이미지·딥페이크 판별', '이미지·디자인', '🕵️', 'AI 이미지 판별 딥페이크 탐지 AI 사진 확인 가짜 사진 판별기 워터마크', ''),
     'legal': ('법률 정보 찾는 AI', '공부·검색', '⚖️', '법률 AI 법률 상담 계약서 임대차 법률구조', '/how/contract-read/'),
     'local': ('내 컴퓨터에서 돌리는 AI', '코딩', '🖥️', '로컬 AI 오프라인 AI 설치형 무료 LLM', ''),
     'upscale': ('사진 화질 올리는 AI', '이미지·디자인', '🔍', 'AI 화질 개선 사진 선명하게 업스케일 흐린 사진 복원', '/how/photo-restore/'),
@@ -823,7 +829,8 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'flashcard': ['wayground', 'notebooklm', 'kahoot'], 'job': ['saramin-ai-interview', 'teal'], 'ad-copy': ['anyword', 'writer-ai', 'adcreative', 'pomelli'],
                  'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
-                 'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn']}.items():
+                 'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
+                 'image-detect': ['gemini']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:
