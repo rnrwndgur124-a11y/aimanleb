@@ -239,6 +239,27 @@
     anchor.parentNode.insertBefore(w, anchor.nextSibling);
   }
   // 요즘 많이 보는 AI(해외 1등식 인기 목록): 최근 3일 AI 상세 조회 수 합계 순, 3개 이상일 때만
+  // 목록 카드에 「🔥 인기」 표시: 최근 3일 AI만렙 방문자 조회가 많은 AI(3회 이상, 상위 12개)
+  function trend() {
+    var lis = [].slice.call(document.querySelectorAll('.tl2 > li'));
+    if (lis.length < 5) return;
+    var R = 'https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/', now = Date.now() + 324e5, days = [];
+    for (var i = 0; i < 3; i++) days.push(new Date(now - i * 864e5).toISOString().slice(0, 10));
+    Promise.all(days.map(function (d) { return fetch(R + d + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })).then(function (a) {
+      var C = {};
+      a.forEach(function (v) { if (v) for (var k in v) C[k] = (C[k] || 0) + (+v[k] || 0); });
+      var top = Object.keys(C).filter(function (k) { return C[k] >= 3; }).sort(function (x, y) { return C[y] - C[x]; }).slice(0, 12), set = {};
+      if (!top.length) return;
+      top.forEach(function (k) { set[k] = 1; });
+      var st = document.createElement('style'); st.textContent = '.bg.hot{background:#fff1f2;color:#be123c;font-weight:800;border:1px solid #fecdd3}'; document.head.appendChild(st);
+      lis.forEach(function (li) {
+        var an = li.querySelector('a.nm'); if (!an || li.querySelector('.bg.hot')) return;
+        var m = (an.getAttribute('href') || '').match(/^\/tool\/([a-z0-9-]+)\/$/); if (!m || !set[m[1]]) return;
+        var sp = document.createElement('span'); sp.className = 'bg hot'; sp.title = '최근 3일 AI만렙 방문자가 많이 본 AI'; sp.textContent = '🔥 인기';
+        var ds = li.querySelector('.ds'); if (ds) ds.parentNode.insertBefore(sp, ds.nextSibling);
+      });
+    }).catch(function () {});
+  }
   function hot() {
     var p = location.pathname, isTask = /^\/task\/[a-z0-9-]+\/$/.test(p), only = null;
     if (p !== '/' && p !== '/tools/' && !isTask) return;
@@ -430,6 +451,7 @@
     recent();
     dice();
     hot();
+    trend();
     keepShort();
     sideNav();
     headSearch();
