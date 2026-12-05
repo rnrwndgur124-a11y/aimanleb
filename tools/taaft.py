@@ -2389,6 +2389,20 @@ print('menu ok')
 
 
 # 마지막: 통합 검색 색인·공유 이미지 자동 갱신 (따로 실행하지 않아도 됨)
+# 같은 AI가 두 번 들어갔던 주소 → 남긴 주소로 옮김(검색엔진용 canonical + 바로 이동)
+MOVED = {'you-com': 'you', 'google-ai-studio': 'ai-studio', 'myrealtrip-luckyglide': 'luckyglide'}
+for _o, _n in MOVED.items():
+    for _d in ('tool', 'alt'):
+        _p = '%s/%s/index.html' % (_d, _o)
+        if os.path.isdir('%s/%s' % (_d, _o)) or _d == 'tool':
+            os.makedirs('%s/%s' % (_d, _o), exist_ok=True)
+            _u = 'https://aimanleb.com/%s/%s/' % (_d, _n)
+            open(_p, 'w', encoding='utf-8').write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>옮겨진 페이지 | AI만렙</title><link rel="canonical" href="%s"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=/%s/%s/"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><p>이 페이지는 <a href="/%s/%s/">여기</a>로 옮겨졌어요.</p></body></html>' % (_u, _d, _n, _d, _n))
+_sm = open('sitemap.xml').read()
+for _o in MOVED:
+    _sm = re.sub(r'<url><loc>https://aimanleb\.com/(tool|alt)/%s/</loc>.*?</url>\n?' % re.escape(_o), '', _sm)
+open('sitemap.xml', 'w').write(_sm)
+print('moved', len(MOVED))
 import subprocess as _sp
 for _f in ('og.py', 'search.py'):
     _sp.run(['python3', os.path.join(HERE, _f)], check=False)
@@ -2438,3 +2452,4 @@ for _r, _ds, _fs in os.walk('.'):
             _h2 = _h.replace('</body>', _AMJS + '</body>', 1)
         open(_p, 'w', encoding='utf-8').write(_h2); _inj += 1
 print('am.js injected', _inj)
+

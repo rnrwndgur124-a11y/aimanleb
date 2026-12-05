@@ -54,7 +54,7 @@ suno,수노,Suno,미국,무료 맛보기,한국어 잘 됨,노래 만드는 AI /
 udio,유디오,Udio,미국,무료 맛보기,한국어 일부,노래 만드는 AI / 가사 쓰는 AI,https://www.udio.com,https://aimanleb.com/tool/udio/,2026-12-05
 elevenlabs,일레븐랩스,ElevenLabs,미국,무료 맛보기,한국어 잘 됨,글 읽어 주는 AI 목소리 / 더빙·외국어 음성 AI / 목소리 바꾸는 AI (음성 변조) / 팟캐스트 만드는 AI / 오디오북·읽어 주는 AI,https://elevenlabs.io,https://aimanleb.com/tool/elevenlabs/,2026-12-05
 typecast,타입캐스트,네오사피엔스,한국,무료 맛보기,한국어 잘 됨,글 읽어 주는 AI 목소리 / 한국 AI 서비스 / 오디오북·읽어 주는 AI,https://typecast.ai,https://aimanleb.com/tool/typecast/,2026-12-05
-ai-studio,구글 AI 스튜디오,Google,미국,무료로 시작,한국어 일부,웹사이트·앱 만드는 AI / 코딩 도와주는 AI / 게임 만드는 AI,https://aistudio.google.com,https://aimanleb.com/tool/ai-studio/,2026-12-05
+ai-studio,구글 AI 스튜디오,Google,미국,무료로 시작,한국어 일부,웹사이트·앱 만드는 AI / 코딩 도와주는 AI / 대화·질문하는 AI / AI API 쓰는 개발 플랫폼 / 게임 만드는 AI,https://aistudio.google.com,https://aimanleb.com/tool/ai-studio/,2026-12-05
 replit,리플릿,Replit,미국,무료 맛보기,한국어 일부,웹사이트·앱 만드는 AI / 코딩 도와주는 AI / 코딩 배우는 AI / 휴대폰 앱 만드는 AI / 게임 만드는 AI,https://replit.com,https://aimanleb.com/tool/replit/,2026-12-05
 lovable,러버블,Lovable,스웨덴,무료 맛보기,한국어 잘 됨,웹사이트·앱 만드는 AI / 홈페이지·랜딩 페이지 만드는 AI / 게임 만드는 AI,https://lovable.dev,https://aimanleb.com/tool/lovable/,2026-12-05
 bolt,볼트,StackBlitz,미국,무료 맛보기,한국어 일부,웹사이트·앱 만드는 AI / 휴대폰 앱 만드는 AI,https://bolt.new,https://aimanleb.com/tool/bolt/,2026-12-05
@@ -92,7 +92,7 @@ poe,포,Quora,미국,무료로 시작,한국어 일부,대화·질문하는 AI /
 character-ai,캐릭터닷AI,Character.AI,미국,무료로 시작,한국어 일부,캐릭터·일러스트 AI / 대화·질문하는 AI / 영어 공부·회화 AI / AI 친구·캐릭터와 대화하는 AI,https://character.ai,https://aimanleb.com/tool/character-ai/,2026-12-05
 qwen,큐원,Alibaba,중국,무료로 시작,한국어 잘 됨,대화·질문하는 AI / 글쓰기 도와주는 AI / 그림·이미지 만드는 AI,https://chat.qwen.ai,https://aimanleb.com/tool/qwen/,2026-12-05
 kimi,키미,Moonshot AI,중국,무료로 시작,한국어 일부,대화·질문하는 AI / PDF·문서 요약 AI,https://kimi.com,https://aimanleb.com/tool/kimi/,2026-12-05
-you,유닷컴,You.com,미국,무료로 시작,한국어 일부,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI,https://you.com,https://aimanleb.com/tool/you/,2026-12-05
+you,유닷컴,You.com,미국,무료로 시작,한국어 일부,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI / 대화·질문하는 AI,https://you.com,https://aimanleb.com/tool/you/,2026-12-05
 lilys,리드레이 (옛 릴리스AI),Readray (옛 LilysAI),한국,무료 맛보기,한국어 잘 됨,PDF·문서 요약 AI / 공부·시험 준비 AI / 메모·자료 정리 AI / 유튜브 영상 요약 AI,https://readray.ai/ko,https://aimanleb.com/tool/lilys/,2026-12-05
 clova-dubbing,클로바더빙,NAVER,한국,무료로 시작,한국어 잘 됨,글 읽어 주는 AI 목소리 / 더빙·외국어 음성 AI,https://clovadubbing.naver.com,https://aimanleb.com/tool/clova-dubbing/,2026-12-05
 clipchamp,클립챔프,Microsoft,미국,무료로 시작,한국어 잘 됨,영상 만드는 AI / 자막 달아 주는 AI / 쇼츠·릴스 편집 AI / 영상 편집 AI 프로그램,https://clipchamp.com,https://aimanleb.com/tool/clipchamp/,2026-12-05
@@ -452,9 +452,8 @@ kanana-space,카나나 스페이스 (시범),Kakao,한국,무료로 시작,한�
 pickle,피클 (Pickle),"Pickle, Inc.",미국,무료 맛보기,한국어 잘 됨,일을 대신 해 주는 AI 에이전트 / 대화·질문하는 AI / 한국 AI 서비스,https://pickle.com,https://aimanleb.com/tool/pickle/,2026-12-05
 chatgpt-dots,챗GPT 닷 (dot),OpenAI,미국,유료,한국어 잘 됨,일을 대신 해 주는 AI 에이전트 / 업무 자동화 AI / 일정·할 일 관리 AI,https://openai.com/ko-KR/index/bringing-dots-to-more-people-in-chatgpt/,https://aimanleb.com/tool/chatgpt-dots/,2026-12-05
 bixby,빅스비 (새 빅스비),Samsung,한국,무료로 시작,한국어 잘 됨,일을 대신 해 주는 AI 에이전트 / 대화·질문하는 AI / 한국 AI 서비스 / 휴대폰에 들어 있는 AI (갤럭시·아이폰),https://news.samsung.com/ph/samsung-introduces-the-new-bixby-in-one-ui-8-5,https://aimanleb.com/tool/bixby/,2026-12-05
-google-ai-studio,구글 AI 스튜디오,Google,미국,무료로 시작,한국어 일부,코딩 도와주는 AI / 웹사이트·앱 만드는 AI / 대화·질문하는 AI / AI API 쓰는 개발 플랫폼,https://aistudio.google.com,https://aimanleb.com/tool/google-ai-studio/,2026-12-05
 deepseek-harness,딥시크 하네스,DeepSeek,중국,무료 맛보기,한국어 일부,일을 대신 해 주는 AI 에이전트 / 코딩 도와주는 AI / 업무 자동화 AI,https://github.com/deepseek-ai/deepseek-harness,https://aimanleb.com/tool/deepseek-harness/,2026-12-05
-luckyglide,럭키글라이드 (마이리얼트립),MyRealTrip,한국,무료로 시작,한국어 잘 됨,여행 일정 짜는 AI / 한국 AI 서비스,https://www.myrealtrip.com,https://aimanleb.com/tool/luckyglide/,2026-12-05
+luckyglide,럭키글라이드 (마이리얼트립),마이리얼트립,한국,무료로 시작,한국어 잘 됨,여행 일정 짜는 AI / 한국 AI 서비스,https://www.myrealtrip.com,https://aimanleb.com/tool/luckyglide/,2026-12-05
 tripgenie,트립지니 (트립닷컴),Trip.com,중국,무료로 시작,한국어 일부,여행 일정 짜는 AI,https://www.trip.com/tripgenie,https://aimanleb.com/tool/tripgenie/,2026-12-05
 layla,레일라,Layla,독일,무료 맛보기,한국어 일부,여행 일정 짜는 AI,https://layla.ai,https://aimanleb.com/tool/layla/,2026-12-05
 final-round,파이널 라운드 AI,Final Round AI,미국,무료 맛보기,한국어 일부,면접 연습 AI / 자기소개서·이력서 AI / 취업 준비 AI (이력서·면접·지원 관리),https://www.finalroundai.com,https://aimanleb.com/tool/final-round/,2026-12-05
@@ -581,7 +580,6 @@ supertone-play,수퍼톤 플레이 (Supertone Play),수퍼톤,한국,무료 맛�
 eventcat,이벤트캣 (EventCAT),엑스엘에이트(XL8),한국,유료,한국어 잘 됨,실시간 통역 AI (말하면 바로 번역) / 자막 달아 주는 AI / 한국 AI 서비스,https://www.xl8.ai,https://aimanleb.com/tool/eventcat/,2026-12-05
 twelvelabs,트웰브랩스 (TwelveLabs),TwelveLabs,미국,무료 맛보기,한국어 일부,AI API 쓰는 개발 플랫폼 / 긴 영상을 쇼츠로 잘라 주는 AI / 유튜브 영상 요약 AI,https://www.twelvelabs.io,https://aimanleb.com/tool/twelvelabs/,2026-12-05
 langflow,랭플로우 (Langflow),IBM(데이터스택스),오픈소스,무료로 시작,한국어 일부,AI 에이전트 만드는 노코드 도구 / 무료 공개(오픈소스) AI / 업무 자동화 AI,https://www.langflow.org,https://aimanleb.com/tool/langflow/,2026-12-05
-you-com,유닷컴 (You.com),You.com,미국,무료 맛보기,한국어 일부,최신 정보 찾는 AI 검색 / 논문·자료 조사 AI / 대화·질문하는 AI,https://you.com,https://aimanleb.com/tool/you-com/,2026-12-05
 superlawyer,슈퍼로이어,로앤컴퍼니,한국,유료,한국어 잘 됨,법률 정보 찾는 AI / 계약서 읽고 정리해 주는 AI / 한국 AI 서비스,https://main.superlawyer.co.kr,https://aimanleb.com/tool/superlawyer/,2026-12-05
 allibee,앨리비 (allibee),BHSN,한국,무료 맛보기,한국어 잘 됨,계약서 읽고 정리해 주는 AI / 법률 정보 찾는 AI / 한국 AI 서비스,https://www.allibee.ai,https://aimanleb.com/tool/allibee/,2026-12-05
 lawform,로폼 (LawForm),아미쿠스렉스,한국,무료 맛보기,한국어 잘 됨,계약서 읽고 정리해 주는 AI / 법률 정보 찾는 AI / 한국 AI 서비스,https://www.lawform.io,https://aimanleb.com/tool/lawform/,2026-12-05
@@ -727,7 +725,6 @@ kiwoom-ai,키움증권 AI 검색,키움증권,한국,무료로 시작,한국어 
 soop-ai,SOOP AI (수피·사르사),SOOP,한국,무료로 시작,한국어 잘 됨,라이브 방송·스트리머 AI (자막·번역·클립) / 실시간 통역 AI (말하면 바로 번역),https://www.sooplive.co.kr,https://aimanleb.com/tool/soop-ai/,2026-12-05
 chzzk-ai,치지직 AI (번역 자막·AI 클립),네이버,한국,무료로 시작,한국어 잘 됨,라이브 방송·스트리머 AI (자막·번역·클립) / 긴 영상을 쇼츠로 잘라 주는 AI,https://chzzk.naver.com,https://aimanleb.com/tool/chzzk-ai/,2026-12-05
 danggn-ai,당근 AI 글쓰기·가격 찾기,당근,한국,무료로 시작,한국어 잘 됨,쇼핑·중고거래 도와주는 AI,https://www.daangn.com,https://aimanleb.com/tool/danggn-ai/,2026-12-05
-myrealtrip-luckyglide,마이리얼트립 럭키글라이드,마이리얼트립,한국,무료로 시작,한국어 잘 됨,여행 일정 짜는 AI,https://www.myrealtrip.com,https://aimanleb.com/tool/myrealtrip-luckyglide/,2026-12-05
 hanatour-hai,하나투어 하이 (H-AI),하나투어,한국,무료로 시작,한국어 잘 됨,여행 일정 짜는 AI,https://www.hanatour.com,https://aimanleb.com/tool/hanatour-hai/,2026-12-05
 kurly-ai-studio,컬리 AI 스튜디오,컬리,한국,무료로 시작,한국어 잘 됨,AI 프로필 사진,https://www.kurly.com,https://aimanleb.com/tool/kurly-ai-studio/,2026-12-05
 11st-ai-search,11번가 AI 검색,11번가,한국,무료로 시작,한국어 잘 됨,쇼핑·중고거래 도와주는 AI,https://www.11st.co.kr,https://aimanleb.com/tool/11st-ai-search/,2026-12-05
