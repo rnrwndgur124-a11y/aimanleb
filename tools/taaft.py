@@ -93,9 +93,9 @@ def row(t, show_tasks=True):
     _tk = tasks_of(t)
     tk = (''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:2]) + ('<a class="bg t more" href="/tool/%s/">+%d</a>' % (t['s'], len(_tk) - 2) if len(_tk) > 2 else '')) if show_tasks else ''
     a = ago(t['add'])
-    return ('<li data-d="%s"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
+    return ('<li data-d="%s" data-f="%d" data-k="%d" data-n="%d"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div class="bd"><a class="nm" href="/tool/%s/">%s</a> <span class="ag">%s%s</span>'
             '<p class="ds">%s</p>%s%s</div><div class="ra">%s<button class="sv" data-sv="%s" aria-label="보관함">☆</button></div></li>'
-            % (t['add'] or '', color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk,
+            % (t['add'] or '', {'Y': 0, 'L': 1, 'N': 2}[t['fr']], 1 if t['ko'] == 'Y' else 0, 1 if t['nat'] == '한국' else 0, color(t['s']), E(t['n'][0]), t['s'], E(t['n']), E(t['co'] + ' · ' + t['nat']), (' · ' + a) if a else '', E(t['d']), b, tk,
                ('<a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener">써 보기 ↗</a>' % t['s']) if not t['st'].startswith('서비스 종료') else '', t['s']))
 
 
@@ -550,6 +550,13 @@ TASK_PICK = {
     'subtitle': ['한국어 받아쓰기 정확도는 짧은 영상으로 먼저 시험해 보세요.', '고유명사를 한 번에 바꾸는 「찾아 바꾸기」가 있는지 보세요.', '자막 파일(SRT)로 내보낼 수 있는지 확인하세요.'],
     'automation': ['내가 쓰는 앱(메일·시트·메신저)과 연결되는지 먼저 확인하세요.', '무료 플랜의 월 실행 횟수 제한을 보세요.', '고객 정보가 지나가는 자동화는 보관 위치와 권한을 확인하세요.'],
 }
+SRTBAR = ('<div class="srt" role="group" aria-label="정렬"><span>정렬</span><button type="button" class="on" data-s="rec">추천순</button><button type="button" data-s="new">새로 나온 순</button>'
+          '<button type="button" data-s="free">무료 먼저</button><button type="button" data-s="ko">한국어 잘 됨 먼저</button><button type="button" data-s="kr">국산 먼저</button></div>'
+          '<style>.srt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;font-size:13px}.srt span{color:#888;margin-right:2px}.srt button{border:1px solid #dde;background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:#444}.srt button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}</style>'
+          '<script>(function(){function go(){var u=document.getElementById("tl"),b=document.querySelector(".srt");if(!u||!b)return;var L=[].slice.call(u.children);L.forEach(function(li,i){li.setAttribute("data-i",i)});'
+          'b.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;[].forEach.call(b.querySelectorAll("button"),function(y){y.classList.toggle("on",y===x)});var s=x.getAttribute("data-s");'
+          'function v(li){var i=+li.getAttribute("data-i");if(s==="new")return[-(+(li.getAttribute("data-d")||"0").replace(/-/g,"")),i];if(s==="free")return[+li.getAttribute("data-f"),i];if(s==="ko")return[-(+li.getAttribute("data-k")),i];if(s==="kr")return[-(+li.getAttribute("data-n")),i];return[i,0]}'
+          'L.slice().sort(function(p,q){var a=v(p),c=v(q);return a[0]-c[0]||a[1]-c[1]}).forEach(function(li){u.appendChild(li)})})}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go)})();</script>')
 def _pick_tbl(k, live):
     rows = live[:8]
     h = '<h2>한눈에 비교 (상위 %d개)</h2><div class="tw"><table class="rt2"><tr><th>AI</th><th>무료</th><th>한국어</th><th>만든 곳</th><th>상업적 이용</th></tr>' % len(rows)
@@ -568,7 +575,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
             + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
             + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
-            + '<ul class="tl2">' + ''.join(row(t) for t in L) + '</ul>' + NOTE
+            + (SRTBAR if len(L) >= 5 else '') + '<ul class="tl2" id="tl">' + ''.join(row(t) for t in L) + '</ul>' + NOTE
             + _pick_tbl(k, live)
             + (('<h2>이 일에 쓸 AI 고르는 기준</h2><ul>' + ''.join('<li>%s</li>' % E(x) for x in TASK_PICK[k]) + '</ul>') if k in TASK_PICK else '')
             + '<h2>고르는 법</h2><ul><li><b>돈을 안 쓰고 싶다</b> → <span class="bg f">무료로 시작</span> 표시부터.</li><li><b>한국어가 중요하다</b> → “한국어 잘 됨” 표시.</li><li><b>둘 중 고민</b> → 같은 요청을 둘 다 넣어 보세요. <a href="/vs/">AI 비교</a>에서 한 번에 할 수 있어요.</li><li>☆를 누르면 <a href="/saved/">내 AI 보관함</a>에 모아 둘 수 있어요.</li></ul>'
