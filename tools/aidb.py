@@ -489,7 +489,7 @@ TOOLS = [
 ('fal','팔','fal','미국','L','L','https://fal.ai','이미지·영상 생성 모델을 빠르게 API로 쓰는 개발자 플랫폼.','이미지·영상 생성 API',['coding', 'image', 'video'],'2026-12-03','',''),
 ('langsmith','랭스미스','LangSmith','미국','L','L','https://www.langchain.com/langsmith','AI 앱이 어떤 답을 왜 냈는지 기록·평가하는 개발 도구(랭체인).','AI 앱 테스트·모니터링',['coding', 'agent-builder'],'2026-12-03','',''),
 ('midm','믿:음','Mi:dm (KT)','한국','Y','Y','https://huggingface.co/K-intelligence','KT가 만든 한국어 AI 모델. 일부를 공개 모델로 풀었음.','한국어 모델 직접 돌리기',['local', 'korean'],'2026-12-03','',''),
-('hume','흄 AI','Hume AI','미국','L','L','https://www.hume.ai','감정이 담긴 목소리로 말하는 음성 AI와 음성 대화 API.','감정 있는 AI 목소리',['tts'],'2026-12-03','',''),
+('hume','흄 AI','Hume AI','미국','L','L','https://www.hume.ai','감정이 담긴 목소리로 말하는 음성 AI와 음성 대화 API.','감정 있는 AI 목소리',['tts'],'2026-12-03','','서비스 종료: 목소리 만들기(Octave TTS)·음성 대화(EVI) API가 2026년 11월 13일 끝났어요(Hume 개발자 공지, 10월 2일). 계정 데이터도 지워진다고 안내했어요. 지금은 음성 분석 API만 남았어요. 대신 일레븐랩스·카르테시아·타입캐스트를 보세요.'),
 ('cartesia','카르테시아','Cartesia','미국','L','L','https://cartesia.ai','아주 빠르게 말하는 음성 합성(TTS) API. 실시간 상담원용.','빠른 TTS·음성 상담원',['tts'],'2026-12-03','',''),
 ('resemble','리젬블 AI','Resemble AI','미국','L','L','https://www.resemble.ai','목소리 복제와 딥페이크 음성 탐지를 같이 하는 음성 AI.','목소리 복제·가짜 음성 확인',['tts', 'ai-detect'],'2026-12-03','',''),
 ('deepgram','딥그램','Deepgram','미국','L','L','https://deepgram.com','음성을 글로 바꾸는 받아쓰기 API. 실시간·대용량에 강함.','받아쓰기 API',['transcribe'],'2026-12-03','',''),
