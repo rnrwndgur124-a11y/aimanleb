@@ -211,12 +211,118 @@
       if (home) anchor.parentNode.insertBefore(box, anchor.nextSibling); else anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }).catch(function () {});
   }
+  // 검색창 바로 추천(해외 1등식): 치는 대로 할 일·AI가 아래에 떠요. ↑↓로 고르고 Enter, Esc로 닫기
+  function suggest() {
+    if (location.pathname.indexOf('/search/') === 0) return;
+    var ins = [].slice.call(document.querySelectorAll('form[action="/search/"] input[name=q]'));
+    if (!ins.length) return;
+    var D = null, P = null, FR = { Y: ['f', '무료로 시작'], L: ['l', '무료 맛보기'], N: ['p', '유료'] };
+    function load() {
+      if (!P) P = fetch('/assets/suggest.json').then(function (r) { return r.json(); }).then(function (j) {
+        j.t.forEach(function (t) { t.nn = nz(t[1]); t.hh = nz(t[6]); });
+        j.k.forEach(function (k) { k.nn = nz(k[1]); k.hh = nz(k[3]); });
+        j.sk = Object.keys(j.s).map(function (k) { return [nz(k), nz(j.s[k])]; });
+        D = j; return j;
+      }).catch(function () { P = null; });
+      return P;
+    }
+    function nz(s) { return String(s).toLowerCase().replace(/\s+/g, ''); }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function toks(q) {
+      var free = false, out = [];
+      q.toLowerCase().split(/\s+/).forEach(function (w) {
+        if (!w) return;
+        if (w === '무료' || w === '공짜' || w === 'free') { free = true; return; }
+        if (w === 'ai' || w === '에이아이') return;
+        var v = [w];
+        D.sk.forEach(function (p) { if (p[0] && w.indexOf(p[0]) >= 0) { v.push(w.split(p[0]).join(p[1])); v.push(p[1]); } });
+        out.push(v);
+      });
+      return { free: free, t: out };
+    }
+    function sc(n, h, tk) {
+      var tot = 0;
+      for (var i = 0; i < tk.length; i++) {
+        var best = 0;
+        tk[i].forEach(function (v) { if (!v) return; if (n.indexOf(v) === 0) best = Math.max(best, 100); else if (n.indexOf(v) >= 0) best = Math.max(best, 70); else if (h.indexOf(v) >= 0) best = Math.max(best, 30); });
+        if (!best) return 0;
+        tot += best;
+      }
+      return tot;
+    }
+    var st = document.createElement('style');
+    st.textContent = '.amsg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#fff;border:1px solid #dfe1ee;border-radius:14px;box-shadow:0 14px 34px rgba(20,20,60,.18);padding:6px;text-align:left;max-height:70vh;overflow:auto;color:#1d1d2b;font-size:15px;box-sizing:border-box}'
+      + '.amsg[hidden]{display:none}.amsg .sgh{font-size:12px;font-weight:800;color:#8a8aa0;margin:6px 8px 2px;letter-spacing:0;line-height:1.4}'
+      + '.amsg a{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:10px;color:#1d1d2b;text-decoration:none;line-height:1.3}'
+      + '.amsg a.on,.amsg a:hover{background:#f1efff}.amsg .sge{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;font-size:15px;background:#f3f4f8}'
+      + '.amsg .sge.i{color:#fff;font-weight:800;font-size:13px}.amsg .sgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}'
+      + '.amsg .sgc{flex:none;font-size:12px;color:#5b4cf0;font-weight:800}.amsg .sgb{flex:none;font-size:11.5px;border-radius:99px;padding:1px 7px;border:1px solid #e1e3ee;color:#555;font-weight:700;background:#fff}'
+      + '.amsg .sgb.f{background:#e6f7ee;border-color:#b7e4c7;color:#127a3e}.amsg .sgb.l{background:#fff7e6;border-color:#f3d9a4;color:#8a5a00}'
+      + '.amsg a.sga{justify-content:center;color:#4f3fe0;font-weight:700;border-top:1px solid #eef0f6;border-radius:0 0 10px 10px;margin-top:4px}';
+    document.head.appendChild(st);
+    ins.forEach(function (inp, ix) {
+      var f = inp.form; if (!f || inp.dataset.amsg) return;
+      inp.dataset.amsg = '1';
+      if (getComputedStyle(f).position === 'static') f.style.position = 'relative';
+      var box = document.createElement('div'); box.className = 'amsg'; box.id = 'amsg' + ix; box.hidden = true; box.setAttribute('role', 'listbox');
+      if (f.classList.contains('amhs')) { box.style.left = 'auto'; box.style.width = '380px'; }
+      f.appendChild(box);
+      inp.setAttribute('autocomplete', 'off'); inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
+      inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', box.id);
+      var cur = -1;
+      function hide() { box.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); cur = -1; }
+      function render() {
+        var q = inp.value.trim();
+        if (!q || !D) { hide(); return; }
+        var T = toks(q), ks = [], ts = [], h = '';
+        if (T.t.length) {
+          D.k.forEach(function (k) { var s = sc(k.nn, k.hh, T.t); if (s) ks.push([s + k[4] / 1000, k]); });
+          D.t.forEach(function (t, i) { if (T.free && t[2] !== 'Y') return; var s = sc(t.nn, t.hh, T.t); if (s) ts.push([s - i / 10000, t]); });
+        } else if (T.free) {
+          D.t.forEach(function (t, i) { if (t[2] === 'Y') ts.push([1 - i / 10000, t]); });
+        }
+        ks.sort(function (a, b) { return b[0] - a[0]; }); ts.sort(function (a, b) { return b[0] - a[0]; });
+        var nt = Math.max(1, T.t.length), bt = ts.length ? ts[0][0] : 0, bk = ks.length ? ks[0][0] : 0;
+        if (bt >= 70 * nt) ks = ks.filter(function (x) { return x[0] >= 70 * nt; });
+        ks = ks.slice(0, 4); ts = ts.slice(0, 6);
+        var hk = ks.length ? '<div class="sgh">할 일로 찾기</div>' + ks.map(function (x) { var k = x[1];
+          return '<a role="option" href="/task/' + k[0] + '/"><span class="sge">' + esc(k[2]) + '</span><span class="sgn">' + esc(k[1]) + '</span><span class="sgc">AI ' + k[4] + '개</span></a>'; }).join('') : '';
+        var ht = ts.length ? '<div class="sgh">AI' + (T.free ? ' · 무료로 시작' : '') + '</div>' + ts.map(function (x) { var t = x[1], fr = FR[t[2]] || FR.L;
+          return '<a role="option" href="/tool/' + t[0] + '/"><span class="sge i" style="background:' + t[5] + '">' + esc(t[1].charAt(0)) + '</span><span class="sgn">' + esc(t[1]) + '</span>'
+            + (t[4] ? '<span class="sgb" title="국산">🇰🇷</span>' : '') + '<span class="sgb ' + fr[0] + '">' + fr[1] + '</span></a>'; }).join('') : '';
+        h += bt > bk ? ht + hk : hk + ht;
+        h += '<a role="option" class="sga" href="/search/?q=' + encodeURIComponent(q) + '">🔍 「' + esc(q) + '」 전체 검색' + (ks.length || ts.length ? '' : ' — 바로 맞는 게 없어요') + '</a>';
+        box.innerHTML = h;
+        [].forEach.call(box.querySelectorAll('a'), function (a, i) { a.id = box.id + '-' + i; });
+        box.hidden = false; inp.setAttribute('aria-expanded', 'true'); cur = -1;
+      }
+      function go() { if (D) render(); else { var p = load(); if (p) p.then(render); } }
+      inp.addEventListener('input', go);
+      inp.addEventListener('focus', function () { load(); if (inp.value.trim()) go(); });
+      inp.addEventListener('blur', function () { setTimeout(hide, 120); });
+      box.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      inp.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        var L = box.querySelectorAll('a');
+        if (!L.length) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          cur = e.key === 'ArrowDown' ? (cur + 1) % L.length : (cur <= 0 ? L.length - 1 : cur - 1);
+          [].forEach.call(L, function (a, i) { a.classList.toggle('on', i === cur); });
+          inp.setAttribute('aria-activedescendant', L[cur].id);
+          if (L[cur].scrollIntoView) L[cur].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter' && cur >= 0 && L[cur]) { e.preventDefault(); location.href = L[cur].href; }
+        else if (e.key === 'Escape') { hide(); }
+      });
+    });
+  }
   function init() {
     countView();
     recent();
     keepShort();
     sideNav();
     headSearch();
+    suggest();
     since();
     shareBar();
     if (!document.querySelector('.tl2')) return;

@@ -70,3 +70,20 @@ body = ('<style>.sq{width:100%;padding:15px 16px;border:2px solid #5b4cf0;border
 page('/search/', 'AI만렙 통합 검색 - AI 도구·활용법·행사·뉴스 한 번에 찾기', 'AI만렙의 AI 도구, 할 일, 직업별 추천, 비교, 활용법, 용어, 행사, 혜택, 뉴스를 한 번에 검색해요.',
      '검색', body, [], 'AI만렙 통합 검색')
 print('search', len(items))
+
+# 검색창 바로 추천(자동 완성)용 가벼운 목록: 할 일 + AI (am.js가 검색창을 누를 때만 받아 감)
+_g2 = {}
+exec(open(os.path.join(HERE, 'aidb.py'), encoding='utf-8').read(), _g2)
+_TK = _g2['TASKS']
+_T2 = [x for x in _g2['TOOLS'] if not x[12].startswith('서비스 종료')]
+_COL = ['#5b4cf0', '#10a37f', '#d97757', '#4285f4', '#e4405f', '#f59e0b', '#0ea5e9', '#8b5cf6', '#14b8a6', '#ef4444']
+_cnt = {}
+for x in _T2:
+    for k in x[9]:
+        _cnt[k] = _cnt.get(k, 0) + 1
+_sug = {'t': [[x[0], x[1], x[4], x[5], 1 if x[3] == '한국' else 0, _COL[sum(map(ord, x[0])) % len(_COL)],
+               ' '.join([x[0].replace('-', ' '), x[2], x[8]] + [_TK[k][0] for k in x[9] if k in _TK])] for x in _T2],
+        'k': [[k, v[0], v[2], v[3], _cnt.get(k, 0)] for k, v in _TK.items() if _cnt.get(k, 0)],
+        's': SYN}
+json.dump(_sug, open('assets/suggest.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print('suggest', len(_sug['t']), len(_sug['k']))
