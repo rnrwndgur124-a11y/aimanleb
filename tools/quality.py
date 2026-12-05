@@ -1,6 +1,6 @@
 """검색 품질 관문: 고유한 글이 적은(다른 페이지와 같은 카드·목록이 대부분인) 페이지를 검색 색인에서 뺀다.
 
-- 대상: 직업별(/for/), 모음집(/lists/), 회사(/company/), 나라(/country/), 분야 소개(/ai/), 대안(/alt/)의 하위 페이지.
+- 대상: 모든 페이지(첫 화면·소개·문의·개인정보·약관 제외). 2026-12-06 회장님 지시 「무조건 애드센스 통과 기준」.
 - 고유 글 = 사이트 전체에서 3쪽 이하에만 나오는 줄의 글자 수 합.
 - 고유 글이 MIN 미만이면 <meta name="robots" content="noindex,follow" data-qg="1">을 넣는다(링크는 계속 따라감).
 - 나중에 글을 보강해 MIN 이상이 되면 다음 빌드 때 data-qg 표시가 붙은 noindex만 자동으로 걷어 낸다.
@@ -13,7 +13,8 @@ import re
 import sys
 
 MIN = 600
-GATE = ('for', 'lists', 'company', 'country', 'ai', 'alt')
+GATE = None  # None = 모든 페이지 (WHITE 제외). 애드센스 통과 기준(회장님 지시 2026-12-06): 모든 페이지에 같은 잣대
+WHITE = {'', 'about', 'contact', 'privacy', 'terms'}
 SKIP = ('./.git', './assets', './og', './node_modules', './_src', './backup')
 QG = '<meta name="robots" content="noindex,follow" data-qg="1">'
 
@@ -47,7 +48,8 @@ def main(root='.'):
     by = collections.Counter()
     for f, (s, L) in pages.items():
         parts = f.split('/')  # ['.', 'for', 'civil', 'index.html']
-        if len(parts) < 4 or parts[1] not in GATE:
+        top = '' if len(parts) < 3 else parts[1]
+        if top in WHITE or (GATE is not None and (len(parts) < 4 or top not in GATE)):
             continue
         uniq = sum(len(x) for x in set(L) if freq[x] <= 3)
         has_qg = QG in s
