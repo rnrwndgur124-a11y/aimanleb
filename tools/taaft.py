@@ -550,7 +550,6 @@ for t in T:
             + (lambda ms: ('<h2>📚 이 AI가 들어간 모음집</h2><p>' + ''.join('<a class="bg t" href="/lists/%s/">%s</a>' % (x[0], E(x[1])) for x in ms) + '</p>') if ms else '')([l for l in LISTS if not t['st'].startswith('서비스 종료') and l[3](t)])
             + (lambda fs: ('<div class="box" style="margin:10px 0"><b>🆓 무료로 시작할 수 있는 비슷한 AI</b><p class="small" style="color:#666;margin:4px 0 8px">%s은(는) 유료로만 써요. 먼저 무료로 해 보고 싶다면:</p><p>' % E(t['n'].split(' (')[0]) + ''.join('<a class="bg t" href="/tool/%s/">%s</a>' % (u['s'], E(u['n'])) for u in fs) + '</p></div>') if fs and t['fr'] == 'N' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['fr'] == 'Y' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
             + (lambda ks: ('<h2>🇰🇷 비슷한 국산 AI</h2><p class="small" style="color:#666;margin:-4px 0 8px">한국 회사가 만들어 한국어 고객센터·원화 결제가 편한 AI예요.</p><p>' + ''.join('<a class="bg t" href="/tool/%s/">🇰🇷 %s</a>' % (u['s'], E(u['n'])) for u in ks) + '</p>') if ks and t['nat'] != '한국' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['nat'] == '한국' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
-            + '<!--chg-->'
             + _ytbox(t)
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
@@ -1729,26 +1728,6 @@ cbody = ('<span class="meta" style="color:var(--brand);font-weight:700">🔄 AI 
          + '<style>.wl{padding-left:20px}.wl li{margin:0 0 14px;line-height:1.65}.mw{font-size:13px;color:#5f6475}.ck{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:4px}.cke{background:#fde8e8;color:#b42318}.ckr{background:#eef0ff;color:#4338ca}</style>')
 page('/changes/', '문 닫거나 이름 바뀐 AI 모음 (2026) - 노트북LM·소라·remove.bg·윈드서프 등', '서비스가 끝났거나 이름·주소가 바뀐 AI %d곳을 날짜·공식 출처·대신 쓸 AI와 함께 정리했어요. 노트북LM→제미나이 노트북, 소라 종료, remove.bg 종료, 르 샤→바이브 등.' % len(CHANGES),
      'AI 변경 기록', cbody, [('노트북LM이 없어졌나요?', '아니요. 2026년 7월 16일 「제미나이 노트북」으로 이름만 바뀌었어요. notebook.google.com에서 그대로 써요.'), ('remove.bg가 안 열려요', '2026년 12월 1일 단독 사이트를 닫고 캔바로 합쳤어요. 캔바 배경 제거나 포토룸을 쓰세요.'), ('소라(Sora)는 이제 못 쓰나요?', '웹·앱은 2026년 4월 26일, API는 9월 24일 끝났어요. 영상 AI는 비오·클링·런웨이를 보세요.')], '문 닫거나 이름 바뀐 AI 모음')
-# AI 상세에 「📢 이 AI 소식」(변경 기록에 있는 것만)
-_CB = {}
-for _c in CHANGES:
-    _CB.setdefault(_c[3], []).append(_c)
-_chn = 0
-for _sl, _L in _CB.items():
-    _fp = 'tool/%s/index.html' % _sl
-    if not os.path.exists(_fp):
-        continue
-    _h = open(_fp, encoding='utf-8').read()
-    if '<!--chg-->' not in _h:
-        continue
-    _bx = ('<div class="chg"><b>📢 이 AI 소식</b><ul>' + ''.join(
-        '<li><span class="cd">%s</span> <b>%s</b> · %s <a href="%s" rel="nofollow noopener" target="_blank">출처</a></li>' % (E(_c[0].replace('-', '.')) if _c[0] else '', E(_c[1]), E(_c[4]), E(_c[7]))
-        for _c in sorted(_L, key=lambda c: c[0], reverse=True)[:3])
-        + '</ul><a href="/changes/">문 닫거나 바뀐 AI 전체 →</a></div>'
-        '<style>.chg{background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14.5px}.chg ul{margin:6px 0 6px 0;padding-left:18px}.chg li{margin:4px 0}.chg .cd{color:#0369a1;font-weight:700;white-space:nowrap}.chg>a{font-weight:700}</style>')
-    open(_fp, 'w', encoding='utf-8').write(_h.replace('<!--chg-->', _bx, 1))
-    _chn += 1
-print('changes box', _chn)
 sm = open('sitemap.xml').read()
 if 'aimanleb.com/changes/<' not in sm:
     sm = sm.replace('</urlset>', '<url><loc>https://aimanleb.com/changes/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY)
