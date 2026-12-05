@@ -633,6 +633,10 @@ TOOLS = [
 ('2short','투숏 (2short.ai)','2short.ai','해외','L','L','https://2short.ai','유튜브 영상 링크를 붙여 넣으면 AI가 말한 내용을 분석해 쇼츠로 쓸 만한 구간을 찾아 세로 영상으로 잘라 주는 도구. 얼굴을 따라가는 화면과 움직이는 자막을 넣어요. 무료(Starter)는 한 달 30분 분석, 라이트는 월 9.90달러(2026년 10월 기준). 유튜브 자막이 있어야 잘 돼요.','유튜브 영상 → 쇼츠 자르기',['clip', 'shorts'],'2026-12-05','',''),
 ('ssemble','셈블 (Ssemble)','Ssemble','해외','N','L','https://www.ssemble.com','긴 영상을 넣으면 AI가 볼 만한 장면을 찾아 쇼츠로 자르고, 자막을 50개가 넘는 언어로 번역해 넣으며, 틱톡·유튜브 쇼츠·릴스·X에 예약 업로드까지 해 주는 클립 도구. 게임·스포츠 영상 모드도 있어요. 무료 플랜은 없고 프로가 월 15달러(연간 결제 시 월 6달러 꼴, 2026년 11월 기준).','긴 영상 → 쇼츠 자동 편집·업로드',['clip', 'shorts', 'subtitle'],'2026-12-05','',''),
 ('wondercraft','원더크래프트 (Wondercraft)','Wondercraft','해외','L','L','https://www.wondercraft.ai','글·문서·웹페이지 주소를 넣으면 AI가 대본을 쓰고 여러 AI 목소리로 팟캐스트·오디오북·오디오 광고를 만들어 주는 오디오 제작 도구. 배경음악을 깔고 끌어다 편집할 수 있어요. 무료 플랜은 크레딧이 적고 상업적으로 쓸 수 없어요. 크리에이터 플랜은 월 25달러(2026년 10월 기준).','팟캐스트·오디오북 만들기',['podcast', 'audiobook', 'tts'],'2026-12-05','',''),
+('vora-ai-docs','보라 AI 독스 (VORA AI DOCS)','링크브릭스 호라이즌 AI','한국','Y','Y','https://docs.vora.im','한글(HWP·HWPX)과 워드·엑셀·파워포인트 파일을 설치 없이 브라우저에서 열어 고치는 무료 AI 오피스(2026년 11월 11일 출시). 맥·윈도우·리눅스 앱도 있어 인터넷 없이 편집·저장할 수 있고, 무료 「보라」 계정을 연결하면 내 자료를 바탕으로 AI가 보고서·발표자료 초안을 만들어 줘요.','한글 파일 편집·AI 문서 초안',['hwp', 'writing', 'ppt', 'korean'],'2026-12-05','',''),
+('hancom-addons','한컴 애드온즈 (AI 애드온)','한글과컴퓨터','한국','L','Y','https://addons.hancom.com','한컴오피스 한글 안에서 창을 바꾸지 않고 쓰는 AI 서비스 모음. 회의록·논문 검색·교정·표절 검사·계약서 검토 같은 애드온을 필요한 것만 골라 설치해요(다글로·틀루토·카피킬러·에디트업·올리비 등). 애드온마다 무료·유료가 달라요. 한컴오피스가 설치돼 있어야 해요.','한글(HWP) 안에서 AI 쓰기',['hwp', 'grammar', 'korean'],'2026-12-05','',''),
+('stoala','스톨라 (Stoala)','스노우 (SNOW)','한국','L','Y','https://apps.apple.com/kr/app/id6503722245','우리 아이가 주인공이 되는 AI 동화책 앱. 아이 사진 5장을 등록하면 그림 속 주인공으로 그려 주고, 고르는 대로 이야기가 달라지며, 여러 AI 성우가 읽어 줘요. 광고가 없고 보호자 잠금(키즈락)이 있어요. 기본 콘텐츠는 무료이고, 맞춤 동화를 마음껏 만드는 Pro 구독은 월 9,900원·연 35,900원(앱스토어 기준).','아이가 주인공인 맞춤 동화책',['kids-story', 'korean'],'2026-12-05','',''),
+('storyself','스토리셀프','일루니 (illuni)','한국','L','Y','https://apps.apple.com/kr/app/id1567032153','사진 한 장으로 아이를 동화 속 캐릭터로 바꿔 주는 AI 동화 앱. 간단한 문장으로 그림을 만드는 「매직 AI 놀이터」가 있고, 한국어·영어 성우가 동화를 실감 나게 읽어 줘요. 앱은 무료이고 동화·기능은 앱 안 결제(꿀)로 열어요.','사진으로 동화 주인공 되기',['kids-story', 'korean'],'2026-12-05','',''),
 ('creatify','크리에이티파이 (Creatify)','Creatify Labs','해외','L','L','https://creatify.ai','상품 페이지 주소를 넣으면 대본·AI 배우·편집을 붙여 광고 영상 여러 개를 만들어 주는 광고 영상 AI. 무료는 매달 10크레딧(영상 광고 약 2개, 워터마크), 유료 Starter는 월 39달러.','상품 링크로 광고 영상 여러 개',['ad-video', 'avatar', 'ad-image'],'2026-12-05','',''),
 ('arcads','아케이즈 (Arcads)','Arcads','해외','N','L','https://www.arcads.ai','대본을 넣으면 실제 사람 영상으로 만든 AI 배우가 리뷰하듯 말하는 UGC 스타일 광고를 만드는 서비스. 무료 체험·공개 요금표가 없고 가입 뒤 크레딧 요금제(월 100달러 안팎으로 알려짐)로 써요.','사람이 직접 리뷰하는 듯한 광고',['ad-video', 'avatar'],'2026-12-05','',''),
 ('steve-ai','스티브 AI (Steve AI)','Animaker','해외','L','L','https://www.steve.ai','글·대본·블로그 글을 넣으면 애니메이션이나 실사 영상으로 만들어 주는 영상 AI. 무료 플랜은 워터마크·저화질이고 내려받기에 제한이 있어요.','대본을 애니메이션 영상으로',['video', 'shorts'],'2026-12-05','',''),
@@ -697,6 +701,7 @@ TASKS = {
     'travel': ('여행 일정 짜는 AI', '공부·검색', '✈️', 'AI 여행 계획 일정 추천 코스 동선', '/how/travel/'),
     'interview': ('면접 연습 AI', '글쓰기·대화', '🎤', 'AI 모의면접 면접 질문 연습 피드백', '/how/interview/'),
     'fortune': ('사주·운세 AI', '글쓰기·대화', '🔮', 'AI 사주 무료 AI 운세 사주풀이 궁합 타로 신년운세 만세력', ''),
+    'kids-story': ('AI 동화 만들기 (아이가 주인공)', '글쓰기·대화', '📖', 'AI 동화 만들기 AI 동화책 아이 주인공 잠자리 동화 동화 읽어주기 맞춤 동화', ''),
     'phishing-guard': ('보이스피싱 막는 AI (통화 중 탐지)', '한국 AI', '🛡️', 'AI 보이스피싱 탐지 보이스피싱 차단 앱 딥보이스 탐지 부모님 폰 설정 스팸 전화 사기 전화', ''),
     'smart-learning': ('AI 학습지·스마트러닝 (유아·초중등)', '공부·검색', '📚', 'AI 학습지 비교 스마트러닝 초등 인강 학습 태블릿 홈스쿨링 무료체험', ''),
     'image-detect': ('AI 이미지·딥페이크 판별', '이미지·디자인', '🕵️', 'AI 이미지 판별 딥페이크 탐지 AI 사진 확인 가짜 사진 판별기 워터마크', ''),
@@ -853,7 +858,7 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
                  'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
-                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio']}.items():
+                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:
