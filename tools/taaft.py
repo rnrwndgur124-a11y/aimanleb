@@ -723,7 +723,8 @@ out.append(page('/tasks/', '할 일로 AI 찾기 - PPT·자막·번역·그림·
                 '할 일로 AI 찾기', hub, [('어떤 AI를 써야 할지 모르겠어요', '하고 싶은 일을 고르면 그 일에 맞는 AI를 무료·한국어 표시와 함께 보여 드려요. 30초 테스트(/find/)도 있어요.')], '할 일로 AI 찾기'))
 
 # --- 새로 들어온 AI
-NEW = sorted([t for t in T if not t['st'].startswith('서비스 종료')], key=lambda t: (t['add'], t['n']), reverse=True)
+_TIX = {t['s']: i for i, t in enumerate(T)}  # 같은 날이면 늦게 들어온(파일 뒤쪽) AI가 먼저
+NEW = sorted([t for t in T if not t['st'].startswith('서비스 종료')], key=lambda t: (t['add'], _TIX[t['s']]), reverse=True)
 nb = CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🆕 매일 업데이트</span><h1>새로 들어온 AI</h1><p>AI만렙이 새로 확인해 추가한 AI예요. 매일 늘어나요.</p>'
 _nc = {}
 for t in NEW:
