@@ -1709,3 +1709,70 @@ for _fp in ('for/youtuber/index.html', 'lists/youtube-kit/index.html'):
         _h = _h[:_m.end()] + '<!--YTT--><div class="box" style="margin:8px 0 14px"><b>🧰 유튜버 무료 도구</b> · ' + ' · '.join('<a href="%s">%s</a>' % (u, t.split(' ', 1)[1]) for u, t in _YTT) + '</div><!--/YTT-->' + _h[_m.end():]
         open(_fp, 'w', encoding='utf-8').write(_h)
 print('yt tools box ok')
+
+# ── 첫 화면 메인 목록 (해외 1등식): 검색 바로 아래 탭 목록 + 오른쪽 사이드바 ──
+def _tf_row(t, i=None):
+    _tk = tasks_of(t)
+    lp = low_price(t['s']) if price_date(t['s']) else ''
+    nw = t['add'] and (TODAY_D - datetime.date.fromisoformat(t['add'])).days <= 3
+    chips = ''.join('<a class="c t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:1])
+    chips += '<span class="c %s">%s</span>' % (FCLS[t['fr']], FREE[t['fr']])
+    if t['ko'] == 'Y':
+        chips += '<span class="c">한국어 잘 됨</span>'
+    if lp:
+        chips += '<span class="c">💰 %s부터</span>' % E(lp)
+    return ('<li class="tr"><a class="ti" href="/tool/%s/" style="background:%s" aria-hidden="true" tabindex="-1">%s</a><div class="tb"><div class="th"><a class="tn" href="/tool/%s/">%s</a>%s%s</div>'
+            '<p class="td">%s</p><div class="tc">%s</div></div><div class="ta"><button class="sv" data-sv="%s" aria-label="%s 보관함에 저장">☆</button><a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener">써 보기 ↗</a></div></li>'
+            % (t['s'], color(t['s']), E(t['n'][:1]), t['s'], E(t['n']), '<span class="nw">NEW</span>' if nw else '', '<span class="kr">국산</span>' if t['nat'] == '한국' else '',
+               E(t['d']), chips, t['s'], E(t['n']), t['s']))
+_tf_live = [t for t in LIVE if not t['st'].startswith('서비스 종료')]
+_tf_new = sorted(_tf_live, key=lambda t: (t['add'] or '', t['s']), reverse=True)[:15]
+_tf_free = [t for t in _tf_live if t['fr'] == 'Y' and t['ko'] == 'Y'][:15]
+_tf_kr = sorted([t for t in _tf_live if t['nat'] == '한국'], key=lambda t: (t['add'] or ''), reverse=True)[:15]
+_TFT = [('new', '🆕 새로 나온 AI', _tf_new, '/new/', '새로 들어온 AI 전체'), ('pop', '🔥 많이 본 AI', [], '/popular/', '인기 AI 순위 전체'),
+        ('free', '🆓 무료 · 한국어', _tf_free, '/free/', '무료 AI 전체'), ('kr', '🇰🇷 국산 AI', _tf_kr, '/lists/korean-made/', '국산 AI 전체')]
+_top_tasks = [k for k in ('ppt', 'subtitle', 'image', 'translate', 'shorts', 'meeting', 'excel', 'tts', 'blog', 'video', 'resume', 'song') if k in TASKS]
+_TFB = ('<!--TFEED--><section class="tfx" aria-label="AI 목록"><style>'
+        '.tfx{max-width:1100px;margin:18px auto 22px;padding:0 16px}.tfg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}@media(max-width:900px){.tfg{grid-template-columns:minmax(0,1fr)}}.tfm,.tfs{min-width:0}'
+        '.tfm{background:#fff;border:1px solid #e6e8f2;border-radius:18px;padding:6px 14px 12px;color:#1d1d2b}.tfn{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid #eef0f6;margin:0 -14px;padding:8px 10px 0}'
+        '.tfn button{flex:none;border:0;background:none;font:inherit;font-weight:800;font-size:15px;color:#777;padding:9px 12px;border-bottom:3px solid transparent;cursor:pointer}.tfn button.on{color:#5b4cf0;border-bottom-color:#5b4cf0}'
+        '.tfl{list-style:none;margin:0;padding:0}.tr{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #f0f1f7}.tr:last-child{border-bottom:0}'
+        '.ti{flex:none;width:44px;height:44px;border-radius:12px;color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;text-decoration:none}'
+        '.tb{flex:1;min-width:0}.th{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tn{font-weight:800;font-size:17px;color:#1d1d2b;text-decoration:none}.tn:hover{color:#5b4cf0}'
+        '.nw,.kr{font-size:11px;font-weight:900;border-radius:6px;padding:2px 6px}.nw{background:#5b4cf0;color:#fff}.kr{background:#e8f4ff;color:#1565c0}'
+        '.td{margin:3px 0 6px;color:#555;font-size:14.5px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
+        '.tc{display:flex;gap:5px;flex-wrap:wrap}.tc .c{font-size:12.5px;border-radius:99px;padding:3px 9px;background:#f3f4f8;color:#444;text-decoration:none;white-space:nowrap}.tc .c.t{background:#efedff;color:#4b3fd0;font-weight:700}.tc .c.f{background:#e6f6ec;color:#17803d}.tc .c.l{background:#fff5e0;color:#9a6200}.tc .c.p{background:#fdecec;color:#b42318}'
+        '.ta{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ta .sv{border:1px solid #e1e3ee;background:#fff;border-radius:10px;width:34px;height:32px;cursor:pointer;font-size:16px}'
+        '.ta .go{font-size:13px;font-weight:800;color:#fff;background:#5b4cf0;border-radius:10px;padding:7px 10px;text-decoration:none;white-space:nowrap}'
+        '.tfa{display:block;text-align:center;font-weight:800;color:#5b4cf0;text-decoration:none;padding:10px 0 2px}'
+        '.tfs{display:grid;gap:12px}.tfs>div{background:#fff;border:1px solid #e6e8f2;border-radius:16px;padding:12px 14px;color:#1d1d2b}.tfs h3{margin:0 0 8px;font-size:16px}'
+        '.tfs ul{list-style:none;margin:0;padding:0}.tfs li{padding:5px 0;border-bottom:1px solid #f3f4f8;font-size:14.5px}.tfs li:last-child{border-bottom:0}.tfs a{color:#1d1d2b;text-decoration:none}.tfs a:hover{color:#5b4cf0}'
+        '.tfs .nl{background:linear-gradient(135deg,#5b4cf0,#7c3aed);color:#fff;border:0}.tfs .nl a.b{display:inline-block;margin-top:8px;background:#fff;color:#5b4cf0;font-weight:800;border-radius:10px;padding:8px 12px}'
+        '@media(max-width:520px){.tfx{padding:0}.tfm{padding:4px 10px 10px}.tfn{margin:0 -10px}.tr{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px}.ti{width:40px;height:40px}.ta{grid-column:2;flex-direction:row;align-items:center;margin-top:6px}.ta .go{padding:6px 10px;font-size:13px}.ta .sv{height:30px}}'
+        '</style><div class="tfg"><div class="tfm"><div class="tfn" role="tablist">'
+        + ''.join('<button type="button" role="tab" data-t="%s"%s>%s</button>' % (k, ' class="on" aria-selected="true"' if i == 0 else ' aria-selected="false"', n) for i, (k, n, L, u, ut) in enumerate(_TFT))
+        + '</div>'
+        + ''.join('<div class="tfp" data-p="%s"%s><ol class="tfl">%s</ol><a class="tfa" href="%s">%s →</a></div>' % (k, '' if i == 0 else ' hidden', ''.join(_tf_row(t) for t in L) if L else '<li class="tr">불러오는 중…</li>', u, ut) for i, (k, n, L, u, ut) in enumerate(_TFT))
+        + '</div><aside class="tfs">'
+        + '<div class="nl"><h3>📮 매주 새로 나온 AI 3분 요약</h3><p style="margin:0;font-size:14px;opacity:.92">새 AI · 요금 변경 · 무료 혜택만 골라 보내 드려요.</p><a class="b" href="/newsletter/">무료로 받아 보기</a></div>'
+        + '<div><h3>🔎 많이 찾는 할 일</h3><ul>' + ''.join('<li><a href="/task/%s/">%s %s</a></li>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in _top_tasks[:8]) + '</ul><a class="tfa" href="/tasks/" style="padding-top:6px">할 일 %d가지 전체 →</a></div>' % len(TASKS)
+        + '<div><h3>📺 유튜버 도구</h3><ul><li><a href="/youtube-monetization-check/">💰 수익 창출 조건 계산기</a></li><li><a href="/hook-maker/">🎣 쇼츠 첫 문장 만들기</a></li><li><a href="/script-length/">⏱ 대본 길이 계산기</a></li><li><a href="/thumbnail-preview/">🖼 썸네일 글자 미리보기</a></li><li><a href="/youtube/">🎬 유튜브 AI 센터</a></li></ul></div>'
+        + '<div><h3>⚖️ 많이 보는 비교</h3><ul><li><a href="/vs/chatgpt-vs-gemini/">챗GPT vs 제미나이</a></li><li><a href="/vs/chatgpt-vs-claude/">챗GPT vs 클로드</a></li><li><a href="/vs/capcut-vs-vrew/">캡컷 vs 브루</a></li><li><a href="/vs/canva-vs-miricanvas/">캔바 vs 미리캔버스</a></li><li><a href="/vs/suno-vs-udio/">수노 vs 유디오</a></li></ul></div>'
+        + '</aside></div>'
+        + '<script>(function(){var R=document.querySelector(".tfx");if(!R)return;var done=false;'
+          'R.querySelectorAll(".tfn button").forEach(function(b){b.onclick=function(){R.querySelectorAll(".tfn button").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});'
+          'R.querySelectorAll(".tfp").forEach(function(p){p.hidden=p.dataset.p!==b.dataset.t});if(b.dataset.t==="pop"&&!done){done=true;pop()}}});'
+          'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
+          'function pop(){var B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/",n=Math.floor((Date.now()+324e5)/864e5),ds=[];for(var i=0;i<7;i++)ds.push(new Date((n-i)*864e5).toISOString().slice(0,10));'
+          'Promise.all([fetch("/assets/ai-index.json").then(function(r){return r.json()})].concat(ds.map(function(d){return fetch(B+d+".json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})}))).then(function(X){var I=X[0],wk={};'
+          'X.slice(1).forEach(function(m){if(!m)return;Object.keys(m).forEach(function(s){if(I[s]&&typeof m[s]==="number")wk[s]=(wk[s]||0)+m[s]})});var L=Object.keys(wk).sort(function(a,b){return wk[b]-wk[a]}).slice(0,15);'
+          'var F={"Y":["f","무료로 시작"],"L":["l","무료 맛보기"],"N":["p","유료"]};var o=R.querySelector(\'.tfp[data-p="pop"] .tfl\');'
+          'o.innerHTML=L.length?L.map(function(s){var t=I[s],f=F[t[3]]||F.L;return\'<li class="tr"><a class="ti" href="/tool/\'+s+\'/" style="background:\'+t[6]+\'" aria-hidden="true" tabindex="-1">\'+esc(t[0].charAt(0))+\'</a><div class="tb"><div class="th"><a class="tn" href="/tool/\'+s+\'/">\'+esc(t[0])+\'</a>\'+(t[5]==="한국"?\'<span class="kr">국산</span>\':"")+\'</div><p class="td">\'+esc(t[2])+\'</p><div class="tc"><span class="c \'+f[0]+\'">\'+f[1]+\'</span><span class="c">이번 주 조회 \'+wk[s]+\'</span></div></div><div class="ta"><a class="go" href="/go/\'+s+\'/" target="_blank" rel="nofollow noopener">써 보기 ↗</a></div></li>\'}).join(""):\'<li class="tr">조회 기록이 쌓이는 중이에요.</li>\'})}'
+          'try{var S=JSON.parse(localStorage.getItem("am_saved")||"[]");R.querySelectorAll(".sv").forEach(function(b){if(S.indexOf(b.dataset.sv)>=0)b.textContent="★";b.addEventListener("click",function(){var S2;try{S2=JSON.parse(localStorage.getItem("am_saved")||"[]")}catch(e){S2=[]}var k=b.dataset.sv,i=S2.indexOf(k);if(i>=0)S2.splice(i,1);else S2.push(k);try{localStorage.setItem("am_saved",JSON.stringify(S2))}catch(e){}b.textContent=i>=0?"☆":"★"})})}catch(e){}'
+          '})();</script></section><!--/TFEED-->')
+_hh = open('index.html', encoding='utf-8').read()
+_hh = re.sub(r'<!--TFEED-->.*?<!--/TFEED-->', '', _hh, flags=re.S)
+if '<!--CNT-->' in _hh:
+    _hh = _hh.replace('<!--CNT-->', _TFB + '<!--CNT-->', 1)
+open('index.html', 'w', encoding='utf-8').write(_hh)
+print('home feed ok', len(_tf_new), len(_tf_free), len(_tf_kr))
