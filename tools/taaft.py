@@ -1292,6 +1292,9 @@ page('/videos/', 'AI 영상관 - 챗GPT·제미나이·클로드 등 AI 공식 �
      'AI를 만든 회사가 직접 올린 공식 소개·사용법 영상을 한곳에서. 대화·검색, 영상·유튜브, 그림·음악 AI %d개의 공식 유튜브 영상.' % len(_VT),
      'AI 영상관', vbody, [('리뷰 영상도 있어요?', '아니요. AI를 만든 회사의 공식 채널 영상만 넣어요. 사용 후기는 AI 상세 페이지의 이용자 별점을 보세요.'),
                          ('영상이 영어예요.', '해외 AI는 공식 영상이 영어인 경우가 많아요. 유튜브 자막의 자동 번역(한국어)을 켜면 볼 수 있어요.')], 'AI 영상관')
+sm = open('sitemap.xml').read()
+if '/videos/</loc>' not in sm:
+    open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/videos/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 page('/free/', '무료 AI 사이트 %d개 모음 (%d) - 분야별 무료로 쓰는 AI 추천 | AI만렙' % (len(FREE_T), TODAY_D.year),
      '돈 안 내고 시작하는 무료 AI %d개를 글쓰기·검색·그림·영상·목소리·업무·코딩 분야별로. 한국어 잘 되는 무료 AI %d개 표시.' % (len(FREE_T), len(kfree)),
      '무료 AI 모음', fbody, [('완전 무료 AI도 있어요?', '가입만 하면 무료로 시작하는 AI가 %d개예요. 대부분 더 많이 쓰거나 고급 기능은 유료예요.' % len(FREE_T)),
