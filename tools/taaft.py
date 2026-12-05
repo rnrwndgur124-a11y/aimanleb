@@ -124,7 +124,7 @@ def row(t, show_tasks=True):
     if _cn >= 0:
         b += '<a class="bg ck" href="/tool/%s/#ck6" title="AI만렙 확인 6가지(무료로 시작·한국어·원화 요금·상업적 이용·국산·쓰는 법) 중 %d가지 확인">✅ 확인 %d/6</a>' % (t['s'], _cn, _cn)
     if t['st']:
-        b = '<span class="bg x">⚠ 주의</span>' + b
+        b = ('<a class="bg x" href="/tool/%s/" title="%s">%s</a>' % (t['s'], E(t['st'][:160]), '⛔ 종료' if t['st'].startswith('서비스 종료') else ('⏳ 종료 예정' if t['st'].startswith('종료 예정') else ('⚠ 주의' if any(w in t['st'] for w in ('주의', '파산', '종료', '중단', '막혀', '바뀌었', '바뀌어', '인수', '접속', '청산')) else 'ℹ 알아 둘 점')))) + b
     _tk = tasks_of(t)
     tk = (''.join('<a class="bg t" href="/task/%s/">%s</a>' % (k, E(TASKS[k][0])) for k in _tk[:2]) + ('<a class="bg t more" href="/tool/%s/">+%d</a>' % (t['s'], len(_tk) - 2) if len(_tk) > 2 else '')) if show_tasks else ''
     a = ago(t['add'])
