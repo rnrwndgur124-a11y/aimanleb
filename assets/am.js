@@ -316,6 +316,56 @@
       });
     });
   }
+  // 비교함(해외 1등식 목록 기능): 목록 카드의 「⚖️ 비교 담기」로 2~3개를 담아 아래 막대에서 바로 나란히 비교
+  function cmpTray() {
+    if (location.pathname.indexOf('/compare/') === 0) return;
+    var K = 'am_cmp';
+    function g() { try { var a = JSON.parse(localStorage.getItem(K) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && x.s; }).slice(0, 3) : []; } catch (e) { return []; } }
+    function s(a) { try { localStorage.setItem(K, JSON.stringify(a.slice(0, 3))); } catch (e) {} }
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var rows = [].slice.call(document.querySelectorAll('.tl2 > li')).filter(function (li) { return li.querySelector('[data-sv]') && li.querySelector('.nm'); });
+    if (!rows.length && !g().length) return;
+    var st = document.createElement('style');
+    st.textContent = '.cmpb{display:inline-block;margin:6px 0 0 4px;border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700;color:#4a4a63;cursor:pointer;font-family:inherit;vertical-align:middle;white-space:nowrap}.cmpb.on{background:#eef0ff;border-color:#5b4cf0;color:#4f3fe0}'
+      + '#amcmp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;width:min(560px,calc(100% - 20px));box-sizing:border-box;background:#1d1d2b;color:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(10,10,40,.28);padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}'
+      + '#amcmp[hidden]{display:none}#amcmp b{white-space:nowrap}#amcmp .cn{flex:1;min-width:0;display:flex;gap:5px;flex-wrap:wrap}#amcmp .cn span{background:rgba(255,255,255,.12);border-radius:99px;padding:3px 9px;font-size:12.5px;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+      + '#amcmp a.go{background:#5b4cf0;color:#fff;font-weight:800;border-radius:10px;padding:8px 12px;text-decoration:none;white-space:nowrap}#amcmp a.go.off{background:#4a4a63;pointer-events:none;opacity:.75}#amcmp button{background:none;border:0;color:#c9cbe6;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}';
+    document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.id = 'amcmp'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '비교함');
+    document.body.appendChild(bar);
+    rows.forEach(function (li) {
+      if (li.querySelector('.cmpb')) return;
+      var sv = li.querySelector('[data-sv]'), nm = li.querySelector('.nm');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'cmpb'; b.dataset.cmp = sv.dataset.sv;
+      b.dataset.n = (nm.textContent || '').split(' (')[0].trim();
+      (li.querySelector('.bd') || nm.parentNode).appendChild(b);
+    });
+    function paint() {
+      var a = g();
+      rows.forEach(function (li) {
+        var b = li.querySelector('.cmpb'); if (!b) return;
+        var on = a.some(function (x) { return x.s === b.dataset.cmp; });
+        b.classList.toggle('on', on); b.textContent = on ? '✓ 비교함에 담김' : '⚖️ 비교 담기'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (!a.length) { bar.hidden = true; document.body.style.paddingBottom = ''; return; }
+      bar.hidden = false; document.body.style.paddingBottom = '96px';
+      bar.innerHTML = '<b>⚖️ 비교함 ' + a.length + '/3</b><span class="cn">' + a.map(function (x) { return '<span>' + esc(x.n) + '</span>'; }).join('') + '</span>'
+        + '<a class="go' + (a.length < 2 ? ' off' : '') + '" href="/compare/?a=' + a.map(function (x) { return encodeURIComponent(x.s); }).join(',') + '">' + (a.length < 2 ? '하나 더 담아 주세요' : '나란히 비교 →') + '</a>'
+        + '<button type="button" data-cx="1">비우기</button>';
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.cmpb');
+      if (b) {
+        e.preventDefault();
+        var a = g(), i = -1;
+        a.forEach(function (x, j) { if (x.s === b.dataset.cmp) i = j; });
+        if (i >= 0) a.splice(i, 1); else { if (a.length >= 3) a.shift(); a.push({ s: b.dataset.cmp, n: b.dataset.n }); }
+        s(a); paint(); return;
+      }
+      if (e.target.closest('#amcmp [data-cx]')) { s([]); paint(); }
+    });
+    paint();
+  }
   function init() {
     countView();
     recent();
@@ -325,6 +375,7 @@
     suggest();
     since();
     shareBar();
+    cmpTray();
     if (!document.querySelector('.tl2')) return;
     listFilter();
     var nav = document.querySelector('header .nav nav');
