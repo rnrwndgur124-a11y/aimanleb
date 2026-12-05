@@ -55,7 +55,7 @@ CSS = ('<style>.tl2{list-style:none;margin:10px 0 18px;padding:0;border:1px soli
        '.th2 h1{margin:0;font-size:28px}.svbig{border:1px solid #f5c56b;background:#fff8e6;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;margin:6px 6px 6px 0;font-size:15px}'
        '.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 18px}.tgrid a{display:flex;justify-content:space-between;gap:8px;border:1px solid #e3e5f0;border-radius:12px;padding:11px 13px;text-decoration:none;color:inherit;background:#fff}'
        '.tgrid a:hover{border-color:#5b4cf0}.tgrid b{font-weight:700}.tgrid small{color:#5b4cf0;font-weight:800}.warn{background:#fff1f1;border:1px solid #f3c0c0;border-radius:12px;padding:12px 14px;margin:10px 0}'
-       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}.kv dd a{display:inline-block;max-width:100%}.lesson .cta{max-width:100%;box-sizing:border-box;white-space:normal}.lesson table.at td{min-width:8.5em}.bg.km{white-space:nowrap}.bg.km i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#cfd3e4;margin-left:3px;vertical-align:1px}.bg.km i:first-of-type{margin-left:6px}.bg.km.k1 i:nth-of-type(1),.bg.km.k2 i:nth-of-type(-n+2),.bg.km.k3 i{background:#2563eb}.bg.km.k3{background:#eef6ff;color:#1d4ed8;font-weight:700}.bg.ck{background:#fff;border:1px solid #bfe6cd;color:#127a3e;font-weight:700;text-decoration:none;padding:1px 7px}.bg.ck:hover{background:#eefbf3}</style>')
+       '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}.kv dd a{display:inline-block;max-width:100%}.lesson .cta{max-width:100%;box-sizing:border-box;white-space:normal}.lesson table.at td{min-width:8.5em}.bg.km{white-space:nowrap}.bg.km i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#cfd3e4;margin-left:3px;vertical-align:1px}.bg.km i:first-of-type{margin-left:6px}.bg.km.k1 i:nth-of-type(1),.bg.km.k2 i:nth-of-type(-n+2),.bg.km.k3 i{background:#2563eb}.bg.km.k3{background:#eef6ff;color:#1d4ed8;font-weight:700}.bg.nw{background:#ffefe0;color:#b4470b;font-weight:800;border:1px solid #ffc89a}.bg.ck{background:#fff;border:1px solid #bfe6cd;color:#127a3e;font-weight:700;text-decoration:none;padding:1px 7px}.bg.ck:hover{background:#eefbf3}</style>')
 SAVEJS = ('<script>(function(){var K="am_saved";function g(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}function s(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}'
           'function paint(){var a=g();document.querySelectorAll("[data-sv]").forEach(function(b){var on=a.indexOf(b.dataset.sv)>=0;b.classList.toggle("on",on);if(b.classList.contains("svbig"))b.textContent=on?"★ 저장됨":"☆ 보관함에 저장";else{b.textContent=on?"★":"☆";b.title=on?"보관함에서 빼기":"보관함에 저장"}})}'
           'document.addEventListener("click",function(e){var b=e.target.closest("[data-sv]");if(!b)return;e.preventDefault();var a=g(),i=a.indexOf(b.dataset.sv);if(i>=0)a.splice(i,1);else a.unshift(b.dataset.sv);s(a.slice(0,200));paint()});paint()})();</script>')
@@ -101,8 +101,20 @@ def low_price(s):
     return best[1] if best else ''
 
 
+def _is_new(t):
+    import datetime as _dt
+    try:
+        d = _dt.date.fromisoformat(t['add'])
+    except Exception:
+        return False
+    today = (_dt.datetime.utcnow() + _dt.timedelta(hours=9)).date()
+    return 0 <= (today - d).days <= 1
+
+
 def row(t, show_tasks=True):
     b = '<span class="bg %s">%s</span>%s' % (FCLS[t['fr']], FREE[t['fr']], ko_badge(t))
+    if _is_new(t):
+        b = '<span class="bg nw" title="어제·오늘 AI만렙에 새로 들어온 AI">🆕 NEW</span>' + b
     _lp = low_price(t['s']) if price_date(t['s']) else ''
     if _lp:
         b += '<span class="bg" title="AI만렙이 공식 요금표로 확인한 가장 싼 유료 요금">💰 유료 %s부터</span>' % E(_lp.replace('/월', '/월'))
@@ -535,13 +547,15 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
-SEOK = {'health-ai': '건강 관리 AI 앱·식단 칼로리 AI·혈당 관리 앱', 'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+SEOK = {'music-rec': 'AI 음악 추천·플레이리스트 AI·AI DJ', 'streaming-ai': '스트리머 AI·방송 자막 번역·하이라이트 클립', 'health-ai': '건강 관리 AI 앱·식단 칼로리 AI·혈당 관리 앱', 'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
         'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
         'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
         'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',
         'search': 'AI 검색 엔진', 'research': '논문 검색 AI', 'character': 'AI 캐릭터 만들기', 'photo-to-video': '사진 움직이게', 'avatar': 'AI 아바타 영상',
         'dubbing': 'AI 더빙', 'ai-detect': 'GPT 탐지기', 'ocr': '사진 글자 추출', 'interior': 'AI 인테리어 시뮬레이션', 'travel': 'AI 여행 플래너', 'interview': 'AI 모의면접'}
 TASK_WARN = {
+    'music-rec': '음원 앱의 AI 추천은 대부분 그 앱 이용권(유료)이 있어야 곡을 끝까지 들을 수 있어요.',
+    'streaming-ai': '방송 자막·번역은 실시간이라 고유명사·은어가 틀릴 수 있어요. 남의 방송 클립을 다시 올릴 땐 저작권·초상권을 확인하세요.',
     'health-ai': 'AI 건강 정보는 참고용이에요. 진단·처방을 대신하지 않으니 증상이 심하거나 오래가면 병원에 가세요. 당뇨·고혈압 약은 AI 말만 듣고 바꾸지 말고 꼭 의사와 상의하세요.',
     'home-ai': 'AI가 추천한 매물·시세는 참고용이에요. 계약 전에는 등기부등본·건축물대장으로 권리관계를 직접 확인하고, 시세는 국토교통부 실거래가 공개시스템과 비교하세요. 계약금은 집주인 본인 계좌로 보내는지 꼭 확인하세요.',
     'money-ai': 'AI가 알려 주는 소비 분석·투자 정보는 참고용이에요. 송금·투자 전에 받는 사람·금액·상품 내용을 직접 확인하세요. 은행·카드사를 사칭한 「AI 상담」 문자·링크는 누르지 말고 공식 앱으로만 들어가세요.',
@@ -2309,7 +2323,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=14" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=15" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):

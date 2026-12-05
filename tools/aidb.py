@@ -726,6 +726,21 @@ TOOLS = [
 ('npay-ai-home', '네이버페이 부동산 AI 집찾기', '네이버페이', '한국', 'Y', 'Y', 'https://www.fnnews.com/news/202601011803461679', 'AI 챗봇과 대화하며 원하는 조건에 맞는 매물을 추천받는 네이버페이 부동산의 「AI 집찾기」(2025년). 부동산 매물 찾기 챗봇에 거대 언어 모델(LLM)을 처음 적용한 서비스라고 밝혔어요.', '채팅으로 조건 말하고 매물 추천받기', ['home-ai', 'korean'], '2026-12-05', '', ''),
 ('nol-ai', 'NOL AI 노리 (놀 여행 AI)', '놀유니버스', '한국', 'Y', 'Y', 'https://nol.yanolja.com', '야놀자·인터파크투어·인터파크티켓을 합친 여행·여가 앱 NOL의 AI 기능. 대화로 여행 상품을 추천하는 「AI 노리」, 여행 일정을 자동으로 짜 주는 AI 일정, SNS 화제·예약·후기를 분석해 놀거리를 골라 주는 큐레이션 「발견」(베타)이 있어요.', '여행 상품·일정을 대화로 추천받기', ['travel', 'korean'], '2026-12-05', '', ''),
 ('seedance', '시댄스 2.0 (Seedance)', 'ByteDance', '중국', 'L', 'L', 'https://dreamina.capcut.com/create/seedance-2-0-official-website', '바이트댄스의 영상 생성 AI 모델. 글과 함께 이미지·오디오·짧은 영상을 참고 자료로 넣어 장면을 만들 수 있고, 드리미나(Dreamina)나 캡컷 웹에서 모델을 골라 써요(드리미나 계정 필요). 드리미나 무료 크레딧 안에서 맛볼 수 있어요.', '참고 이미지·영상으로 AI 영상 장면 만들기', ['video', 'photo-to-video', 'shorts'], '2026-12-05', '', ''),
+('melon-dj', '멜론 DJ 말랑이', '카카오엔터테인먼트', '한국', 'N', 'Y', 'https://www.melon.com', '멜론의 AI DJ(2025년 7월 출시). 지금 듣는 곡의 분위기와 감상 기록을 분석해 다음 곡·플레이리스트를 골라 줘요. 멜론 이용권(유료)이 있어야 제대로 들을 수 있어요.', '기분·상황에 맞는 노래 추천', ['music-rec'], '2026-12-05', '', ''),
+('genie-ai-dj', '지니 AI DJ', 'KT지니뮤직', '한국', 'N', 'Y', 'https://www.genie.co.kr', '지니뮤직 6.0(2025년 9월)에 들어간 대화형 음악 추천. "운동할 때 들을 노래"처럼 말하거나 사진을 올리면 분위기에 맞는 곡을 골라 줘요. 곡 감상은 지니 이용권(유료) 필요.', '말·사진으로 플레이리스트 만들기', ['music-rec'], '2026-12-05', '', ''),
+('flo-ai', '플로 AI 추천', '드림어스컴퍼니', '한국', 'N', 'Y', 'https://www.music-flo.com', '플로의 자체 LLM 음악 추천. "드라이브하며 듣기 좋은 2000년대 팝"처럼 말하면 플레이리스트를 만들어 줘요. 곡 감상은 플로 이용권(유료) 필요.', '말로 원하는 플레이리스트 받기', ['music-rec'], '2026-12-05', '', ''),
+('youtube-music-ask', '유튜브 뮤직 Ask Music', 'Google', '미국', 'N', 'L', 'https://music.youtube.com', '유튜브 뮤직 앱의 대화형 AI. 원하는 분위기를 말하거나 적으면 3억 곡 이상(리믹스·라이브·커버 포함)에서 맞춤 재생목록·팟캐스트를 찾아 줘요. 유튜브 프리미엄·뮤직 프리미엄 구독자용.', '대화로 노래·팟캐스트 찾기', ['music-rec'], '2026-12-05', '', ''),
+('ebs-ai-plus', 'EBS AI 단추 플러스', 'EBS (교육부)', '한국', 'Y', 'Y', 'https://ai-plus.ebs.co.kr', '교육부·EBS가 만든 무료 초중고 AI 학습 서비스(2025년 3월 개통). 국어·수학·영어·사회·과학·역사를 진단→개념→심화 순서로 공부하고, 맞춤 문제로 나만의 시험지를 만들 수 있어요.', '무료 초중고 맞춤 공부·시험지', ['study', 'math', 'homework', 'smart-learning'], '2026-12-05', '', ''),
+('mirae-maps-ai', '미래에셋증권 MAPS AI', '미래에셋증권', '한국', 'Y', 'Y', 'https://securities.miraeasset.com', '미래에셋증권 앱(2026년 10월 개편)의 AI 기능. AI 이슈체크·AI 사업요약·AI 투자브리프와 해외 기업 공시를 AI가 번역·요약해 줘요. 투자 판단은 본인 몫.', '종목 이슈·공시 AI 요약', ['money-ai'], '2026-12-05', '', ''),
+('kiwoom-ai', '키움증권 AI 검색', '키움증권', '한국', 'Y', 'Y', 'https://www.kiwoom.com', '키움증권 앱 영웅문S#의 대화형 AI 검색(2026년 10월). "해외 거래내역 어디서 봐?"처럼 물으면 메뉴로 바로 데려가고, 시세 조회·AI 투자 챗봇·업무 챗봇으로 이어 줘요.', '증권 앱 메뉴·시세를 말로 찾기', ['money-ai'], '2026-12-05', '', ''),
+('soop-ai', 'SOOP AI (수피·사르사)', 'SOOP', '한국', 'Y', 'Y', 'https://www.sooplive.co.kr', '라이브 방송 플랫폼 SOOP의 AI 기능. 스트리머 말투로 방송을 추천하는 AI 영상 비서 「SOOPi」, 스트리머 대신 진행·소통을 돕는 AI 매니저 「SARSA 2.0」(베타), AI 자막·채팅 자동 번역, VOD 장면 검색·AI 챕터.', '방송 자막·채팅 번역·장면 찾기', ['streaming-ai', 'live-translate'], '2026-12-05', '', ''),
+('chzzk-ai', '치지직 AI (번역 자막·AI 클립)', '네이버', '한국', 'Y', 'Y', 'https://chzzk.naver.com', '네이버 스트리밍 플랫폼 치지직의 AI 기능. 중계에 AI 번역 자막을 달고, AI 클립 생성 시스템 「스포터」가 하이라이트를 자동으로 잘라 클립으로 올려 줘요(e스포츠 월드컵 2026 때 31일간 3,038개).', '중계 하이라이트 자동 클립', ['streaming-ai', 'clip'], '2026-12-05', '', ''),
+('danggn-ai', '당근 AI 글쓰기·가격 찾기', '당근', '한국', 'Y', 'Y', 'https://www.daangn.com', '당근 중고거래의 AI 기능. 물건 사진을 올리면 품명·카테고리·상태·설명을 써 주고(AI 글쓰기), 예상 판매가를 알려 주며(내 물건 가격 찾기), 사진 여러 장을 물건별 판매글로 나눠 줘요(최대 30장).', '중고 판매글·가격 자동', ['shopping-ai'], '2026-12-05', '', ''),
+('myrealtrip-luckyglide', '마이리얼트립 럭키글라이드', '마이리얼트립', '한국', 'Y', 'Y', 'https://www.myrealtrip.com', '마이리얼트립의 AI 항공권 탐색(2026년 2월). 최대 6개월치 항공권 가격을 분석해 예산에 맞는 여행지·날짜를 보여 주고, 가격 변동 알림·더 싼 인접 일정도 제안해요.', '예산으로 여행지·항공권 찾기', ['travel'], '2026-12-05', '', ''),
+('hanatour-hai', '하나투어 하이 (H-AI)', '하나투어', '한국', 'Y', 'Y', 'https://www.hanatour.com', '하나투어의 여행 AI 에이전트(2026년 1월). 일정·목적지·예산을 말하면 여행 일정과 패키지·특가 항공권을 추천해요. 하나투어 앱, 챗GPT 앱(@hanatour), 카카오톡 챗GPT 포 카카오에서도 써요.', '말로 여행 일정·상품 추천', ['travel'], '2026-12-05', '', ''),
+('kurly-ai-studio', '컬리 AI 스튜디오', '컬리', '한국', 'Y', 'Y', 'https://www.kurly.com', '장보기 앱 컬리 안의 AI 사진 서비스(2026년 1월, 구글 생성형 AI 기반). 사진 한 장으로 인형·영화배우·한복 같은 테마 프로필 사진을 만들어 줘요.', '쇼핑 앱에서 AI 프로필 사진', ['profile-photo'], '2026-12-05', '', ''),
+('11st-ai-search', '11번가 AI 검색', '11번가', '한국', 'Y', 'Y', 'https://www.11st.co.kr', '11번가의 AI 검색(2026년 8월). 상품군을 입력하면 기능·용도별로 쪼갠 검색어를 제안하고, 고르면 다시 검색하지 않아도 맞는 상품을 추천해요. 개인 추천 「Ai홈」도 있어요.', '사고 싶은 물건 좁혀서 찾기', ['shopping-ai'], '2026-12-05', '', ''),
+('snipd', '스닙드 (Snipd)', 'Snipd AG', '스위스', 'L', 'L', 'https://www.snipd.com', 'AI 팟캐스트 플레이어. 듣다가 이어폰을 탭하면 그 부분을 하이라이트로 저장하고, AI 챕터·요약·대본 검색을 해 줘요. 메모 앱으로 내보내기 가능. 앱은 무료, AI 사용량은 유료.', '팟캐스트 핵심만 저장·요약', ['summary', 'notes'], '2026-12-05', '', ''),
 ('creatify','크리에이티파이 (Creatify)','Creatify Labs','해외','L','L','https://creatify.ai','상품 페이지 주소를 넣으면 대본·AI 배우·편집을 붙여 광고 영상 여러 개를 만들어 주는 광고 영상 AI. 무료는 매달 10크레딧(영상 광고 약 2개, 워터마크), 유료 Starter는 월 39달러.','상품 링크로 광고 영상 여러 개',['ad-video', 'avatar', 'ad-image'],'2026-12-05','',''),
 ('arcads','아케이즈 (Arcads)','Arcads','해외','N','L','https://www.arcads.ai','대본을 넣으면 실제 사람 영상으로 만든 AI 배우가 리뷰하듯 말하는 UGC 스타일 광고를 만드는 서비스. 무료 체험·공개 요금표가 없고 가입 뒤 크레딧 요금제(월 100달러 안팎으로 알려짐)로 써요.','사람이 직접 리뷰하는 듯한 광고',['ad-video', 'avatar'],'2026-12-05','',''),
 ('steve-ai','스티브 AI (Steve AI)','Animaker','해외','L','L','https://www.steve.ai','글·대본·블로그 글을 넣으면 애니메이션이나 실사 영상으로 만들어 주는 영상 AI. 무료 플랜은 워터마크·저화질이고 내려받기에 제한이 있어요.','대본을 애니메이션 영상으로',['video', 'shorts'],'2026-12-05','',''),
@@ -799,6 +814,8 @@ TASKS = {
     'money-ai': ('돈 관리·금융 앱 AI (은행·간편결제·증권)', '한국 AI', '💳', 'AI 금융비서 AI 가계부 AI 이체 카카오뱅크 AI 카카오페이 AI코치 토스증권 AI 어닝콜 소비 분석 AI 지출 관리 AI 예산 관리 AI', ''),
     'home-ai': ('집 구하기·부동산 AI (매물 추천·시세)', '한국 AI', '🏠', '부동산 AI 집 구하기 AI 방 구하기 AI 아파트 추천 AI 원룸 찾기 AI 전세 월세 AI중개사 시세 실거래가 AI', ''),
     'health-ai': ('건강·식단 관리 AI (혈당·칼로리·수면)', '한국 AI', '🩺', '건강 관리 AI 식단 관리 앱 칼로리 계산 AI 혈당 관리 앱 다이어트 AI 코치 수면 코칭 건강 상담 AI 증상 물어보기', ''),
+    'music-rec': ('음악 추천 AI (기분·상황 플레이리스트)', '목소리·음악', '🎶', 'AI 음악 추천 플레이리스트 만들기 AI DJ 노래 추천 기분 맞춤 선곡 운동할 때 노래', ''),
+    'streaming-ai': ('라이브 방송·스트리머 AI (자막·번역·클립)', '영상', '📡', '스트리머 AI 라이브 방송 자막 채팅 번역 하이라이트 클립 자동 방송 매니저 치지직 숲', ''),
     'phishing-guard': ('보이스피싱 막는 AI (통화 중 탐지)', '한국 AI', '🛡️', 'AI 보이스피싱 탐지 보이스피싱 차단 앱 딥보이스 탐지 부모님 폰 설정 스팸 전화 사기 전화', ''),
     'smart-learning': ('AI 학습지·스마트러닝 (유아·초중등)', '공부·검색', '📚', 'AI 학습지 비교 스마트러닝 초등 인강 학습 태블릿 홈스쿨링 무료체험', ''),
     'image-detect': ('AI 이미지·딥페이크 판별', '이미지·디자인', '🕵️', 'AI 이미지 판별 딥페이크 탐지 AI 사진 확인 가짜 사진 판별기 워터마크', ''),
@@ -955,7 +972,7 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
                  'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
-                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao'], 'review-reply-ai': ['chatgpt', 'gemini'], 'bookkeeping-ai': ['cashnote'], 'shopping-ai': ['chatgpt', 'perplexity'], 'home-ai': ['chatgpt-kakao']}.items():
+                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao'], 'review-reply-ai': ['chatgpt', 'gemini'], 'bookkeeping-ai': ['cashnote'], 'shopping-ai': ['chatgpt', 'perplexity'], 'home-ai': ['chatgpt-kakao'], 'streaming-ai': ['streamladder', 'opus-clip', 'vizard']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:

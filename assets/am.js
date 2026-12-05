@@ -56,7 +56,7 @@
     st.textContent = '#amlf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amlf button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amlf button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#amlf small{align-self:center;color:#777;margin-left:4px}#amsort{margin-left:auto;border:1px solid #dfe1ee;border-radius:99px;padding:6px 10px;font-size:13.5px;background:#fff;font-family:inherit;color:#333}';
     document.head.appendChild(st);
     var bar = document.createElement('div'); bar.id = 'amlf'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '목록 거르기');
-    var F = [['all', '전체'], ['free', '💚 무료로 시작'], ['ko', '🗣️ 한국어 잘 됨'], ['kr', '🇰🇷 국산'], ['price', '💰 요금 확인됨']];
+    var F = [['all', '전체'], ['free', '💚 무료로 시작'], ['ko', '🗣️ 한국어 잘 됨'], ['kr', '🇰🇷 국산'], ['price', '💰 요금 확인됨'], ['new', '🆕 NEW']];
     var cur = 'all';
     F.forEach(function (f) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = f[1]; b.dataset.f = f[0]; if (f[0] === 'all') b.className = 'on';
@@ -90,6 +90,7 @@
       if (cur === 'ko') return li.querySelector('.km') ? +li.dataset.k >= 2 : li.textContent.indexOf('한국어 잘 됨') >= 0;
       if (cur === 'kr') return li.dataset.n === '1' || !!li.querySelector('.bg.kr');
       if (cur === 'price') return li.textContent.indexOf('💰') >= 0;
+      if (cur === 'new') return !!li.querySelector('.bg.nw');
       return true;
     }
     function run() {
