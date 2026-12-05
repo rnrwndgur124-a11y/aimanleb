@@ -214,6 +214,33 @@
       if (home) anchor.parentNode.insertBefore(box, anchor.nextSibling); else anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }).catch(function () {});
   }
+  // 요즘 많이 보는 AI(해외 1등식 인기 목록): 최근 3일 AI 상세 조회 수 합계 순, 3개 이상일 때만
+  function hot() {
+    var p = location.pathname;
+    if (p !== '/' && p !== '/tools/') return;
+    var anchor = p === '/' ? document.querySelector('nav.etabs') : document.querySelector('main h1');
+    if (!anchor) return;
+    var R = 'https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/', now = Date.now() + 324e5, days = [];
+    for (var i = 0; i < 3; i++) days.push(new Date(now - i * 864e5).toISOString().slice(0, 10));
+    Promise.all([fetch('/assets/ai-index.json').then(function (r) { return r.json(); })].concat(days.map(function (d) {
+      return fetch(R + d + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }))).then(function (a) {
+      var I = a[0], C = {};
+      a.slice(1).forEach(function (v) { if (v) for (var k in v) if (I[k]) C[k] = (C[k] || 0) + (+v[k] || 0); });
+      var top = Object.keys(C).sort(function (x, y) { return C[y] - C[x]; }).slice(0, 8);
+      if (top.length < 3) return;
+      var box = document.createElement('section');
+      box.className = 'amhot'; box.setAttribute('aria-label', '요즘 많이 보는 AI');
+      box.innerHTML = '<style>.amhot{max-width:980px;margin:0 auto 14px;padding:0 2px}.amhot .h{display:flex;align-items:baseline;gap:8px;margin:0 2px 6px}.amhot b.t{font-size:15px}.amhot small{color:#8a8fa3;font-size:12px}'
+        + '.amhot ol{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 2px;margin:0;list-style:none}.amhot ol::-webkit-scrollbar{display:none}.amhot a{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #ffd9c2;border-radius:12px;padding:5px 10px 5px 5px;background:#fffaf6;color:#1d1d2b;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}'
+        + '.amhot a em{font-style:normal;color:#c2410c;font-size:12px;font-weight:800}.amhot a i{width:22px;height:22px;border-radius:7px;color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}</style>'
+        + '<div class="h"><b class="t">🔥 요즘 많이 보는 AI</b><small>최근 3일 AI만렙 방문자 조회 순</small></div><ol>' + top.map(function (s, n) {
+          var t = I[s], nm = String(t[0]).split(' (')[0].replace(/</g, '&lt;');
+          return '<li><a href="/tool/' + s + '/"><em>' + (n + 1) + '</em><i style="background:' + t[6] + '">' + nm.charAt(0) + '</i>' + nm + '</a></li>';
+        }).join('') + '</ol>';
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    }).catch(function () {});
+  }
   // 검색창 바로 추천(해외 1등식): 치는 대로 할 일·AI가 아래에 떠요. ↑↓로 고르고 Enter, Esc로 닫기
   function suggest() {
     if (location.pathname.indexOf('/search/') === 0) return;
@@ -372,6 +399,7 @@
   function init() {
     countView();
     recent();
+    hot();
     keepShort();
     sideNav();
     headSearch();

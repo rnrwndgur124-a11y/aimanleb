@@ -741,6 +741,20 @@ TOOLS = [
 ('kurly-ai-studio', '컬리 AI 스튜디오', '컬리', '한국', 'Y', 'Y', 'https://www.kurly.com', '장보기 앱 컬리 안의 AI 사진 서비스(2026년 1월, 구글 생성형 AI 기반). 사진 한 장으로 인형·영화배우·한복 같은 테마 프로필 사진을 만들어 줘요.', '쇼핑 앱에서 AI 프로필 사진', ['profile-photo'], '2026-12-05', '', ''),
 ('11st-ai-search', '11번가 AI 검색', '11번가', '한국', 'Y', 'Y', 'https://www.11st.co.kr', '11번가의 AI 검색(2026년 8월). 상품군을 입력하면 기능·용도별로 쪼갠 검색어를 제안하고, 고르면 다시 검색하지 않아도 맞는 상품을 추천해요. 개인 추천 「Ai홈」도 있어요.', '사고 싶은 물건 좁혀서 찾기', ['shopping-ai'], '2026-12-05', '', ''),
 ('snipd', '스닙드 (Snipd)', 'Snipd AG', '스위스', 'L', 'L', 'https://www.snipd.com', 'AI 팟캐스트 플레이어. 듣다가 이어폰을 탭하면 그 부분을 하이라이트로 저장하고, AI 챕터·요약·대본 검색을 해 줘요. 메모 앱으로 내보내기 가능. 앱은 무료, AI 사용량은 유료.', '팟캐스트 핵심만 저장·요약', ['summary', 'notes'], '2026-12-05', '', ''),
+('woori-ai-banker', '우리은행 AI뱅커', '우리은행', '한국', 'Y', 'Y', 'https://spot.wooribank.com', '우리WON뱅킹 앱 오른쪽 위 AI챗봇 메뉴의 분야별 AI 상담. AI예적금상담원·AI대출상담원·AI청약상담원(2025년 11월)이 상품과 절차를 대화로 안내해요. 로그인·이용 동의 필요.', '예적금·대출·청약 AI 상담', ['money-ai'], '2026-12-05', '', ''),
+('shinhan-card-ai', '신한카드 AI 카드 추천 (챗GPT 포 카카오)', '신한카드', '한국', 'Y', 'Y', 'https://www.shinhancard.com', '카카오톡 「ChatGPT for Kakao」에서 신한카드 서비스를 부르는 대화형 금융 서비스(2026년 9월, 카드사 처음). 나에게 맞는 카드 추천부터 발급까지 대화로 이어지고, 인기 카드 TOP 10·혜택·소비 트렌드도 알려 줘요.', '대화로 카드 추천·발급', ['money-ai'], '2026-12-05', '', ''),
+('kakaopage-helix', '카카오페이지 헬릭스 (AI 추천·숏츠)', '카카오엔터테인먼트', '한국', 'Y', 'Y', 'https://page.kakao.com', '카카오페이지의 AI 브랜드. 「헬릭스 큐레이션」이 구매 이력·관심 작품을 분석해 웹툰·웹소설을 추천하고(추천 열람 31% 증가), 「헬릭스 숏츠」가 웹툰을 1분짜리 숏츠 영상으로 자동으로 만들어 보여 줘요.', '취향 맞는 웹툰·웹소설 찾기', ['webtoon'], '2026-12-05', '', ''),
+('zepeto-ai', '제페토 AI 캐릭터 챗·AI 스트리머', '네이버제트', '한국', 'Y', 'Y', 'https://web.zepeto.me', '아바타 소셜 앱 제페토의 AI 기능. AI 캐릭터와 대화하는 「캐릭터 챗」과 AI 라이브 스트리머(2026년 1월 「나미」, 챗봇 캐릭터 「구미호 제야」)가 있어요.', 'AI 캐릭터와 대화·방송 보기', ['character', 'chat'], '2026-12-05', '', ''),
+('modu-parking-ai', '모두의주차장 AI 음성 주차권', '쏘카', '한국', 'Y', 'Y', 'https://www.moduparking.com', '쏘카의 주차 앱 모두의주차장의 AI 음성 주차권 구매(2026년 9월, 국내 처음). 목적지와 이용 시간을 말하면 주차권 결제와 길 안내까지 이어 줘요.', '말로 주차권 사기', ['car-ai'], '2026-12-05', '', ''),
+('kakao-navi-ai', '카카오내비 AI 에이전트', '카카오모빌리티', '한국', 'N', 'Y', 'https://www.kakaomobility.com', '카카오내비의 대화형 AI 에이전트. "가는 길에 주유소 들르자"처럼 말하면 목적지 찾기·경유지 같은 기능을 대화로 다뤄요. 카카오T 멤버십 구독자에게 먼저 열리고 전체 확대는 예정.', '운전 중 말로 내비 조작', ['car-ai'], '2026-12-05', '', ''),
+('kakao-t-quick-ai', '카카오 T 퀵 AI 주소 붙여넣기', '카카오모빌리티', '한국', 'Y', 'Y', 'https://www.kakaomobility.com', '카카오 T 퀵·배송에서 메시지로 받은 긴 글(주소·받는 사람·연락처)을 복사해 두면 AI(제미나이 플래시)가 필요한 정보만 골라 자동으로 채워 줘요. 처음 쓰는 사람 접수 시간이 평균 24% 줄었다고 해요. 사진으로 접수하는 「AI 사진 접수」 베타도 있어요.', '퀵 접수 주소 자동 입력', ['car-ai'], '2026-12-05', '', ''),
+('kakao-ai-gov', 'AI 국민비서 (카카오톡)', '카카오 · 행정안전부', '한국', 'Y', 'Y', 'https://www.kakaocorp.com/page/detail/11962', '행정안전부와 함께 만든 카카오톡 공공서비스 AI(2026년 3월 시범). "등본 뽑아줘"처럼 말하면 전자증명서 발급·공공시설(공유누리) 예약을 대화로 처리하고, 9월에는 국민연금 조회·신청도 붙었어요. 아직 시범 서비스.', '카톡으로 등본·공공시설 예약', ['gov-ai'], '2026-12-05', '', ''),
+('naver-ai-gov', 'AI 국민비서 (네이버)', '네이버 · 행정안전부', '한국', 'Y', 'Y', 'https://www.navercorp.com', '행정안전부와 함께 만든 네이버 공공서비스 AI(2026년 3월 시범). 네이버 앱 「마이」 탭의 AI 국민비서에서 전자증명서 발급·공유누리 공공시설 예약을 하고, 증명서 종류·수수료를 물으면 출처와 함께 답해 줘요.', '네이버로 증명서·시설 예약', ['gov-ai'], '2026-12-05', '', ''),
+('goodoc-ai', '굿닥 AI 건강톡', '굿닥', '한국', 'Y', 'Y', 'https://www.goodoc.co.kr', '병원·약국 찾기·비대면 진료 앱 굿닥의 AI 건강 상담(24시간 건강톡). 건강·시술 질문에 AI가 바로 답하고, 필요하면 비대면 진료·병원 예약으로 이어 줘요. 답은 참고용이고 진단이 아니에요.', '건강 질문·병원 연결', ['health-ai'], '2026-12-05', '', ''),
+('kyobo-ai', '교보문고 AI 책 추천', '교보문고', '한국', 'Y', 'Y', 'https://www.kyobobook.co.kr', '교보문고의 대화형 AI 책 추천(2026년 11월). 서점 직원에게 묻듯 대화하면 취향에 맞는 국내 도서를 골라 줘요. 큐레이션 서비스 「트렌드+」에는 AI 추천(큐레이션+AI)·AI 리뷰(리뷰+AI)도 있어요.', '대화로 읽을 책 고르기', ['book-rec', 'shopping-ai'], '2026-12-05', '', ''),
+('yes24-crema-ai', '예스24 크레마 AI', '예스24', '한국', 'Y', 'Y', 'https://www.yes24.com', '예스24의 대화형 책 추천 챗봇(2026년 10월 개편). "지치고 힘들 때 읽기 좋은 소설"처럼 상황을 말하면 20년 넘게 쌓인 도서 데이터로 책을 추천하고 웹 검색도 해 줘요. 도서 상세에는 AI 리뷰 요약, 앱에는 AI 표지 검색도 있어요.', '상황에 맞는 책 추천', ['book-rec', 'shopping-ai'], '2026-12-05', '', ''),
+('yes24-ai-audiobook', '예스24 AI 오디오북', '예스24', '한국', 'N', 'Y', 'https://www.yes24.com', '예스24의 AI 내레이션 오디오북. 0.6~4배속, 자동 종료 타이머, 구간 반복이 있고 출퇴근·운동·잠들기 전에 듣기 좋아요. 오디오북은 구매해서 들어요.', 'AI 목소리로 책 듣기', ['audiobook', 'book-rec'], '2026-12-05', '', ''),
+('spotter-studio', '스포터 스튜디오 (Spotter Studio)', 'Spotter', '미국', 'N', 'L', 'https://spotterstudio.com', '유튜브 크리에이터 전용 AI 기획 도구(2024년 9월). 내 공개 영상과 비슷한 채널의 인기 영상을 분석해 영상 아이디어·제목·썸네일 콘셉트를 제안하고, 기획 일정도 관리해요. 무료 체험 뒤 유료 구독, 롱폼 채널 대상.', '유튜브 다음 영상 아이디어', ['yt-plan', 'thumbnail'], '2026-12-05', '', ''),
 ('creatify','크리에이티파이 (Creatify)','Creatify Labs','해외','L','L','https://creatify.ai','상품 페이지 주소를 넣으면 대본·AI 배우·편집을 붙여 광고 영상 여러 개를 만들어 주는 광고 영상 AI. 무료는 매달 10크레딧(영상 광고 약 2개, 워터마크), 유료 Starter는 월 39달러.','상품 링크로 광고 영상 여러 개',['ad-video', 'avatar', 'ad-image'],'2026-12-05','',''),
 ('arcads','아케이즈 (Arcads)','Arcads','해외','N','L','https://www.arcads.ai','대본을 넣으면 실제 사람 영상으로 만든 AI 배우가 리뷰하듯 말하는 UGC 스타일 광고를 만드는 서비스. 무료 체험·공개 요금표가 없고 가입 뒤 크레딧 요금제(월 100달러 안팎으로 알려짐)로 써요.','사람이 직접 리뷰하는 듯한 광고',['ad-video', 'avatar'],'2026-12-05','',''),
 ('steve-ai','스티브 AI (Steve AI)','Animaker','해외','L','L','https://www.steve.ai','글·대본·블로그 글을 넣으면 애니메이션이나 실사 영상으로 만들어 주는 영상 AI. 무료 플랜은 워터마크·저화질이고 내려받기에 제한이 있어요.','대본을 애니메이션 영상으로',['video', 'shorts'],'2026-12-05','',''),
@@ -816,6 +830,10 @@ TASKS = {
     'health-ai': ('건강·식단 관리 AI (혈당·칼로리·수면)', '한국 AI', '🩺', '건강 관리 AI 식단 관리 앱 칼로리 계산 AI 혈당 관리 앱 다이어트 AI 코치 수면 코칭 건강 상담 AI 증상 물어보기', ''),
     'music-rec': ('음악 추천 AI (기분·상황 플레이리스트)', '목소리·음악', '🎶', 'AI 음악 추천 플레이리스트 만들기 AI DJ 노래 추천 기분 맞춤 선곡 운동할 때 노래', ''),
     'streaming-ai': ('라이브 방송·스트리머 AI (자막·번역·클립)', '영상', '📡', '스트리머 AI 라이브 방송 자막 채팅 번역 하이라이트 클립 자동 방송 매니저 치지직 숲', ''),
+    'yt-plan': ('유튜브 기획 AI (영상 아이디어·제목·썸네일)', '영상', '💡', '유튜브 아이디어 AI 영상 주제 추천 유튜브 제목 짓기 AI 채널 분석 AI 조회수 올리는 법', ''),
+    'car-ai': ('운전·이동 AI (내비·주차·퀵)', '한국 AI', '🚗', '운전 AI 내비 AI 에이전트 말로 길안내 주차 AI 주차권 퀵 접수 AI 티맵 카카오내비', ''),
+    'gov-ai': ('공공·민원 AI (등본 발급·시설 예약)', '한국 AI', '🏛️', 'AI 국민비서 등본 발급 카톡 전자증명서 공공시설 예약 민원 AI 정부 AI 서비스', ''),
+    'book-rec': ('책 추천·독서 AI', '공부·검색', '📚', 'AI 책 추천 읽을 책 추천 독서 AI 책 요약 전자책 AI 서점 AI', ''),
     'phishing-guard': ('보이스피싱 막는 AI (통화 중 탐지)', '한국 AI', '🛡️', 'AI 보이스피싱 탐지 보이스피싱 차단 앱 딥보이스 탐지 부모님 폰 설정 스팸 전화 사기 전화', ''),
     'smart-learning': ('AI 학습지·스마트러닝 (유아·초중등)', '공부·검색', '📚', 'AI 학습지 비교 스마트러닝 초등 인강 학습 태블릿 홈스쿨링 무료체험', ''),
     'image-detect': ('AI 이미지·딥페이크 판별', '이미지·디자인', '🕵️', 'AI 이미지 판별 딥페이크 탐지 AI 사진 확인 가짜 사진 판별기 워터마크', ''),
@@ -972,7 +990,7 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
                  'ui-design': ['v0'], 'lyrics': ['mureka'], 'interior': ['planner5d', 'homestyler', 'collov'],
                  'call-summary': ['ixio'], 'inbox': ['google-workspace', 'm365-copilot'],
                  'fortune': ['hellobot', 'jeomsin', 'sajuping', 'sajutight', 'cheoneul-manse', 'chatgpt', 'gemini', 'wrtn'],
-                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao'], 'review-reply-ai': ['chatgpt', 'gemini'], 'bookkeeping-ai': ['cashnote'], 'shopping-ai': ['chatgpt', 'perplexity'], 'home-ai': ['chatgpt-kakao'], 'streaming-ai': ['streamladder', 'opus-clip', 'vizard']}.items():
+                 'image-detect': ['gemini'], 'smart-learning': ['classting', 'mathking'], 'phishing-guard': ['galaxy-ai', 'adot', 'ixio'], 'kids-story': ['gemini'], 'tax-ai': ['chatgpt-kakao'], 'review-reply-ai': ['chatgpt', 'gemini'], 'bookkeeping-ai': ['cashnote'], 'shopping-ai': ['chatgpt', 'perplexity'], 'home-ai': ['chatgpt-kakao'], 'streaming-ai': ['streamladder', 'opus-clip', 'vizard'], 'car-ai': ['tmap-ai'], 'yt-plan': ['vidiq', 'tubebuddy'], 'book-rec': ['millie-ai']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:
