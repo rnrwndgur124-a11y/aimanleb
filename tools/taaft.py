@@ -37,7 +37,7 @@ CSS = ('<style>.tl2{list-style:none;margin:10px 0 18px;padding:0;border:1px soli
        '.tgrid a:hover{border-color:#5b4cf0}.tgrid b{font-weight:700}.tgrid small{color:#5b4cf0;font-weight:800}.warn{background:#fff1f1;border:1px solid #f3c0c0;border-radius:12px;padding:12px 14px;margin:10px 0}'
        '.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin:10px 0 16px}.kv dt{color:#777}.kv dd{margin:0}</style>')
 SAVEJS = ('<script>(function(){var K="am_saved";function g(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}function s(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}'
-          'function paint(){var a=g();document.querySelectorAll("[data-sv]").forEach(function(b){var on=a.indexOf(b.dataset.sv)>=0;b.classList.toggle("on",on);if(b.classList.contains("svbig"))b.textContent=on?"★ 보관함에 저장됨":"☆ 내 AI 보관함에 저장";else{b.textContent=on?"★":"☆";b.title=on?"보관함에서 빼기":"보관함에 저장"}})}'
+          'function paint(){var a=g();document.querySelectorAll("[data-sv]").forEach(function(b){var on=a.indexOf(b.dataset.sv)>=0;b.classList.toggle("on",on);if(b.classList.contains("svbig"))b.textContent=on?"★ 저장됨":"☆ 보관함에 저장";else{b.textContent=on?"★":"☆";b.title=on?"보관함에서 빼기":"보관함에 저장"}})}'
           'document.addEventListener("click",function(e){var b=e.target.closest("[data-sv]");if(!b)return;e.preventDefault();var a=g(),i=a.indexOf(b.dataset.sv);if(i>=0)a.splice(i,1);else a.unshift(b.dataset.sv);s(a.slice(0,200));paint()});paint()})();</script>')
 NOTE = '<p class="small" style="color:#777">무료 범위·요금·기능은 자주 바뀌어요. 가입·결제 전에 공식 사이트에서 꼭 확인하세요. AI만렙은 소개하는 회사에서 돈을 받지 않습니다.</p>'
 
@@ -206,7 +206,7 @@ def extra(t):
     return h
 
 
-RATE = ('<div class="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div class="rtv"><b class="rta">–</b><span class="rts">☆☆☆☆☆</span><span class="small rtn" style="color:#888">아직 평가 없음</span></div>'
+RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div class="rtv"><b class="rta">–</b><span class="rts">☆☆☆☆☆</span><span class="small rtn" style="color:#888">아직 평가 없음</span></div>'
         '<p class="small" style="margin:8px 0 4px">써 보셨어요? 별을 눌러 평가해 주세요 (익명 · 한 번만)</p><div class="rtb">' + ''.join('<button type="button" data-v="%d" aria-label="%d점">★</button>' % (i, i) for i in range(1, 6)) + '</div><p class="small rtm" style="color:#5b4cf0"></p><p class="small"><a href="/rated/">⭐ 이용자 별점 순위 보기 →</a></p></div>'
         '<style>.rt{background:#fffaf0;border:1px solid #ffe2a8;border-radius:16px;padding:12px 14px;margin:14px 0}.rt h2{margin:0 0 6px}.rtv{display:flex;align-items:center;gap:10px}.rta{font-size:28px}.rts{color:#f5a623;font-size:20px;letter-spacing:2px}'
         '.rtb button{font-size:34px;background:none;border:0;color:#d6d6e0;cursor:pointer;padding:0 3px}.rtb button.on{color:#f5a623}</style>'
@@ -369,10 +369,64 @@ def checks(t):
          ('국산', ('ok', '국내 회사 — 한국어 고객센터·국내 결제') if t['nat'] == '한국' else ('no', '%s 회사' % t['nat'])),
          ('쓰는 법', ('ok', '처음 써 보기 3단계·첫 요청문 있음') if GUIDE.get(t['s']) else ('na', '아직 준비 중'))]
     return L
+def hero(t, sims):
+    """해외 1등식 머리: 아이콘·이름·한 줄 설명·칩·별점·확인 수 + 오른쪽 큰 써 보기 버튼"""
+    dead = t['st'].startswith('서비스 종료')
+    _tk = tasks_of(t)
+    ch = ''.join('<a class="bg t" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in _tk[:2])
+    ch += '<span class="bg %s">%s</span>' % (FCLS[t['fr']], FREE[t['fr']])
+    if t['ko'] in ('Y', 'L'):
+        ch += '<span class="bg">%s</span>' % E(KO[t['ko']])
+    _lp = low_price(t['s']) if price_date(t['s']) else ''
+    if _lp:
+        ch += '<span class="bg">💰 %s부터</span>' % E(_lp)
+    if t['nat'] == '한국':
+        ch += '<span class="bg kr">🇰🇷 국산</span>'
+    n = sum(1 for _, (k, _) in checks(t) if k == 'ok')
+    meta = [E(t['co']) + ' · ' + E(t['nat'])]
+    if not dead:
+        meta.append('<a href="#rt" class="hrt">★ <b class="hrta">–</b></a>')
+        meta.append('<a href="#ck6">✅ 확인 %d/6</a>' % n)
+    if t['add']:
+        meta.append('AI만렙 등록 %s' % t['add'].replace('-', '.'))
+    btn = ('<div class="thb"><a class="cta go" href="/go/%s/" target="_blank" rel="nofollow noopener%s">써 보기 ↗</a><button class="svbig" data-sv="%s">☆ 보관함에 저장</button></div>'
+           % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'])) if not dead else ''
+    return ('<div class="th3"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span><div class="thm"><h1>%s</h1><p class="thd">%s</p><div class="thc">%s</div><div class="thx">%s</div></div>%s</div>'
+            % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['d']), ch, ' · '.join(meta), btn))
+def side(t, sims, vsl):
+    """넓은 화면 오른쪽 칸: 비슷한 AI · 비교 · 뉴스레터"""
+    if not sims and not vsl:
+        return ''
+    h = '<aside class="tps">'
+    if sims:
+        h += '<div class="sbx"><h3>비슷한 AI</h3><ul>' + ''.join(
+            '<li><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span><a href="/tool/%s/">%s</a><span class="bg %s">%s</span></li>'
+            % (color(u['s']), E(u['n'][0]), u['s'], E(u['n']), FCLS[u['fr']], {'Y': '무료', 'L': '맛보기', 'N': '유료'}[u['fr']]) for u in sims[:6]) + '</ul>'
+        if t['s'] in ALT_OK:
+            h += '<a class="sbm" href="/alt/%s/">대안 전체 보기 →</a>' % t['s']
+        h += '</div>'
+    if vsl:
+        h += '<div class="sbx"><h3>나란히 비교</h3><p>' + ''.join(vsl[:4]) + '</p></div>'
+    h += '<div class="sbx nl"><h3>📮 이번 주 AI 소식 3줄</h3><p class="small">새로 나온 AI · 요금 변경 · 무료 혜택을 한 번에.</p><a class="cta g" href="/newsletter/">구독하기</a></div>'
+    return h + '</aside>'
+THCSS = ('<style>.th3{display:flex;gap:16px;align-items:flex-start;margin:4px 0 14px}.th3>.ic,.tps li .ic{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}.th3>.ic{width:72px;height:72px;border-radius:18px;flex:none;font-size:30px}'
+         '.th3 .thm{flex:1;min-width:0}.th3 h1{margin:0 0 4px;font-size:32px;line-height:1.2;overflow-wrap:anywhere}.th3 .thd{margin:0 0 8px;font-size:17px;color:#333}'
+         '.th3 .thc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.th3 .thc .bg{margin:0}.th3 .bg.kr{background:#eef6ff;color:#1d4ed8}'
+         '.th3 .thx{font-size:13.5px;color:#666}.th3 .thx a{color:#5b4cf0;text-decoration:none}.th3 .hrt{color:#b7791f!important}'
+         '.th3 .thb{display:flex;flex-direction:column;gap:8px;flex:none;min-width:170px}.th3 .thb .cta{margin:0;text-align:center;font-size:18px;padding:14px 22px}.th3 .thb .svbig{margin:0}'
+         '@media(max-width:700px){.th3{flex-wrap:wrap}.th3>.ic{width:56px;height:56px;font-size:24px}.th3 h1{font-size:26px}.th3 .thm{flex-basis:calc(100% - 72px)}.th3 .thb{flex-direction:row;width:100%}.th3 .thb .cta{flex:1}.th3 .thb .svbig{flex:none}}'
+         '.tps{display:none}.tps .sbx{border:1px solid #e3e5f0;border-radius:16px;padding:12px 14px;margin-bottom:14px;background:#fff}.tps h3{margin:0 0 8px;font-size:16px}'
+         '.tps ul{list-style:none;margin:0;padding:0}.tps li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0f1f6}.tps li:last-child{border:0}'
+         '.tps li .ic{width:28px;height:28px;border-radius:8px;font-size:13px;flex:none}.tps li a{flex:1;min-width:0;font-weight:700;text-decoration:none;color:inherit;overflow-wrap:anywhere}.tps li .bg{margin:0;font-size:12px}'
+         '.tps .sbm{display:block;margin-top:6px;font-size:14px}.tps .nl{background:#f6f5ff}.tps .nl .cta{margin:4px 0 0;display:block;text-align:center}'
+         '@supports selector(:has(a)){@media(min-width:1120px){.lesson.what:has(.tpg){max-width:1180px}.wrap:has(.tpg)>.crumb{max-width:1180px}.tpg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}.tps{display:block;position:sticky;top:86px;align-self:start}}}'
+         '.tpm{min-width:0}</style>'
+         '<script>(function(){function f(){var a=document.querySelector(".rta"),b=document.querySelector(".hrta");if(a&&b){b.textContent=a.textContent;var n=document.querySelector(".rtn");if(n&&/없음/.test(n.textContent))b.textContent="별점 주기"}}'
+         'document.addEventListener("DOMContentLoaded",function(){f();var a=document.querySelector(".rta");if(a&&window.MutationObserver)new MutationObserver(f).observe(a,{childList:true,characterData:true,subtree:true})})})();</script>')
 CKI = {'ok': '✓', 'half': '△', 'no': '✗', 'na': '－'}
 def checks_html(t):
     L = checks(t); n = sum(1 for _, (k, _) in L if k == 'ok')
-    return ('<div class="ck6"><div class="ckh"><b>✅ AI만렙 확인 6가지 — %d/6</b> <a href="/criteria/#check" class="small">기준 보기</a></div><ul>' % n
+    return ('<div class="ck6" id="ck6"><div class="ckh"><b>✅ AI만렙 확인 6가지 — %d/6</b> <a href="/criteria/#check" class="small">기준 보기</a></div><ul>' % n
             + ''.join('<li class="%s"><i>%s</i><b>%s</b><span>%s</span></li>' % (k, CKI[k], E(a), E(d)) for a, (k, d) in L) + '</ul></div>')
 CKCSS = ('<style>.ck6{border:1px solid #e3e5f0;border-radius:16px;padding:12px 14px;margin:12px 0;background:#fbfbff}.ck6 .ckh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}'
          '.ck6 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}@media(max-width:560px){.ck6 ul{grid-template-columns:1fr}}'
@@ -401,13 +455,11 @@ for t in T:
          'apple-intelligence': '<a href="/tool/siri-ai/">🆕 시리 AI 한국어 베타(10월 26일 · 27.2 업데이트) — 켜는 조건 보기</a>',
          'chatgpt-dots': '🆕 12월 2일부터 ChatGPT Plus에서도 써요(전 세계) — <a href="/ai-assistant-compare/">피클 · 제미나이 작업 모드와 비교</a>',
          'cursor': '🔄 11월 30일 이름이 「그록 빌드(Grok Build)」로 바뀌었어요 — <a href="/changes/">바뀐 AI 기록</a>'}
-    body = (CSS + '<div class="th2"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span> <div><h1>%s</h1><div class="small" style="color:#666">%s · %s · %s</div></div></div>'
-            % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['co']), E(t['nat']), E(FREE[t['fr']]))
+    body = (CSS + THCSS + '<div class="tpg"><div class="tpm">' + hero(t, sims)
             + (('<div class="box" style="margin:8px 0">%s</div>' % _NOTE[t['s']]) if t['s'] in _NOTE and TODAY <= '2026-12-20' else '')
             + ('<div class="warn">⚠ %s</div>' % E(t['st']) if t['st'] else '')
-            + '<p style="font-size:17px">%s</p>' % E(t['d'])
             + (CKCSS + checks_html(t) if not t['st'].startswith('서비스 종료') else '')
-            + ('<p><a class="cta" href="/go/%s/" target="_blank" rel="nofollow noopener%s">공식 사이트 열기 ↗</a><button class="svbig" data-sv="%s">☆ 내 AI 보관함에 저장</button></p>%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (t['s'], ' sponsored' if AFF.get(t['s']) else '', t['s'], AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
+            + ('%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n']))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), E(KO.get(t['ko'], '')), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
             + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
@@ -418,7 +470,7 @@ for t in T:
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
             + (lambda hs: ('<h2>따라 하는 글</h2><ul>' + ''.join('<li><a href="/how/%s/">%s</a></li>' % (h, E(_HOWT[h])) for h in hs) + '</ul>') if hs else '')(list(dict.fromkeys(h for k in tasks_of(t) for h in _HOWBY.get(k, [])))[:3])
             + ('<h2>비슷한 AI</h2><ul class="tl2">' + ''.join(row(u, False) for u in sims) + '</ul>' if sims else '')
-            + NOTE + '<p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a></p>' + SAVEJS + GCSS)
+            + NOTE + '<p><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a><a class="cta g" href="/find/">🧭 나한테 맞는 AI 찾기</a></p></div>' + side(t, sims, vsl) + '</div>' + SAVEJS + GCSS)
     faq = [('%s 무료예요?' % t['n'], {'Y': '네, 가입하면 무료로 시작할 수 있어요. 더 많이 쓰거나 고급 기능은 유료예요.', 'L': '무료로 맛보기(횟수·크레딧 제한)가 있고, 계속 쓰려면 유료예요.', 'N': '아니요, 유료로만 쓸 수 있어요.'}[t['fr']] + ' 요금은 자주 바뀌니 공식 사이트에서 확인하세요.'),
            ('%s 한국어 돼요?' % t['n'], {'Y': '한국어로 묻고 답하기가 잘 돼요.', 'L': '한국어 입력은 대부분 되지만 화면이나 결과 일부가 영어예요.'}.get(t['ko'], '')),
            ('%s 말고 비슷한 AI는?' % t['n'], (', '.join(u['n'] for u in sims) + ' 등이 비슷한 일을 해요.') if sims else 'AI만렙 할 일별 페이지에서 찾아보세요.')]
