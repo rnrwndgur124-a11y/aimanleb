@@ -50,8 +50,9 @@
   }
   // 목록 거르기 (무료로 시작 · 한국어 잘 됨 · 요금 확인) — 줄이 8개 넘는 목록에만
   function listFilter() {
-    var lists = [].slice.call(document.querySelectorAll('.tl2')).filter(function (u) { return u.querySelectorAll(':scope > li').length >= 8; });
-    if (!lists.length || document.getElementById('amlf')) return;
+    var lists = [].slice.call(document.querySelectorAll('.tl2'));
+    var tot = 0; lists.forEach(function (u) { tot += u.querySelectorAll(':scope > li').length; });
+    if (tot < 8 || document.getElementById('amlf')) return;
     var st = document.createElement('style');
     st.textContent = '#amlf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#amlf button{border:1px solid #dfe1ee;background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;color:#333}#amlf button.on{background:#5b4cf0;border-color:#5b4cf0;color:#fff;font-weight:700}#amlf small{align-self:center;color:#777;margin-left:4px}#amlf button .c{font-size:12px;opacity:.7;font-weight:600}#amsort{margin-left:auto;border:1px solid #dfe1ee;border-radius:99px;padding:6px 10px;font-size:13.5px;background:#fff;font-family:inherit;color:#333}';
     document.head.appendChild(st);
@@ -64,6 +65,10 @@
       bar.appendChild(b);
     });
     var cnt = document.createElement('small'); bar.appendChild(cnt);
+    var lq = document.createElement('input'); lq.type = 'search'; lq.id = 'amlq'; lq.placeholder = '🔎 이 목록에서 찾기'; lq.setAttribute('aria-label', '이 목록에서 찾기');
+    lq.style.cssText = 'border:1px solid #dfe1ee;border-radius:99px;padding:6px 12px;font-size:13.5px;font-family:inherit;min-width:150px;flex:1 1 150px;max-width:240px';
+    var qv = ''; lq.oninput = function () { qv = lq.value.replace(/\s+/g, '').toLowerCase(); run(); };
+    bar.appendChild(lq);
     var hasD = lists.some(function (u) { return u.querySelector(':scope > li[data-d]'); });
     if (hasD && location.pathname !== '/new/') {
       var sel = document.createElement('select'); sel.id = 'amsort'; sel.setAttribute('aria-label', '정렬');
@@ -98,9 +103,9 @@
     function run() {
       var n = 0, freeOn = isOn();
       lists.forEach(function (u) { [].forEach.call(u.querySelectorAll(':scope > li'), function (li) {
-        var show = ok(li) && !(freeOn && li.querySelector('.bg.p'));
+        var show = ok(li) && !(freeOn && li.querySelector('.bg.p')) && (!qv || li.textContent.replace(/\s+/g, '').toLowerCase().indexOf(qv) >= 0);
         li.style.display = show ? '' : 'none'; if (show) n++; }); });
-      cnt.textContent = cur === 'all' ? '' : n + '개';
+      cnt.textContent = (cur === 'all' && !qv) ? '' : n + '개';
     }
     window.__amlfRun = run;
   }
