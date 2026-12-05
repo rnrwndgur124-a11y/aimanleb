@@ -277,6 +277,8 @@ def guide(t):
     if g:
         h += ('<div class="gpc"><div><b>👍 잘하는 것</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['good']) + '</ul></div>'
               '<div><b>⚠ 알아 둘 점</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['bad']) + '</ul></div></div>')
+        if g.get('tip'):
+            h += '<h2>💡 이렇게 쓰면 좋아요</h2><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['tip']) + '</ul>'
     return h
 
 
