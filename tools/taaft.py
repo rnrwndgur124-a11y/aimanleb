@@ -647,8 +647,10 @@ def _tstat(live):
     _w = (_dt.date.fromisoformat(TODAY) - _dt.timedelta(days=6)).isoformat()
     c = [('🆓 무료로 시작', len([t for t in live if t['fr'] == 'Y'])), ('🇰🇷 국산', len([t for t in live if t['nat'] == '한국'])),
          ('한국어 잘 됨', len([t for t in live if ko_lv(t) >= 2])), ('🆕 최근 7일 새로', len([t for t in live if t['add'] >= _w]))]
-    return ('<div class="tst">' + ''.join('<span><b>%d</b>%s</span>' % (n, l) for l, n in c if n) + '</div>'
-            '<style>.tst{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.tst span{background:#f4f3ff;border:1px solid #e3e0ff;border-radius:10px;padding:5px 10px;font-size:13px;color:#444}.tst b{color:#5b4cf0;font-size:15px;margin-right:4px}</style>')
+    _q = {'🆓 무료로 시작': 'free', '🇰🇷 국산': 'kr', '한국어 잘 됨': 'ko'}
+    return ('<div class="tst">' + ''.join((('<button type="button" data-q="%s" title="눌러서 이 AI만 목록에서 보기"><b>%d</b>%s</button>' % (_q[l], n, l)) if (l in _q and len(live) >= 8 and n < len(live)) else '<span><b>%d</b>%s</span>' % (n, l)) for l, n in c if n) + '</div>'
+            '<style>.tst{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.tst span,.tst button{background:#f4f3ff;border:1px solid #e3e0ff;border-radius:10px;padding:5px 10px;font-size:13px;color:#444;font-family:inherit}.tst button{cursor:pointer;text-decoration:underline dotted #b9b2ff}.tst button:hover{background:#e9e6ff}.tst b{color:#5b4cf0;font-size:15px;margin-right:4px}</style>'
+            '<script>document.addEventListener("click",function(e){var x=e.target.closest(".tst button[data-q]");if(!x)return;var b=document.querySelector("#amlf button[data-f="+x.getAttribute("data-q")+"]");if(!b)return;b.click();var r=document.getElementById("amlf");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})});</script>')
 def _pick_tbl(k, live):
     rows = live[:8]
     h = '<h2>한눈에 비교 (상위 %d개)</h2><div class="tw"><table class="rt2"><tr><th>AI</th><th>무료</th><th>한국어</th><th>만든 곳</th><th>상업적 이용</th></tr>' % len(rows)
