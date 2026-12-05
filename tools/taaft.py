@@ -2387,7 +2387,7 @@ for _o in MOVED:
 open('sitemap.xml', 'w').write(_sm)
 print('moved', len(MOVED))
 import subprocess as _sp
-for _f in ('og.py', 'search.py'):
+for _f in ('dir.py', 'og.py', 'search.py'):  # dir.py: /tools/<분야>/ 목록도 매 빌드 새로 고침
     _sp.run(['python3', os.path.join(HERE, _f)], check=False)
 # 개인용·검색 결과 페이지는 검색 색인에서 뺀다(링크는 따라가게)
 for _f in ('saved/index.html', 'search/index.html'):
