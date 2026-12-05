@@ -783,10 +783,56 @@ sb = ('<h1>➕ AI 서비스 등록 신청</h1><p>AI만렙에 소개되길 원하
       '<p><label>어떤 일에 쓰나요? (예: PPT 만들기, 자막)<br><input name="t" style="width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:16px"></label></p>'
       '<p><label>연락받을 이메일<br><input name="e" type="email" required style="width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:16px"></label></p>'
       '<p><button class="cta" style="border:0;cursor:pointer">메일로 신청하기</button></p><p class="small" style="color:#777">버튼을 누르면 내용이 채워진 메일 창이 열려요. 보내기만 누르면 신청 끝. 사실과 다른 내용은 싣지 않아요.</p></form>'
-      '<h2>이렇게 소개돼요</h2><ul><li>AI 상세 페이지(무료·한국어·이럴 때·비슷한 AI)</li><li>맞는 “할 일” 페이지 목록</li><li>「새로 들어온 AI」에 날짜와 함께</li<li>소개되면 회사 홈페이지에 달 수 있는 <a href="/badge/">「AI만렙에 소개된 AI」 배지</a>(무료)</li></ul><h2>추천 자리 (유료, 준비 중)</h2><p>할 일 페이지 맨 위 「추천」 자리와 첫 화면 소개 자리를 유료로 열 예정이에요. 방문자 수가 기준을 넘으면 먼저 신청한 곳부터 안내드려요. 추천 자리에는 항상 <b>「광고」</b> 표시를 붙이고, 무료 등록 순위는 돈으로 바꾸지 않아요.</p>'
+      '<h2>이렇게 소개돼요</h2><ul><li>AI 상세 페이지(무료·한국어·이럴 때·비슷한 AI)</li><li>맞는 “할 일” 페이지 목록</li><li>「새로 들어온 AI」에 날짜와 함께</li><li>소개되면 회사 홈페이지에 달 수 있는 <a href="/badge/">「AI만렙에 소개된 AI」 배지</a>(무료)</li></ul><h2>추천 자리 (유료, 준비 중)</h2><p>할 일 페이지 맨 위 「추천」 자리와 첫 화면 소개 자리를 유료로 열 예정이에요. 방문자 수가 기준을 넘으면 먼저 신청한 곳부터 안내드려요. 추천 자리에는 항상 <b>「광고」</b> 표시를 붙이고, 무료 등록 순위는 돈으로 바꾸지 않아요.</p>'
       '<script>document.getElementById("sf").onsubmit=function(ev){ev.preventDefault();var f=this,v=function(k){return f.elements[k].value};var b="서비스 이름: "+v("n")+"\\n공식 주소: "+v("u")+"\\n한 줄 소개: "+v("d")+"\\n무료: "+v("f")+"\\n쓰임새: "+v("t")+"\\n연락처: "+v("e");'
       'location.href="mailto:rnrwndgur124@naver.com?subject="+encodeURIComponent("[AI만렙 등록 신청] "+v("n"))+"&body="+encodeURIComponent(b)};</script>')
 out.append(page('/submit/', 'AI 서비스 등록 신청 (무료) | AI만렙', '내 AI 서비스를 AI만렙에 무료로 등록 신청하세요. 확인 후 할 일별 페이지와 새로 들어온 AI에 소개됩니다.', 'AI 등록 신청', sb, [], 'AI 서비스 등록 신청'))
+
+# --- AI 마켓 (사고팔기) — 판매 등록·구해요 접수 단계. 결제는 AI만렙이 받지 않음.
+MARKET = []  # 확인을 마친 판매 글만: dict(n=이름, k=종류, p=가격(원, 0=무료), d=설명, u=소개 주소, by=판매자 표시 이름, date='YYYY-MM-DD')
+_MK = ['GPTs·젬(Gems) 같은 맞춤 챗봇', '프롬프트 모음', '업무 자동화 (n8n·Make·Zapier·엑셀 매크로)', 'AI 에이전트·봇 (카톡·디스코드·텔레그램)', 'AI로 만들어 드려요 (영상·이미지·글·음성 대행)', '직접 만든 AI 서비스·앱', 'AI 강의·템플릿·전자책']
+_inp = 'style="width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:16px;font-family:inherit"'
+if MARKET:
+    _ml = '<ul class="tl2">' + ''.join('<li><span class="ic" style="background:%s">%s</span><div class="bd"><a class="nm" href="%s" rel="nofollow noopener" target="_blank">%s ↗</a> <span class="ag">%s · %s</span><p class="ds">%s</p><span class="bg %s">%s</span></div></li>' % (
+        color(m['n']), E(m['n'][0]), E(m['u']), E(m['n']), E(m['k']), E(m['by']), E(m['d']), 'f' if not m['p'] else 'p', '무료' if not m['p'] else '{:,}원'.format(m['p'])) for m in MARKET) + '</ul>'
+else:
+    _ml = ('<div style="border:2px dashed #cfd3ea;border-radius:16px;padding:22px;text-align:center;background:#fafaff"><p style="font-size:34px;margin:0">🛒</p>'
+           '<p><b>첫 판매자를 모집하고 있어요.</b><br>아래에서 판매 등록을 신청하면, 확인을 마친 상품부터 이 자리에 올라가요.</p>'
+           '<p><a class="cta" href="#sell">💰 판매 등록하기</a><a class="cta g" href="#want">🙋 이런 AI 구해요</a></p></div>')
+mkb = ('<span class="meta" style="color:var(--brand);font-weight:700">🛒 오픈 준비 중 · 판매 등록 무료</span><h1>AI 마켓 — AI 사고팔기</h1>'
+       '<p>내가 만든 <b>GPTs·프롬프트·업무 자동화·AI 에이전트</b>를 팔거나, AI로 대신 만들어 주는 일을 올리는 곳이에요. 필요한 AI를 못 찾았다면 <b>「이런 AI 구해요」</b>로 요청해 보세요. 만들 수 있는 판매자에게 전해 드려요.</p>'
+       '<p><a class="cta" href="#sell">💰 팔기 (수수료 0원)</a><a class="cta g" href="#want">🙋 구하기</a><a class="cta g" href="#rule">🛡️ 거래 규칙</a></p>'
+       '<h2>판매 중인 AI</h2>' + _ml +
+       '<h2 id="sell">💰 판매 등록 신청</h2><p>오픈 기간에는 <b>등록·판매 수수료가 0원</b>이에요. 내용을 확인한 뒤(보통 1~3일) 이 페이지에 올려 드려요. 결제는 아직 AI만렙이 받지 않아요. 구매자는 상품 소개 주소(판매자 페이지·스마트스토어·크리에이터 링크 등)에서 판매자에게 직접 사요.</p>'
+       '<form id="mks" style="border:1px solid #e3e5f0;border-radius:16px;padding:16px;background:#fff">'
+       '<p><label>상품 이름<br><input name="n" required maxlength="40" ' + _inp + '></label></p>'
+       '<p><label>종류<br><select name="k" ' + _inp + '>' + ''.join('<option>%s</option>' % E(x) for x in _MK) + '</select></label></p>'
+       '<p><label>가격 (원, 무료면 0)<br><input name="p" type="number" min="0" step="100" required ' + _inp + '></label></p>'
+       '<p><label>무엇을 해 주나요? (2~3줄)<br><textarea name="d" required maxlength="300" rows="3" ' + _inp + '></textarea></label></p>'
+       '<p><label>소개·구매 주소 (데모 영상·판매 페이지)<br><input name="u" type="url" required placeholder="https://" ' + _inp + '></label></p>'
+       '<p><label>표시할 판매자 이름(닉네임)<br><input name="by" required maxlength="20" ' + _inp + '></label></p>'
+       '<p><label>연락받을 이메일 (공개 안 함)<br><input name="e" type="email" required ' + _inp + '></label></p>'
+       '<p><label><input type="checkbox" required> 제가 직접 만들었거나 팔 권리가 있어요. 남의 계정·API 키·저작물은 들어 있지 않아요.</label></p>'
+       '<p><button class="cta" style="border:0;cursor:pointer">메일로 판매 신청하기</button></p><p class="small" style="color:#777">버튼을 누르면 내용이 채워진 메일 창이 열려요. 보내기만 누르면 신청 끝.</p></form>'
+       '<h2 id="want">🙋 이런 AI 구해요 (구매 요청)</h2><p>「우리 가게 리뷰에 자동으로 답글 달아 주는 봇」, 「매일 아침 업계 뉴스 요약해서 카톡으로」처럼 원하는 걸 적어 주세요. 맞는 상품이 있거나 만들 수 있는 판매자가 생기면 메일로 알려 드려요.</p>'
+       '<form id="mkw" style="border:1px solid #e3e5f0;border-radius:16px;padding:16px;background:#fff">'
+       '<p><label>원하는 AI가 할 일<br><textarea name="w" required maxlength="300" rows="3" ' + _inp + '></textarea></label></p>'
+       '<p><label>예산 (원, 대략)<br><input name="b" ' + _inp + ' placeholder="예: 10만 원 안쪽"></label></p>'
+       '<p><label>언제까지<br><input name="t" ' + _inp + ' placeholder="예: 이번 달 안"></label></p>'
+       '<p><label>연락받을 이메일 (공개 안 함)<br><input name="e" type="email" required ' + _inp + '></label></p>'
+       '<p><button class="cta" style="border:0;cursor:pointer">메일로 요청하기</button></p></form>'
+       '<h2 id="rule">🛡️ 거래 규칙</h2><ul>'
+       '<li><b>팔 수 없는 것</b>: 유료 AI 계정 공유·대여, 남의 계정·API 키, 남이 만든 프롬프트·GPTs 베껴 팔기, 딥페이크·성인·도박·불법 목적 AI, 개인정보가 담긴 자료.</li>'
+       '<li><b>확인 후 게시</b>: 소개 주소를 열어 실제로 있는 상품인지 보고 올려요. 과장 광고(「무조건 월 1000만 원」 등)는 싣지 않아요.</li>'
+       '<li><b>결제·환불</b>: 지금은 판매자와 구매자가 직접 거래해요. AI만렙은 돈을 받거나 맡지 않으니, 큰 금액은 판매자 사업자 정보·환불 규정을 먼저 확인하세요.</li>'
+       '<li><b>문제 신고</b>: 상품이 설명과 다르면 <a href="/contact/">문의하기</a>로 알려 주세요. 확인되면 바로 내려요.</li></ul>'
+       '<p><a class="cta g" href="/submit/">➕ AI 서비스 무료 등록 (디렉토리)</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>'
+       '<script>(function(){function g(f,k){return f.elements[k].value}var M="rnrwndgur124@naver.com";'
+       'document.getElementById("mks").onsubmit=function(ev){ev.preventDefault();var f=this;var b="상품 이름: "+g(f,"n")+"\\n종류: "+g(f,"k")+"\\n가격: "+g(f,"p")+"원\\n설명: "+g(f,"d")+"\\n소개·구매 주소: "+g(f,"u")+"\\n판매자 표시 이름: "+g(f,"by")+"\\n연락처: "+g(f,"e")+"\\n권리 확인: 예";'
+       'location.href="mailto:"+M+"?subject="+encodeURIComponent("[AI만렙 마켓 판매 신청] "+g(f,"n"))+"&body="+encodeURIComponent(b)};'
+       'document.getElementById("mkw").onsubmit=function(ev){ev.preventDefault();var f=this;var b="원하는 AI: "+g(f,"w")+"\\n예산: "+g(f,"b")+"\\n기한: "+g(f,"t")+"\\n연락처: "+g(f,"e");'
+       'location.href="mailto:"+M+"?subject="+encodeURIComponent("[AI만렙 마켓 구해요]")+"&body="+encodeURIComponent(b)}})();</script>')
+out.append(page('/market/', 'AI 마켓 — GPTs·프롬프트·자동화·AI 에이전트 사고팔기 | AI만렙', '내가 만든 GPTs·프롬프트·업무 자동화·AI 에이전트를 팔거나, 필요한 AI를 요청하세요. 오픈 기간 판매 등록 수수료 0원.', 'AI 마켓', mkb, [], 'AI 마켓 — AI 사고팔기'))
 
 sm = open('sitemap.xml').read()
 add = ''.join('<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n' % (p, TODAY) for p in out if 'https://aimanleb.com' + p + '<' not in sm and p != '/saved/')
@@ -2359,7 +2405,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
         ('📰 소식', [('/news/', 'AI 뉴스', '%d개' % C['news'], ''), ('/weekly/', '이번 주 AI 소식', None, '뉴스레터 웹판'), ('/newsletter/', '뉴스레터 무료 구독', None, '매주 3분 요약'), ('/changes/', '문 닫은·바뀐 AI', '%d곳' % C['changes'], ''),
                     ('/events/', 'AI 행사', '%d개' % C['events'], ''), ('/deals/', 'AI 혜택', '%d개' % C['deals'], '')]),
         ('🎡 놀이·체험', [('/playground/', 'AI 놀이터', None, '운세·사주·궁합·타로·삼행시'), ('/#chat', 'AI 채팅', None, '공개 채팅방')]),
-        ('🏢 AI만렙', [('/about/', '소개', None, ''), ('/install/', '앱 설치', None, '홈 화면에 추가'), ('/submit/', 'AI 등록 신청', None, '무료'), ('/badge/', '소개 배지', None, '만든 회사용'), ('/business/', '회사 AI 도입 상담', None, ''), ('/advertise/', '광고·제휴', None, ''),
+        ('🏢 AI만렙', [('/about/', '소개', None, ''), ('/install/', '앱 설치', None, '홈 화면에 추가'), ('/submit/', 'AI 등록 신청', None, '무료'), ('/market/', 'AI 마켓', None, 'AI 사고팔기'), ('/badge/', '소개 배지', None, '만든 회사용'), ('/business/', '회사 AI 도입 상담', None, ''), ('/advertise/', '광고·제휴', None, ''),
                       ('/contact/', '문의하기', None, ''), ('/privacy/', '개인정보처리방침', None, ''), ('/terms/', '이용약관', None, '')])]
 mbody = ('<span class="meta" style="color:var(--brand);font-weight:700">☰ 전체 메뉴</span><h1>AI만렙 전체 메뉴</h1>'
          '<p>AI만렙의 모든 페이지로 가는 길을 한곳에 모았어요. 숫자는 %s 기준 실제 개수예요.</p>' % TODAY
@@ -2417,7 +2463,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=23" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=24" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):

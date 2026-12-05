@@ -114,7 +114,7 @@
     if (document.getElementById('amside')) return;
     var L = [['/', '🏠', '홈'], ['/search/', '🔍', '검색'], ['/tasks/', '✅', '할 일로 찾기'], ['/new/', '🆕', '새로 나온 AI'], ['/rank/', '🏆', '순위'],
              ['/deals/', '🎁', '혜택'], ['/mini-tools/', '🧰', '미니 도구'], ['/companies/', '🏢', '회사별'], ['/countries/', '🌍', '나라별'], ['/lists/', '📚', '모음집'],
-             ['/prompts/', '📎', '프롬프트'], ['/news/', '📰', '뉴스'], ['/events/', '📅', '행사'], ['/newsletter/', '📮', '뉴스레터'], ['/submit/', '➕', 'AI 등록'],
+             ['/prompts/', '📎', '프롬프트'], ['/news/', '📰', '뉴스'], ['/events/', '📅', '행사'], ['/newsletter/', '📮', '뉴스레터'], ['/market/', '🛒', 'AI 마켓'], ['/submit/', '➕', 'AI 등록'],
              ['/advertise/', '📣', '광고·제휴'], ['/contact/', '✉️', '문의']];
     var st = document.createElement('style');
     st.textContent = '#amside{display:none}@media(min-width:1780px){#amside{display:block;position:fixed;left:18px;top:88px;width:186px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;border:1px solid #e6e8f0;border-radius:16px;padding:8px;z-index:20;box-shadow:0 4px 18px rgba(20,20,60,.05)}#amside a{display:flex;gap:9px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:#2a2a3a;font-size:14.5px}#amside a:hover{background:#f3f2ff}#amside a.on{background:#5b4cf0;color:#fff;font-weight:700}#amside hr{border:0;border-top:1px solid #eef0f6;margin:6px 4px}}';
