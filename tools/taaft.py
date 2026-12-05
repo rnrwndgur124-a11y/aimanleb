@@ -406,7 +406,7 @@ def checks(t):
          ('원화 요금', ('ok', '원화 요금표가 있어요(국내 카드 결제가 편해요)') if krw else (('no', '달러 결제 — 카드 해외 결제 수수료가 붙어요') if pr else ('na', '요금표 아직 확인 전'))),
          ('상업적 이용 확인', ('ok', '공식 약관·도움말로 확인 (%s)' % cu[3]) if cu else ('na', '아직 확인 전')),
          ('국산', ('ok', '국내 회사 — 한국어 고객센터·국내 결제') if t['nat'] == '한국' else ('no', '%s 회사' % t['nat'])),
-         ('쓰는 법', ('ok', '처음 써 보기 3단계·첫 요청문 있음') if GUIDE.get(t['s']) else ('na', '아직 준비 중'))]
+         ('쓰는 법', ('ok', '처음 써 보기 3단계·첫 요청문 있음') if GUIDE.get(t['s']) else ('na', '공식 사이트의 시작 안내를 보세요'))]
     return L
 _YTK = {'yt-plan', 'thumbnail', 'video-edit', 'clip', 'subtitle', 'dubbing', 'tts', 'voice-change', 'video', 'avatar', 'photo-to-video', 'music-video', 'ad-video', 'screen-record', 'song'}
 def _ytbox(t):
@@ -687,7 +687,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
         faq.append(('한국 회사가 만든 %s는?' % nm, ', '.join(_kr[:6]) + '.'))
     if _pr:
         faq.append(('%s 요금은 얼마예요?' % nm, ' / '.join('%s: %s' % (a, ', '.join('%s %s' % (p[0], p[1]) for p in b[:3])) for a, b in _pr[:4]) + ' (결제 전 공식 요금표 확인)'))
-    faq.append(('%s 몇 개나 있어요?' % nm, 'AI만렙에 정리된 것만 %d개예요. 그중 무료로 시작할 수 있는 게 %d개예요.' % (len(live), len(free))))
+    faq.append(('%s 몇 개나 있어요?' % nm, ('AI만렙에 정리된 것만 %d개예요. 그중 무료로 시작할 수 있는 게 %d개예요.' % (len(live), len(free)) if free else 'AI만렙에 정리된 것만 %d개예요. 지금은 모두 유료라, 무료 체험이 있는지 공식 사이트에서 먼저 확인해 보세요.' % len(live))))
     out.append(page('/task/%s/' % k, '%s 추천 %d가지 - %s무료·한국어 비교 (2026) | AI만렙' % (nm, len(live), (SEOK[k] + ' · ') if k in SEOK else ''),
                     ('%s %d가지를 무료 여부·한국어 지원·쓰임새로 비교. %s' % (nm, len(live), kw))[:150],
                     '<a href="/tasks/">할 일로 AI 찾기</a> › ' + E(nm), body, faq, '%s 추천' % nm))
@@ -832,7 +832,7 @@ mkb = ('<span class="meta" style="color:var(--brand);font-weight:700">🛒 오�
        'location.href="mailto:"+M+"?subject="+encodeURIComponent("[AI만렙 마켓 판매 신청] "+g(f,"n"))+"&body="+encodeURIComponent(b)};'
        'document.getElementById("mkw").onsubmit=function(ev){ev.preventDefault();var f=this;var b="원하는 AI: "+g(f,"w")+"\\n예산: "+g(f,"b")+"\\n기한: "+g(f,"t")+"\\n연락처: "+g(f,"e");'
        'location.href="mailto:"+M+"?subject="+encodeURIComponent("[AI만렙 마켓 구해요]")+"&body="+encodeURIComponent(b)}})();</script>')
-out.append(page('/market/', 'AI 마켓 — GPTs·프롬프트·자동화·AI 에이전트 사고팔기 | AI만렙', '내가 만든 GPTs·프롬프트·업무 자동화·AI 에이전트를 팔거나, 필요한 AI를 요청하세요. 오픈 기간 판매 등록 수수료 0원.', 'AI 마켓', mkb, [], 'AI 마켓 — AI 사고팔기'))
+out.append(page('/market/', 'AI 마켓 — GPTs·프롬프트·자동화·AI 에이전트 사고팔기 | AI만렙', '내가 만든 GPTs·프롬프트·업무 자동화·AI 에이전트를 팔거나, 필요한 AI를 요청하세요. 오픈 기간 판매 등록 수수료 0원.', 'AI 마켓', mkb, [], 'AI 마켓 — AI 사고팔기', noindex=not MARKET))  # 상품 0개(오픈 준비)일 땐 검색 제외: 빈 페이지로 보이지 않게(애드센스 기준)
 
 sm = open('sitemap.xml').read()
 add = ''.join('<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n' % (p, TODAY) for p in out if 'https://aimanleb.com' + p + '<' not in sm and p != '/saved/')
@@ -1581,8 +1581,8 @@ abody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">�
          '<p>AI만렙은 한국 사람이 <b>할 일·직업별로 AI를 찾고 비교하는</b> 사이트예요. 지금 AI %d개, 할 일 %d가지, 직업 %d개를 정리하고 계속 늘리고 있어요.</p>' % (len(LIVE), len(TASKS), len(ROLES))
          + '<h2>이런 분께 맞아요</h2><ul><li>한국 사용자에게 AI 서비스를 알리고 싶은 국내·해외 AI 회사</li><li>AI 강의·교육, AI 관련 행사를 알리고 싶은 곳</li><li>뉴스레터 구독자에게 신제품을 소개하고 싶은 곳</li></ul>'
          + '<h2>상품</h2><table class="ptb"><tr><td><b>무료 등록</b></td><td>AI 상세 페이지·할 일 페이지에 소개 (검토 후)</td><td class="r">무료</td></tr>'
-         '<tr><td><b>추천 자리</b></td><td>할 일 페이지 맨 위 · 첫 화면 소개 자리 (항상 「광고」 표시)</td><td class="r">준비 중</td></tr>'
-         '<tr><td><b>뉴스레터 스폰서</b></td><td>주간 「이번 주 AI 소식」 한 칸 소개</td><td class="r">준비 중</td></tr>'
+         '<tr><td><b>추천 자리</b></td><td>할 일 페이지 맨 위 · 첫 화면 소개 자리 (항상 「광고」 표시)</td><td class="r">메일 문의</td></tr>'
+         '<tr><td><b>뉴스레터 스폰서</b></td><td>주간 「이번 주 AI 소식」 한 칸 소개</td><td class="r">메일 문의</td></tr>'
          '<tr><td><b>제휴(가입 수수료)</b></td><td>AI 상세 페이지 「공식 사이트 열기」에 제휴 링크 연결 (「제휴 링크」 표시)</td><td class="r">수수료</td></tr><tr><td><b>회사 도입 연결</b></td><td>도입 상담 회사를 교육·도입 업체에 연결 (<a href="/business/">회사 AI 도입 상담</a>)</td><td class="r">소개비</td></tr><tr><td><b>행사 알림</b></td><td>AI 행사 일정 페이지 소개 (공식 확인되는 행사)</td><td class="r">무료</td></tr></table>'
          + '<h2 id="rule">원칙</h2><ul><li>돈을 받은 자리에는 항상 <b>「광고」</b>를 표시해요.</li><li>가입 수수료를 받는 링크에는 <b>「제휴 링크」</b>를 표시해요. 이용자가 내는 금액은 같아요.</li><li>무료 등록 순위·이용자 별점·순위 페이지는 돈으로 바꾸지 않아요.</li><li>사실과 다른 문구, 과장된 효능 문구는 싣지 않아요.</li></ul>'
          + '<p><a class="cta" href="mailto:rnrwndgur124@naver.com?subject=%5BAI%EB%A7%8C%EB%A0%99%20%EA%B4%91%EA%B3%A0%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98%5D">✉️ 광고·제휴 문의 메일</a><a class="cta g" href="/submit/">➕ 무료 등록 신청</a></p>'
