@@ -2350,7 +2350,7 @@ MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·
 mbody = ('<span class="meta" style="color:var(--brand);font-weight:700">☰ 전체 메뉴</span><h1>AI만렙 전체 메뉴</h1>'
          '<p>AI만렙의 모든 페이지로 가는 길을 한곳에 모았어요. 숫자는 %s 기준 실제 개수예요.</p>' % TODAY
          + ''.join('<section class="mgrp"><h2>%s</h2><div class="hg">%s</div></section>' % (g, ''.join(
-             '<a href="%s"><b>%s%s</b>%s</a>' % (u, E(n), (' <i>%s</i>' % E(c)) if c else '', ('<small>%s</small>' % E(dsc)) if dsc else '') for u, n, c, dsc in L)) for g, L in MENU))
+             '<a href="%s"><b>%s%s</b>%s</a>' % (u, E(n), (' <i style="white-space:nowrap">%s</i>' % E(c)) if c else '', ('<small>%s</small>' % E(dsc)) if dsc else '') for u, n, c, dsc in L)) for g, L in MENU))
 page('/menu/', 'AI만렙 전체 메뉴 - AI 찾기·비교·활용법·뉴스·혜택 한눈에', 'AI만렙의 모든 메뉴: 할 일로 AI 찾기(%d가지), AI 도구 %d개, AI 비교, 활용법 %d가지, 프롬프트 %d개, AI 뉴스·행사·혜택, AI 놀이터.' % (C['tasks'], C['ai'], C['how'], C['prompts']),
      '전체 메뉴', mbody, [], 'AI만렙 전체 메뉴')
 sm = open('sitemap.xml').read()
