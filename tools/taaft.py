@@ -270,7 +270,7 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>')
 
 from aiguide import G as GUIDE
-from editor import ED as EDITOR, TASK_ED, ROLE_ED
+from editor import ED as EDITOR, TASK_ED, ROLE_ED, LIST_ED, LIST_RULE
 from videos_data import VIDEOS, CHECKED as VCHECK
 
 
@@ -1644,8 +1644,11 @@ for ls_, ln, ld, lf in LISTS:
         continue
     for t in L:
         TLISTS.setdefault(t['s'], []).append((ls_, ln))
+    _le = LIST_ED.get(ls_)
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">📚 AI 모음집</span><h1>%s %d개</h1><p>%s</p>' % (E(ln), len(L), E(ld))
-            + '<ul class="tl2">' + ''.join(row(t) for t in L) + '</ul>'
+            + (('<section class="edn"><h2>🧑‍💼 편집자 안내 — 이 모음집 쓰는 법</h2><p>%s</p><p><b>먼저 써 볼 3개</b></p><ol>%s</ol>%s<p>⚠ %s</p></section>' % (E(_le['how']), ''.join('<li><b><a href="/tool/%s/">%s</a></b> — %s</li>' % (a, E(BY[a]['n'].split(' (')[0]), E(w)) for a, w in _le['picks'] if a in BY), ('<p><b>이 묶음에서 고르는 기준</b></p><ul>' + ''.join('<li>%s</li>' % E(x) for x in LIST_RULE[ls_]) + '</ul>') if ls_ in LIST_RULE else '', E(_le['note']))) if _le else '')
+            + '<ul class="tl2" id="tl">' + ''.join((row(t) if i < 12 else row(t).replace('<li', '<li data-lo="1"', 1)) for i, t in enumerate(L)) + '</ul>'
+            + (('<button type="button" class="lomore" onclick="document.getElementById(\'tl\').classList.add(\'all\');this.remove()">덜 알려진 AI %d개 더 보기 ↓</button><style>#tl:not(.all) li[data-lo]{display:none}.lomore{display:block;width:100%%;margin:-6px 0 18px;padding:12px;border:1px dashed #cfd3e4;border-radius:12px;background:#fafbff;color:#4b3fd0;font:inherit;font-weight:700;cursor:pointer}</style>' % (len(L) - 12)) if len(L) > 12 else '')
             + '<p><a class="cta g" href="/lists/">📚 다른 모음집</a><a class="cta g" href="/compare/?a=%s">⚖️ 위 3개 나란히 비교</a></p>' % ','.join(t['s'] for t in L[:3]) + NOTE + SAVEJS)
     page('/lists/%s/' % ls_, '%s %d개 - AI 모음집 | AI만렙' % (re.sub(r'^\W+\s*', '', ln), len(L)), ('%s %s' % (ld, ', '.join(t['n'] for t in L[:6])))[:150],
          '<a href="/lists/">AI 모음집</a> › %s' % E(re.sub(r'^\W+\s*', '', ln)), body, [('%s에는 어떤 게 있어요?' % re.sub(r'^\W+\s*', '', ln), ', '.join(t['n'] for t in L[:8]) + ' 등 %d개예요.' % len(L))], re.sub(r'^\W+\s*', '', ln))
