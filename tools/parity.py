@@ -777,11 +777,21 @@ for _t in LIVE:
 print('review blocks', _nrv)
 
 # ── /popular/ 인기 AI · 급상승 (AI만렙 조회 수 기준) ──
+_KRWHY = {'chatgpt': '처음 하나만 고른다면 여기서 시작하는 사람이 가장 많아요.', 'gemini': '구글 계정만 있으면 바로 쓰고, 안드로이드 폰과 이어져요.', 'claude': '긴 글 읽기 · 문장 다듬기에 강해서 일하는 사람이 많이 써요.',
+          'copilot': '윈도우 · 엣지에 들어 있어 따로 설치하지 않고 써요.', 'grok': 'X(옛 트위터) 화제와 최신 이야기를 빨리 다뤄요.', 'perplexity': '답마다 출처 링크가 달리는 검색형 AI예요.',
+          'adot': 'SKT의 휴대폰 비서 · 통화 요약으로 많이 써요.', 'notebooklm': '내 자료만으로 묻고 답하는 공부 · 정리용이에요.', 'wrtn': '한국어 화면의 무료 AI라 처음 쓰기 편해요.', 'genspark': '조사해서 보고서 · 슬라이드까지 만들어 주는 에이전트예요.'}
+_KRL = sorted(USERS.items(), key=lambda kv: -int(kv[1][0].replace(',', '').split('만')[0]))
+_KRPOP = ('<h2>🇰🇷 한국에서 가장 많이 쓰는 AI %d</h2><p>스마트폰 앱 이용자 표본조사(와이즈앱 · 리테일)로 본 한 달 이용자 수예요. AI만렙 조회 수와 달리 「실제로 매달 쓰는 사람」 기준이라, 어떤 AI가 대세인지 볼 때는 이 표가 가장 믿을 만해요. 웹으로만 쓰는 사람은 빠져 있어서 실제 이용자는 이보다 많을 수 있어요.</p>' % len(_KRL)
+           + '<div class="tw"><table class="rt2"><tr><th>순위</th><th>AI</th><th>한 달 이용자</th><th>왜 많이 쓰나</th></tr>'
+           + ''.join('<tr><td><b>%d</b></td><td><a href="/tool/%s/"><b>%s</b></a></td><td style="white-space:nowrap">%s<br><span class="small" style="color:#888">%s</span></td><td>%s</td></tr>' % (i + 1, k, E(BY[k]['n'].split(' (')[0]) if k in BY else k, E(v[0]), E(v[1]), E(_KRWHY.get(k, ''))) for i, (k, v) in enumerate(_KRL))
+           + '</table></div><p class="small" style="color:#777">출처: 와이즈앱 · 리테일 스마트폰 표본조사(월간 사용자 수). 조사 달이 AI마다 조금 다를 수 있어요. 더 자세한 숫자와 기준은 <a href="/stats/">AI 순위 · 통계</a>에 있어요.</p>'
+           + '<style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0}.rt2 th,.rt2 td{border-bottom:1px solid #eef0f6;padding:9px 6px;text-align:left;vertical-align:top}.rt2 th{color:#666;font-weight:600;font-size:13px}.tw{overflow-x:auto}</style>')
 _pb = (CSS + PCSS + '<style>.pop{list-style:none;padding:0;counter-reset:p}.pop li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eef0f6;padding:9px 2px}.pop li i{font-style:normal;font-weight:900;color:#5b4cf0;width:28px;text-align:right}'
        '.pop .ic{width:30px;height:30px;border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}.pop a{font-weight:700;text-decoration:none;color:inherit}.pop small{margin-left:auto;color:#888;white-space:nowrap}.pop .up{color:#e5484d;font-weight:700}</style>'
-       '<span class="meta" style="color:var(--brand);font-weight:700">🔥 인기 AI</span><h1>이번 주 인기 AI · 급상승 AI — AI만렙 이용자가 많이 본 순서</h1>' + '%%DATES%%'
+       '<span class="meta" style="color:var(--brand);font-weight:700">🔥 인기 AI</span><h1>인기 AI 순위 — 한국에서 가장 많이 쓰는 AI와 이번 주 많이 본 AI</h1>' + '%%DATES%%'
        + '<p>AI만렙에서 최근 7일 동안 <b>많이 본 AI</b>와, 최근 이틀 사이 <b>갑자기 많이 보기 시작한 AI</b>예요. 누가 봤는지는 저장하지 않고 날짜별 조회 수만 세요. 광고로 순서를 바꾸지 않아요.</p>'
-       + '<h2>🔥 이번 주 많이 본 AI</h2><ol class="pop" id="pw"><li>불러오는 중…</li></ol>'
+       + _KRPOP
+       + '<h2>🔥 이번 주 AI만렙에서 많이 본 AI</h2><ol class="pop" id="pw"><li>불러오는 중…</li></ol>'
        + '<h2>📈 급상승 AI</h2><ol class="pop" id="pu"><li>불러오는 중…</li></ol>'
        + '<p class="small" style="color:#777">조회 수가 아직 적을 때는 순위가 크게 흔들릴 수 있어요. 별점 순위는 <a href="/rated/">이용자 별점 순위</a>, 투표 순위는 <a href="/rank/">한국인이 뽑은 AI 순위</a>에서 볼 수 있어요.</p>'
        + '<script>(function(){var B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/",n=Math.floor((Date.now()+324e5)/864e5),ds=[];for(var i=0;i<7;i++)ds.push(new Date((n-i)*864e5).toISOString().slice(0,10));'
@@ -792,7 +802,7 @@ _pb = (CSS + PCSS + '<style>.pop{list-style:none;padding:0;counter-reset:p}.pop 
        + 'var u=Object.keys(rec).filter(function(s){return rec[s]>=2}).map(function(s){var base=(old[s]||0)/5*2;return[s,rec[s]-base]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,10);'
        + 'document.getElementById("pu").innerHTML=u.length?u.map(function(x,i){return row(x[0],i,"<span class=\\"up\\">▲ 최근 2일 "+rec[x[0]]+"</span>")}).join(""):"<li>아직 급상승 AI가 없어요.</li>"})})();</script>'
        + GCSS)
-page('/popular/', '인기 AI 순위 - 이번 주 많이 본 AI · 급상승 AI (매일 갱신) | AI만렙',
+page('/popular/', '인기 AI 순위 2026 - 한국에서 가장 많이 쓰는 AI · 이번 주 많이 본 AI | AI만렙',
      'AI만렙 이용자가 최근 7일 동안 많이 본 AI와 급상승 AI. 날짜별 조회 수만 세며 광고로 순서를 바꾸지 않아요.',
      '인기 AI', _pb, [('순위는 어떻게 정해요?', 'AI만렙에서 각 AI 상세 페이지를 본 횟수를 날짜별로 세서 최근 7일을 합쳐요. 같은 사람이 같은 페이지를 여러 번 열어도 한 번 방문(세션)에 한 번만 세요.')], '인기 AI 순위')
 _addsm('/popular/')
