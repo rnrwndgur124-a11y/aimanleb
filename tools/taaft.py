@@ -483,9 +483,9 @@ def hero(t, sims):
             meta.append('<a href="#video">🎬 공식 영상</a>')
     if t['add']:
         meta.append('AI만렙 등록 %s' % t['add'].replace('-', '.'))
-    btn = ('<div class="thb"><a class="cta go" href="/go/%s/" target="_blank" rel="nofollow noopener%s">%s</a><button class="svbig" data-sv="%s">☆ 보관함에 저장</button></div>%s'
+    btn = ('<div class="thb"><a class="cta go" href="/go/%s/" target="_blank" rel="nofollow noopener%s">%s</a><button class="svbig" data-sv="%s">☆ 보관함에 저장</button>%s</div>'
            % (t['s'], ' sponsored' if AFF.get(t['s']) else '', '📱 앱스토어에서 받기 ↗' if 'apps.apple.com' in t['url'] else '써 보기 ↗', t['s'],
-              '<p class="small" style="margin:4px 0 0;color:#666">📱 아이폰 앱스토어로 연결돼요. 안드로이드 버전은 플레이스토어에서 같은 이름으로 찾아 확인하세요.</p>' if 'apps.apple.com' in t['url'] else '')) if not dead else ''
+              '<p class="small" style="margin:6px 0 0;color:#666;max-width:230px">📱 아이폰 앱스토어로 연결돼요. 안드로이드 버전은 플레이스토어에서 같은 이름으로 찾아 확인하세요.</p>' if 'apps.apple.com' in t['url'] else '')) if not dead else ''
     return ('<div class="th3"><span class="ic" style="background:%s" data-l="%s" aria-hidden="true"></span><div class="thm"><h1>%s</h1><p class="thd">%s</p><div class="thc">%s</div><div class="thx">%s</div></div>%s</div>'
             % (color(t['s']), E(t['n'][0]), E(t['n']), E(t['d']), ch, ' · '.join(meta), btn))
 def side(t, sims, vsl):
@@ -509,7 +509,7 @@ THCSS = ('<style>.th3{display:flex;gap:16px;align-items:flex-start;margin:4px 0 
          '.th3 .thc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.th3 .thc .bg{margin:0}.th3 .bg.rk{background:#fffbeb;color:#92400e;border:1px solid #fde68a;font-weight:700;text-decoration:none}.th3 .bg.kr{background:#eef6ff;color:#1d4ed8}'
          '.th3 .thx{font-size:13.5px;color:#666}.th3 .thx a{display:inline-block}.th3 .thc .bg{max-width:100%;white-space:normal;overflow-wrap:anywhere}.th3 .thx a{color:#5b4cf0;text-decoration:none}.th3 .hrt{color:#b7791f!important}'
          '.th3 .thb{display:flex;flex-direction:column;gap:8px;flex:none;min-width:170px}.th3 .thb .cta{margin:0;text-align:center;font-size:18px;padding:14px 22px}.th3 .thb .svbig{margin:0}'
-         '@media(max-width:700px){.th3{flex-wrap:wrap}.th3>.ic{width:56px;height:56px;font-size:24px}.th3 h1{font-size:26px}.th3 .thm{flex-basis:calc(100% - 72px)}.th3 .thb{flex-direction:row;width:100%}.th3 .thb .cta{flex:1}.th3 .thb .svbig{flex:none}}'
+         '@media(max-width:700px){.th3{flex-wrap:wrap}.th3>.ic{width:56px;height:56px;font-size:24px}.th3 h1{font-size:26px}.th3 .thm{flex-basis:calc(100% - 72px)}.th3 .thb{flex-direction:row;flex-wrap:wrap;width:100%}.th3 .thb>p{flex-basis:100%;max-width:none!important}.th3 .thb .cta{flex:1}.th3 .thb .svbig{flex:none}}'
          '.tps{display:none}.tps .sbx{border:1px solid #e3e5f0;border-radius:16px;padding:12px 14px;margin-bottom:14px;background:#fff}.tps h3{margin:0 0 8px;font-size:16px}'
          '.tps ul{list-style:none;margin:0;padding:0}.tps li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0f1f6}.tps li:last-child{border:0}'
          '.tps li .ic{width:28px;height:28px;border-radius:8px;font-size:13px;flex:none}.tps li a{flex:1;min-width:0;font-weight:700;text-decoration:none;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tps li .bg{margin:0;font-size:12px}'
