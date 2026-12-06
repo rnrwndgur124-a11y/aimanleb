@@ -401,3 +401,13 @@ header.top{background:rgba(9,10,16,.96)!important}
 .home4 a[href^="/vs/"]{color:#D6D9E5!important}
 .home4 .hvsr a{background:rgba(255,255,255,.05)!important;color:#D6D9E5!important;border:1px solid rgba(255,255,255,.12)!important}
 .home4 #tpH>div[style*="pre-wrap"]{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.12)!important;color:#D6D9E5!important}
+/* 2차: 본문 페이지 */
+body:not(:has(.home4)){background:linear-gradient(180deg,#F3F1FF 0,#F8F8FC 280px,#fff 640px) no-repeat,#fff}
+.bg.u{background:#0B0C12!important;color:#fff!important;font-weight:700;text-decoration:none}
+.th3 h1{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.th3 .ic{box-shadow:0 10px 24px -10px rgba(91,76,240,.55)}
+.thc .bg{font-size:12.5px}
+.svbig{background:#fff!important;border:1px solid #E4E6EE!important;color:#0B0C12!important;border-radius:12px!important}
+.svbig:hover{border-color:#B9B2FF!important}
+.tps>div,.tps section{border-radius:16px!important;border-color:#ECEDF3!important;box-shadow:0 1px 2px rgba(16,18,32,.04)}
+.srt button.on,#amlf button.on{background:#0B0C12!important;border-color:#0B0C12!important;color:#fff!important}

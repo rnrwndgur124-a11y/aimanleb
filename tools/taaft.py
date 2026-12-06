@@ -113,6 +113,9 @@ def _is_new(t):
 
 def row(t, show_tasks=True):
     b = '<span class="bg %s">%s</span>%s' % (FCLS[t['fr']], FREE[t['fr']], ko_badge(t))
+    _U = globals().get('USERS', {})
+    if t['s'] in _U:
+        b = '<span class="bg u" title="와이즈앱·리테일 %s 월간 한국 이용자">🇰🇷 한 달 %s</span>' % (_U[t['s']][1], E(_U[t['s']][0])) + b
     if _is_new(t):
         b = '<span class="bg nw" title="어제·오늘 AI만렙에 새로 들어온 AI">🆕 NEW</span>' + b
     _lp = low_price(t['s']) if price_date(t['s']) else ''
@@ -459,7 +462,8 @@ def hero(t, sims):
     """해외 1등식 머리: 아이콘·이름·한 줄 설명·칩·별점·확인 수 + 오른쪽 큰 써 보기 버튼"""
     dead = t['st'].startswith('서비스 종료')
     _tk = tasks_of(t)
-    ch = ''.join('<a class="bg t" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in _tk[:2])
+    ch = ('<a class="bg u" href="/stats/" title="와이즈앱·리테일 %s 월간 한국 이용자">🇰🇷 한 달 %s 사용</a>' % (USERS[t['s']][1], E(USERS[t['s']][0]))) if t['s'] in USERS else ''
+    ch += ''.join('<a class="bg t" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in _tk[:2])
     ch += '<span class="bg %s">%s</span>' % (FCLS[t['fr']], FREE[t['fr']])
     ch += ko_badge(t)
     _lp = low_price(t['s']) if price_date(t['s']) else ''
