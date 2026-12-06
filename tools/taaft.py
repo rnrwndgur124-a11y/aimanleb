@@ -258,7 +258,7 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>')
 
 from aiguide import G as GUIDE
-from editor import ED as EDITOR
+from editor import ED as EDITOR, TASK_ED
 from videos_data import VIDEOS, CHECKED as VCHECK
 
 
@@ -670,7 +670,7 @@ def _tstat(live):
     import datetime as _dt
     _w = (_dt.date.fromisoformat(TODAY) - _dt.timedelta(days=6)).isoformat()
     c = [('🆓 무료로 시작', len([t for t in live if t['fr'] == 'Y'])), ('🇰🇷 국산', len([t for t in live if t['nat'] == '한국'])),
-         ('한국어 잘 됨', len([t for t in live if ko_lv(t) >= 2])), ('🆕 최근 7일 새로', len([t for t in live if t['add'] >= _w]))]
+         ('한국어 잘 됨', len([t for t in live if ko_lv(t) >= 2]))]  # 「최근 7일 새로」 개수 칩은 뺌(대량으로 찍어 낸 목록처럼 보임, 2026-12-06)
     _q = {'🆓 무료로 시작': 'free', '🇰🇷 국산': 'kr', '한국어 잘 됨': 'ko'}
     return ('<div class="tst">' + ''.join((('<button type="button" data-q="%s" title="눌러서 이 AI만 목록에서 보기"><b>%d</b>%s</button>' % (_q[l], n, l)) if (l in _q and len(live) >= 8 and n < len(live)) else '<span><b>%d</b>%s</span>' % (n, l)) for l, n in c if n) + '</div>'
             '<style>.tst{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.tst span,.tst button{background:#f4f3ff;border:1px solid #e3e0ff;border-radius:10px;padding:5px 10px;font-size:13px;color:#444;font-family:inherit}.tst button{cursor:pointer;text-decoration:underline dotted #b9b2ff}.tst button:hover{background:#e9e6ff}.tst b{color:#5b4cf0;font-size:15px;margin-right:4px}</style>'
@@ -690,6 +690,7 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
     rel = [(k2, v) for k2, v in TASKS.items() if v[1] == grp and k2 != k]
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s %s · 2026년 12월</span><h1>%s 추천 %d가지</h1>' % (ic, E(grp), E(nm), len(live)) + _tstat(live)
             + '<p><strong>한 줄 요약</strong>: %s</p>' % (('무료로 바로 시작할 수 있는 건 ' + ', '.join((('<b style="white-space:nowrap">%s</b>' if len(x.split(' (')[0]) <= 14 else '<b>%s</b>') % E(x.split(' (')[0])) for x in free[:4]) + (' 등이에요.' if len(free) > 4 else iye(free[3 if len(free)>3 else len(free)-1]) + '.')) if free else '대부분 무료 맛보기 뒤 유료예요. 먼저 맛보기로 결과를 확인해 보세요.')
+            + ((lambda d: '<section class="edn"><h2>🧑‍💼 편집자 결론 — 이 일엔 이것부터</h2><ol>' + ''.join('<li><b><a href="/tool/%s/">%s</a></b> — %s</li>' % (sl, E(nm), E(why)) for sl, nm, why in d['picks']) + '</ol><p><b>알아 둘 것</b> %s</p><p class="small" style="color:#777">공식 자료와 서비스 특징을 바탕으로 쓴 AI만렙의 판단이에요(광고 · 제휴와 무관).</p></section>' % d['note']+ '<style>.edn{border:2px solid #e3e0ff;background:#fbfaff;border-radius:16px;padding:4px 16px 8px;margin:14px 0}.edn h2{margin-top:12px}.edn ol{line-height:1.7}</style>')(TASK_ED[k]) if k in TASK_ED else '')
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
             + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
             + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
