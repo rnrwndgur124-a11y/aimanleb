@@ -411,3 +411,4 @@ body:not(:has(.home4)){background:linear-gradient(180deg,#F3F1FF 0,#F8F8FC 280px
 .svbig:hover{border-color:#B9B2FF!important}
 .tps>div,.tps section{border-radius:16px!important;border-color:#ECEDF3!important;box-shadow:0 1px 2px rgba(16,18,32,.04)}
 .srt button.on,#amlf button.on{background:#0B0C12!important;border-color:#0B0C12!important;color:#fff!important}
+.edn{padding:16px 18px!important}.edn h2{margin-top:0!important}.edn ol,.edn ul{padding-left:22px}
