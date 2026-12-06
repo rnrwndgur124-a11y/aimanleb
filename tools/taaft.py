@@ -2400,7 +2400,7 @@ if TODAY < '2027-02-01':
 _nw = len([t for t in LIVE if t['add'] and _dd(t['add']) <= 7])
 WEEK = ('<section class="hfeed"><h2>🔄 이번 주 바뀐 것</h2><p class="small">「공식 변경」은 서비스가 발표한 날, 「AI만렙 확인」은 우리가 공식 자료를 다시 확인한 날이에요. 이번 주 새로 들어온 AI는 <a href="/new/">%d개</a>예요.</p><ul>%s</ul>'
         '<p style="text-align:center"><a class="cta g" href="/changes/">문 닫거나 바뀐 AI 전체</a> <a class="cta g" href="/commercial/">상업적 이용 정리</a></p></section>' % (_nw, ''.join(x[1] for x in _wk[:8]))) if _wk else ''
-HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>⚡ 방금 들어온 AI · 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
+HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>📰 오늘의 AI 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
        '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section>' + WEEK
        + '<section class="hub"><h2>📂 AI만렙 모아 보기</h2><p class="hubs">숫자는 %d월 %d일 기준 실제 개수예요(페이지를 만들 때 자동으로 셉니다). 모든 메뉴는 <a href="/menu/">☰ 전체 메뉴</a>에 있어요. <b>AI만렙 공식 확인</b>: 요금 %d개 · 상업적 이용 조건 %d개 (등록 AI %d개 중, 30일 지나면 재확인 표시)</p><div class="hg">' % (TODAY_D.month, TODAY_D.day, len([1 for _s in PRICE if price_date(_s)]), len(CU), len([t for t in T if not t['st'].startswith('서비스 종료')]))
        + ''.join('<a href="%s"><b>%s %s%s</b><span>%s</span></a>' % (u, ic, E(n), (' <small>%s</small>' % E(c)) if c else '', E(dsc)) for u, ic, n, c, dsc in HUBL)

@@ -694,7 +694,17 @@ for _t in LIVE:
     open(_f, 'w', encoding='utf-8').write(_h); _nfit += 1
 print('fit blocks', _nfit)
 
-# ── 첫 화면 「분야별 TOP 3」 ──
+# ── 첫 화면 「분야별 TOP 3」 ── 12/6: 자동 점수 대신 편집자가 「처음 하나만 고른다면」 기준으로 고름(이유 한 줄)
+_GPICK = {
+    '글쓰기·대화': [('chatgpt', '뭐든 처음 물어볼 때'), ('claude', '긴 글 읽고 다듬기'), ('wrtn', '한국어 화면, 무료로 편하게')],
+    '공부·검색': [('perplexity', '출처 달린 검색'), ('notebooklm', '내 자료만으로 묻고 공부'), ('liner', '논문 · 학술 자료 찾기')],
+    '이미지·디자인': [('gemini', '말로 그리고 말로 고치기'), ('miricanvas', '한국어 카드뉴스 · 상세페이지'), ('canva', '템플릿으로 SNS 디자인')],
+    '영상': [('capcut', '무료 편집 · 자동 자막'), ('vrew', 'PC로 말하는 영상 자막 · 컷 편집'), ('kling', '글 · 사진으로 짧은 영상')],
+    '목소리·음악': [('typecast', '한국어 내레이션'), ('elevenlabs', '여러 나라 말 더빙'), ('suno', '노래 한 곡 통째로')],
+    '업무': [('clovanote', '회의 녹음 → 회의록'), ('gamma', '발표 자료 초안'), ('notion-ai', '문서 · 메모 정리')],
+    '코딩': [('claude-code', '내 컴퓨터 코드를 직접 고치기'), ('github-copilot', '편집기 안 자동 완성'), ('replit', '설치 없이 앱 만들어 공개')],
+    '한국 AI': [('papago', '번역 · 여행 회화'), ('kanana-talk', '카톡 안 약속 · 일정 비서'), ('adot', '통화 요약 · 휴대폰 비서')],
+}
 _GB = []
 for _g in GROUPS:
     _ks = [k for k, v in TASKS.items() if v[1] == _g]
@@ -706,15 +716,19 @@ for _g in GROUPS:
             _cnt += 1
             if _tt and _tt[0] in _ks:
                 _pool[_t['s']] = _t
+    if _g in _GPICK:
+        _GB.append('<div class="gt"><a class="gh" href="/tasks/#%s">%s <i>%d</i></a><ol>%s</ol></div>' % (
+            E(_g), E(_g), _cnt, ''.join('<li><a href="/tool/%s/">%s</a> <span>%s</span><br><small>%s</small></li>' % (_s2, E(BY[_s2]['n'].split(' (')[0]), E(FREE[BY[_s2]['fr']]), E(_w2)) for _s2, _w2 in _GPICK[_g] if _s2 in BY)))
+        continue
     if len(_pool) < 3:
         continue
     _top = rank(list(_pool.values()))[:3]
     _GB.append('<div class="gt"><a class="gh" href="/tasks/#%s">%s <i>%d</i></a><ol>%s</ol></div>' % (
         E(_g), E(_g), _cnt, ''.join('<li><a href="/tool/%s/">%s</a> <span>%s</span></li>' % (t['s'], E(t['n']), E(FREE[t['fr']])) for t in _top)))
-_GT = ('<!--GTOP--><section class="gtop"><style>.gtop{max-width:980px;margin:0 auto 18px;padding:0 2px}.gtop h2{font-size:19px;margin:6px 0 8px;color:inherit}.gtop .w{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}'
+_GT = ('<!--GTOP--><section class="gtop"><style>.gtop{max-width:980px;margin:0 auto 18px;padding:0 2px}.gtop h2{font-size:19px;margin:6px 0 8px;color:inherit}.gtop .w{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px}@media(max-width:520px){.gtop .gt{padding:9px 9px}.gtop ol{padding-left:16px}.gtop li{font-size:14px}}'
        '.gtop .gt{border:1px solid #e3e5f0;border-radius:14px;padding:10px 12px;background:#fff;color:#1d1d2b;text-align:left}.gtop .gh{font-weight:800;text-decoration:none;color:#1d1d2b}.gtop .gh i{font-style:normal;color:#5b4cf0;font-size:13px}'
-       '.gtop ol{margin:6px 0 0;padding-left:20px}.gtop li{margin:2px 0;font-size:14.5px}.gtop li a{color:#1d1d2b;font-weight:600;text-decoration:none}.gtop li span{font-size:12px;color:#888;white-space:nowrap}.gtop p{font-size:12.5px;color:#888;margin:6px 2px 0;text-align:left}</style>'
-       '<h2>📊 분야별 TOP 3</h2><div class="w">' + ''.join(_GB) + '</div><p>무료 여부·한국어·AI만렙이 확인한 정보로 정한 순서예요. 돈을 받고 바꾸지 않아요. <a href="/criteria/">기준 보기</a></p></section><!--/GTOP-->')
+       '.gtop ol{margin:6px 0 0;padding-left:20px}.gtop li{margin:3px 0;font-size:14.5px;line-height:1.35}.gtop li small{font-size:12.5px;color:#666}.gtop li a{color:#1d1d2b;font-weight:600;text-decoration:none}.gtop li span{font-size:12px;color:#888;white-space:nowrap}.gtop p{font-size:12.5px;color:#888;margin:6px 2px 0;text-align:left}</style>'
+       '<h2>📊 분야별 편집자 추천 3</h2><div class="w">' + ''.join(_GB) + '</div><p>AI만렙 편집자가 「이 분야에서 처음 하나만 고른다면」 기준으로 고른 3개예요. 돈을 받고 바꾸지 않아요. 고른 이유는 각 AI의 「편집자 의견」에 있어요. <a href="/criteria/">기준 보기</a></p></section><!--/GTOP-->')
 _hh = open('index.html', encoding='utf-8').read()
 _hh = re.sub(r'<!--GTOP-->.*?<!--/GTOP-->', '', _hh, flags=re.S)
 if '<!--/DAILY-->' in _hh:
@@ -1730,9 +1744,9 @@ def _tf_row(t, i=None):
             % (t['s'], color(t['s']), E(t['n'][:1]), t['s'], E(t['n']), '<span class="nw">NEW</span>' if nw else '', '<span class="kr">국산</span>' if t['nat'] == '한국' else '',
                E(t['d']), chips, t['s'], E(t['n']), t['s']))
 _tf_live = [t for t in LIVE if not t['st'].startswith('서비스 종료')]
-_tf_new = sorted(_tf_live, key=lambda t: (t['add'] or '', t['s']), reverse=True)[:15]
-_tf_free = [t for t in _tf_live if t['fr'] == 'Y' and t['ko'] == 'Y'][:15]
-_tf_kr = sorted([t for t in _tf_live if t['nat'] == '한국'], key=lambda t: (t['add'] or ''), reverse=True)[:15]
+_tf_new = sorted(_tf_live, key=lambda t: (t['add'] or '', t['s']), reverse=True)[:8]
+_tf_free = [t for t in _tf_live if t['fr'] == 'Y' and t['ko'] == 'Y'][:8]
+_tf_kr = sorted([t for t in _tf_live if t['nat'] == '한국'], key=lambda t: (t['add'] or ''), reverse=True)[:8]
 _TFT = [('new', '🆕 새로 나온 AI', _tf_new, '/new/', '새로 들어온 AI 전체'), ('pop', '🔥 많이 본 AI', [], '/popular/', '인기 AI 순위 전체'),
         ('free', '🆓 무료 · 한국어', _tf_free, '/free/', '무료 AI 전체'), ('kr', '🇰🇷 국산 AI', _tf_kr, '/lists/korean-made/', '국산 AI 전체')]
 _top_tasks = [k for k in ('ppt', 'subtitle', 'image', 'translate', 'shorts', 'meeting', 'excel', 'tts', 'blog', 'video', 'resume', 'song') if k in TASKS]
@@ -1752,7 +1766,7 @@ _TFB = ('<!--TFEED--><section class="tfx" aria-label="AI 목록"><style>'
         '.tfs{display:grid;gap:12px}.tfs>div{background:#fff;border:1px solid #e6e8f2;border-radius:16px;padding:12px 14px;color:#1d1d2b}.tfs h3{margin:0 0 8px;font-size:16px}'
         '.tfs ul{list-style:none;margin:0;padding:0}.tfs li{padding:5px 0;border-bottom:1px solid #f3f4f8;font-size:14.5px}.tfs li:last-child{border-bottom:0}.tfs a{color:#1d1d2b;text-decoration:none}.tfs a:hover{color:#5b4cf0}'
         '.tfs .nl{background:linear-gradient(135deg,#5b4cf0,#7c3aed);color:#fff;border:0}.tfs .nl a.b{display:inline-block;margin-top:8px;background:#fff;color:#5b4cf0;font-weight:800;border-radius:10px;padding:8px 12px}'
-        '@media(max-width:520px){.tfx{padding:0}.tfm{padding:4px 10px 10px}.tfn{margin:0 -10px}.tfx .tr{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px}.tfx .ti{width:40px;height:40px}.tfx .ta{grid-column:2;flex-direction:row;align-items:center;margin-top:6px}.tfx .ta .go{padding:6px 10px;font-size:13px}.tfx .ta .sv{height:30px}}'
+        '@media(max-width:900px){.tfs .tyt{display:none}}@media(max-width:520px){.tfx{padding:0}.tfm{padding:4px 10px 10px}.tfn{margin:0 -10px}.tfx .tr{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px}.tfx .ti{width:40px;height:40px}.tfx .ta{grid-column:2;flex-direction:row;align-items:center;margin-top:6px}.tfx .ta .go{padding:6px 10px;font-size:13px}.tfx .ta .sv{height:30px}}'
         '</style><div class="tfg"><div class="tfm"><div class="tfn" role="tablist">'
         + ''.join('<button type="button" role="tab" data-t="%s"%s>%s</button>' % (k, ' class="on" aria-selected="true"' if i == 0 else ' aria-selected="false"', n) for i, (k, n, L, u, ut) in enumerate(_TFT))
         + '</div>'
@@ -1760,7 +1774,7 @@ _TFB = ('<!--TFEED--><section class="tfx" aria-label="AI 목록"><style>'
         + '</div><aside class="tfs">'
         + '<div class="nl"><h3>📮 매주 새로 나온 AI 3분 요약</h3><p style="margin:0;font-size:14px;opacity:.92">새 AI · 요금 변경 · 무료 혜택만 골라 보내 드려요.</p><a class="b" href="/newsletter/">무료로 받아 보기</a></div>'
         + '<div><h3>🔎 많이 찾는 할 일</h3><ul>' + ''.join('<li><a href="/task/%s/">%s %s</a></li>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in _top_tasks[:8]) + '</ul><a class="tfa" href="/tasks/" style="padding-top:6px">할 일 %d가지 전체 →</a></div>' % len(TASKS)
-        + '<div><h3>📺 유튜버 도구</h3><ul><li><a href="/youtube-monetization-check/">💰 수익 창출 조건 계산기</a></li><li><a href="/hook-maker/">🎣 쇼츠 첫 문장 만들기</a></li><li><a href="/script-length/">⏱ 대본 길이 계산기</a></li><li><a href="/thumbnail-preview/">🖼 썸네일 글자 미리보기</a></li><li><a href="/youtube/">🎬 유튜브 AI 센터</a></li></ul></div>'
+        + '<div class="tyt"><h3>📺 유튜버 도구</h3><ul><li><a href="/youtube-monetization-check/">💰 수익 창출 조건 계산기</a></li><li><a href="/hook-maker/">🎣 쇼츠 첫 문장 만들기</a></li><li><a href="/script-length/">⏱ 대본 길이 계산기</a></li><li><a href="/thumbnail-preview/">🖼 썸네일 글자 미리보기</a></li><li><a href="/youtube/">🎬 유튜브 AI 센터</a></li></ul></div>'
         + '<div><h3>⚖️ 많이 보는 비교</h3><ul><li><a href="/vs/chatgpt-vs-gemini/">챗GPT vs 제미나이</a></li><li><a href="/vs/chatgpt-vs-claude/">챗GPT vs 클로드</a></li><li><a href="/vs/capcut-vs-vrew/">캡컷 vs 브루</a></li><li><a href="/vs/canva-vs-miricanvas/">캔바 vs 미리캔버스</a></li><li><a href="/vs/suno-vs-udio/">수노 vs 유디오</a></li></ul></div>'
         + '</aside></div>'
         + '<script>(function(){var R=document.querySelector(".tfx");if(!R)return;var done=false;'
@@ -1769,7 +1783,7 @@ _TFB = ('<!--TFEED--><section class="tfx" aria-label="AI 목록"><style>'
           'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}'
           'function pop(){var B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/views/",n=Math.floor((Date.now()+324e5)/864e5),ds=[];for(var i=0;i<7;i++)ds.push(new Date((n-i)*864e5).toISOString().slice(0,10));'
           'Promise.all([fetch("/assets/ai-index.json").then(function(r){return r.json()})].concat(ds.map(function(d){return fetch(B+d+".json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})}))).then(function(X){var I=X[0],wk={};'
-          'X.slice(1).forEach(function(m){if(!m)return;Object.keys(m).forEach(function(s){if(I[s]&&typeof m[s]==="number")wk[s]=(wk[s]||0)+m[s]})});var L=Object.keys(wk).sort(function(a,b){return wk[b]-wk[a]}).slice(0,15);'
+          'X.slice(1).forEach(function(m){if(!m)return;Object.keys(m).forEach(function(s){if(I[s]&&typeof m[s]==="number")wk[s]=(wk[s]||0)+m[s]})});var L=Object.keys(wk).sort(function(a,b){return wk[b]-wk[a]}).slice(0,8);'
           'var F={"Y":["f","무료로 시작"],"L":["l","무료 맛보기"],"N":["p","유료"]};var o=R.querySelector(\'.tfp[data-p="pop"] .tfl\');'
           'o.innerHTML=L.length?L.map(function(s){var t=I[s],f=F[t[3]]||F.L;return\'<li class="tr"><a class="ti" href="/tool/\'+s+\'/" style="background:\'+t[6]+\'" aria-hidden="true" tabindex="-1">\'+esc(t[0].charAt(0))+\'</a><div class="tb"><div class="th"><a class="tn" href="/tool/\'+s+\'/">\'+esc(t[0])+\'</a>\'+(t[5]==="한국"?\'<span class="kr">국산</span>\':"")+\'</div><p class="td">\'+esc(t[2])+\'</p><div class="tc"><span class="c \'+f[0]+\'">\'+f[1]+\'</span><span class="c">이번 주 조회 \'+wk[s]+\'</span></div></div><div class="ta"><a class="go" href="/go/\'+s+\'/" target="_blank" rel="nofollow noopener">써 보기 ↗</a></div></li>\'}).join(""):\'<li class="tr">조회 기록이 쌓이는 중이에요.</li>\'})}'
           'try{var S=JSON.parse(localStorage.getItem("am_saved")||"[]");R.querySelectorAll(".sv").forEach(function(b){if(S.indexOf(b.dataset.sv)>=0)b.textContent="★";b.addEventListener("click",function(){var S2;try{S2=JSON.parse(localStorage.getItem("am_saved")||"[]")}catch(e){S2=[]}var k=b.dataset.sv,i=S2.indexOf(k);if(i>=0)S2.splice(i,1);else S2.push(k);try{localStorage.setItem("am_saved",JSON.stringify(S2))}catch(e){}b.textContent=i>=0?"☆":"★"})})}catch(e){}'

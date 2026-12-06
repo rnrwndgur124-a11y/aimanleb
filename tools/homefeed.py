@@ -17,7 +17,7 @@ def color(s):
     return COLORS[sum(map(ord, s)) % len(COLORS)]
 
 
-def build_items(live, tasks, news, today_d, n=8):
+def build_items(live, tasks, news, today_d, n=5):
     def ndate(s):
         m = re.match(r'(\d+)월 (\d+)일', s or '')
         if not m:
@@ -29,7 +29,8 @@ def build_items(live, tasks, news, today_d, n=8):
         k = (today_d - datetime.date.fromisoformat(d)).days
         return '오늘' if k <= 0 else '어제' if k == 1 else '%d일 전' % k
 
-    feed = [('t', t['add'], t, i) for i, t in enumerate(live) if t['add']] + [('n', ndate(x['date']), x, i) for i, x in enumerate(news) if ndate(x['date'])]
+    # 새 AI는 바로 위 「새로 나온 AI」 탭에 이미 있으니 여기엔 소식만(12/6 첫 화면 줄이기)
+    feed = [('n', ndate(x['date']), x, i) for i, x in enumerate(news) if ndate(x['date'])]
     feed.sort(key=lambda z: (z[1], z[0] == 't', z[3] if z[0] == 't' else -z[3]), reverse=True)
     items = []
     for kind, d, x, _ in feed[:n]:
