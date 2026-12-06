@@ -1739,6 +1739,8 @@ def _tf_row(t, i=None):
         chips += '<span class="c">한국어 잘 됨</span>'
     if lp:
         chips += '<span class="c">💰 %s부터</span>' % E(lp)
+    if t['s'] in USERS:
+        chips = '<span class="c u">🇰🇷 한 달 %s</span>' % E(USERS[t['s']][0]) + chips
     return ('<li class="tr"><a class="ti" href="/tool/%s/" style="background:%s" aria-hidden="true" tabindex="-1">%s</a><div class="tb"><div class="th"><a class="tn" href="/tool/%s/">%s</a>%s%s</div>'
             '<p class="td">%s</p><div class="tc">%s</div></div><div class="ta"><button class="sv" data-sv="%s" aria-label="%s 보관함에 저장">☆</button><a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener">써 보기 ↗</a></div></li>'
             % (t['s'], color(t['s']), E(t['n'][:1]), t['s'], E(t['n']), '<span class="nw">NEW</span>' if nw else '', '<span class="kr">국산</span>' if t['nat'] == '한국' else '',
@@ -1747,7 +1749,8 @@ _tf_live = [t for t in LIVE if not t['st'].startswith('서비스 종료')]
 _tf_new = sorted(_tf_live, key=lambda t: (t['add'] or '', t['s']), reverse=True)[:8]
 _tf_free = [t for t in _tf_live if t['fr'] == 'Y' and t['ko'] == 'Y'][:8]
 _tf_kr = sorted([t for t in _tf_live if t['nat'] == '한국'], key=lambda t: (t['add'] or ''), reverse=True)[:8]
-_TFT = [('new', '🆕 새로 나온 AI', _tf_new, '/new/', '새로 들어온 AI 전체'), ('pop', '🔥 많이 본 AI', [], '/popular/', '인기 AI 순위 전체'),
+_tf_hot = rank(_tf_live)[:8]
+_TFT = [('hot', '🔥 많이 쓰는 AI', _tf_hot, '/popular/', '인기 AI 전체'), ('new', '🆕 새로 나온 AI', _tf_new, '/new/', '새로 들어온 AI 전체'),
         ('free', '🆓 무료 · 한국어', _tf_free, '/free/', '무료 AI 전체'), ('kr', '🇰🇷 국산 AI', _tf_kr, '/lists/korean-made/', '국산 AI 전체')]
 _top_tasks = [k for k in ('ppt', 'subtitle', 'image', 'translate', 'shorts', 'meeting', 'excel', 'tts', 'blog', 'video', 'resume', 'song') if k in TASKS]
 _TFB = ('<!--TFEED--><section class="tfx" aria-label="AI 목록"><style>'
@@ -1759,7 +1762,7 @@ _TFB = ('<!--TFEED--><section class="tfx" aria-label="AI 목록"><style>'
         '.tfx .tb{flex:1;min-width:0}.tfx .th{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tfx .tn{font-weight:800;font-size:17px;color:#1d1d2b;text-decoration:none;overflow-wrap:anywhere;min-width:0}.tfx .tn:hover{color:#5b4cf0}'
         '.tfx .nw,.tfx .kr{font-size:11px;font-weight:900;border-radius:6px;padding:2px 6px}.tfx .nw{background:#5b4cf0;color:#fff}.tfx .kr{background:#e8f4ff;color:#1565c0}'
         '.tfx .td{margin:3px 0 6px;color:#555;font-size:14.5px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
-        '.tfx .tc{display:flex;gap:5px;flex-wrap:wrap}.tfx .tc .c{font-size:12.5px;border-radius:99px;padding:3px 9px;background:#f3f4f8;color:#444;text-decoration:none;white-space:nowrap}.tfx .tc .c.t{background:#efedff;color:#4b3fd0;font-weight:700}.tfx .tc .c.f{background:#e6f6ec;color:#17803d}.tfx .tc .c.l{background:#fff5e0;color:#9a6200}.tfx .tc .c.p{background:#fdecec;color:#b42318}'
+        '.tfx .tc{display:flex;gap:5px;flex-wrap:wrap}.tfx .tc .c{font-size:12.5px;border-radius:99px;padding:3px 9px;background:#f3f4f8;color:#444;text-decoration:none;white-space:nowrap}.tfx .tc .c.t{background:#efedff;color:#4b3fd0;font-weight:700}.tfx .tc .c.u{background:#111827;color:#fff;font-weight:700}.tfx .tc .c.f{background:#e6f6ec;color:#17803d}.tfx .tc .c.l{background:#fff5e0;color:#9a6200}.tfx .tc .c.p{background:#fdecec;color:#b42318}'
         '.tfx .ta{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.tfx .ta .sv{border:1px solid #e1e3ee;background:#fff;border-radius:10px;width:34px;height:32px;cursor:pointer;font-size:16px}'
         '.tfx .ta .go{font-size:13px;font-weight:800;color:#fff;background:#5b4cf0;border-radius:10px;padding:7px 10px;text-decoration:none;white-space:nowrap}'
         '.tfx .tfa{display:block;text-align:center;font-weight:800;color:#5b4cf0;text-decoration:none;padding:10px 0 2px}'

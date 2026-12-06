@@ -134,8 +134,17 @@ def row(t, show_tasks=True):
                ('<a class="go" href="/go/%s/" target="_blank" rel="nofollow noopener"%s>%s</a>' % (t['s'], ' title="아이폰 앱스토어로 연결돼요"' if 'apps.apple.com' in t['url'] else '', '📱 앱 받기 ↗' if 'apps.apple.com' in t['url'] else '써 보기 ↗')) if not t['st'].startswith('서비스 종료') else '', t['s']))
 
 
+def pop_tier(s):
+    # 12/6 회장님 「사람들이 많이 쓰는 걸 노출, 많이 안 쓰는 건 가려」: 실제 한국 이용자 수(와이즈앱) > 편집자 의견·대안 페이지가 있는 유명 AI > 나머지
+    g = globals()
+    U = g.get('USERS', {})
+    if s in U:
+        return (0, -int(U[s][0].replace(',', '').split('만')[0]))
+    if s in g.get('EDITOR', {}) or s in g.get('ALT_INDEX_SEED', set()):
+        return (1, 0)
+    return (2, 0)
 def rank(ts):
-    return sorted(ts, key=lambda t: (bool(t['st']), not t['ours'], {'Y': 0, 'L': 1, 'N': 2}[t['fr']], ORDER[t['s']]))
+    return sorted(ts, key=lambda t: (bool(t['st']), pop_tier(t['s']), not t['ours'], {'Y': 0, 'L': 1, 'N': 2}[t['fr']], ORDER[t['s']]))
 
 
 import json as _json
@@ -685,6 +694,9 @@ def _pick_tbl(k, live):
     return h + '</table></div><p class="small">무료·한국어는 AI만렙 분류예요. 상업적 이용 「조건 보기」는 공식 안내로 조건을 확인한 곳이에요(<a href="/commercial/" style="white-space:nowrap">정리 보기</a>).</p><style>.rt2{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}.rt2 td,.rt2 th{border-bottom:1px solid #e6e8f0;padding:8px 10px;text-align:left}.rt2 th{background:#f5f6fb}.rt2 a{white-space:nowrap}</style>'
 for k, (nm, grp, ic, kw, how) in TASKS.items():
     L = rank([t for t in T if k in t['tasks']])
+    if k in TASK_ED:  # 편집자가 고른 3개를 맨 위에
+        _pk = [x[0] for x in TASK_ED[k]['picks']]
+        L = sorted(L, key=lambda t: (bool(t['st']), _pk.index(t['s']) if t['s'] in _pk else 9))
     live = [t for t in L if not t['st'].startswith('서비스 종료')]
     free = [t['n'] for t in live if t['fr'] == 'Y']
     rel = [(k2, v) for k2, v in TASKS.items() if v[1] == grp and k2 != k]
@@ -694,7 +706,10 @@ for k, (nm, grp, ic, kw, how) in TASKS.items():
             + (('<div class="box">🛠 따라 하기: <a href="%s"><b>%s 방법과 복사용 질문</b></a></div>' % (how, E(nm.replace(' AI', '')))) if how else '')
             + (('<p class="small"><b>따라 하는 글</b>: ' + ' · '.join('<a href="/how/%s/">%s</a>' % (h, E(_HOWT[h])) for h in _HOWBY[k]) + '</p>') if k in _HOWBY else '')
             + ('<div class="warn">⚠ %s</div>' % E(TASK_WARN[k]) if k in TASK_WARN else '')
-            + (SRTBAR if len(L) >= 5 else '') + '<ul class="tl2" id="tl">' + ''.join(row(t) for t in L) + '</ul>' + NOTE
+            + (SRTBAR if len(L) >= 5 else '') + '<ul class="tl2" id="tl">' + ''.join((row(t) if i < 10 else row(t).replace('<li', '<li data-lo="1"', 1)) for i, t in enumerate(L)) + '</ul>'
+            + (('<button type="button" class="lomore" onclick="var u=document.getElementById(\'tl\');u.classList.add(\'all\');this.remove()">덜 알려진 AI %d개 더 보기 ↓</button>' % (len(L) - 10)) if len(L) > 10 else '')
+            + '<style>#tl:not(.all) li[data-lo]{display:none}.lomore{display:block;width:100%;margin:-6px 0 18px;padding:12px;border:1px dashed #cfd3e4;border-radius:12px;background:#fafbff;color:#4b3fd0;font:inherit;font-weight:700;cursor:pointer}</style>'
+            '<script>document.addEventListener("click",function(e){if(e.target.closest(".srt button,#amlf button,.tst button")){var u=document.getElementById("tl");if(u)u.classList.add("all");var m=document.querySelector(".lomore");if(m)m.remove()}});</script>' + NOTE
             + _pick_tbl(k, live)
             + (('<h2>이 일에 쓸 AI 고르는 기준</h2><ul>' + ''.join('<li>%s</li>' % E(x) for x in TASK_PICK[k]) + '</ul>') if k in TASK_PICK else '')
             + '<h2>고르는 법</h2><ul><li><b>돈을 안 쓰고 싶다</b> → <span class="bg f">무료로 시작</span> 표시부터.</li><li><b>한국어가 중요하다</b> → “한국어 잘 됨” 표시.</li><li><b>둘 중 고민</b> → 같은 요청을 둘 다 넣어 보세요. <a href="/vs/">AI 비교</a>에서 한 번에 할 수 있어요.</li><li>☆를 누르면 <a href="/saved/">내 AI 보관함</a>에 모아 둘 수 있어요.</li></ul>'

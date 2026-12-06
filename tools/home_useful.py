@@ -57,7 +57,12 @@ def main():
     # 종류별 칩의 개수 숫자 빼기
     m = re.search(r'<!--ETABS-->.*?<!--/ETABS-->', s, re.S)
     if m:
-        s = s[:m.start()] + re.sub(r' ?<i>\d[\d,]*</i>', '', m.group(0)) + s[m.end():]
+        blk = re.sub(r' ?<i>\d[\d,]*</i>', '', m.group(0))
+        # 12/6 많이 쓰는 메뉴만 남기고 나머지는 「전체 메뉴」로(1등 사이트처럼 가볍게)
+        KEEP = ('/popular/', '/new/', '/free/', '/tasks/', '/for/', '/news/', '/prompts/', '/deals/', '/youtube/')
+        blk = re.sub(r'<a href="([^"]+)">[^<]*</a>', lambda a: a.group(0) if a.group(1) in KEEP else '', blk)
+        blk = blk.replace('</nav><!--/ETABS-->', '<a href="/menu/">☰ 전체 메뉴</a></nav><!--/ETABS-->', 1) if '/menu/">☰ 전체 메뉴</a></nav>' not in blk else blk
+        s = s[:m.start()] + blk + s[m.end():]
     s = re.sub(r'<p class="hsub">AI \d+개 · 할 일 \d+가지 — [^<]*</p>',
                '<p class="hsub">무료로 어디까지 되는지, 한국어가 되는지, 수익 영상에 써도 되는지 — 공식 안내로 확인해서 하고 싶은 일별로 정리했어요</p>', s, 1)
     open(F, 'w', encoding='utf-8').write(s)
