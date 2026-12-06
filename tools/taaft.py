@@ -258,6 +258,7 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>')
 
 from aiguide import G as GUIDE
+from editor import ED as EDITOR
 from videos_data import VIDEOS, CHECKED as VCHECK
 
 
@@ -279,6 +280,14 @@ def guide(t):
               '<div><b>⚠ 알아 둘 점</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['bad']) + '</ul></div></div>')
         if g.get('tip'):
             h += '<h2>💡 이렇게 쓰면 좋아요</h2><ul>' + ''.join('<li>%s</li>' % E(x) for x in g['tip']) + '</ul>'
+    ed = EDITOR.get(t['s'])
+    if ed:
+        h += ('<section class="edn"><h2>🧑‍💼 AI만렙 편집자 의견</h2><p class="edv"><b>한 줄 평</b> %s</p>' % E(ed['verdict'])
+              + '<div class="gpc"><div><b>✅ 이럴 때 쓰세요</b><ul>' + ''.join('<li>%s</li>' % E(x) for x in ed['use']) + '</ul></div>'
+              + '<div><b>↪ 이럴 땐 다른 AI</b><ul>' + ''.join('<li>%s → %s</li>' % (E(a), ('<a href="/tool/%s/">%s</a>' % (sl, E(nm))) if sl else E(nm)) for a, sl, nm in ed['skip']) + '</ul></div></div>'
+              + '<p><b>처음 1주 요령</b> %s</p>' % ed['tip']
+              + '<p class="small" style="color:#777">편집자 의견은 공식 자료와 서비스 특징을 바탕으로 쓴 AI만렙의 판단이에요. 광고 · 제휴와 관계없고, 요금 · 기능은 바뀔 수 있어요.</p></section>'
+              + '<style>.edn{border:2px solid #e3e0ff;background:#fbfaff;border-radius:16px;padding:4px 16px 8px;margin:16px 0}.edn h2{margin-top:12px}.edv{font-size:16px;line-height:1.65}.edv b{display:inline-block;background:#5b4cf0;color:#fff;border-radius:8px;padding:1px 8px;margin-right:6px;font-size:13px}</style>')
     return h
 
 
