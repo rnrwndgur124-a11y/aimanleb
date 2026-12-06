@@ -2461,6 +2461,9 @@ if '"@type": "WebSite"' not in H and '"@type":"WebSite"' not in H:
          'potentialAction': {'@type': 'SearchAction', 'target': 'https://aimanleb.com/search/?q={search_term_string}', 'query-input': 'required name=search_term_string'}},
         {'@type': 'Organization', 'name': 'AI만렙', 'url': 'https://aimanleb.com/', 'logo': 'https://aimanleb.com/assets/logo.svg', 'email': 'rnrwndgur124@naver.com'}]}
     H = H.replace('</head>', '<script type="application/ld+json">' + json.dumps(LDH, ensure_ascii=False) + '</script></head>', 1)
+# 구조화 데이터(WebSite) 설명의 AI 개수도 매번 실제 숫자로
+H = re.sub(r'("@type": "WebSite", "name": "AI만렙", "url": "https://aimanleb.com/", "inLanguage": "ko-KR", "description": ")[^"]*(")',
+           lambda m: m.group(1) + json.dumps(HDESC, ensure_ascii=False)[1:-1] + m.group(2), H, count=1)
 open('index.html', 'w').write(H)
 print('home', len(items), C)
 
