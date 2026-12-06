@@ -895,6 +895,21 @@ TOOLS = [
  ('anything', '애니싱 (Anything)', 'Create, Inc.', '미국', 'L', 'L', 'https://www.createanything.com', '만들고 싶은 앱을 글로 설명하면 로그인·결제·데이터베이스까지 갖춘 휴대폰 앱과 웹앱을 만들어 주는 AI 앱 빌더예요. 앱스토어 제출까지 돕는 것이 특징이에요.', '코딩 없이 휴대폰 앱을 만들고 싶을 때', ['mobile-app', 'web-app'], '2026-12-05', '', ''),
  ('civitai', '시비타이 (Civitai)', 'Civitai', '미국', 'L', 'L', 'https://civitai.com', '사용자들이 만든 이미지 AI 모델과 LoRA를 찾아 내려받고, 사이트 안에서 바로 그림을 만들어 볼 수 있는 플랫폼이에요. 내 그림체·캐릭터로 LoRA를 학습시킬 수도 있어요.', '원하는 그림체 모델(LoRA)을 찾을 때', ['image', 'character', 'open-source'], '2026-12-05', '', ''),
  ('coconote', '코코노트 (Coconote)', 'Coconote (퀴즐렛)', '미국', 'L', 'Y', 'https://coconote.app', '강의를 녹음하면 AI가 노트·요약과 함께 퀴즈와 암기 카드까지 만들어 주는 공부 앱이에요. 한국어를 포함해 30개가 넘는 언어를 지원해요.', '수업 녹음을 공부 자료로 바꾸고 싶을 때', ['ai-recorder', 'study', 'flashcard'], '2026-12-05', '', ''),
+ ('daum-ai-summary', '다음 AI 요약 (Daum AI Summary)', '업스테이지 (다음)', '한국', 'Y', 'Y', 'https://www.daum.net', '포털 다음에서 검색하면 AI가 웹 문서를 읽고 답을 간추려 보여 줘요. 업스테이지가 만든 한국어 AI 모델 솔라를 쓰고, 근거가 된 글도 함께 보여 줘요. 2026년 7월 이슈·금융·연예·건강·사전·생활 6개 분야 베타로 시작했고, 검색처럼 무료로 써요.', '다음에서 검색 결과를 한눈에 보고 싶을 때', ['search', 'korean'], '2026-12-06', '', ''),
+ ('wello', '웰로 (Wello, 맞춤 정책 추천)', '웰로', '한국', 'Y', 'Y', 'https://www.wello.info', '내 나이·사는 곳·관심사를 넣으면 받을 수 있는 정부·지자체 지원 정책을 골라 알려 주는 앱이에요. AI로 정책을 맞춤 추천하고, 민간 혜택과 고향사랑기부 정보도 함께 보여 줘요. 앱은 무료로 받아서 쓸 수 있어요.', '나에게 맞는 지원금·정책을 찾고 싶을 때', ['gov-ai', 'korean'], '2026-12-06', '', ''),
+ ('kdca-health-chatbot', 'AI 건강도우미 챗봇 (질병관리청)', '질병관리청·과학기술정보통신부', '한국', 'Y', 'Y', 'https://chs.kdca.go.kr', '고혈압·당뇨·이상지질혈증·비만 같은 만성질환 예방법과 수면·운동·식습관을 물어볼 수 있는 공공 AI 챗봇이에요. 키·몸무게와 간단한 생활 설문을 넣으면 또래와 비교한 건강 리포트를 신호등 색으로 보여 줘요. 2026년 10월 28일부터 누구나 24시간 쓸 수 있어요.', '내 생활 습관이 괜찮은지 알아보고 싶을 때', ['health-ai', 'gov-ai', 'korean'], '2026-12-06', '', ''),
+ ('hana-securities-v', '하나증권V AI (AI 브리핑·ETF MBTI)', '하나증권', '한국', 'Y', 'Y', 'https://www.hanaw.com', '하나증권이 2026년 9월 새로 낸 주식 앱 하나증권V에 들어 있는 AI 기능이에요. 미국 증시 마감 상황과 종목이 오르내린 이유를 요약하는 AI 브리핑, 내 투자 성향에 맞는 ETF를 골라 주는 ETF MBTI, 내 보유 종목 관련 리포트만 모아 주는 리서치 포인트가 있어요. 앱은 무료로 받을 수 있고, 주식을 사고팔 때는 거래 수수료가 따로 붙어요.', '오늘 미국 증시를 짧게 정리해 보고 싶을 때', ['money-ai', 'korean'], '2026-12-06', '', ''),
+ ('uplus-one-ai', 'U+one AI 에이전트 (LG유플러스 고객앱)', 'LG유플러스', '한국', 'Y', 'Y', 'https://apps.apple.com/kr/app/id945578864', 'LG유플러스 고객앱 U+one 안에서 요금·로밍 일을 대신 처리해 주는 AI예요. 요금 납부 에이전트는 이번 달 요금이 왜 바뀌었는지 항목별로 풀어 주고 대화창에서 바로 낼 수 있게 해 줘요. 로밍 에이전트는 여행지·날짜·데이터 습관을 보고 알맞은 로밍 요금제를 추천해요. 앱은 무료지만 LG유플러스 고객이어야 써요.', '휴대폰 요금이 왜 올랐는지 궁금할 때', ['agent', 'korean'], '2026-12-06', '', ''),
+ ('dearbe', '디어비 (Dearbe, AI 캐릭터 놀이터)', '디어비', '한국', 'L', 'Y', 'https://dearbe.me', 'AI 캐릭터와 채팅하고, 직접 캐릭터와 이야기를 만들어 나누는 앱이에요. 캐릭터 피규어·의상 만들기, 캐릭터 OST 만들기, 실시간 음성 통화 같은 기능도 있어요. 2026년 11월 구글 플레이와 웹으로 정식 출시했고, 받기는 무료지만 일부 기능은 앱 안에서 결제해야 해요.', '나만의 AI 캐릭터와 이야기를 만들어 보고 싶을 때', ['ai-friend', 'character', 'korean'], '2026-12-06', '', ''),
+ ('ai-gov24', 'AI정부24 (정부24 대화형 AI)', '행정안전부', '한국', 'Y', 'Y', 'https://www.gov.kr', "정부24에서 '이사했어'처럼 평소 말로 물어보면 필요한 민원과 복지 혜택을 찾아 신청 화면까지 이어 주는 AI예요. 2026년 3월 시범 서비스를 시작했고, 연말부터 등본 같은 서류를 대화로 떼는 기능을 차례로 넣을 계획이에요. 입력한 개인정보는 가려지고 대화가 끝나면 지워진다고 해요.", '이사·출산 뒤 해야 할 민원을 한 번에 찾고 싶을 때', ['gov-ai', 'korean'], '2026-12-06', '', ''),
+ ('alpdf-ai', '알PDF AI (PDF 요약·PDF 채팅)', '이스트소프트', '한국', 'L', 'Y', 'https://apps.apple.com/kr/app/id6738806904', '이스트소프트 알툴즈의 PDF 앱 알PDF에 들어 있는 AI 기능이에요. 긴 PDF를 핵심만 요약하고, 문서 내용을 바탕으로 질문에 답해 줘요. 앱은 무료로 받을 수 있고, AI를 많이 쓰려면 알툴즈 AI 구독권이 필요해요.', '긴 PDF를 빨리 훑어보고 싶을 때', ['pdf-chat', 'summary', 'korean'], '2026-12-06', '', ''),
+ ('dosa-saju', '도사 (Dosa, AI 사주·타로)', 'GKUER', '한국', 'L', 'Y', 'https://apps.apple.com/kr/app/id6741585416', "AI 도사와 채팅이나 음성으로 사주·타로·별자리 상담을 하는 앱이에요. 사진으로 관상·손금을 보고, 궁합과 꿈해몽도 볼 수 있어요. 내 사주 원국·오늘의 운세·오늘의 타로는 매일 무료이고, 자세한 풀이와 AI 상담은 '구슬'을 사서 써야 해요.", '오늘 운세를 가볍게 보고 싶을 때', ['fortune', 'korean'], '2026-12-06', '', ''),
+ ('momzzi-ai', '맘찌 AI (임신·출산·육아 AI)', 'NMAX', '한국', 'N', 'Y', 'https://apps.apple.com/kr/app/id6742169293', "임신·출산·육아 궁금증을 물어보면 AI가 답해 주는 앱이에요. 소아과·산부인과 의사 유튜브 영상 약 3,000개를 바탕으로 답하고, 소아과 캐릭터 맘찌와 산부인과 캐릭터 봄찌가 있어요. 앱은 무료로 받지만 쓰려면 'AI 육아 백과 사전'이나 구독을 사야 해요.", '아기 열·수유 같은 육아 고민을 물어보고 싶을 때', ['health-ai', 'korean'], '2026-12-06', '', ''),
+ ('gleo-ai', '글레오 AI (현대차 차량 AI 비서)', '현대자동차그룹 (포티투닷)', '한국', 'N', 'Y', 'https://www.hyundaimotorgroup.com/ko/tag/gleo-ai', "현대차그룹 차 안에서 말로 부리는 AI 비서예요. '거기', '이 근처' 같은 애매한 말과 사투리도 알아듣고, 에어컨 끄기·조명 바꾸기·라디오 켜기를 한 번에 시킬 수 있어요. 2026년 5월 나온 더 뉴 그랜저에 처음 들어갔고, 이 기능이 들어간 차를 사야 쓸 수 있어요.", '운전 중에 손 안 대고 차를 조작하고 싶을 때', ['car-ai', 'korean'], '2026-12-06', '', ''),
+ ('claude-in-chrome', '클로드 인 크롬 (Claude in Chrome)', '앤트로픽', '미국', 'N', 'Y', 'https://claude.com/claude-for-chrome', '크롬 확장 프로그램으로 설치하면 클로드가 브라우저를 직접 움직여 일을 대신해 줘요. 여러 탭을 오가며 여러 단계 일을 처리하고, 실행 전에 안전 검사를 거쳐요. 2026년 8월 정식 출시됐고 클로드 유료 요금제에서만 쓸 수 있어요.', '웹에서 반복하는 클릭 일을 맡기고 싶을 때', ['browser-ext', 'agent', 'browser'], '2026-12-06', '', ''),
+ ('gemini-windows', '제미나이 윈도우 앱 (Gemini for Windows)', '구글', '미국', 'Y', 'Y', 'https://gemini.google/desktop', '윈도우 10·11 PC에 까는 제미나이 전용 앱이에요. Alt + Space를 누르면 지금 보던 창 위에 바로 제미나이가 떠서 질문하고, 지메일·드라이브 내용으로 요약도 만들 수 있어요. 앱은 무료로 쓰지만 AI 에이전트 제미나이 스파크와 영상 기능은 구글 AI 구독이 필요해요.', 'PC에서 단축키로 바로 AI에게 묻고 싶을 때', ['chat', 'agent'], '2026-12-06', '', ''),
+ ('magic-patterns', '매직 패턴스 (Magic Patterns)', 'Magic Patterns', '미국', 'L', 'L', 'https://www.magicpatterns.com', '말로 설명하면 앱·웹 화면과 클릭되는 시제품을 만들어 주는 AI 디자인 도구예요. 쓴 만큼 크레딧이 빠지는 방식이라 작은 수정은 적게 들어요. 무료 요금제로 기본 생성을 해 볼 수 있고, 더 쓰려면 월 20달러부터인 유료 요금제가 있어요.', '앱 화면 아이디어를 빨리 시제품으로 보고 싶을 때', ['ui-design', 'web-app'], '2026-12-06', '', ''),
+ ('readdy', '레디 (Readdy, AI 홈페이지 빌더)', 'Interactive Link', '싱가포르', 'L', 'L', 'https://readdy.ai', '만들고 싶은 홈페이지를 글로 설명하면 AI가 디자인부터 페이지까지 만들어 주는 도구예요. 무료 요금제는 매달 250크레딧과 프로젝트 2개까지 쓸 수 있어요. 사이트를 실제로 열어 두려면 월 25달러부터인 유료 요금제가 필요해요.', '가게·개인 홈페이지를 코딩 없이 만들고 싶을 때', ['landing-page', 'web-app'], '2026-12-06', '', ''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -1040,6 +1055,10 @@ TASKS = {
     'game-make': ('게임 만드는 AI', '코딩', '🎮', 'AI게임만들기 게임제작 게임개발 바이브코딩 코딩없이게임 웹게임 2D게임 3D게임', ''),
     'face-filter': ('얼굴 변환·헤어스타일 바꿔 보는 AI', '이미지·디자인', '💇', '헤어스타일AI 머리스타일 어울리는머리 나이변환 노화필터 성별바꾸기 얼굴보정 얼굴변환', ''),
     'recipe': ('요리·레시피 추천 AI', '공부·검색', '🍳', '레시피AI 요리AI 냉장고파먹기 냉털 식단추천 오늘뭐먹지 메뉴추천 재료로요리', ''),
+    'stock-ai': ('주식 투자 정보 AI (증권사 앱 AI)', '한국 AI', '📈', '주식 AI 증권사 AI 종목 분석 AI 투자 AI 토스증권 AI 키움 AI ETF 추천 AI 실적 요약', ''),
+    'benefit-ai': ('정부 지원금·복지 혜택 찾아 주는 AI', '한국 AI', '🎁', '정부 지원금 찾기 AI 복지 혜택 조회 맞춤 정책 추천 청년 지원금 AI 국민비서 보조금24', ''),
+    'telecom-ai': ('통신사 AI 비서 (통화 요약·요금)', '한국 AI', '📞', '통신사 AI 에이닷 익시오 KT AI 통화비서 U+ AI 통화 요약 스팸 차단 요금 조회 AI', ''),
+    'portal-ai-search': ('포털 AI 검색 (네이버·다음·구글)', '공부·검색', '🔎', '네이버 AI 검색 다음 AI 요약 구글 AI 모드 AI 브리핑 AI탭 검색 요약', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -1129,6 +1148,11 @@ for _k, _add in {'schedule': ['siri-ai', 'chatgpt-dots', 'lindy'], 'doc-translat
         if _s not in EXTRA_TASKS[_k]:
             EXTRA_TASKS[_k].append(_s)
 for _k, _add in {'ai-friend': ['zeta', 'caveduck', 'babechat', 'crack', 'character-ai', 'replika', 'pi'], 'game-make': ['rosebud', 'ai-studio', 'claude', 'replit', 'lovable'], 'face-filter': ['faceapp', 'facetune', 'snow', 'b612', 'meitu', 'epik'], 'recipe': ['samsung-food', 'chatgpt', 'gemini']}.items():
+    EXTRA_TASKS.setdefault(_k, [])
+    for _s in _add:
+        if _s not in EXTRA_TASKS[_k]:
+            EXTRA_TASKS[_k].append(_s)
+for _k, _add in {'stock-ai': ['toss-securities-ai', 'kis-ai', 'kiwoom-ai', 'mirae-maps-ai', 'hana-securities-v'], 'benefit-ai': ['wello', 'ai-gov24', 'naver-ai-gov', 'kakao-ai-gov', 'kakaopay-ai-coach'], 'telecom-ai': ['adot', 'ixio', 'kt-ai-call', 'uplus-ai-call', 'uplus-one-ai'], 'portal-ai-search': ['naver-ai-tab', 'naver-ai-briefing', 'daum-ai-summary', 'google-ai-mode']}.items():
     EXTRA_TASKS.setdefault(_k, [])
     for _s in _add:
         if _s not in EXTRA_TASKS[_k]:

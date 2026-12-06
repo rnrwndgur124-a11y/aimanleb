@@ -27,6 +27,7 @@ import aidb as _aidb
 _TK = _aidb.TASKS
 _TL = [t for t in _aidb.TOOLS if not str(t[-1]).startswith('서비스 종료')]
 import json as _json, os as _os
+import howex as HOWEX
 HOWVIDEO = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'howvideo.json')))
 PDF = os.path.join(R, 'tools', 'pagedates.json')
 try:
@@ -636,6 +637,11 @@ for slug, name, who, ais, intro, prompts, warns in HOW:
     b += ('<div id="ytin" class="box" style="display:none">▶️ 영상 보고 오셨군요! 영상에서 쓴 프롬프트는 바로 아래에서 「복사」를 누르면 돼요.</div>'
           '<script>try{if(/^(youtube|yt)/i.test(new URLSearchParams(location.search).get("utm_source")||""))document.getElementById("ytin").style.display="block"}catch(e){}</script>')
     b += '<h2 id="prompt">복사해서 쓰는 프롬프트</h2>' + ''.join(prompt_box(t, p) for t, p in prompts)
+    if slug in HOWEX.EX:  # 「이렇게 나와요」 결과 예시(견본임을 밝힘)
+        _i, _o = HOWEX.EX[slug]
+        b += ('<h2 id="example">이렇게 나와요 — 결과 예시</h2><div class="box"><p class="small"><b>이렇게 물으면</b></p><div style="white-space:pre-wrap;margin:4px 0 10px">%s</div>'
+              '<p class="small"><b>이런 모양의 답이 와요</b></p><div style="white-space:pre-wrap;background:var(--bg2,#f6f6f8);padding:10px;border-radius:8px">%s</div>'
+              '<p class="small" style="color:#777;margin-top:8px">%s</p></div>') % (E(_i), E(_o), E(HOWEX.NOTE))
     for t, p in prompts: ALLP.append((name, slug, t, p))
     if L:
         X = L['example']
