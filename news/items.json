@@ -1,5 +1,60 @@
 [
  {
+  "r": "kr",
+  "url": "https://kiosknews.app/article/ad337ee74b2dbf82",
+  "cat": "AI 비서",
+  "who": "오픈AI·메타·네이버·카카오",
+  "date": "12월 6일",
+  "title": "12월은 'AI 비서' 대결의 달, 국내외 회사가 한꺼번에 나와요",
+  "body": "대신 쇼핑하고 예약해 주는 AI 비서가 이달 한국에서 줄줄이 나와요. 챗GPT 비서는 올리브영·무신사 등 8곳과 손잡았고, 메타 '뮤즈'도 국내 출시가 유력하며 네이버·카카오도 연내 출시를 준비하고 있대요.",
+  "why": "어떤 AI 비서를 쓸지 고르는 시기가 와서, 내가 자주 쓰는 쇼핑·예약 앱과 연결되는지 따져 볼 때예요.",
+  "src": "매일경제"
+ },
+ {
+  "r": "kr",
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977036",
+  "cat": "정책",
+  "who": "과학기술정보통신부·코레일",
+  "date": "12월 2일",
+  "title": "'모두의 AI'에게 말만 하면 KTX 표 예매까지 해 줘요",
+  "body": "정부와 코레일이 손잡고, 15일 나오는 무료 AI '모두의 AI'에서 대화만으로 기차표를 예약·결제·발권할 수 있게 하기로 했어요. 코레일이 예매 기능을 AI에 열어 주는 방식이에요.",
+  "why": "복잡한 예매 앱이 어려웠던 어르신도 말 한마디로 기차표를 살 수 있게 돼요.",
+  "src": "정책브리핑"
+ },
+ {
+  "r": "gl",
+  "url": "https://wpnews.pro/news/ocbc-blocks-ai-agents-like-muse-from-transacting-on-users-behalf-other-banks-use",
+  "cat": "금융·보안",
+  "who": "OCBC 은행",
+  "date": "12월 6일",
+  "title": "싱가포르 OCBC 은행, 'AI 비서가 대신 송금'을 막았어요",
+  "body": "싱가포르 큰 은행 OCBC가 메타 '뮤즈' 같은 AI 비서가 고객 대신 인터넷뱅킹에 들어가 거래하는 것을 막았어요. 다른 은행들도 AI 비서에게 은행 비밀번호를 알려 주지 말라고 안내하고 있대요.",
+  "why": "AI 비서가 편해도 돈과 비밀번호는 아직 직접 다루는 게 안전하다는 신호예요.",
+  "src": "비즈니스타임스"
+ },
+ {
+  "r": "gl",
+  "url": "https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/",
+  "cat": "투자·인수",
+  "who": "F5",
+  "date": "12월 4일",
+  "title": "F5, 'AI 비서 보안' 회사 제니티를 약 1조 원에 산다",
+  "body": "네트워크 보안 회사 F5가 회사 안에서 일하는 AI 에이전트를 지켜보고 통제하는 기술을 가진 제니티를 약 7억 달러에 사기로 했어요. F5가 1년 남짓 사이에 사들인 세 번째 AI 보안 회사래요.",
+  "why": "회사마다 AI 에이전트를 쓰기 시작하면서, AI가 엉뚱한 일을 못 하게 막는 보안이 큰 사업이 되고 있어요.",
+  "src": "시큐리티위크"
+ },
+ {
+  "r": "gl",
+  "url": "https://superpowerdaily.com/posts/amazon-introduces-far-1-robot-ai-says-it-already-powers-about-500-robots",
+  "cat": "로봇",
+  "who": "아마존",
+  "date": "12월 4일",
+  "title": "아마존 로봇 AI 'FAR-1', 벌써 창고 로봇 500대를 움직여요",
+  "body": "아마존이 로봇이 눈앞 공간을 이해하고 움직이도록 돕는 대형 AI 'FAR-1'을 소개했어요. 이미 실제 창고 로봇 약 500대에서 쓰이고 있고 앞으로 크게 늘릴 계획이래요.",
+  "why": "말하는 AI를 넘어 몸을 움직이는 로봇 AI가 실제 일터에 빠르게 들어가고 있다는 뜻이에요.",
+  "src": "슈퍼파워 데일리"
+ },
+ {
   "r": "gl",
   "url": "https://technode.com/2026/12/04/minimax-launches-m4-flagship-model-with-million-token-context-and-domestic-chip-support/",
   "cat": "새 모델",
@@ -383,60 +438,5 @@
   "body": "산업통상부와 LG전자가 서울 서초구 LG 데이터팩토리 일부를 로봇 스타트업·대학·연구소에 열어 로봇 동작 데이터를 함께 만들기로 했어요. 4년 동안 6만 시간 분량을 모아 참여 기업에 무료로 나눌 계획이래요.",
   "why": "데이터가 부족했던 국내 로봇 AI 회사들이 더 빨리 제품을 만들 수 있어요.",
   "src": "한경일보"
- },
- {
-  "r": "kr",
-  "url": "https://www.fnnews.com/news/202612021113451821",
-  "cat": "정책",
-  "who": "과학기술정보통신부",
-  "date": "12월 2일",
-  "title": "'모두의 AI' 세 가지 얼굴 확정: 전화·카톡·TV로 쓴다",
-  "body": "정부가 15일 나오는 무료 AI의 세부 이름을 정했어요. SKT '에이닷올'은 전화·문자로, 카카오 '톡톡박사'는 카카오톡으로, KT '이음큐브'는 다음 포털과 TV로 쓸 수 있고, 처음엔 질문에 답하는 챗봇으로 시작해 내년부터 일을 대신 처리하는 기능을 늘려 간대요.",
-  "why": "스마트폰 앱을 따로 깔지 않아도 평소 쓰던 전화·카톡·TV로 AI를 쓸 수 있어 어르신도 쉽게 시작할 수 있어요.",
-  "src": "파이낸셜뉴스"
- },
- {
-  "r": "gl",
-  "url": "https://www.aboutamazon.com/amazon-ergo",
-  "cat": "새 모델",
-  "who": "아마존",
-  "date": "12월 3일",
-  "title": "아마존, 누구나 받아 쓰는 코딩·에이전트 AI '에르고' 공개",
-  "body": "아마존이 코딩과 AI 에이전트 일에 맞춘 공개 가중치 모델 'Ergo'를 내놨어요. 자사 클라우드 Bedrock에서 싼 값에 쓸 수 있고, 모델 파일도 내려받을 수 있게 했어요.",
-  "why": "큰 회사가 쓸 만한 모델을 공개하면 작은 회사·개인 개발자도 비용 부담 없이 AI 서비스를 만들 수 있어요.",
-  "src": "Amazon"
- },
- {
-  "r": "gl",
-  "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
-  "cat": "반도체",
-  "who": "엔비디아·스페이스X",
-  "date": "12월 2일",
-  "title": "엔비디아, 우주에 띄울 AI 컴퓨터 공개… 2027년 발사 목표",
-  "body": "엔비디아가 스페이스X와 함께 우주 환경을 견디는 AI 서버 'Kyber Galaxy'를 선보였어요. 최신 GPU 72개를 묶은 장비로, 첫 시스템을 2027년에 궤도로 올릴 계획이에요.",
-  "why": "전기·냉각 문제로 땅 위 데이터센터가 한계에 부딪히자 우주까지 AI 기지를 넓히려는 시도가 시작됐어요.",
-  "src": "NVIDIA"
- },
- {
-  "r": "gl",
-  "url": "https://www.bbc.com/news/articles/cmpw4k8ve8z8o",
-  "cat": "의료",
-  "who": "영국 NHS",
-  "date": "12월 3일",
-  "title": "영국 공공의료, 심장마비 위험 미리 찾는 AI 도입 승인",
-  "body": "영국 국민보건서비스가 심장 혈관 주변 지방을 CT로 분석해 앞으로의 심장마비 위험을 알려 주는 AI 'CaRi-Heart'를 쓰기로 했어요. 영국 보건 지침도 대상 환자에게 이 검사를 권하기로 했어요.",
-  "why": "AI가 실험실을 넘어 나라 의료 시스템의 정식 검사로 들어가는 사례라 다른 나라에도 영향을 줄 수 있어요.",
-  "src": "BBC"
- },
- {
-  "r": "gl",
-  "url": "https://www.thedeepview.com/articles/new-google-open-model-speeds-cancer-research",
-  "cat": "과학",
-  "who": "구글",
-  "date": "12월 2일",
-  "title": "구글, 약이 세포에 어떻게 듣는지 예측하는 공개 AI 'CellGemma'",
-  "body": "구글이 약이나 유전자 변화에 세포가 어떻게 반응할지 미리 계산해 주는 공개 모델을 내놨어요. 작업용 그래픽카드 한 장으로 돌릴 수 있지만 아직 사람 대상 검증 전 단계예요.",
-  "why": "신약 후보를 실험 전에 AI로 먼저 걸러 내면 암 연구 속도와 비용을 크게 줄일 수 있어요.",
-  "src": "The Deep View"
  }
 ]
