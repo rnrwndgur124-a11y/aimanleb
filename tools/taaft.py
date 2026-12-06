@@ -258,7 +258,7 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>')
 
 from aiguide import G as GUIDE
-from editor import ED as EDITOR, TASK_ED
+from editor import ED as EDITOR, TASK_ED, ROLE_ED
 from videos_data import VIDEOS, CHECKED as VCHECK
 
 
@@ -1341,6 +1341,7 @@ for rs, rn, ri, rd, rtk, rtips in ROLES:
     body = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">%s 직업별 AI</span><h1>%s에게 필요한 AI 추천</h1><p style="font-size:17px">%s</p>' % (ri, E(rn), E(rd))
             + '<div class="gq"><b>⚡ 처음이면 이것부터</b><p>' + ' · '.join('<a href="/tool/%s/"><b>%s</b></a>' % (x['s'], E(x['n'])) for x in top3) + '</p></div>'
             + ('<div class="gq"><b>📝 리뷰 답글 · 인스타 홍보 · 손님 응대 문자</b><p>챗GPT에 붙여 넣기만 하면 되는 요청문 — <a href="/biz-ai-templates/"><b>사장님 AI 템플릿 무료 10개</b></a></p></div>' if rs == 'owner' else '')
+            + (('<div class="gq red"><h2 style="margin:2px 0 8px;font-size:19px">🧑‍💼 AI만렙 편집자 의견 — %s%s AI로 줄이는 일</h2><ol>%s</ol><p><b>처음 1주는 이 순서로</b></p><ol>%s</ol><p>🚫 %s</p></div>' % (E(rn), ig(rn), ''.join('<li>%s</li>' % E(x) for x in ROLE_ED[rs]['cut']), ''.join('<li>%s</li>' % E(x) for x in ROLE_ED[rs]['week']), E(ROLE_ED[rs]['dont']))) if rs in ROLE_ED else '')
             + ''.join(secs)
             + '<h2>⚠ %s%s 알아 둘 점</h2><ul>' % (E(rn), ig(rn)) + ''.join('<li>%s</li>' % E(x) for x in rtips) + '</ul>'
             + '<p><a class="cta g" href="/for/">👥 다른 직업 보기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>'
