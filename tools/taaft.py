@@ -155,6 +155,7 @@ import json as _json
 AFF = {}
 AFFNOTE = '<p class="small" style="margin-top:-4px">🔗 <b>제휴 링크</b>예요. 이 링크로 가입·결제하면 AI만렙이 수수료를 받을 수 있지만, 내는 돈은 같아요. 추천 순서·별점에는 영향이 없어요.</p>'
 AFFGEN = '<p class="affn">ⓘ 이 페이지의 일부 링크(「공식 사이트 열기」 등)는 제휴 링크일 수 있으며, 이를 통해 가입·결제하면 AI만렙이 수수료를 받을 수 있습니다. 이용자가 내는 돈은 같고, 제휴 여부는 추천 순서·평가에 영향을 주지 않아요. <a href="/advertise/#rule">광고·제휴 원칙</a></p>'
+if not AFF: AFFGEN = ''  # 제휴 링크가 없으면 '제휴일 수 있음' 문구 생략(소개 문구와 모순 방지)
 PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'everyscan': [('AI Identifier 1주','₩8,800','App Store 한국 인앱 가격'),('Scanner Pro 1년','₩70,000','App Store 한국 인앱 가격')],
     'insect-id-weapps': [('Insect Identifier','₩8,800','App Store 한국 인앱 가격')],

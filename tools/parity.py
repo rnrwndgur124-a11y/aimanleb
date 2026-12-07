@@ -346,6 +346,7 @@ for _t in T:
             '<textarea id="bc-%s" readonly>%s</textarea><button type="button" class="bcp" data-t="bc-%s">코드 복사</button> <a class="small" href="/badge/">어두운 배지·안내 →</a></details>%s'
             '<p class="small" style="margin:-6px 0 18px">✏️ 정보가 틀렸나요? <a href="mailto:rnrwndgur124@naver.com?subject=%s">고칠 내용 알려 주기</a> — 확인 후 바로 고쳐요.</p><!--/BDG-->'
             % (_t['s'], E(_bcode(_t['s'], _t['n'])), _t['s'], _BJS, quote('[AI만렙 정보 수정] %s (/tool/%s/)' % (_t['n'], _t['s']))))
+    _blk = re.sub(r'<details class="bdg">.*?</details>', '', _blk, flags=re.S)  # 상세 페이지 반복 블록 제거, 배지 안내는 /badge/에만
     _h = _h.replace('<h2>자주 묻는 질문</h2>', _blk + '<h2>자주 묻는 질문</h2>', 1)
     open(_f, 'w', encoding='utf-8').write(_h); _bi += 1
 
