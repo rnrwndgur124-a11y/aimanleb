@@ -208,7 +208,7 @@ PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'opus-clip': [('Starter', '15달러/월', '월 150크레딧 · 월 결제만 · opus.pro 요금표, 2026-12-04 확인'), ('Pro', '29달러/월', '연 결제 시 월 14.5달러(연 174달러) · 팀 2명 · AI B롤 · 더빙')],
     'copilot': [('무료', '0원', '코파일럿 앱 · 사용량 제한'), ('Microsoft 365 Personal', '12,500원/월', '연 125,000원 · 1명 · 오피스 앱 안 코파일럿 기능 · AI 사용량 한도 · microsoft.com 한국 요금표, 2026-12-04 확인'), ('Microsoft 365 Family', '15,500원/월', '연 155,000원 · 최대 6명(AI 기능은 구독한 사람만)'), ('Microsoft 365 Premium', '29,000원/월', '연 290,000원 · 가장 넓은 AI 사용량 · 프리미엄 전용 코파일럿 기능 · 「코파일럿 Pro」는 신규 판매 종료')],
     'chatgpt': [('무료', '0원', '사용량 제한'), ('Go', '13,000원/월', '광고가 붙을 수 있음 · chatgpt.com 한국 요금표, 2026-12-03 확인'), ('Plus', '29,000원/월', '고급 추론 모델 · 심층 리서치 확장'), ('Pro', '159,000원/월부터', '3가지 사용량 등급')],
-    'claude': [('무료', '0원', '5시간·주간 사용량 제한'), ('Pro', '22달러/월', '연 구독 시 월 19달러 · 부가세 10% 포함 · claude.com 한국 요금표, 2026-12-03 확인'), ('Max', '110달러/월', 'Pro 사용량의 5배'), ('Ultra', '220달러/월', 'Pro 사용량의 10배')],
+    'claude': [('무료', '0원', '5시간·주간 사용량 제한'), ('Pro', '22달러/월', '연 구독 시 월 19달러 · 부가세 10% 포함 · claude.com 한국 요금표, 2026-12-03 확인 · 12-07 claude.com 요금표 다시 봄(미국 표시가 Pro 20달러·연 결제 월 17달러, Max 100달러, Ultra 200달러 — 변동 없음)'), ('Max', '110달러/월', 'Pro 사용량의 5배'), ('Ultra', '220달러/월', 'Pro 사용량의 10배')],
     'gemini': [('무료', '0원', '구글 계정'), ('AI Plus', '7,500원/월', '400GB 저장 공간 포함 · Google One 한국 요금표, 2026-12-03 확인'), ('AI Pro', '29,000원/월', '5TB 저장 공간 포함'), ('AI Ultra', '119,000원/월부터', '20TB부터')],
     'cursor': [('무료', '0원', 'Grok Build 에이전트 요청 제한'), ('Plus', '8달러/월', 'Grok Build 포함 · cursor.com 요금 페이지가 grok.com 요금표로 연결, 2026-12-03 확인'), ('Premium', '30달러/월', 'Plus의 4배 사용량 · 클라우드 에이전트 · 코드 리뷰'), ('Super', '100달러/월', 'Plus의 15배'), ('Ultra', '200달러/월', 'Plus의 50배 · 다른 회사 모델은 따로 과금')],
     'liner': [('무료', '0원', '월 100크레딧 · 고급 검색 무제한 · 광고 있음 · liner.com 한국 요금표, 2026-12-03 확인'), ('Pro', '23,900원/월', '연 결제 시 월 19,900원 · 월 1,000 에이전트 크레딧 · 광고 없음'), ('Max', '47,900원/월', '연 결제 시 월 39,900원 · 월 2,500 에이전트 크레딧')],
@@ -621,7 +621,7 @@ for t in T:
                     '<a href="/tasks/">AI 찾기</a> › %s' % E(t['n']), body, faq, t['n']))
 
 # --- 할 일 페이지
-SEOK = {'stock-ai': '주식 AI·증권사 AI 종목 분석', 'benefit-ai': '정부 지원금 찾기 AI·맞춤 복지 혜택', 'telecom-ai': '통신사 AI 비서·통화 요약 앱', 'portal-ai-search': '네이버 AI 검색·다음 AI 요약·구글 AI 모드', 'ai-friend': 'AI 친구·캐릭터 채팅 앱', 'game-make': 'AI 게임 만들기·코딩 없이 게임 제작', 'face-filter': '헤어스타일 AI·얼굴 변환 앱', 'recipe': '레시피 추천 AI·냉장고 재료로 요리', 'form-builder': 'AI 설문지 만들기·무료 폼 빌더', 'screen-record': '화면 녹화 프로그램·튜토리얼 영상 AI', 'yt-plan': '유튜브 영상 아이디어 AI·유튜브 제목 AI·채널 분석', 'car-ai': '운전 AI·주차 AI·내비 AI 에이전트', 'gov-ai': 'AI 국민비서·카톡 등본 발급·공공시설 예약', 'book-rec': 'AI 책 추천·읽을 책 추천', 'music-rec': 'AI 음악 추천·플레이리스트 AI·AI DJ', 'streaming-ai': '스트리머 AI·방송 자막 번역·하이라이트 클립', 'health-ai': '건강 관리 AI 앱·식단 칼로리 AI·혈당 관리 앱', 'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
+SEOK = {'fashion-ai': 'AI 코디 추천·가상 피팅 앱', 'card-scan': '명함 스캔·명함 관리 앱', 'journal-ai': 'AI 일기·감정 일기 앱', 'pet-ai': '반려동물 건강 체크 AI 앱', 'plant-ai': '식물 이름 찾기 앱·꽃 이름 검색', 'stock-ai': '주식 AI·증권사 AI 종목 분석', 'benefit-ai': '정부 지원금 찾기 AI·맞춤 복지 혜택', 'telecom-ai': '통신사 AI 비서·통화 요약 앱', 'portal-ai-search': '네이버 AI 검색·다음 AI 요약·구글 AI 모드', 'ai-friend': 'AI 친구·캐릭터 채팅 앱', 'game-make': 'AI 게임 만들기·코딩 없이 게임 제작', 'face-filter': '헤어스타일 AI·얼굴 변환 앱', 'recipe': '레시피 추천 AI·냉장고 재료로 요리', 'form-builder': 'AI 설문지 만들기·무료 폼 빌더', 'screen-record': '화면 녹화 프로그램·튜토리얼 영상 AI', 'yt-plan': '유튜브 영상 아이디어 AI·유튜브 제목 AI·채널 분석', 'car-ai': '운전 AI·주차 AI·내비 AI 에이전트', 'gov-ai': 'AI 국민비서·카톡 등본 발급·공공시설 예약', 'book-rec': 'AI 책 추천·읽을 책 추천', 'music-rec': 'AI 음악 추천·플레이리스트 AI·AI DJ', 'streaming-ai': '스트리머 AI·방송 자막 번역·하이라이트 클립', 'health-ai': '건강 관리 AI 앱·식단 칼로리 AI·혈당 관리 앱', 'home-ai': 'AI 부동산 앱·AI중개사·방 구하기 AI', 'money-ai': 'AI 금융비서·AI 가계부·AI 이체', 'place-ai': '맛집 추천 AI·지도 AI 장소 추천', 'bookkeeping-ai': 'AI 장부·자동 장부 앱·AI 지출장부', 'shopping-ai': 'AI 쇼핑 추천·중고거래 판매글 AI', 'review-reply-ai': '리뷰 답글 AI·배민 쿠팡이츠 네이버 플레이스 답글', 'tax-ai': '연말정산 AI·종합소득세 AI 상담', 'kids-story': 'AI 동화 만들기·아이 주인공 동화책', 'phishing-guard': '보이스피싱 탐지 AI·부모님 폰 설정', 'smart-learning': 'AI 학습지 비교·초등 스마트러닝', 'fortune': 'AI 사주·운세 무료', 'image-detect': 'AI 이미지 판별·딥페이크 탐지', 'hwp': '한글 파일(HWP) 읽는 AI·HWP 요약', 'speech-practice': '발표 연습 AI·스피치 연습 앱', 'talking-photo': '사진 말하게 하는 AI', 'music-video': 'AI 뮤직비디오 만들기', 'inbox': '메일 정리 AI', 'paper-write': '논문 작성 AI', 'plagiarism': '표절 검사 사이트', 'ai-api': 'AI API 플랫폼', 'clip': '쇼츠 자동 생성 AI', 'audiobook': '오디오북 만들기 AI', 'card-news': '카드뉴스 만들기 AI', 'detail-page': '상세페이지 만들기 AI', 'contract': '계약서 검토 AI', 'english-write': '영작 AI·영어 첨삭', 'browser-ext': 'AI 크롬 확장', 'call-summary': '통화 녹음 요약 AI', 'floor-plan': '평면도 그리기 AI', 'photo-restore': '옛날 사진 복원 AI·흐린 사진 선명하게', 'cartoon-photo': '사진 만화 변환 AI', 'webtoon': 'AI 웹툰 만들기', 'landing-page': 'AI 홈페이지 만들기·랜딩 페이지', 'project': '프로젝트 관리 AI·협업툴', 'work-search': '사내 검색 AI·회사 문서 검색', 'manual': '업무 매뉴얼 만들기 AI', 'voice-agent': 'AI 전화 상담·콜봇', 'web-scrape': '웹 크롤링 AI·자료 수집', 'sales-ai': '영업 AI·CRM', 'mobile-app': '앱 만드는 AI·노코드 앱', 'kids-english': '초등 영어 앱·아이 영어 AI', 'ad-image': '광고 이미지·배너 AI', 'live-translate': '실시간 통역 앱·AI 통역', 'ai-recorder': 'AI 녹음기·녹음 요약', 'bgm': 'AI 배경음악·BGM 만들기', 'novel': 'AI 소설 쓰기·웹소설 AI', 'thumbnail': '유튜브 썸네일 AI', 'phone-ai': '갤럭시 AI·아이폰 AI 기능', 'open-source': '오픈소스 AI·무료 공개 모델', 'code-review': 'AI 코드 리뷰', 'data-analysis': '데이터 분석 AI', 'pdf-chat': 'PDF AI·PDF 질문', 'doc-translate': '문서 번역·PDF 번역 AI', 'video-edit': 'AI 영상 편집 앱·프로그램', 'youtube-summary': '유튜브 요약 AI', 'product-photo': '상품 사진 AI·쇼핑몰 사진', 'business-plan': '사업계획서 AI', 'ad-copy': 'AI 광고 문구·카피', 'lyrics': 'AI 작사·가사 만들기', 'image': 'AI 그림 사이트·이미지 생성', 'video': 'AI 영상 만들기 사이트', 'ppt': 'AI PPT 만들기', 'tts': 'AI 목소리·음성 변환', 'song': 'AI 작곡·노래 만들기',
         'translate': 'AI 번역기', 'summary': 'AI 요약 사이트', 'photo-edit': 'AI 사진 편집·누끼', 'subtitle': '자동 자막 만들기', 'chat': 'AI 챗봇 사이트',
         'coding': 'AI 코딩 도구', 'logo': 'AI 로고 만들기', 'resume': 'AI 자소서 쓰기', 'excel': '엑셀 AI', 'meeting': 'AI 회의록', 'transcribe': '녹음 텍스트 변환',
         'shorts': '쇼츠 편집 앱', 'design': '카드뉴스·썸네일 만들기', 'web-app': '노코드 앱·홈페이지 만들기', 'english': 'AI 영어 회화', 'homework': '숙제 풀이 앱',
@@ -1074,6 +1074,7 @@ DEALS = [  # (제목, 대상, 내용, 마감 ISO 또는 '', 주의, 출처명, �
      '정확한 신청 기간은 KT 공식 안내(마이케이티 앱)를 확인하세요. 체험 뒤 자동 결제 여부를 꼭 확인하세요.', '서울신문(2026-11-20)', 'https://m.seoul.co.kr/news/newsView.php?id=20261120031001', '2026-12-03'),
     ('정부 무료 AI 「모두의 AI」 출시 예정', '모든 국민', 'SKT 에이닷올(전화·문자), 카카오 톡톡박사(카카오톡), KT 이음큐브(TV 등) 세 무료 AI가 12월 15일 정식으로 함께 열려요.', '',
      '기본 기능은 무료, 고급 기능 일부는 유료가 될 수 있어요. 출시 전 「먼저 써 보기」를 내세우는 광고·대기 명단은 조심하세요.', '머니투데이방송', 'https://news.mtn.co.kr/article/2026120209471939755', '2026-12-05'),
+    ('업스테이지 AI 모델 무료 이용(교육·비영리 기관)', '초·중·고, 대학교, 대학병원, 비영리단체(NPO·NGO)', '국내 AI 회사 업스테이지가 자사 AI 모델(Solar Pro 4, 문서 읽기 Document Parse)을 무료로 쓰게 해 줘요. 공식 페이지에서 신청서를 내면 심사 후 이메일로 안내가 와요. AI 교육 자료는 누구나 볼 수 있어요.', '2027-03-31', '개인이 아니라 기관 단위로 신청해요. 심사는 들어온 순서대로라 시간이 걸릴 수 있고, 무료 이용은 승인일부터 2027년 3월 31일까지예요.', '업스테이지 공식', 'https://upstage.ai/events/ai-initiative-2025-en', '2026-12-07'),
 ]
 ALWAYS = [('notebooklm', '구글 계정만 있으면 무료 — 내 자료로 공부·정리'), ('ai-studio', '구글 최신 모델을 무료로 시험'), ('perplexity', '가입 없이 출처 달린 검색'),
           ('papago', '가입 없이 번역·사진 번역'), ('copilot', '가입 없이 대화·그림 만들기'), ('clovanote', '네이버 아이디로 한국어 받아쓰기(월 한도 안)'), ('miricanvas', '매일 무료 AI 크레딧')]
@@ -1136,13 +1137,42 @@ for _e in up:
     _w = ('%d/%d' % (_a.month, _a.day)) if _a == _b else '%d월 중' % _a.month
     _nm = E(re.sub(r'\s*\(날짜 미정\)', '', _e[2]))
     _mon.append('<tr><td style="white-space:nowrap"><b>%s</b></td><td>%s</td><td style="white-space:nowrap">%s</td></tr>' % (_w, ('<a href="%s">%s</a>' % (_m.group(1), _nm)) if _m else _nm, _dd))
+# 모든 다가오는 행사를 한 파일로: 캘린더 앱에서 「URL로 구독」하면 새 행사가 자동으로 들어와요 (2026-12-07 추가)
+def _icx(t):
+    return t.replace('\\', '\\\\').replace(';', '\;').replace(',', '\\,').replace('\n', ' ')
+_feed = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//aimanleb//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+         'X-WR-CALNAME:AI만렙 AI 행사 일정', 'X-WR-TIMEZONE:Asia/Seoul', 'X-WR-CALDESC:aimanleb.com/events/ 에서 확인된 AI 행사·출시·종료 일정',
+         'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H']
+for _e in up:
+    _a, _b = datetime.date.fromisoformat(_e[0]), datetime.date.fromisoformat(_e[1])
+    _feed += ['BEGIN:VEVENT', 'UID:%s-%s@aimanleb.com' % (_e[0], _e[2].encode().hex()[:24]), 'DTSTAMP:%sT000000Z' % TODAY.replace('-', ''),
+              'DTSTART;VALUE=DATE:%s' % _a.strftime('%Y%m%d'), 'DTEND;VALUE=DATE:%s' % (_b + datetime.timedelta(days=1)).strftime('%Y%m%d'),
+              'SUMMARY:%s' % _icx(('[%s] ' % KIND[_e[8]].split(' ')[-1]) + _e[2]), 'LOCATION:%s' % _icx(_e[3]),
+              'DESCRIPTION:%s' % _icx('%s 비용: %s. 출처: %s %s · 전체 일정 https://aimanleb.com/events/' % (_e[4], _e[5], _e[6], _e[7])),
+              'URL:%s' % _e[7], 'END:VEVENT']
+_feed.append('END:VCALENDAR')
+def _fold(l):
+    b = l.encode('utf-8'); out = []
+    while len(b) > 73:
+        k = 73
+        while (b[k] & 0xC0) == 0x80: k -= 1
+        out.append(b[:k].decode()); b = b[k:]
+    out.append(b.decode()); return '\r\n '.join(out)
+os.makedirs('events', exist_ok=True)
+open('events/ai-events.ics', 'w', encoding='utf-8', newline='').write('\r\n'.join(_fold(x) for x in _feed) + '\r\n')
+SUBBOX = ('<div class="box" style="background:#f4f2ff"><b>🔔 AI 행사 일정을 내 캘린더로 구독하기</b>'
+          '<p class="small">한 번 구독해 두면 AI만렙에 새 행사·출시·종료 일정이 올라올 때 캘린더에 저절로 들어와요(다가오는 일정 %d개). 로그인·가입은 필요 없어요.</p>'
+          '<p><a class="cta g" href="webcal://aimanleb.com/events/ai-events.ics">📱 아이폰·맥 캘린더로 구독</a>'
+          '<a class="cta g" href="https://calendar.google.com/calendar/r?cid=webcal://aimanleb.com/events/ai-events.ics" target="_blank" rel="noopener">📅 구글 캘린더로 구독</a>'
+          '<a class="cta g" href="/events/ai-events.ics" download>⬇️ .ics 파일 받기</a></p>'
+          '<p class="small" style="color:#777">구글 캘린더는 PC에서 열면 「추가」 버튼이 나와요. 휴대폰 구글 캘린더 앱에는 PC에서 추가한 구독이 같이 보여요. 구독 캘린더는 앱마다 몇 시간~하루 간격으로 새로 고쳐져요. 그만 받으려면 캘린더 목록에서 「AI만렙 AI 행사 일정」을 지우면 돼요.</p></div>') % len(up)
 MONBOX = ('<div class="box"><b>🇰🇷 %d월에 바뀌는 AI — 출시 · 종료 · 변경</b><div class="tw"><table class="rt2">%s</table></div><p class="small">%d월 %d일 기준 · 날짜가 확정되지 않은 건 D-day를 붙이지 않아요 · 이미 바뀐 것은 <a href="/changes/">바뀐 AI 기록</a></p></div>' % (TODAY_D.month, ''.join(_mon), TODAY_D.month, TODAY_D.day)) if _mon else ''
 ebody = (CSS + '<style>.evl{list-style:none;padding:0}.evl li{border:1px solid #eef0f6;border-radius:16px;padding:14px;margin:10px 0;background:#fff}.evl h3{margin:4px 0;font-size:18px}'
          '.dd{background:#ff4d4f;color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;margin-left:6px}.evf button{border:1px solid #d9dcef;background:#fff;border-radius:99px;padding:7px 13px;margin:0 4px 6px 0;font-size:14px;cursor:pointer}.evf button.on{background:#5b4cf0;color:#fff;border-color:#5b4cf0}'
          '.evp li{opacity:.75}</style>'
          '<span class="meta" style="color:var(--brand);font-weight:700">📅 AI 행사</span><h1>AI 행사·컨퍼런스 일정 %d</h1>' % TODAY_D.year
          + '<p>국내외 AI 전시회·컨퍼런스·축제·서비스 출시일을 날짜순으로 모았어요. 공식 페이지나 기사로 <b>확인된 일정만</b> 올려요. 📅 버튼을 누르면 휴대폰 캘린더에 바로 추가돼요. (마지막 확인 %s)</p>' % TODAY
-         + MONBOX
+         + MONBOX + SUBBOX
          + '<div class="evf"><button class="on" data-k="">전체</button><button data-k="kr">🇰🇷 국내</button><button data-k="world">🌏 해외</button><button data-k="launch">🚀 출시</button></div>'
          + '<h2>⏰ 다가오는 행사 %d개</h2><ul class="evl">' % len(up) + ''.join(ev_li(e) for e in up) + '</ul>'
          + '<details><summary><b>지난 행사 %d개</b></summary><ul class="evl evp">' % len(past) + ''.join(ev_li(e, True) for e in past) + '</ul></details>'
