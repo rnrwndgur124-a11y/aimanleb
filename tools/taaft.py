@@ -2546,6 +2546,18 @@ a = H.find('<!--HUB-->'); b = H.find('<!--/HUB-->') + len('<!--/HUB-->')
 if a >= 0 and b > a:
     H = H[:a] + HUB + H[b:]
 H = re.sub(r'전체 \d+가지 →', '전체 %d가지 →' % C['tasks'], H)
+# AI만렙 자체 조사 (첫 화면)
+_SELF = ('<!--SELF--><section class="box" style="margin:14px 0"><h2 style="margin:2px 0 8px">📊 AI만렙 자체 조사·자료</h2><ul style="margin:0;padding-left:18px;line-height:1.9">'
+         '<li><a href="/report/"><b>12월 AI 도구 동향 리포트</b></a> — 등록 AI 전체를 나라·쓰임새·무료 시작 분야로 분석, 데이터 내려받기 가능</li>'
+         '<li><a href="/stats/"><b>한국인이 가장 많이 쓰는 AI 순위</b></a> — 공개 이용자 통계 출처·날짜 표시</li>'
+         '<li><a href="/commercial/"><b>AI로 만든 결과물, 돈 버는 데 써도 될까?</b></a> — 공식 약관·도움말로 확인한 상업적 이용 조건</li>'
+         '<li><a href="/ai-jobs/"><b>AI가 대체할 직업?</b></a> — 한국은행·한국고용정보원 자료 정리</li>'
+         '<li><a href="/ai-ranking/"><b>AI 성능 순위 TOP 10</b></a> — 블라인드 비교 순위 스냅숏(날짜 명시)</li>'
+         '</ul></section><!--/SELF-->')
+H = re.sub(r'<!--SELF-->.*?<!--/SELF-->', '', H, flags=re.S)
+_i = H.find('<!--FEED-->')
+if _i >= 0:
+    H = H[:_i] + _SELF + H[_i:]
 # 오늘의 프롬프트(첫 화면): 전체 프롬프트로 돌리고, 자바스크립트 없이도 오늘 것이 보이게
 _kk = (TODAY_D - datetime.date(1970, 1, 1)).days % len(ALLPR)
 _p = ALLPR[_kk]
