@@ -1095,6 +1095,8 @@ TOOLS = [
 ('monocle-ai','모노클 AI','웜블러드','한국','N','Y','https://www.mt.co.kr/future/2025/12/02/2025120213325218775','챗GPT·제미나이·클로드 등 여러 AI를 한 화면에서 쓰고, 회사 내부 문서·데이터까지 함께 찾아 요약해 주는 기업용 AI 업무 공간이에요.','회사 문서를 여러 AI로 한곳에서 찾을 때',['chat', 'korean'],'2026-12-07','',''),
 ('bizcrush','비즈크러시 (BizCrush)','BizCrush','한국','L','Y','https://www.digitaltoday.co.kr/en/view/2876/bizcrush-launches-ai-meeting-app-to-automate-follow-up-tasks','회의를 기록하는 데서 그치지 않고, 회의 뒤 해야 할 후속 업무까지 자동으로 처리해 주는 AI 회의 앱이에요.','회의 후 할 일 정리·후속 연락을 줄일 때',['call-summary', 'korean'],'2026-12-07','',''),
 ('chatllm','ChatLLM (Abacus.AI)','Abacus.AI','미국','N','L','https://apps.apple.com/kr/app/id6502844681','여러 회사의 최신 AI 모델을 한 앱에서 골라 쓰는 AI 비서 앱이에요. 앱스토어 한국 기준 월 구독 14,000원, 프로 29,000원이에요.','여러 AI를 구독 하나로 바꿔 가며 쓸 때',['chat'],'2026-12-07','',''),
+('vn-editor','VN 동영상 편집 (VN Video Editor)','Ubiquiti Labs','해외','Y','Y','https://apps.apple.com/KR/app/id1343581380','휴대폰용 동영상 편집 앱이에요. AI가 피사체를 찾아 한 번에 배경을 지우는 영상 컷아웃, 키프레임 애니메이션, LUT 필터, 템플릿을 써요.','휴대폰으로 브이로그·쇼츠를 편집할 때',['video-edit'],'2026-12-07','',''),
+('ai-video-app','AI Video – AI Video Generator','AI Video','해외','N','Y','https://apps.apple.com/KR/app/id6478118190','사진·글로 짧은 AI 영상을 만드는 휴대폰 앱이에요. 한국 앱스토어에서 청소년 이용불가 등급이고, 크레딧을 사서 써요(6,600원~66,000원).','사진 한 장으로 짧은 영상을 만들 때',['video'],'2026-12-07','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
