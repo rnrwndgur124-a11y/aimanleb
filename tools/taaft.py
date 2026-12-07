@@ -157,6 +157,7 @@ AFFNOTE = '<p class="small" style="margin-top:-4px">🔗 <b>제휴 링크</b>예
 AFFGEN = '<p class="affn">ⓘ 이 페이지의 일부 링크(「공식 사이트 열기」 등)는 제휴 링크일 수 있으며, 이를 통해 가입·결제하면 AI만렙이 수수료를 받을 수 있습니다. 이용자가 내는 돈은 같고, 제휴 여부는 추천 순서·평가에 영향을 주지 않아요. <a href="/advertise/#rule">광고·제휴 원칙</a></p>'
 if not AFF: AFFGEN = ''  # 제휴 링크가 없으면 '제휴일 수 있음' 문구 생략(소개 문구와 모순 방지)
 PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
+    'deepl': [('무료','0원','월 5만 자'),('Individual','7.49유로/월','연 결제 기준 · 월 30만 자·파일 3개 · deepl.com 요금표, 2026-12-08 확인'),('Business','49.99유로/월(1인)','연 결제 기준 · 글자 수 무제한 · 파일 100개')],
     'everyscan': [('AI Identifier 1주','₩8,800','App Store 한국 인앱 가격'),('Scanner Pro 1년','₩70,000','App Store 한국 인앱 가격')],
     'insect-id-weapps': [('Insect Identifier','₩8,800','App Store 한국 인앱 가격')],
     'headway': [('Headway Premium','₩115,000','App Store 한국 인앱 가격')],
@@ -384,11 +385,12 @@ LISTS = [
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
 # 상업적 이용: 공식 도움말·약관으로 확인한 것만 (slug: (요약, 출처 이름, 출처 주소, 확인일))
 CU = {
+    'claude': ('약관을 지키는 한, 결과물(답변)에 대한 앤트로픽의 권리를 이용자에게 넘긴다고 적혀 있어요. 다만 기간·기능이 제한된 체험(평가) 이용은 개인·비상업 용도만 돼요. 답변은 틀릴 수 있어 직접 확인하라고도 안내해요.', '앤트로픽 소비자 이용 약관', 'https://www.anthropic.com/legal/consumer-terms', '2026-12-08'),
     'leonardo': ('무료 플랜으로 만든 이미지도 상업적으로 쓸 수 있다고 안내해요. 다만 무료로 만든 결과물은 공개돼서 레오나르도와 다른 이용자도 쓸 수 있어요. 유료 구독에서 비공개로 만든 결과물은 소유권·저작권이 이용자에게 있어요.', '레오나르도 고객 지원 센터', 'https://intercom.help/leonardo-ai/en/articles/8044018-commercial-usage', '2026-12-04'),
     'heygen': ('무료 플랜 결과물은 개인·비상업·내부 시험 용도만 돼요. Creator · Pro · Business 같은 유료 요금제에서 만든 영상부터 상업적으로 쓸 수 있고, 만들 때 유료 구독 중이어야 해요.', '헤이젠 공식 블로그', 'https://www.heygen.com/blog/can-i-use-ai-video-commercially', '2026-12-04'),
     'photoroom': ('무료 계정은 개인·비상업 용도만 돼요. Pro · Max 같은 유료 계정은 포토룸 템플릿과 AI로 만든 결과물을 판매·광고 등 상업적으로 쓸 수 있어요(남의 저작권을 침해하지 않는 범위).', '포토룸 도움말', 'https://help.photoroom.com/en/articles/12395222-can-you-use-a-free-account-for-commercial-purposes', '2026-12-04'),
     'd-id': ('체험판과 Lite는 개인 사용 라이선스예요. 상업적 이용은 Pro 이상(Advanced · Enterprise)에서 돼요.', 'D-ID 요금표(플랜별 라이선스)', 'https://www.d-id.com/pricing/studio/', '2026-12-04'),
-    'higgsfield': ('힉스필드에서 만든 영상의 상업적 이용은 유료 요금제에서 된다고 안내해요.', '힉스필드 공식 블로그', 'https://higgsfield.ai/blog/ai-video-commercial-use', '2026-12-04'),
+    'higgsfield': ('힉스필드 도움말은 결과물의 소유권을 주장하지 않고, 이용 약관이 결과물의 상업적 이용(광고·SNS·제품 등)을 막지 않는다고 안내해요. 워터마크 없는 다운로드는 유료 요금제예요.', '힉스필드 도움말', 'https://higgsfield.ai/creator-hub/help-center/account-and-privacy/who-owns-my-generations-and-can-i-use-them-commercially', '2026-12-08'),
     'clipchamp': ('클립챔프 안의 스톡 영상·사진·음악은 클립챔프에서 저장한 영상에 넣어 유튜브 등에 올릴 수 있어요. 스톡 원본 파일만 따로 배포·판매하거나 다른 편집 프로그램에서 쓰는 건 안 돼요. 다이아몬드 표시 프리미엄 소재는 유료 요금제에서만 내보낼 수 있어요.', '마이크로소프트 클립챔프 지원', 'https://support.microsoft.com/en-us/clipchamp/why-does-my-clipchamp-video-get-a-copyright-warning-on-youtube-or-other-sites', '2026-12-04'),
     'luma': ('요금표에서 유료 Plus 이상 플랜에 상업적 이용이 포함된다고 안내해요. 무료로 만든 결과물의 상업적 이용 여부는 요금표에 따로 나오지 않아요.', '루마 요금 안내', 'https://lumalabs.ai/pricing', '2026-12-04'),
     'pika': ('무료 플랜은 상업적 이용이 안 되고, 유료 Starter부터 워터마크 없이 상업적으로 쓸 수 있다고 안내해요.', '피카 요금 안내', 'https://pika.art/pricing', '2026-12-03'),
