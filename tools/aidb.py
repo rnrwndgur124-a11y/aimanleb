@@ -1097,6 +1097,10 @@ TOOLS = [
 ('chatllm','ChatLLM (Abacus.AI)','Abacus.AI','미국','N','L','https://apps.apple.com/kr/app/id6502844681','여러 회사의 최신 AI 모델을 한 앱에서 골라 쓰는 AI 비서 앱이에요. 앱스토어 한국 기준 월 구독 14,000원, 프로 29,000원이에요.','여러 AI를 구독 하나로 바꿔 가며 쓸 때',['chat'],'2026-12-07','',''),
 ('vn-editor','VN 동영상 편집 (VN Video Editor)','Ubiquiti Labs','해외','Y','Y','https://apps.apple.com/KR/app/id1343581380','휴대폰용 동영상 편집 앱이에요. AI가 피사체를 찾아 한 번에 배경을 지우는 영상 컷아웃, 키프레임 애니메이션, LUT 필터, 템플릿을 써요.','휴대폰으로 브이로그·쇼츠를 편집할 때',['video-edit'],'2026-12-07','',''),
 ('ai-video-app','AI Video – AI Video Generator','AI Video','해외','N','Y','https://apps.apple.com/KR/app/id6478118190','사진·글로 짧은 AI 영상을 만드는 휴대폰 앱이에요. 한국 앱스토어에서 청소년 이용불가 등급이고, 크레딧을 사서 써요(6,600원~66,000원).','사진 한 장으로 짧은 영상을 만들 때',['video'],'2026-12-07','',''),
+('polish-ai','폴리시 (Polish – AI 사진·영상 편집)','Polish','해외','L','Y','https://apps.apple.com/us/app/polish-%E7%85%A7%E7%89%87-%E5%BD%B1%E7%89%87%E7%B7%A8%E8%BC%AF-ai-%E8%97%9D%E8%A1%93/id1481174327?l=ko','사진 보정·화질 향상과 AI 이미지 생성, AI 초상화·카툰, 스티커·콜라주까지 한 앱에서 하는 휴대폰 사진 편집기예요(아이폰 전용).','휴대폰 사진을 꾸미고 AI 프로필을 만들 때',['photo-edit'],'2026-12-07','',''),
+('photocat','포토캣 (PhotoCat)','Pixocial Technology','싱가포르','L','Y','https://apps.apple.com/kr/app/id6467093107','사진 화질 개선·잡티 정리와 AI 반려동물 초상화를 만드는 앱이에요. 앱스토어 한국 기준 주간 플랜 6,600원, 반려동물 초상화는 6,600원~19,000원이에요.','흐린 사진을 살리거나 반려동물 초상화를 만들 때',['photo-edit'],'2026-12-07','',''),
+('ai-mirror','AI 미러 (AI Mirror)','AI Mirror','해외','L','Y','https://apps.apple.com/KR/app/id6444888896','사진을 애니·카툰 스타일로 바꾸고, 말로 사진을 고치는 Chat Edit, 머리 모양 바꿔 보기, 사진을 움직이게 하는 라이브 포토 기능이 있는 앱이에요.','셀카를 애니 스타일로 바꾸거나 헤어를 시험해 볼 때',['face-filter', 'photo-edit'],'2026-12-07','',''),
+('phototells','포토텔스 (PhotoTells)','PhotoTells','해외','L','Y','https://apps.apple.com/kr/app/phototells-ai%EC%A6%9D%EB%AA%85%EC%82%AC%EC%A7%84-%EC%9D%B8%EB%AC%BC%EC%82%AC%EC%A7%84-%EB%B7%B0%ED%8B%B0%EB%B3%B4%EC%A0%95/id6738019872','AI로 증명사진·프로필 사진을 만들고, 옷 바꾸기·지나가는 사람 지우기·배경 바꾸기·화질 키우기를 하는 사진 편집 앱이에요.','증명·프로필 사진을 휴대폰으로 만들 때',['photo-edit', 'face-filter'],'2026-12-07','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
