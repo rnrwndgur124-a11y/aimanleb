@@ -1213,3 +1213,6 @@ _ASK8 = {
 for _k, _v in _ASK8.items():
     if _k in ROLE_ED:
         ROLE_ED[_k]['ask'] = _v
+
+if 'accessibility' in ROLE_ED:
+    ROLE_ED['accessibility']['ask'] = ['안내문 · 공지를 누구나 읽기 쉽게 바꿀 때 쓰는 요청문이에요.', '아래 안내문을 쉬운 글로 바꿔 줘. 한 문장에 한 가지 내용, 어려운 말은 쉬운 말로, 중요한 날짜 · 장소 · 할 일은 목록으로. 화면낭독기로 들어도 이해되게 표 대신 문장으로 써 줘. 원문에 없는 내용은 덧붙이지 마.\n\n[안내문]']
