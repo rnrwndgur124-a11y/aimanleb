@@ -385,6 +385,7 @@ LISTS = [
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
 # 상업적 이용: 공식 도움말·약관으로 확인한 것만 (slug: (요약, 출처 이름, 출처 주소, 확인일))
 CU = {
+    'synthesia': ('기본(스톡) 아바타로 만든 영상은 유튜브·SNS 게시, 내 웹사이트의 교육·FAQ·제품 영상 등 유료 홍보가 아닌 용도로 쓸 수 있어요. 유튜브·인스타·페이스북·틱톡 유료 광고, TV 광고 같은 유료 홍보에는 쓸 수 없어요. 직접 만든 아바타는 규칙이 달라요.', '신세시아 도움말(영상 라이선스)', 'https://help.synthesia.io/en/articles/6341928-synthesia-video-licensing', '2026-12-08'),
     'claude': ('약관을 지키는 한, 결과물(답변)에 대한 앤트로픽의 권리를 이용자에게 넘긴다고 적혀 있어요. 다만 기간·기능이 제한된 체험(평가) 이용은 개인·비상업 용도만 돼요. 답변은 틀릴 수 있어 직접 확인하라고도 안내해요.', '앤트로픽 소비자 이용 약관', 'https://www.anthropic.com/legal/consumer-terms', '2026-12-08'),
     'leonardo': ('무료 플랜으로 만든 이미지도 상업적으로 쓸 수 있다고 안내해요. 다만 무료로 만든 결과물은 공개돼서 레오나르도와 다른 이용자도 쓸 수 있어요. 유료 구독에서 비공개로 만든 결과물은 소유권·저작권이 이용자에게 있어요.', '레오나르도 고객 지원 센터', 'https://intercom.help/leonardo-ai/en/articles/8044018-commercial-usage', '2026-12-04'),
     'heygen': ('무료 플랜 결과물은 개인·비상업·내부 시험 용도만 돼요. Creator · Pro · Business 같은 유료 요금제에서 만든 영상부터 상업적으로 쓸 수 있고, 만들 때 유료 구독 중이어야 해요.', '헤이젠 공식 블로그', 'https://www.heygen.com/blog/can-i-use-ai-video-commercially', '2026-12-04'),
@@ -416,7 +417,7 @@ def meta_rows(t):
     s = t['s']; dom = re.sub(r'^https?://(www\.)?', '', t['url']).split('/')[0]
     cu = CU.get(s)
     r = '<dt>상업적 이용</dt><dd>' + (('%s <span class="small" style="color:#888">(<a href="%s" target="_blank" rel="noopener">%s</a>, %s 확인)</span>' % (E(cu[0]), cu[2], E(cu[1]), cu[3])) if cu
-         else '<span class="small" style="color:#666">AI만렙이 아직 확인하지 않았어요. 수익 영상·판매·광고에 쓰려면 공식 이용약관과 요금제의 상업적 이용 조건을 먼저 보세요.</span>') + ' <a class="small" href="/commercial/">확인된 AI 정리 →</a></dd>'
+         else '<span class="small" style="color:#666">미확인 · 공식 약관 보기</span>') + ' <a class="small" href="/commercial/">확인된 AI 정리 →</a></dd>'
     src = ['공식 사이트 <a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (E(t['url']), E(dom))]
     pd = price_date(s)
     if pd: src.append('요금: 공식 요금표(%s 확인)' % pd)
@@ -429,7 +430,7 @@ def meta_rows(t):
         except Exception: return None
     _pa = _st(pd)
     _ps = ('⏳ 공식 요금이 로그인한 뒤에만 보여서 AI만렙은 아직 확인 전이에요 — 결제 전 로그인해서 확인하세요(%s 시도)' % PRICE_LOGIN[s]) if (s in PRICE_LOGIN and not pd) else ('✅ 요금 공식 확인 %s' % pd) if _pa is not None and _pa <= 30 else (('⚠ 요금 재확인 필요(마지막 확인 %s)' % pd) if pd else '⏳ 요금은 아직 공식 요금표로 확인 전이에요 — 결제 전 공식 사이트에서 확인하세요')
-    _cs = ('✅ 상업적 이용 조건 확인 %s' % cu[3]) if cu else '⏳ 상업적 이용 조건 확인 전'
+    _cs = ('✅ 상업적 이용 조건 확인 %s' % cu[3]) if cu else '⏳ 상업적 이용 미확인'
     r += '<dt>AI만렙 확인 상태</dt><dd class="small">%s<br>%s<br><span style="color:#888">AI만렙 등록 %s · %s · 30일 지나면 재확인 표시</span></dd>' % (_ps, _cs, t['add'] or '-', ('공식 사이트 정기 점검 %s' % LASTSWEEP) if (t['add'] or '') <= LASTSWEEP else '다음 정기 점검 때 공식 사이트 확인')
     return r
 
