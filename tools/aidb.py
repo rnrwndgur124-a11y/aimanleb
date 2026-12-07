@@ -1104,6 +1104,9 @@ TOOLS = [
 ('captio','캡티오 (Captio – 캡션 생성 AI)','Appside','해외','L','L','https://apps.apple.com/us/app/id6736835706','인스타그램 게시물에 붙일 캡션을 몇 초 만에 써 주는 휴대폰 앱이에요. 앱은 무료지만 AI 캡션 생성 같은 일부 기능은 추가 구매가 필요해요.','인스타 게시물 문구가 막힐 때',['sns'],'2026-12-07','',''),
 ('captag','캡태그 (CapTag – 해시태그·캡션)','CapTag','해외','L','Y','https://apps.apple.com/kr/app/captag-ai-%ED%95%B4%EC%8B%9C%ED%83%9C%EA%B7%B8-%EB%B0%8F-%EC%BA%A1%EC%85%98-%EC%83%9D%EC%84%B1%EA%B8%B0/id6636489286','게시물·릴스·스토리용 캡션과 유행 해시태그를 만들어 주고, AI 이미지 생성·이미지 속 글자 뽑기·옛 글 다시 쓰기까지 하는 SNS 앱이에요(아이폰 전용).','SNS 캡션과 해시태그를 한 번에 만들 때',['sns'],'2026-12-07','',''),
 ('updf-ai','UPDF AI','Superace','해외','L','Y','https://updf.com/kr/ai-tools/instagram-caption-generator/','PDF 편집기 UPDF의 AI예요. PDF 요약·번역·질문뿐 아니라 사진을 올리면 인스타그램 캡션도 만들어 줘요. 윈도우·맥·iOS·안드로이드·웹에서 써요.','PDF 작업과 짧은 글쓰기를 한곳에서 할 때',['pdf', 'sns'],'2026-12-07','',''),
+('notewise','노트와이즈 (Notewise)','Notewise','해외','L','Y','https://apps.apple.com/kr/app/notewise-ai%EB%85%B8%ED%8A%B8-pdf-docs/id6480045936','태블릿용 필기·PDF 노트 앱이에요. 손글씨를 글자로 바꾸고, 대충 그린 도형을 반듯하게 고쳐 주며, 폴더로 노트를 정리해요.','태블릿으로 필기하고 PDF에 메모할 때',['notes', 'ocr'],'2026-12-07','',''),
+('docmind','닥마인드 (Docmind 스마트 노트)','Docmind','해외','L','Y','https://apps.apple.com/kr/app/%EC%8A%A4%EB%A7%88%ED%8A%B8-%EB%85%B8%ED%8A%B8-%EC%9E%91%EC%84%B1%EA%B8%B0-docmind/id6742486827','녹음을 글로 바꿔 노트를 만들고, AI 채팅으로 내용을 묻고, 플래시카드·퀴즈로 외우게 해 주는 공부용 노트 앱이에요.','강의 녹음을 퀴즈·암기 카드로 만들 때',['notes', 'study'],'2026-12-07','',''),
+('myscript-notes','마이스크립트 노트 (MyScript Notes)','MyScript','프랑스','L','Y','https://apps.apple.com/kr/app/myscript-notes-ai-%EB%85%B8%ED%8A%B8%EC%99%80-pdf/id1119601770','손글씨 인식으로 유명한 필기 앱이에요. 끝없이 넓어지는 캔버스에 쓰고 그리며, 손글씨와 도형을 펜 동작만으로 깔끔한 글자·도형으로 바꿔요. PDF 주석도 돼요.','손글씨 필기를 깔끔한 문서로 바꿀 때',['notes', 'ocr'],'2026-12-07','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
