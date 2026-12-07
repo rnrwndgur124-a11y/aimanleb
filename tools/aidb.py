@@ -1101,6 +1101,9 @@ TOOLS = [
 ('photocat','포토캣 (PhotoCat)','Pixocial Technology','싱가포르','L','Y','https://apps.apple.com/kr/app/id6467093107','사진 화질 개선·잡티 정리와 AI 반려동물 초상화를 만드는 앱이에요. 앱스토어 한국 기준 주간 플랜 6,600원, 반려동물 초상화는 6,600원~19,000원이에요.','흐린 사진을 살리거나 반려동물 초상화를 만들 때',['photo-edit'],'2026-12-07','',''),
 ('ai-mirror','AI 미러 (AI Mirror)','AI Mirror','해외','L','Y','https://apps.apple.com/KR/app/id6444888896','사진을 애니·카툰 스타일로 바꾸고, 말로 사진을 고치는 Chat Edit, 머리 모양 바꿔 보기, 사진을 움직이게 하는 라이브 포토 기능이 있는 앱이에요.','셀카를 애니 스타일로 바꾸거나 헤어를 시험해 볼 때',['face-filter', 'photo-edit'],'2026-12-07','',''),
 ('phototells','포토텔스 (PhotoTells)','PhotoTells','해외','L','Y','https://apps.apple.com/kr/app/phototells-ai%EC%A6%9D%EB%AA%85%EC%82%AC%EC%A7%84-%EC%9D%B8%EB%AC%BC%EC%82%AC%EC%A7%84-%EB%B7%B0%ED%8B%B0%EB%B3%B4%EC%A0%95/id6738019872','AI로 증명사진·프로필 사진을 만들고, 옷 바꾸기·지나가는 사람 지우기·배경 바꾸기·화질 키우기를 하는 사진 편집 앱이에요.','증명·프로필 사진을 휴대폰으로 만들 때',['photo-edit', 'face-filter'],'2026-12-07','',''),
+('captio','캡티오 (Captio – 캡션 생성 AI)','Appside','해외','L','L','https://apps.apple.com/us/app/id6736835706','인스타그램 게시물에 붙일 캡션을 몇 초 만에 써 주는 휴대폰 앱이에요. 앱은 무료지만 AI 캡션 생성 같은 일부 기능은 추가 구매가 필요해요.','인스타 게시물 문구가 막힐 때',['sns'],'2026-12-07','',''),
+('captag','캡태그 (CapTag – 해시태그·캡션)','CapTag','해외','L','Y','https://apps.apple.com/kr/app/captag-ai-%ED%95%B4%EC%8B%9C%ED%83%9C%EA%B7%B8-%EB%B0%8F-%EC%BA%A1%EC%85%98-%EC%83%9D%EC%84%B1%EA%B8%B0/id6636489286','게시물·릴스·스토리용 캡션과 유행 해시태그를 만들어 주고, AI 이미지 생성·이미지 속 글자 뽑기·옛 글 다시 쓰기까지 하는 SNS 앱이에요(아이폰 전용).','SNS 캡션과 해시태그를 한 번에 만들 때',['sns'],'2026-12-07','',''),
+('updf-ai','UPDF AI','Superace','해외','L','Y','https://updf.com/kr/ai-tools/instagram-caption-generator/','PDF 편집기 UPDF의 AI예요. PDF 요약·번역·질문뿐 아니라 사진을 올리면 인스타그램 캡션도 만들어 줘요. 윈도우·맥·iOS·안드로이드·웹에서 써요.','PDF 작업과 짧은 글쓰기를 한곳에서 할 때',['pdf', 'sns'],'2026-12-07','',''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
