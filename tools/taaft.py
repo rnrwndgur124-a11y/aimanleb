@@ -157,6 +157,7 @@ AFFNOTE = '<p class="small" style="margin-top:-4px">🔗 <b>제휴 링크</b>예
 AFFGEN = '<p class="affn">ⓘ 이 페이지의 일부 링크(「공식 사이트 열기」 등)는 제휴 링크일 수 있으며, 이를 통해 가입·결제하면 AI만렙이 수수료를 받을 수 있습니다. 이용자가 내는 돈은 같고, 제휴 여부는 추천 순서·평가에 영향을 주지 않아요. <a href="/advertise/#rule">광고·제휴 원칙</a></p>'
 if not AFF: AFFGEN = ''  # 제휴 링크가 없으면 '제휴일 수 있음' 문구 생략(소개 문구와 모순 방지)
 PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
+    'freepik': [('Premium','12달러/월','연 결제 기준 · 월 AI 크레딧 18,000 · 프리미엄 소재 · freepik.com 요금표·도움말, 2026-12-08 확인'),('Pro','158.33달러/월','연 결제 기준 · 연 AI 크레딧 3,600,000')],
     'novelai': [('Tablet','10달러/월','글 생성 무제한 · 그림용 월 1,000 Anlas · 노벨AI 공식 문서, 2026-12-08 확인'),('Scroll','15달러/월','Tablet보다 긴 기억(문맥)'),('Opus','25달러/월','가장 긴 문맥 · 최신 글 모델')],
     'superwhisper': [('무료','0원','로컬 받아쓰기 모델'),('Pro','8.49달러/월','연 84.99달러 · superwhisper.com 문서, 2026-12-08 확인'),('평생 이용권','249.99달러(한 번)','')],
     'read-ai': [('무료','0원','월 회의 기록 5개'),('Pro','19.75달러/월(1인)','연 결제 시 월 15달러 · read.ai 도움말, 2026-12-08 확인'),('Enterprise','29.75달러/월(1인)','연 결제 시 월 22.50달러 · 영상 다시 보기'),('Enterprise+','39.75달러/월(1인)','연 결제 시 월 29.75달러')],
@@ -397,6 +398,7 @@ LISTS = [
 # 한국 월간 사용자 (와이즈앱·리테일 스마트폰 표본조사, /stats/와 같은 근거)
 # 상업적 이용: 공식 도움말·약관으로 확인한 것만 (slug: (요약, 출처 이름, 출처 주소, 확인일))
 CU = {
+    'freepik': ('가장 싼 유료 요금제(Essential)부터 AI 도구 결과물을 상업적으로 쓸 수 있다고 안내해요. 프리미엄 사진·벡터 같은 스톡 소재는 Premium 이상에서 받을 수 있어요.', '프리픽 도움말(요금제와 가격)', 'https://kr.freepik.com/ai/docs/plans-and-pricing', '2026-12-08'),
     'meshy': ('메시 문서는 유료 요금제(Pro 이상)는 모두 상업적 이용이 된다고 안내해요. 무료로 만든 모델의 조건은 공식 문서의 라이선스 표를 확인하세요.', '메시 공식 문서(요금·크레딧)', 'https://docs.meshy.ai/webapp/pricing', '2026-12-08'),
     'synthesia': ('기본(스톡) 아바타로 만든 영상은 유튜브·SNS 게시, 내 웹사이트의 교육·FAQ·제품 영상 등 유료 홍보가 아닌 용도로 쓸 수 있어요. 유튜브·인스타·페이스북·틱톡 유료 광고, TV 광고 같은 유료 홍보에는 쓸 수 없어요. 직접 만든 아바타는 규칙이 달라요.', '신세시아 도움말(영상 라이선스)', 'https://help.synthesia.io/en/articles/6341928-synthesia-video-licensing', '2026-12-08'),
     'claude': ('약관을 지키는 한, 결과물(답변)에 대한 앤트로픽의 권리를 이용자에게 넘긴다고 적혀 있어요. 다만 기간·기능이 제한된 체험(평가) 이용은 개인·비상업 용도만 돼요. 답변은 틀릴 수 있어 직접 확인하라고도 안내해요.', '앤트로픽 소비자 이용 약관', 'https://www.anthropic.com/legal/consumer-terms', '2026-12-08'),
@@ -442,7 +444,7 @@ def meta_rows(t):
         try: return (TODAY_D - datetime.date.fromisoformat(d)).days
         except Exception: return None
     _pa = _st(pd)
-    _ps = ('⏳ 공식 요금이 로그인한 뒤에만 보여서 AI만렙은 아직 확인 전이에요 — 결제 전 로그인해서 확인하세요(%s 시도)' % PRICE_LOGIN[s]) if (s in PRICE_LOGIN and not pd) else ('✅ 요금 공식 확인 %s' % pd) if _pa is not None and _pa <= 30 else (('⚠ 요금 재확인 필요(마지막 확인 %s)' % pd) if pd else '⏳ 요금은 아직 공식 요금표로 확인 전이에요 — 결제 전 공식 사이트에서 확인하세요')
+    _ps = ('⏳ 요금 미확인(로그인 후 공개) · 공식 사이트 보기 (%s 시도)' % PRICE_LOGIN[s]) if (s in PRICE_LOGIN and not pd) else ('✅ 요금 공식 확인 %s' % pd) if _pa is not None and _pa <= 30 else (('⚠ 요금 재확인 필요(마지막 확인 %s)' % pd) if pd else '⏳ 요금 미확인 · 공식 사이트 보기')
     _cs = ('✅ 상업적 이용 조건 확인 %s' % cu[3]) if cu else '⏳ 상업적 이용 미확인'
     r += '<dt>AI만렙 확인 상태</dt><dd class="small">%s<br>%s<br><span style="color:#888">AI만렙 등록 %s · %s · 30일 지나면 재확인 표시</span></dd>' % (_ps, _cs, t['add'] or '-', ('공식 사이트 정기 점검 %s' % LASTSWEEP) if (t['add'] or '') <= LASTSWEEP else '다음 정기 점검 때 공식 사이트 확인')
     return r
