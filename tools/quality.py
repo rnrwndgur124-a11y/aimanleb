@@ -104,5 +104,34 @@ def main(root='.'):
     print('quality gate: noindex +%d (유지 %d), 해제 %d · %s' % (added, kept, removed, dict(by)))
 
 
+META = '<meta name="google-adsense-account" content="ca-pub-7676256918707971">'
+
+
+def ads_pass(root='.'):
+    # 모든 페이지에 애드센스 확인 메타, 검색 공개 페이지에만 광고 스크립트
+    nm = na = 0
+    for r, ds, fs in os.walk(root):
+        ds[:] = [d for d in ds if not d.startswith('.') and d not in ('tools', 'node_modules')]
+        for fn in fs:
+            if not fn.endswith('.html'):
+                continue
+            f = os.path.join(r, fn)
+            s = open(f, encoding='utf-8', errors='ignore').read()
+            if '<head' not in s[:3000] or 'http-equiv="refresh"' in s[:6000]:
+                continue
+            s2 = s
+            if META not in s2:
+                s2 = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + META, s2, count=1)
+                nm += 1
+            noidx = re.search(r'<meta[^>]+robots[^>]+noindex', s2[:6000])
+            if not noidx and ADS_KEEP not in s2 and not ADS.search(s2):
+                s2 = s2.replace(META, META + ADS_TAG, 1)
+                na += 1
+            if s2 != s:
+                open(f, 'w', encoding='utf-8').write(s2)
+    print('ads pass: meta +%d, adsense script +%d' % (nm, na))
+
+
 if __name__ == '__main__':
     main(sys.argv[1] if len(sys.argv) > 1 else '.')
+    ads_pass(sys.argv[1] if len(sys.argv) > 1 else '.')
