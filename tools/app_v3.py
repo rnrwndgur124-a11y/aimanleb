@@ -55,7 +55,7 @@ html.apmode .apbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:60;h
 .apbar button{position:relative;border:0;background:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;box-shadow:0 1px 2px rgba(11,18,32,.06);cursor:pointer;color:#0b1220}
 .apbar button i{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px #fff;display:none}
 .apbar button i.on{display:block}
-html.apmode #v-home>p:first-child{display:none}#apinfo{margin-top:22px}#apinfo h2{font-size:18px}
+html.apmode #v-home>p:first-child{display:none}.ap .apd-quick{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:16px;margin:0 0 12px}.ap .apd-quick b{display:block;font-size:16px;color:var(--navy)}.ap .apd-quick span{display:block;font-size:13px;color:#6b7280;margin:4px 0 10px}.ap .apd-quick button{border:1px solid #e4e6ec;background:#fff;border-radius:99px;padding:9px 13px;margin:0 6px 8px 0;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;min-height:40px}.ap .apd-quick button:disabled{background:#0b1220;color:#f1d48b;border-color:#0b1220}#apinfo{margin-top:22px}#apinfo h2{font-size:18px}
 </style>'''
 
 _ap_v3_html = ('<div class="apbar" role="banner"><div class="lg"><img src="/assets/logo.svg" alt="" width="28" height="28">AI만렙<small>앱</small></div>'
