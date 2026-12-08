@@ -28,7 +28,7 @@ _APP = {
     'pl': {k: plans_for(k) for k in list(PRICE) + list(PLAN_ALIAS) if k in _ap_T and plans_for(k)},
     'rv': {k: v for k, v in REVIEWS.items() if v},
     'news': [{'t': n.get('title', ''), 'b': n.get('body', ''), 'w': n.get('why', ''), 'd': n.get('date', ''), 's': n.get('src', ''), 'u': n.get('url', ''), 'c': n.get('cat', '')}
-             for n in json.load(open('news/items.json', encoding='utf-8'))[:40]],
+             for n in json.load(open('news/items.json', encoding='utf-8'))[:12]],
 }
 os.makedirs('app', exist_ok=True)
 json.dump(_APP, open('assets/app.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
