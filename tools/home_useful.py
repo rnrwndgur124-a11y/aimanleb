@@ -52,13 +52,13 @@ def hub():
     from pros import PROS
     d0 = DEVICES[0]
     h = '<div class="hub"><div class="hubh"><h2>요즘 사람들은 이 AI를 써요</h2><a href="/app/">앱에서 전부 보기 →</a></div><div class="hubg">'
-    h += ('<a class="hubc" href="/app/#pop"><span class="hubk hot">● 실시간 · AI만렙 이용자</span><b>많이 쓰는 AI</b><ol id="hubpop"><li style="color:#71717a">불러오는 중…</li></ol>'
+    h += ('<a class="hubc" href="/app/#pop"><span class="hubk hot">● 실시간 순위</span><b>많이 쓰는 AI</b><ol id="hubpop"><li style="color:#71717a">불러오는 중…</li></ol>'
           '<span class="hubm" id="hubpopn">내가 쓰는 AI 보태기 →</span></a>')
-    h += ('<a class="hubc" href="/pros/"><span class="hubk">출처 있는 정리</span><b>AI 대가들은 뭘 쓸까</b><p>%s가 직접 밝힌 AI 조합. %s</p><span class="hubm">%d명 보기 →</span></a>'
-          % (' · '.join(p['n'] for p in PROS[:3]), PROS[0]['n'] + '은 ' + ' · '.join(['챗GPT', '제미나이', '그록', '퍼플렉시티']) + '를 일마다 나눠 써요.', len(PROS)))
-    h += ('<a class="hubc" href="/devices/"><span class="hubk hot">NEW · AI 기기</span><b>AI 안경 · 시계 · 반지</b><p>%s %s, 레이밴 메타 69만원부터. 녹음기 · 헤드셋까지 국내 가격 정리</p><span class="hubm">%d개 보기 →</span></a>'
-          % (d0['n'].split(' (')[0], d0['p'].split(' (')[0], len(DEVICES)))
-    h += ('<a class="hubc" href="/app/#ai=chatgpt"><span class="hubk">묻고 답하기</span><b>AI별 토론방 · 후기</b><p>써 본 사람한테 바로 물어보세요. 챗GPT · 클로드 · 제미나이 · 퍼플렉시티…</p><span class="hubm">토론방 들어가기 →</span></a>')
+    h += ('<a class="hubc" href="/pros/"><span class="hubk">출처 있는 정리</span><b>AI 대가들은 뭘 쓸까</b><p>%s가 직접 밝힌 AI 조합</p><span class="hubm">%d명 보기 →</span></a>'
+          % (' · '.join(p['n'] for p in PROS[:3]), len(PROS)))
+    h += ('<a class="hubc" href="/devices/"><span class="hubk hot">NEW · AI 기기</span><b>AI 안경 · 시계 · 반지</b><p>삼성 AI 안경 %s · 레이밴 메타 69만원부터 · 녹음기까지</p><span class="hubm">%d개 보기 →</span></a>'
+          % (d0['p'].split(' (')[0].split('~')[0] + '원부터', len(DEVICES)))
+    h += ('<a class="hubc" href="/community/"><span class="hubk">AI 커뮤니티</span><b>AI별 채팅방 · 후기</b><p>써 본 사람한테 바로 물어보세요</p><span class="hubm">채팅방 들어가기 →</span></a>')
     h += ('</div><a class="hubapp" href="/app/"><img src="/assets/icon-192.png" alt="" width="40" height="40" loading="lazy"><span><b>AI만렙 앱</b>직업 고르면 맞는 AI 5개 · 내 AI 포트폴리오와 한 달 구독료 · 오늘의 AI 뉴스</span><em>앱 열기</em></a></div>')
     h += r"""<script>(function(){var el=document.getElementById("hubpop");if(!el)return;fetch("https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/pf.json").then(function(r){return r.ok?r.json():null}).then(function(P){P=P||{};var C={},n=0;Object.keys(P).forEach(function(k){var a=P[k]&&P[k].a;if(!a)return;n++;a.split(",").forEach(function(s){if(s)C[s]=(C[s]||0)+1})});var L=Object.keys(C).sort(function(a,b){return C[b]-C[a]}).slice(0,3);
 if(!L.length){el.innerHTML='<li style="color:#a1a1aa">아직 집계 전이에요. 첫 순위를 만들어 주세요.</li>';return}document.getElementById("hubpopn").textContent="참여 "+n+"명 · 전체 순위 →";

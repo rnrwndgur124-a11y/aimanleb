@@ -622,7 +622,7 @@ for t in T:
             + ('%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n'].split(' (')[0]))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), ko_kv(t), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
-            + ('<p><a class="bg t" href="/app/#ai=%s">💬 이 AI 토론방 · 쓰는 사람 수 보기 (앱)</a></p>' % t['s'] if not t['st'].startswith('서비스 종료') else '')
+            + ('<section class="amroom" id="room" data-s="%s" data-n="%s"></section><script src="/assets/room.js" defer></script>' % (t['s'], E(t['n'].split(' (')[0])) if not t['st'].startswith('서비스 종료') else '')
             + ((RATE % (t['s'], t['s'])).replace('<div class="rvl"></div>', '<div class="rvl">' + ''.join('<blockquote style="margin:8px 0;padding:8px 12px;border-left:4px solid #5b4cf0;background:#f6f5ff;border-radius:8px">%s<br><span class="small" style="color:#888">이용자 후기 · %s</span></blockquote>' % (E(x), dt) for x, dt in REVIEWS.get(t['s'], [])) + '</div>', 1) if not t['st'].startswith('서비스 종료') else '')
             + guide(t)
             + extra(t)
@@ -2561,7 +2561,7 @@ if a >= 0 and b > a:
 H = re.sub(r'전체 \d+가지 →', '전체 %d가지 →' % C['tasks'], H)
 # AI만렙 자체 조사 (첫 화면)
 _SELF = ('<!--SELF--><section class="box" style="margin:14px 0"><h2 style="margin:2px 0 8px">📊 AI만렙 자체 조사·자료</h2><ul style="margin:0;padding-left:18px;line-height:1.9">'
-         '<li><a href="/pros/"><b>AI 대가들은 뭘 쓸까</b></a> — 젠슨 황 · 카파시 · 몰릭이 직접 밝힌 AI 조합, 출처 표시</li><li><a href="/devices/"><b>AI 기기 총정리</b></a> — AI 안경 · 시계 · 반지 · 녹음기 국내 가격</li>'
+         '<li><a href="/community/"><b>AI 커뮤니티</b></a> — AI마다 따로 있는 채팅방, 써 본 사람한테 바로 묻기</li><li><a href="/pros/"><b>AI 대가들은 뭘 쓸까</b></a> — 젠슨 황 · 카파시 · 몰릭이 직접 밝힌 AI 조합, 출처 표시</li><li><a href="/devices/"><b>AI 기기 총정리</b></a> — AI 안경 · 시계 · 반지 · 녹음기 국내 가격</li>'
          '<li><a href="/report/"><b>12월 AI 도구 동향 리포트</b></a> — 등록 AI 전체를 나라·쓰임새·무료 시작 분야로 분석, 데이터 내려받기 가능</li>'
          '<li><a href="/stats/"><b>한국인이 가장 많이 쓰는 AI 순위</b></a> — 공개 이용자 통계 출처·날짜 표시</li>'
          '<li><a href="/commercial/"><b>AI로 만든 결과물, 돈 버는 데 써도 될까?</b></a> — 공식 약관·도움말로 확인한 상업적 이용 조건</li>'

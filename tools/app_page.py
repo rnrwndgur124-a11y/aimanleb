@@ -56,7 +56,7 @@ if '/app/<' not in _sm:
 print('app ok', len(_APP['roles']), len(_APP['tt']), len(_APP['ai']), len(_APP['news']))
 
 # /pros/ 「AI 대가들은 뭘 쓸까」 — 앱과 같은 데이터(tools/pros.py), 본인이 밝힌 것만 + 출처
-_pb = ['<p>AI를 만들거나 가장 많이 연구하는 사람들은 실제로 어떤 AI를 쓸까요? 본인이 인터뷰 · 영상 · 글에서 <b>직접 밝힌 것만</b> 모아 출처와 날짜를 달았어요. 말한 시점 이후 바뀌었을 수 있으니 날짜를 같이 보세요.</p>%%DATES%%',
+_pb = ['<h1>AI 대가들은 뭘 쓸까</h1><p>AI를 만들거나 가장 많이 연구하는 사람들은 실제로 어떤 AI를 쓸까요? 본인이 인터뷰 · 영상 · 글에서 <b>직접 밝힌 것만</b> 모아 출처와 날짜를 달았어요. 말한 시점 이후 바뀌었을 수 있으니 날짜를 같이 보세요.</p>%%DATES%%',
        '<p><a class="btn" href="/app/#pro">📱 앱에서 보고 내 조합과 비교하기</a></p>']
 for _p in _PROS:
     _pb.append('<h2>%s — %s</h2><p class="small" style="color:#666">%s</p><p>%s</p>' % (E(_p['n']), E(_p['who']), E(_p['when']), E(_p['sum'])))
@@ -76,9 +76,9 @@ if '/pros/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/pros/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 # /devices/ 「AI 기기」 — 안경 · 시계 · 반지 · 녹음기 · 헤드셋 (tools/devices.py)
-_db = ['<p>AI가 스마트폰 밖으로 나오고 있어요. 안경이 눈앞을 보고 답하고, 시계와 반지가 몸 상태를 읽고, 녹음기가 회의를 받아 적어 요약해요. 국내에서 살 수 있거나 출시가 확정된 AI 기기를 <b>제조사 발표와 공식 판매 페이지로 확인한 정보만</b> 모았어요.</p>%%DATES%%',
+_db = ['<h1>AI 기기 총정리 — 안경 · 시계 · 반지 · 녹음기</h1><p>AI가 스마트폰 밖으로 나오고 있어요. 안경이 눈앞을 보고 답하고, 시계와 반지가 몸 상태를 읽고, 녹음기가 회의를 받아 적어 요약해요. 국내에서 살 수 있거나 출시가 확정된 AI 기기를 <b>제조사 발표와 공식 판매 페이지로 확인한 정보만</b> 모았어요.</p>%%DATES%%',
        '<p><a class="btn" href="/app/#dev">📱 앱에서 보기 · 토론방에서 물어보기</a></p>',
-       '<table><tr><th>기기</th><th>종류</th><th>들어 있는 AI</th><th>가격</th></tr>' + ''.join('<tr><td><a href="#%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (d['k'], E(d['n']), E(d['c']), E(d['ai']), E(d['p'] or '공식 사이트 확인')) for d in _DEV) + '</table>']
+       '<table><tr><th>기기</th><th>가격(발표 기준)</th></tr>' + ''.join('<tr><td><a href="#%s">%s</a><br><span class="small" style="color:#888">%s · %s</span></td><td>%s</td></tr>' % (d['k'], E(d['n']), E(d['c']), E(d['ai'].split(' (')[0]), E((d['p'] or '공식 사이트 확인').split(' (')[0])) for d in _DEV) + '</table>']
 for _c in ['AI 안경', 'AI 시계', 'AI 반지', 'AI 녹음기', 'XR 헤드셋']:
     _L = [d for d in _DEV if d['c'] == _c]
     if not _L:
@@ -86,7 +86,7 @@ for _c in ['AI 안경', 'AI 시계', 'AI 반지', 'AI 녹음기', 'XR 헤드셋'
     _db.append('<h2>%s</h2>' % E(_c))
     for d in _L:
         _db.append('<h3 id="%s">%s</h3><dl class="kv"><dt>만든 곳</dt><dd>%s</dd><dt>들어 있는 AI</dt><dd>%s%s</dd><dt>할 수 있는 일</dt><dd>%s</dd><dt>국내 출시</dt><dd>%s</dd><dt>가격</dt><dd>%s</dd></dl><p>%s</p><p class="small">출처: %s</p>' % (
-            d['k'], E(d['n']), E(d['m']), E(d['ai']), (' · <a href="/tool/%s/">AI 자세히</a>' % d['t']) if d['t'] in _ap_T else '', E(d['do']), E(d['kr']), E(d['p'] or '공식 사이트에서 확인하세요'), E(d['note']),
+            d['k'], E(d['n']), E(d['m']), E(d['ai']), (' · <a href="/tool/%s/" style="white-space:nowrap">AI 자세히</a>' % d['t']) if d['t'] in _ap_T else '', E(d['do']), E(d['kr']), E(d['p'] or '공식 사이트에서 확인하세요'), E(d['note']),
             ' · '.join('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (E(u), E(t)) for t, u in d['src'])))
 _db.append('<h2>사기 전에 꼭 볼 것</h2><ul><li><b>폰과 맞는지</b>: 안경 · 시계 · 반지는 대부분 특정 폰(갤럭시, 아이폰)과 연결해야 기능이 다 돼요.</li><li><b>구독료</b>: 녹음기처럼 기기값 말고 매달 AI 요금이 따로 드는 제품이 있어요.</li><li><b>촬영 · 녹음 예절</b>: 카메라 안경과 녹음기는 상대가 알 수 있게 쓰세요. 시험장 등 반입이 금지된 곳도 있어요.</li><li><b>가격 변동</b>: 출시 뒤 할인 · 통신사 결합으로 실제 가격이 달라질 수 있어요. 위 가격은 발표 기준이에요.</li></ul>')
 page('/devices/', 'AI 기기 총정리 — AI 안경 · 시계 · 반지 · 녹음기 가격과 기능 (2026)', '삼성 인텔리전트 아이웨어, 레이밴 메타, 갤럭시 워치9 · 링, 플라우드 AI 녹음기, 갤럭시 XR까지 국내에서 살 수 있는 AI 기기의 기능과 가격을 공식 발표 기준으로 정리했어요.',
@@ -97,3 +97,5 @@ page('/devices/', 'AI 기기 총정리 — AI 안경 · 시계 · 반지 · 녹�
 _sm = open('sitemap.xml').read()
 if '/devices/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/devices/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+
+exec(open(os.path.join(HERE, 'community.py'), encoding='utf-8').read())
