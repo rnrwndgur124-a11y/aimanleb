@@ -303,9 +303,20 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'R.querySelector(".rta").textContent=m.toFixed(1);var f=Math.round(m);R.querySelector(".rts").textContent="★★★★★".slice(0,f)+"☆☆☆☆☆".slice(0,5-f);R.querySelector(".rtn").textContent=a.length+"명 평가"}).catch(function(){})}'
         'var mine=0;try{mine=+localStorage.getItem(K)||0}catch(e){}if(mine){mark(mine);R.querySelector(".rtm").textContent="내 평가: "+mine+"점 — 고마워요!"}'
         'bs.forEach(function(b){b.onmouseenter=function(){if(!mine)mark(+b.dataset.v)};b.onclick=function(){if(mine)return;var v=+b.dataset.v;fetch(B+"/"+uid()+".json",{method:"PUT",body:String(v)}).then(function(r){'
-        'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>')
+        'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>'
+        '<div class="rv" id="rv" data-s="%s"><h2>✍️ 써 본 분의 한 줄 후기</h2><div class="rvl"></div>'
+        '<p class="small" style="margin:6px 0">직접 써 보셨다면 한 줄 남겨 주세요. 무엇에 써 봤는지 · 좋았던 점 · 아쉬운 점을 적어 주시면 다른 분께 큰 도움이 돼요. (익명 · 한 번만 · 운영자가 확인한 뒤 올라가요)</p>'
+        '<textarea class="rvt" maxlength="300" rows="3" placeholder="예) 블로그 글 초안 쓸 때 써 봤어요. 한국어는 자연스러운데 긴 글은 끊겨서 나눠서 요청해야 했어요." style="width:100%%;box-sizing:border-box;border:1px solid #ccd;border-radius:10px;padding:8px;font-size:15px"></textarea>'
+        '<p><button type="button" class="cta g rvb">후기 보내기</button> <span class="small rvm" style="color:#5b4cf0"></span></p>'
+        '<p class="small" style="color:#888">개인정보 · 광고 · 욕설 · 다른 사람 비방은 올라가지 않아요.</p></div>'
+        '<script>(function(){var R=document.getElementById("rv");if(!R)return;var s=R.dataset.s,K="am_rv_"+s,B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rv/"+s,m=R.querySelector(".rvm"),b=R.querySelector(".rvb"),t=R.querySelector(".rvt");'
+        'function uid(){var u;try{u=localStorage.getItem("tw_uid");if(!u){u="u"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("tw_uid",u)}}catch(e){u="u"+Math.random().toString(36).slice(2,14)}return u}'
+        'try{if(localStorage.getItem(K)){t.style.display="none";b.style.display="none";m.textContent="후기 고마워요! 확인 후 올라가요."}}catch(e){}'
+        'b.onclick=function(){var v=t.value.trim();if(v.length<5){m.textContent="5자 이상 적어 주세요";return}b.disabled=true;'
+        'fetch(B+"/"+uid()+".json",{method:"PUT",body:JSON.stringify({t:v,d:Date.now()})}).then(function(r){if(r.ok){try{localStorage.setItem(K,1)}catch(e){}t.style.display="none";b.style.display="none";m.textContent="후기 고마워요! 운영자가 확인한 뒤 올라가요."}else{b.disabled=false;m.textContent="이미 남기셨거나 저장에 실패했어요"}}).catch(function(){b.disabled=false;m.textContent="저장에 실패했어요. 잠시 뒤 다시 해 주세요"})}})();</script>')
 
 from aiguide import G as GUIDE
+from reviews import APPROVED as REVIEWS
 from editor import ED as EDITOR, TASK_ED, ROLE_ED, LIST_ED, LIST_RULE
 from videos_data import VIDEOS, CHECKED as VCHECK
 
@@ -611,7 +622,7 @@ for t in T:
             + ('%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n'].split(' (')[0]))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), ko_kv(t), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
-            + (RATE % t['s'] if not t['st'].startswith('서비스 종료') else '')
+            + ((RATE % (t['s'], t['s'])).replace('<div class="rvl"></div>', '<div class="rvl">' + ''.join('<blockquote style="margin:8px 0;padding:8px 12px;border-left:4px solid #5b4cf0;background:#f6f5ff;border-radius:8px">%s<br><span class="small" style="color:#888">이용자 후기 · %s</span></blockquote>' % (E(x), dt) for x, dt in REVIEWS.get(t['s'], [])) + '</div>', 1) if not t['st'].startswith('서비스 종료') else '')
             + guide(t)
             + extra(t)
             + (lambda ms: ('<h2>📚 이 AI가 들어간 모음집</h2><p>' + ''.join('<a class="bg t" href="/lists/%s/">%s</a>' % (x[0], E(x[1])) for x in ms) + '</p>') if ms else '')([l for l in LISTS if not t['st'].startswith('서비스 종료') and l[3](t)])
