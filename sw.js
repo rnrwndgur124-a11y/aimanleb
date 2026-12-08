@@ -1,6 +1,7 @@
 // AI만렙 서비스 워커: 페이지는 네트워크 우선(끊기면 저장본), 자산은 저장본 우선
-const C = 'am-v2';
-self.addEventListener('install', e => self.skipWaiting());
+const C = 'am-v3';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/app/', '/assets/app.json']).catch(() => {}))); });
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.openWindow(e.notification.data || '/app/')); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
