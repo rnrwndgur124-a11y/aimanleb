@@ -25,7 +25,7 @@ _APP = {
                (ROLE_ED.get(r[0], {}).get('ask') or [])[1:2], ROLE_ED.get(r[0], {}).get('why') or [], _ap_r5[r[0]]] for r in ROLES],
     'pros': [[p['k'], p['n'], p['who'], p['when'], p['sum'], p['items'], p['tip'], p['src']] for p in _PROS],
     'dev': [[d['k'], d['c'], d['n'], d['m'], d['ai'], d['do'], d['kr'], d['p'], d['note'], d['t'] if d['t'] in _ap_T else '', d['src']] for d in _DEV],
-    'pl': {k: [[x[0], x[1]] for x in v] for k, v in PRICE.items() if k in _ap_T},
+    'pl': {k: plans_for(k) for k in list(PRICE) + list(PLAN_ALIAS) if k in _ap_T and plans_for(k)},
     'rv': {k: v for k, v in REVIEWS.items() if v},
     'news': [{'t': n.get('title', ''), 'b': n.get('body', ''), 'w': n.get('why', ''), 'd': n.get('date', ''), 's': n.get('src', ''), 'u': n.get('url', ''), 'c': n.get('cat', '')}
              for n in json.load(open('news/items.json', encoding='utf-8'))[:40]],

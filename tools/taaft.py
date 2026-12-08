@@ -261,6 +261,16 @@ PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'qanda': [('무료', '0원', '문제 사진 풀이 등 기본 기능 · 앱스토어 콴다 페이지(무료·앱 내 구입), 2026-12-06 확인'), ('콴다 프리미엄', '18,500원/월', '아이폰 앱 내 구입 표시가 · 월간 자동 갱신 구독 · 무제한 AI 문제 풀이·광고 제거')],
     'aistudios': [('Free', '0원', 'AI 비디오 최대 3개·길이 3분·720p · aistudios.com 한국어 요금표, 2026-12-06 확인'), ('Personal', '24달러/월', 'AI 비디오 무제한·최대 30분·1080p · 월 120분 AI 더빙 · 연 결제 시 20% 할인')],
 }
+# 요금제 고르기용: 다른 AI 요금제에 포함된 도구 (예: 코덱스 → 챗GPT 유료, 클로드 코드 → 클로드 유료)
+PLAN_ALIAS = {'codex': ('chatgpt', '챗GPT '), 'claude-code': ('claude', '클로드 ')}
+def plans_for(s):
+    if s in PRICE:
+        return [[x[0], x[1]] for x in PRICE[s]]
+    if s in PLAN_ALIAS and PLAN_ALIAS[s][0] in PRICE:
+        a, pre = PLAN_ALIAS[s]
+        return [[pre + x[0], x[1]] for x in PRICE[a] if x[0] not in ('무료', 'Free', 'Go')]
+    return []
+
 try:
     NEWS = _json.load(open('news/items.json', encoding='utf-8'))
 except Exception:
@@ -622,7 +632,7 @@ for t in T:
             + ('%s<p><a class="bg t" href="/compare/?a=%s">⚖️ 비슷한 AI와 나란히 비교</a>%s</p>' % (AFFNOTE if AFF.get(t['s']) else AFFGEN, ','.join([t['s']] + [u['s'] for u in sims[:2]]), (' <a class="bg t" href="/alt/%s/">🔁 %s 대안 보기</a>' % (t['s'], E(t['n'].split(' (')[0]))) if t['s'] in ALT_OK else '') if not t['st'].startswith('서비스 종료') else '')
             + '<dl class="kv"><dt>이럴 때</dt><dd>%s</dd><dt>무료</dt><dd>%s</dd><dt>한국어</dt><dd>%s</dd><dt>만든 곳</dt><dd>%s (%s)</dd>%s%s</dl>'
             % (E(t['use']), E(FREE[t['fr']] + {'Y': ' — 가입하면 무료로 쓸 수 있어요', 'L': ' — 무료는 횟수·크레딧 제한, 계속 쓰려면 유료', 'N': ' — 무료로는 못 써요'}[t['fr']]), ko_kv(t), E(t['co']), E(t['nat']), (('<dt>한국 사용자</dt><dd><b>%s</b> <span class="small" style="color:#888">(%s 월간, 와이즈앱·리테일 · <a href="/stats/">AI 순위</a>)</span></dd>' % USERS[t['s']]) if t['s'] in USERS else ''), meta_rows(t))
-            + ('<div class="amuse" data-s="%s" data-n="%s" data-pl="%s"></div><section class="amroom" id="room" data-s="%s" data-n="%s"></section><script src="/assets/room.js" defer></script>' % (t['s'], E(t['n'].split(' (')[0]), E(json.dumps([[x[0], x[1]] for x in PRICE.get(t['s'], [])], ensure_ascii=False)), t['s'], E(t['n'].split(' (')[0])) if not t['st'].startswith('서비스 종료') else '')
+            + ('<div class="amuse" data-s="%s" data-n="%s" data-pl="%s"></div><section class="amroom" id="room" data-s="%s" data-n="%s"></section><script src="/assets/room.js" defer></script>' % (t['s'], E(t['n'].split(' (')[0]), E(json.dumps(plans_for(t['s']), ensure_ascii=False)), t['s'], E(t['n'].split(' (')[0])) if not t['st'].startswith('서비스 종료') else '')
             + ((RATE % (t['s'], t['s'])).replace('<div class="rvl"></div>', '<div class="rvl">' + ''.join('<blockquote style="margin:8px 0;padding:8px 12px;border-left:4px solid #5b4cf0;background:#f6f5ff;border-radius:8px">%s<br><span class="small" style="color:#888">이용자 후기 · %s</span></blockquote>' % (E(x), dt) for x, dt in REVIEWS.get(t['s'], [])) + '</div>', 1) if not t['st'].startswith('서비스 종료') else '')
             + guide(t)
             + extra(t)
