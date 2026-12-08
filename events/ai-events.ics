@@ -224,6 +224,23 @@ DESCRIPTION:과기정통부 주최 국산 AI 반도체 기술 컨퍼런
 URL:https://aisfc.org/2026/
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-17-ecb19747505420ed8c9dec97@aimanleb.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261221
+SUMMARY:[국내] 챗GPT 팝업 「성수」 (오픈AI 첫 한국 팝업)
+LOCATION:서울 성동구 성수동
+DESCRIPTION:오픈AI가 처음 여는 챗GPT 체험 팝업이에요. 개
+ 인 비서 기능 「Dots」를 써 볼 수 있고 무신사·G마켓 등
+  국내 협력사 8곳이 함께해요. 장바구니 담기까지는 AI
+ 가 돕고 결제는 각 서비스에서 해요. 비용: 공식 안내 
+ 확인. 출처: 코리아타임스 https://www.koreatimes.co.kr/business/
+ companies/20261207/openai-brings-chatgpt-pop-up-experience-to-seouls-tren
+ dy-seongsu-dong · 전체 일정 https://aimanleb.com/events/
+URL:https://www.koreatimes.co.kr/business/companies/20261207/openai-bring
+ s-chatgpt-pop-up-experience-to-seouls-trendy-seongsu-dong
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-17-eca09cebafb8eb8298ec9db4@aimanleb.com
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -323,6 +340,23 @@ DESCRIPTION:이날 이후 노트를 볼 수도 내보낼 수도 없어요
  전체 일정 https://aimanleb.com/events/
 URL:https://unite.ai/mem-announces-ai-note-taking-shutdown-and-pauses-cus
  tomer-billing
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-eab5aceab880c2b7ecba90ea@aimanleb.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270130
+SUMMARY:[해외] 구글·캐글 「AI 평가(Evaluation) 5일 집중 과
+ 정」
+LOCATION:온라인
+DESCRIPTION:구글과 캐글이 여는 무료 5일 온라인 과정이에
+ 요. AI 모델·에이전트가 잘 동작하는지 평가하는 방법
+ 을 배워요. 지금 등록을 받고 있어요. 비용: 무료. 출처:
+  구글 블로그(The Neuron 12/8 요약 경유) https://blog.google/inno
+ vation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-
+ course-january-2027/ · 전체 일정 https://aimanleb.com/events/
+URL:https://blog.google/innovation-and-ai/technology/developers-tools/kag
+ gle-ai-evaluation-intensive-course-january-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-03-414920262042696720446174@aimanleb.com

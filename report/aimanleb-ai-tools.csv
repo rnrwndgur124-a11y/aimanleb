@@ -475,10 +475,10 @@ macwhisper,맥위스퍼,MacWhisper,네덜란드,무료 맛보기,한국어 잘 �
 vapi,바피,Vapi,미국,무료 맛보기,한국어 일부,고객 상담 챗봇 AI / AI 에이전트 만드는 노코드 도구 / 전화 받는 AI (AI 상담원·콜봇),https://vapi.ai,https://aimanleb.com/tool/vapi/,2026-12-08
 gong,공,Gong,미국,유료,한국어 일부,회의록 써 주는 AI / 영업·고객 관리 AI,https://www.gong.io,https://aimanleb.com/tool/gong/,2026-12-08
 apollo,아폴로,Apollo.io,미국,무료 맛보기,한국어 일부,메일 써 주는 AI / 업무 자동화 AI / 영업·고객 관리 AI,https://www.apollo.io,https://aimanleb.com/tool/apollo/,2026-12-08
-replicate,레플리케이트,Replicate,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI / 그림·이미지 만드는 AI / AI API 쓰는 개발 플랫폼,https://replicate.com,https://aimanleb.com/tool/replicate/,2026-12-08
-together-ai,투게더 AI,Together AI,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI / 내 컴퓨터에서 돌리는 AI / AI API 쓰는 개발 플랫폼,https://www.together.ai,https://aimanleb.com/tool/together-ai/,2026-12-08
+replicate,레플리케이트,Replicate,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI / 그림·이미지 만드는 AI / AI 모델 돌리는 GPU 클라우드 / AI API 쓰는 개발 플랫폼,https://replicate.com,https://aimanleb.com/tool/replicate/,2026-12-08
+together-ai,투게더 AI,Together AI,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI / 내 컴퓨터에서 돌리는 AI / AI 모델 돌리는 GPU 클라우드 / AI API 쓰는 개발 플랫폼,https://www.together.ai,https://aimanleb.com/tool/together-ai/,2026-12-08
 fal,팔,fal,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI / 그림·이미지 만드는 AI / 영상 만드는 AI / AI API 쓰는 개발 플랫폼,https://fal.ai,https://aimanleb.com/tool/fal/,2026-12-08
-langsmith,랭스미스,LangSmith,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI / AI 에이전트 만드는 노코드 도구,https://www.langchain.com/langsmith,https://aimanleb.com/tool/langsmith/,2026-12-08
+langsmith,랭스미스,LangSmith,미국,무료 맛보기,한국어 일부,코딩 도와주는 AI / AI 에이전트 만드는 노코드 도구 / AI 에이전트 테스트·추적 도구,https://www.langchain.com/langsmith,https://aimanleb.com/tool/langsmith/,2026-12-08
 midm,믿:음,Mi:dm (KT),한국,무료로 시작,한국어 잘 됨,내 컴퓨터에서 돌리는 AI / 한국 AI 서비스 / 무료 공개(오픈소스) AI,https://huggingface.co/K-intelligence,https://aimanleb.com/tool/midm/,2026-12-08
 cartesia,카르테시아,Cartesia,미국,무료 맛보기,한국어 일부,글 읽어 주는 AI 목소리,https://cartesia.ai,https://aimanleb.com/tool/cartesia/,2026-12-08
 resemble,리젬블 AI,Resemble AI,미국,무료 맛보기,한국어 일부,글 읽어 주는 AI 목소리 / AI 글 탐지 AI,https://www.resemble.ai,https://aimanleb.com/tool/resemble/,2026-12-08
@@ -560,7 +560,7 @@ photopea,포토피아 (Photopea),Photopea,체코,무료로 시작,한국어 잘 
 hostinger-ai,호스팅어 AI 빌더 (Hostinger AI Builder),Hostinger,리투아니아,유료,한국어 일부,웹사이트·앱 만드는 AI / 홈페이지·랜딩 페이지 만드는 AI,https://www.hostinger.com/ai-builder,https://aimanleb.com/tool/hostinger-ai/,2026-12-08
 flowise,플로와이즈 (Flowise),FlowiseAI (Workday),오픈소스,무료로 시작,한국어 일부,AI 에이전트 만드는 노코드 도구 / 무료 공개(오픈소스) AI / 업무 자동화 AI,https://flowiseai.com,https://aimanleb.com/tool/flowise/,2026-12-08
 lobehub,"로브허브 (LobeHub, 옛 LobeChat)",LobeHub,오픈소스,무료로 시작,한국어 일부,대화·질문하는 AI / 무료 공개(오픈소스) AI / 일을 대신 해 주는 AI 에이전트,https://lobehub.com,https://aimanleb.com/tool/lobehub/,2026-12-08
-browser-use,브라우저 유즈 (Browser Use),Browser Use,오픈소스,무료로 시작,한국어 일부,일을 대신 해 주는 AI 에이전트 / 무료 공개(오픈소스) AI / 웹 자료 모아 주는 AI (크롤링) / 업무 자동화 AI,https://browser-use.com,https://aimanleb.com/tool/browser-use/,2026-12-08
+browser-use,브라우저 유즈 (Browser Use),Browser Use,오픈소스,무료로 시작,한국어 일부,일을 대신 해 주는 AI 에이전트 / 무료 공개(오픈소스) AI / 웹 자료 모아 주는 AI (크롤링) / 업무 자동화 AI / 웹사이트를 대신 눌러 주는 AI 에이전트,https://browser-use.com,https://aimanleb.com/tool/browser-use/,2026-12-08
 yuanbao,위안바오 (텐센트 元宝),Tencent,중국,무료로 시작,한국어 일부,대화·질문하는 AI,https://yuanbao.tencent.com,https://aimanleb.com/tool/yuanbao/,2026-12-08
 superhuman-docs,슈퍼휴먼 독스 (옛 Coda),Superhuman (옛 Grammarly),미국,무료 맛보기,한국어 일부,메모·자료 정리 AI / 프로젝트·업무 관리 AI / 글쓰기 도와주는 AI,https://docs.superhuman.com,https://aimanleb.com/tool/superhuman-docs/,2026-12-08
 sesame,세서미 (Sesame) 음성 AI,Sesame AI,미국,무료 맛보기,한국어 일부,대화·질문하는 AI / 캐릭터·일러스트 AI,https://www.sesame.com,https://aimanleb.com/tool/sesame/,2026-12-08
@@ -1203,3 +1203,18 @@ night-sky-aura,"나이트 스카이 (Night Sky, AI 천문학자 Aura)",iCandi Ap
 everyscan,에브리스캔 (EveryScan AI 식별자),Conlan Limited,해외,무료 맛보기,한국어 잘 됨,최신 정보 찾는 AI 검색,https://apps.apple.com/kr/app/id1663862037,https://aimanleb.com/tool/everyscan/,2026-12-08
 animalsnap,애니멀스냅 (동물 인식),AnimalSnap,해외,무료 맛보기,한국어 잘 됨,최신 정보 찾는 AI 검색 / 공부·시험 준비 AI,https://apps.apple.com/kr/app/id6453411815,https://aimanleb.com/tool/animalsnap/,2026-12-08
 insect-id-weapps,AI 딱정벌레 및 곤충 식별자,Weapps,해외,무료 맛보기,한국어 잘 됨,최신 정보 찾는 AI 검색,https://apps.apple.com/kr/app/id6677005477,https://aimanleb.com/tool/insect-id-weapps/,2026-12-08
+mobilerun,모바일런 (Mobilerun),Mobilerun,해외,무료 맛보기,한국어 일부,휴대폰을 대신 조작하는 AI 에이전트 / 업무 자동화 AI / 일을 대신 해 주는 AI 에이전트 / 무료 공개(오픈소스) AI,https://mobilerun.ai,https://aimanleb.com/tool/mobilerun/,2026-12-08
+manina,마니나 AI (Manina),Manina,해외,무료 맛보기,한국어 일부,휴대폰을 대신 조작하는 AI 에이전트 / 일을 대신 해 주는 AI 에이전트,https://manina.ai,https://aimanleb.com/tool/manina/,2026-12-08
+hindsight,힌드사이트 (Hindsight),Hindsight AI (옛 Vectorize),해외,무료로 시작,한국어 일부,AI 에이전트 만드는 노코드 도구 / 무료 공개(오픈소스) AI / 코딩 도와주는 AI,https://hindsight.ai,https://aimanleb.com/tool/hindsight/,2026-12-08
+pandaprobe,판다프로브 (PandaProbe),PandaProbe,해외,무료로 시작,한국어 일부,AI 에이전트 테스트·추적 도구 / 코딩 도와주는 AI / 무료 공개(오픈소스) AI,https://www.pandaprobe.com,https://aimanleb.com/tool/pandaprobe/,2026-12-08
+testmu-rook,룩 CLI (TestMu AI Rook),TestMu AI (옛 LambdaTest),해외,무료 맛보기,한국어 일부,AI 에이전트 테스트·추적 도구 / 코딩 도와주는 AI / 코드 리뷰 해 주는 AI,https://www.testmuai.com/rook-cli/,https://aimanleb.com/tool/testmu-rook/,2026-12-08
+multica,멀티카 (Multica),Multica,해외,무료로 시작,한국어 일부,프로젝트·업무 관리 AI / 코딩 도와주는 AI / 일을 대신 해 주는 AI 에이전트,https://multica.ai,https://aimanleb.com/tool/multica/,2026-12-08
+otari,"오타리 (Otari, 모질라 AI)",Mozilla.ai,미국,무료로 시작,한국어 일부,AI API 쓰는 개발 플랫폼 / 코딩 도와주는 AI / 무료 공개(오픈소스) AI,https://otari.ai,https://aimanleb.com/tool/otari/,2026-12-08
+rapid-mlx,래피드 MLX (Rapid-MLX),Rapid-MLX,해외,무료로 시작,한국어 일부,내 컴퓨터에서 돌리는 AI / 무료 공개(오픈소스) AI / 코딩 도와주는 AI,https://rapidmlx.com,https://aimanleb.com/tool/rapid-mlx/,2026-12-08
+athletedata-mcp,애슬리트데이터 MCP (athletedata),athletedata,해외,무료 맛보기,한국어 일부,건강·식단 관리 AI (혈당·칼로리·수면) / 데이터 분석 AI,https://www.athletedata.health/mcp,https://aimanleb.com/tool/athletedata-mcp/,2026-12-08
+firecrawl,파이어크롤 (Firecrawl),Firecrawl,미국,무료 맛보기,한국어 일부,웹 자료 모아 주는 AI (크롤링) / AI API 쓰는 개발 플랫폼 / 무료 공개(오픈소스) AI,https://www.firecrawl.dev,https://aimanleb.com/tool/firecrawl/,2026-12-08
+runpod,런팟 (Runpod),Runpod,미국,유료,한국어 일부,AI 모델 돌리는 GPU 클라우드 / AI API 쓰는 개발 플랫폼 / 무료 공개(오픈소스) AI,https://www.runpod.io,https://aimanleb.com/tool/runpod/,2026-12-08
+medgemma-2,메드젬마 2 (MedGemma 2),Google,미국,무료로 시작,한국어 일부,무료 공개(오픈소스) AI / 건강·식단 관리 AI (혈당·칼로리·수면) / 내 컴퓨터에서 돌리는 AI,https://blog.google/innovation-and-ai/technology/health/medgemma-2/,https://aimanleb.com/tool/medgemma-2/,2026-12-08
+midscene,미드신 (Midscene.js),web-infra-dev (바이트댄스),중국,무료로 시작,한국어 일부,휴대폰을 대신 조작하는 AI 에이전트 / 웹사이트를 대신 눌러 주는 AI 에이전트 / 업무 자동화 AI / 무료 공개(오픈소스) AI / 코딩 도와주는 AI,https://midscenejs.com,https://aimanleb.com/tool/midscene/,2026-12-08
+molmoweb,몰모웹 2 (MolmoWeb 2),Ai2 (앨런 AI 연구소),미국,무료로 시작,한국어 일부,웹사이트를 대신 눌러 주는 AI 에이전트 / 무료 공개(오픈소스) AI / 일을 대신 해 주는 AI 에이전트,https://allenai.org/blog/molmoweb,https://aimanleb.com/tool/molmoweb/,2026-12-08
+amazon-ergo,아마존 에르고 (Amazon Ergo),Amazon,미국,무료로 시작,한국어 일부,코딩 도와주는 AI / 무료 공개(오픈소스) AI / AI API 쓰는 개발 플랫폼,https://www.aboutamazon.com/amazon-ergo,https://aimanleb.com/tool/amazon-ergo/,2026-12-08

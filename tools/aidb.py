@@ -1217,6 +1217,21 @@ TOOLS = [
 ('everyscan','에브리스캔 (EveryScan AI 식별자)','Conlan Limited','해외','L','Y','https://apps.apple.com/kr/app/id1663862037','사진을 찍으면 식물·동물·음식·바위·동전까지 AI가 알아보고 정보를 보여 주는 만능 식별 앱이에요. 주간·연간 구독으로 쓰며, 한국 App Store 인앱 가격은 주간 8,800원부터예요.','무엇인지 모르는 물건을 한 앱으로 다 찾아볼 때',['search'],'2026-12-07','',''),
 ('animalsnap','애니멀스냅 (동물 인식)','AnimalSnap','해외','L','Y','https://apps.apple.com/kr/app/id6453411815','8,000종이 넘는 동물을 사진으로 바로 알아보고 도감 정보를 보여 주는 AI 동물 인식 앱이에요. 곤충·물고기·새·파충류·반려동물까지 식별해요. 아이폰 전용이에요.','아이와 동물원·수족관에서 동물 이름을 찾아볼 때',['search', 'study'],'2026-12-07','',''),
 ('insect-id-weapps','AI 딱정벌레 및 곤충 식별자','Weapps','해외','L','Y','https://apps.apple.com/kr/app/id6677005477','사진으로 딱정벌레·나비·거미 같은 곤충을 알아보는 AI 곤충 식별 앱이에요. 한국 App Store 인앱 가격은 8,800원이에요.','집이나 캠핑장에서 본 벌레가 뭔지 궁금할 때',['search'],'2026-12-07','',''),
+('mobilerun', '모바일런 (Mobilerun)', 'Mobilerun', '해외', 'L', 'L', 'https://mobilerun.ai', 'AI 에이전트가 클라우드 속 안드로이드폰·아이폰을 사람 대신 눌러 조작하게 해 주는 서비스예요. API·SDK·MCP로 연결하고, 뼈대 코드(droidrun/mobilerun)는 MIT로 공개돼 내 컴퓨터에서도 돌릴 수 있어요. 무료 요금제는 폰 1대·60크레딧(안드로이드 60분 또는 아이폰 20분), Developer는 월 20달러예요.', '앱 테스트나 반복 터치 작업을 AI에게 맡기고 싶을 때', ['phone-agent', 'automation', 'agent', 'open-source'], '2026-12-08', '', ''),
+('manina', '마니나 AI (Manina)', 'Manina', '해외', 'L', 'L', 'https://manina.ai', '약 7달러짜리 ESP32 보드를 USB-C로 아이폰에 연결해 AI가 아이폰 화면을 대신 조작하게 하는 서비스예요. 모델 API는 1,000번 호출에 0.30달러이고 새 계정에 0.50달러 체험 크레딧을 줘요. 보드 쪽 코드는 MIT 공개예요.', '아이폰 앱 조작을 AI로 자동화해 보고 싶은 개발자', ['phone-agent', 'agent'], '2026-12-08', '', '아이폰 앱은 테스트플라이트 베타, 안드로이드판은 심사 중 (The Tool Nerd 2026-12-08)'),
+('hindsight', '힌드사이트 (Hindsight)', 'Hindsight AI (옛 Vectorize)', '해외', 'Y', 'L', 'https://hindsight.ai', 'AI 에이전트에 기억(메모리)을 붙여 실패한 경험에서 배우게 해 주는 오픈소스예요. 직접 설치하면 무료(MIT)이고, 클라우드는 월 기본료 없이 쓴 만큼 내며 새 계정에 5달러 크레딧을 줘요. 2026년 12월 1일 Vectorize에서 이름을 바꿨어요.', '내가 만든 AI 에이전트가 같은 실수를 되풀이할 때', ['agent-builder', 'open-source', 'coding'], '2026-12-08', '', ''),
+('pandaprobe', '판다프로브 (PandaProbe)', 'PandaProbe', '해외', 'Y', 'L', 'https://www.pandaprobe.com', 'AI 에이전트가 한 일을 단계별로 기록(추적)하고 점수를 매겨 돌아보게 해 주는 도구예요. Hobby 요금제는 월 1,000건까지 무료, Startup은 월 299달러(10만 건·10명)예요. 커뮤니티판은 AGPL-3.0으로 공개돼 있어요.', '에이전트가 왜 틀렸는지 기록을 보며 고치고 싶을 때', ['agent-eval', 'coding', 'open-source'], '2026-12-08', '', ''),
+('testmu-rook', '룩 CLI (TestMu AI Rook)', 'TestMu AI (옛 LambdaTest)', '해외', 'L', 'L', 'https://www.testmuai.com/rook-cli/', 'AI 에이전트가 실제로 무엇을 했는지 시험해 확인하는 명령줄(CLI) 도구예요. 7일 무료 체험 뒤 Agent Assurance 요금제가 월 49달러부터(연 결제 시 44달러)이고, 코드는 Apache 2.0으로 공개돼 있어요.', 'AI 에이전트를 배포하기 전에 행동을 시험해 보고 싶을 때', ['agent-eval', 'coding', 'code-review'], '2026-12-08', '', ''),
+('multica', '멀티카 (Multica)', 'Multica', '해외', 'Y', 'L', 'https://multica.ai', '할 일(이슈)을 코딩 AI 에이전트에게 나눠 맡기는 프로젝트 관리 도구예요. 우리 조직 안에서 쓰거나 직접 설치하면 무료이고 클라우드판도 있어요. 2026년 11월 25~26일 클라우드 보안 사고로 일부 에이전트 환경 설정이 노출됐다고 알려졌어요.', '여러 코딩 에이전트에게 일을 나눠 줄 때', ['project', 'coding', 'agent'], '2026-12-08', '', ''),
+('otari', '오타리 (Otari, 모질라 AI)', 'Mozilla.ai', '미국', 'Y', 'L', 'https://otari.ai', '여러 AI 회사 모델을 API 하나로 묶고 예산·대체 모델·기록까지 관리하는 게이트웨이예요. 직접 설치하거나 내 API 키를 쓰면 무료, 호스팅판은 충전액에 4.5% 수수료가 붙어요. 코드는 Apache 2.0 공개.', '여러 AI 모델을 한 곳에서 돈 관리하며 쓰고 싶을 때', ['ai-api', 'coding', 'open-source'], '2026-12-08', '', ''),
+('rapid-mlx', '래피드 MLX (Rapid-MLX)', 'Rapid-MLX', '해외', 'Y', 'L', 'https://rapidmlx.com', '애플 실리콘 맥에서 공개 AI 모델을 돌려 코딩 에이전트에 붙여 쓰게 해 주는 무료 도구예요(Apache 2.0).', '인터넷에 코드를 보내지 않고 맥에서 코딩 AI를 쓰고 싶을 때', ['local', 'open-source', 'coding'], '2026-12-08', '', ''),
+('athletedata-mcp', '애슬리트데이터 MCP (athletedata)', 'athletedata', '해외', 'L', 'L', 'https://www.athletedata.health/mcp', '가민·웁·오우라 같은 운동·건강 기록을 클로드·챗GPT에 연결해 대화로 묻고 분석하게 해 주는 도구예요. 7일 무료 체험 뒤 월 9달러(연 69달러), 코칭 요금제는 월 39달러예요.', '달리기·수면 기록을 AI에게 풀어 설명받고 싶을 때', ['health-ai', 'data-analysis'], '2026-12-08', '', ''),
+('firecrawl', '파이어크롤 (Firecrawl)', 'Firecrawl', '미국', 'L', 'L', 'https://www.firecrawl.dev', '웹사이트와 파일을 AI가 읽기 좋은 글(마크다운)·데이터로 바꿔 주는 크롤링 API예요. AI 에이전트·사내 검색(RAG)을 만들 때 많이 쓰고, 코드는 오픈소스로도 공개돼 있어요.', 'AI에게 넣을 웹 자료를 대량으로 모을 때', ['web-scrape', 'ai-api', 'open-source'], '2026-12-08', '', ''),
+('runpod', '런팟 (Runpod)', 'Runpod', '미국', 'N', 'L', 'https://www.runpod.io', 'AI 모델을 돌릴 GPU를 필요한 만큼 빌리거나, 서버리스로 모델을 올려 쓰는 클라우드예요. 쓴 만큼 돈을 내는 방식이에요.', '내 컴퓨터로는 무거운 AI 모델을 돌려야 할 때', ['gpu-cloud', 'ai-api', 'open-source'], '2026-12-08', '', ''),
+('medgemma-2', '메드젬마 2 (MedGemma 2)', 'Google', '미국', 'Y', 'L', 'https://blog.google/innovation-and-ai/technology/health/medgemma-2/', '구글이 젬마 4를 바탕으로 만든 의료용 공개 AI 모델이에요. 의료 도구 호출과 오프라인 실행을 지원하고, 26B(전문가 혼합)와 기기용 E4B 크기가 있어요. 개발자·연구자용 모델이라 진단에 그대로 쓰면 안 돼요.', '병원·헬스케어 AI 서비스를 만드는 개발자', ['open-source', 'health-ai', 'local'], '2026-12-08', '', ''),
+('midscene', '미드신 (Midscene.js)', 'web-infra-dev (바이트댄스)', '중국', 'Y', 'L', 'https://midscenejs.com', '화면을 보고 말로 웹·안드로이드 앱을 조작·테스트하게 해 주는 오픈소스 UI 자동화 도구예요. 바이트댄스의 웹 인프라 팀이 공개했고, 크롬 확장 프로그램으로도 써 볼 수 있어요.', '버튼 위치가 자주 바뀌는 화면을 자동 테스트할 때', ['phone-agent', 'web-agent', 'automation', 'open-source', 'coding'], '2026-12-08', '', ''),
+('molmoweb', '몰모웹 2 (MolmoWeb 2)', 'Ai2 (앨런 AI 연구소)', '미국', 'Y', 'L', 'https://allenai.org/blog/molmoweb', '화면 캡처만 보고 웹사이트를 대신 돌아다니는 공개 웹 에이전트 모델이에요. 4B·9B·27B 크기와 학습 데이터·방법까지 모두 공개했어요.', '웹 작업 에이전트를 직접 연구·개발할 때', ['web-agent', 'open-source', 'agent'], '2026-12-08', '', ''),
+('amazon-ergo', '아마존 에르고 (Amazon Ergo)', 'Amazon', '미국', 'Y', 'L', 'https://www.aboutamazon.com/amazon-ergo', '아마존이 처음 내놓은 공개 가중치(오픈 웨이트) AI 모델이에요. 1.1조 파라미터(한 번에 약 550억 사용) 규모로 코딩과 여러 단계 에이전트 일에 맞췄고, 아마존 베드록에서 바로 쓸 수도 있어요. 라이선스는 아마존 전용이에요.', '회사 서버에 직접 올릴 수 있는 큰 코딩 모델이 필요할 때', ['coding', 'open-source', 'ai-api'], '2026-12-08', '', ''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -1371,11 +1386,18 @@ TASKS = {
     'journal-ai': ('AI 일기·감정 기록 앱', '글쓰기·대화', '📔', 'AI 일기 감정 일기 앱 답장 오는 일기 마음 기록 AI 다이어리 감정 분석', ''),
     'pet-ai': ('반려동물 건강 AI (강아지·고양이)', '한국 AI', '🐶', '반려동물 AI 강아지 건강 체크 고양이 건강 앱 펫 AI 상담 품종 알아보기 반려견 눈 검사', ''),
     'plant-ai': ('식물 이름 찾기 AI (사진으로 식물 검색)', '공부·검색', '🌿', '식물 이름 찾기 꽃 이름 사진 검색 식물 판별 앱 식물 병 진단 화분 관리 AI', ''),
+    'phone-agent': ('휴대폰을 대신 조작하는 AI 에이전트', '업무', '🤳', '폰 자동화 AI 앱 대신 눌러주는 AI 안드로이드 자동화 아이폰 자동화 모바일 에이전트 앱 테스트 자동화', ''),
+    'agent-eval': ('AI 에이전트 테스트·추적 도구', '코딩', '🧪', 'AI 에이전트 테스트 LLM 관측 에이전트 로그 추적 평가 도구 AI 모니터링', ''),
+    'web-agent': ('웹사이트를 대신 눌러 주는 AI 에이전트', '업무', '🧭', '웹 에이전트 브라우저 자동화 AI 웹 자동 조작 클릭 대신 해주는 AI 오픈소스 웹 에이전트', ''),
+    'gpu-cloud': ('AI 모델 돌리는 GPU 클라우드', '코딩', '🔥', 'GPU 클라우드 GPU 빌리기 GPU 임대 AI 서버 렌탈 모델 서빙 서버리스 GPU', ''),
 }
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
 # 할 일 추가분(12/3 저녁): 기존 AI에 새 할 일 연결
 EXTRA_TASKS = {
+ 'agent-eval': ['langsmith'],
+ 'web-agent': ['browser-use'],
+ 'gpu-cloud': ['together-ai', 'replicate'],
  'quiz-make': ['quizlet', 'kahoot', 'curipod', 'magicschool', 'diffit', 'knowt', 'gizmo', 'notebooklm'],
  'pronunciation': ['elsa', 'speak', 'praktika', 'ringle', 'cake', 'ai-pengtalk', 'malhaeboca'],
  'voice-change': ['voicemod', 'kits-ai', 'elevenlabs'],
