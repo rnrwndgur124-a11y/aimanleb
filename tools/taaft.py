@@ -1472,6 +1472,7 @@ for rs, rn, ri, rd, rtk, rtips in ROLES:
             + ((('<h2>📋 %s 바로 쓰는 요청문</h2><p>%s</p>' % (E(rn), E(ROLE_ED[rs]['ask'][0]))) + ''.join('<div class="box" style="margin:10px 0"><pre style="white-space:pre-wrap;font-size:14.5px;margin:0 0 8px">%s</pre><button class="cta g" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent=\'복사됐어요 ✓\'">복사</button></div>' % E(q) for q in ROLE_ED[rs]['ask'][1:]) + '<p class="small" style="color:#666">[대괄호] 부분을 내 상황으로 바꿔 넣으세요. 이름·연락처 같은 개인정보는 넣지 마세요.</p>') if rs in ROLE_ED and 'ask' in ROLE_ED[rs] else '')
             + (('<h2>🔎 %s에게 이 AI들을 고른 이유와 한계</h2><div class="tw"><table><tr><th>할 일</th><th>왜 맞나</th><th>사람이 직접 볼 것</th></tr>%s</table></div>' % (E(rn), ''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % (E(a), E(b), E(c)) for a, b, c in ROLE_ED[rs]['why']))) if rs in ROLE_ED and 'why' in ROLE_ED[rs] else '')
             + ''.join(secs)
+            + '<div class="gq"><b>⭐ %s이신가요? 써 본 AI에 별점을 남겨 주세요</b><p>위 목록에서 실제로 써 본 AI를 눌러 페이지 아래 별을 누르면 돼요(익명 · 한 번만). 같은 일을 하는 다른 분들이 고르는 데 큰 도움이 돼요.</p></div>' % E(rn)
             + '<h2>⚠ %s%s 알아 둘 점</h2><ul>' % (E(rn), ig(rn)) + ''.join('<li>%s</li>' % E(x) for x in rtips) + '</ul>'
             + '<p><a class="cta g" href="/for/">👥 다른 직업 보기</a><a class="cta g" href="/tasks/">✅ 할 일로 AI 찾기</a></p>'
             + '<style>.gq{background:#f6f5ff;border:1px solid #dcd8ff;border-radius:14px;padding:12px;margin:10px 0}</style>' + SAVEJS)
@@ -2553,7 +2554,7 @@ _SELF = ('<!--SELF--><section class="box" style="margin:14px 0"><h2 style="margi
          '<li><a href="/commercial/"><b>AI로 만든 결과물, 돈 버는 데 써도 될까?</b></a> — 공식 약관·도움말로 확인한 상업적 이용 조건</li>'
          '<li><a href="/ai-jobs/"><b>AI가 대체할 직업?</b></a> — 한국은행·한국고용정보원 자료 정리</li>'
          '<li><a href="/ai-ranking/"><b>AI 성능 순위 TOP 10</b></a> — 블라인드 비교 순위 스냅숏(날짜 명시)</li>'
-         '</ul></section><!--/SELF-->')
+         '</ul><p style="margin:10px 0 0">⭐ <b>써 본 AI가 있나요?</b> 각 AI 페이지에서 별을 눌러 익명으로 평가해 주세요. 모인 별점은 <a href="/rated/"><b>이용자 별점 순위</b></a>에 그대로 반영돼요.</p></section><!--/SELF-->')
 H = re.sub(r'<!--SELF-->.*?<!--/SELF-->', '', H, flags=re.S)
 _i = H.find('<!--FEED-->')
 if _i >= 0:
