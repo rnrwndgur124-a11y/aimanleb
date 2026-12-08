@@ -1,0 +1,76 @@
+# /app/ 고급 디자인 + 앱 모드 (회장님 2026-12-09 02:37 「더리치 + 해외 1등식, 무조건 편리하게, 디자인 고급스럽게」)
+# - 폰·설치 앱에서는 홈페이지 머리말·바닥글·빵부스러기를 숨기고 앱 위쪽 막대(로고 · 검색 · 결제 알림)를 띄운다
+# - 색: 짙은 남색 + 샴페인 골드 포인트, 흰 카드에 부드러운 그림자
+# - 「이 앱은 이렇게 만들어요」·자주 묻는 질문은 더보기 탭으로 옮긴다(내용은 그대로)
+_ap_v3_head = ('<script>(function(){try{var m=matchMedia("(max-width: 820px)").matches||matchMedia("(display-mode: standalone)").matches'
+               '||/[?&]src=(twa|pwa|app)/.test(location.search);if(m)document.documentElement.classList.add("apmode")}catch(e){}})();</script>')
+
+_ap_v3_css = '''<style>
+.ap{--navy:#0b1220;--navy2:#1b2440;--gold:#c9a24b;--gold2:#f1d48b;--bg:#f3f4f7;--card:#fff;--sh:0 1px 2px rgba(11,18,32,.04),0 10px 28px rgba(11,18,32,.07)}
+.ap h2{font-size:24px;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+.ap .apc{border:0!important;border-radius:18px;box-shadow:var(--sh);background:var(--card)}
+.ap .apb{background:var(--navy);color:#fff;border-radius:14px;font-weight:700;border:0}
+.ap .apb.g{background:#fff;color:var(--navy);border:1px solid #e4e6ec}
+.ap .apback{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:7px 12px;box-shadow:var(--sh);color:#475069;font-weight:600;font-size:13px}
+.ap .apd-hero{background:radial-gradient(120% 140% at 100% 0%,rgba(201,162,75,.30) 0%,rgba(201,162,75,0) 46%),linear-gradient(160deg,#0b1220 0%,#141b2e 55%,#1f2948 100%)!important;border-radius:24px!important;padding:22px!important;box-shadow:0 18px 40px rgba(11,18,32,.28)!important;color:#fff}
+.ap .apd-hero .v{font-size:31px!important;font-weight:800;letter-spacing:-.035em;line-height:1.15;margin-top:12px}
+.ap .apd-hero .k{color:rgba(255,255,255,.62)!important}
+.ap .apd-hero .s{color:rgba(255,255,255,.72)!important}
+.ap .apd-hero div[style*="a78bfa"]{background:linear-gradient(90deg,var(--gold2),var(--gold))!important;color:#1a1405!important}
+.ap .apd-hero .chips span{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.10);color:#e9ecf5!important}
+.ap .apd-next{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:14px;font-size:14px}
+.ap .apd-next span{color:rgba(255,255,255,.6);font-size:12.5px;white-space:nowrap}
+.ap .apd-next b{flex:1;color:#fff;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap .apd-next em{font-style:normal;font-weight:800;font-size:12.5px;color:#1a1405;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px;padding:3px 9px}
+.ap .apd-next em.hot{background:#fecaca;color:#991b1b}
+.ap .apdue{display:block;cursor:pointer;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:16px;padding:12px 14px;margin:2px 0 12px}
+.ap .apdue b{display:block;font-size:15px}.ap .apdue span{display:block;font-size:13px;margin-top:2px;color:#b45309}
+.ap .apd-sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 2px 10px}
+.ap .apd-sec b{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.ap .apd-sec a{font-size:13px;color:#6b7280;cursor:pointer}
+.ap .apd-list{background:var(--card);border:0!important;border-radius:20px!important;box-shadow:var(--sh);padding:2px 16px!important}
+.ap .apd-li{padding:14px 0!important;border-bottom:1px solid #f0f1f4!important}
+.ap .apd-li:last-child{border-bottom:0!important}
+.ap .apd-li i{font-style:normal;font-weight:800;color:var(--navy);min-width:22px}
+.ap #apdpop .apd-li:nth-child(-n+3) i{color:var(--gold)}
+.ap .apd-card{background:var(--card)!important;border:0!important;border-radius:20px!important;box-shadow:var(--sh)}
+.ap .apd-search{background:var(--card)!important;border:0!important;border-radius:16px!important;box-shadow:var(--sh);min-height:52px}
+.ap .apd-search svg{color:var(--gold)}
+.ap .amrq{border:0!important;border-radius:16px!important;box-shadow:var(--sh);padding:12px 14px!important;background:#fff!important}
+.ap #ammine>div[style*="#312e81"]{background:radial-gradient(120% 140% at 100% 0%,rgba(201,162,75,.30) 0%,rgba(201,162,75,0) 46%),linear-gradient(160deg,#0b1220 0%,#141b2e 55%,#1f2948 100%)!important;border-radius:22px!important;box-shadow:0 18px 40px rgba(11,18,32,.25)}
+.ap .amup{border:0!important;box-shadow:var(--sh);border-radius:18px!important}
+.aptab{background:rgba(255,255,255,.92)!important;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-top:1px solid rgba(11,18,32,.06)!important}
+.aptab button.on{color:#0b1220!important;font-weight:800}
+.aptab button.on svg{stroke:#0b1220}
+.apbar{display:none}
+html.apmode body{background:#f3f4f7}
+html.apmode header.top,html.apmode footer,html.apmode .nlb,html.apmode p.crumb,html.apmode nav.crumb{display:none!important}
+html.apmode main>.wrap{padding:66px 14px 104px!important;max-width:680px}
+html.apmode article.what{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+html.apmode #aph1,html.apmode span:has(+#aph1){display:none!important}
+html.apmode .apbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:60;height:56px;align-items:center;gap:10px;padding:0 14px calc(0px);padding-top:env(safe-area-inset-top);background:rgba(243,244,247,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(11,18,32,.05)}
+.apbar .lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.03em;color:#0b1220;flex:1}
+.apbar .lg img{width:28px;height:28px;border-radius:8px}
+.apbar .lg small{font-size:12px;font-weight:700;color:#c9a24b;margin-left:2px}
+.apbar button{position:relative;border:0;background:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;box-shadow:0 1px 2px rgba(11,18,32,.06);cursor:pointer;color:#0b1220}
+.apbar button i{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px #fff;display:none}
+.apbar button i.on{display:block}
+html.apmode #v-home>p:first-child{display:none}#apinfo{margin-top:22px}#apinfo h2{font-size:18px}
+</style>'''
+
+_ap_v3_html = ('<div class="apbar" role="banner"><div class="lg"><img src="/assets/logo.svg" alt="" width="28" height="28">AI만렙<small>앱</small></div>'
+               '<button type="button" data-go="find" aria-label="AI 검색"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>'
+               '<button type="button" data-go="box" aria-label="결제 알림 · 내 AI"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i id="apbell"></i></button></div>')
+
+_ap_v3_js = r'''<script>(function(){
+function G(i){return document.getElementById(i)}
+function info(){var more=G("v-more");if(!more||G("apinfo"))return;var box=document.createElement("div");box.id="apinfo";
+[].forEach.call(document.querySelectorAll(".ap>h2,article.what>h2"),function(h){var t=h.textContent.trim();if(t!="이 앱은 이렇게 만들어요"&&t!="자주 묻는 질문")return;var n=h.nextElementSibling;box.appendChild(h);while(n&&n.tagName!="H2"&&n.tagName!="SECTION"&&n.tagName!="SCRIPT"&&!(n.classList&&n.classList.contains("apv"))){var nx=n.nextElementSibling;box.appendChild(n);n=nx}});
+if(box.children.length)more.appendChild(box)}
+function bell(){var A=window.AP,R=window.AMROOM,dot=G("apbell");if(!A||!R||!R.nextPay||!dot)return;var b=A.box(),hot=Object.keys(b).some(function(s){var x=b[s];if(!x.u||!x.p||/^무료/.test(x.p)||!x.d)return false;var np=R.nextPay(x.d,x.c);return np&&np.dd<=3});dot.classList.toggle("on",hot)}
+var iv=setInterval(function(){if(window.AP&&window.AP.D){clearInterval(iv);try{info()}catch(e){}bell();var v=(location.search.match(/[?&]v=([a-z]+)/)||[])[1];if(v&&G("v-"+v)&&window.AP.view)window.AP.view(v);
+var old=window.APV;window.APV=function(x){if(old)old(x);bell();try{window.scrollTo(0,0)}catch(e){}}}},200);
+document.addEventListener("change",function(e){if(e.target.closest("[data-d],[data-c],[data-p]"))setTimeout(bell,50)});
+})();</script>'''
+
+_ap_v3 = _ap_v3_css + _ap_v3_html + _ap_v3_js
