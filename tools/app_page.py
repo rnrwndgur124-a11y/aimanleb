@@ -25,6 +25,7 @@ _APP = {
                (ROLE_ED.get(r[0], {}).get('ask') or [])[1:2], ROLE_ED.get(r[0], {}).get('why') or [], _ap_r5[r[0]]] for r in ROLES],
     'pros': [[p['k'], p['n'], p['who'], p['when'], p['sum'], p['items'], p['tip'], p['src']] for p in _PROS],
     'dev': [[d['k'], d['c'], d['n'], d['m'], d['ai'], d['do'], d['kr'], d['p'], d['note'], d['t'] if d['t'] in _ap_T else '', d['src']] for d in _DEV],
+    'pl': {k: [[x[0], x[1]] for x in v] for k, v in PRICE.items() if k in _ap_T},
     'rv': {k: v for k, v in REVIEWS.items() if v},
     'news': [{'t': n.get('title', ''), 'b': n.get('body', ''), 'w': n.get('why', ''), 'd': n.get('date', ''), 's': n.get('src', ''), 'u': n.get('url', ''), 'c': n.get('cat', '')}
              for n in json.load(open('news/items.json', encoding='utf-8'))[:40]],
@@ -79,7 +80,7 @@ if '/pros/<' not in _sm:
 _db = ['<h1>AI 기기 총정리 — 안경 · 시계 · 반지 · 녹음기</h1><p>AI가 스마트폰 밖으로 나오고 있어요. 안경이 눈앞을 보고 답하고, 시계와 반지가 몸 상태를 읽고, 녹음기가 회의를 받아 적어 요약해요. 국내에서 살 수 있거나 출시가 확정된 AI 기기를 <b>제조사 발표와 공식 판매 페이지로 확인한 정보만</b> 모았어요.</p>%%DATES%%',
        '<p><a class="btn" href="/app/#dev">📱 앱에서 보기 · 토론방에서 물어보기</a></p>',
        '<table><tr><th>기기</th><th>가격(발표 기준)</th></tr>' + ''.join('<tr><td><a href="#%s">%s</a><br><span class="small" style="color:#888">%s · %s</span></td><td>%s</td></tr>' % (d['k'], E(d['n']), E(d['c']), E(d['ai'].split(' (')[0]), E((d['p'] or '공식 사이트 확인').split(' (')[0])) for d in _DEV) + '</table>']
-for _c in ['AI 안경', 'AI 시계', 'AI 반지', 'AI 녹음기', 'XR 헤드셋']:
+for _c in ['AI 안경', 'AI 시계', 'AI 반지', 'AI 이어폰', 'AI 녹음기', 'XR 헤드셋']:
     _L = [d for d in _DEV if d['c'] == _c]
     if not _L:
         continue
@@ -89,7 +90,7 @@ for _c in ['AI 안경', 'AI 시계', 'AI 반지', 'AI 녹음기', 'XR 헤드셋'
             d['k'], E(d['n']), E(d['m']), E(d['ai']), (' · <a href="/tool/%s/" style="white-space:nowrap">AI 자세히</a>' % d['t']) if d['t'] in _ap_T else '', E(d['do']), E(d['kr']), E(d['p'] or '공식 사이트에서 확인하세요'), E(d['note']),
             ' · '.join('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (E(u), E(t)) for t, u in d['src'])))
 _db.append('<h2>사기 전에 꼭 볼 것</h2><ul><li><b>폰과 맞는지</b>: 안경 · 시계 · 반지는 대부분 특정 폰(갤럭시, 아이폰)과 연결해야 기능이 다 돼요.</li><li><b>구독료</b>: 녹음기처럼 기기값 말고 매달 AI 요금이 따로 드는 제품이 있어요.</li><li><b>촬영 · 녹음 예절</b>: 카메라 안경과 녹음기는 상대가 알 수 있게 쓰세요. 시험장 등 반입이 금지된 곳도 있어요.</li><li><b>가격 변동</b>: 출시 뒤 할인 · 통신사 결합으로 실제 가격이 달라질 수 있어요. 위 가격은 발표 기준이에요.</li></ul>')
-page('/devices/', 'AI 기기 총정리 — AI 안경 · 시계 · 반지 · 녹음기 가격과 기능 (2026)', '삼성 인텔리전트 아이웨어, 레이밴 메타, 갤럭시 워치9 · 링, 플라우드 AI 녹음기, 갤럭시 XR까지 국내에서 살 수 있는 AI 기기의 기능과 가격을 공식 발표 기준으로 정리했어요.',
+page('/devices/', 'AI 기기 총정리 — AI 안경 · 시계 · 반지 · 이어폰 · 녹음기 가격과 기능 (2026)', '삼성 인텔리전트 아이웨어, 레이밴 메타, 갤럭시 워치9 · 링, 플라우드 AI 녹음기, 갤럭시 XR까지 국내에서 살 수 있는 AI 기기의 기능과 가격을 공식 발표 기준으로 정리했어요.',
      'AI 기기', ''.join(_db),
      [('AI 안경은 뭘 할 수 있어요?', '안경에 달린 카메라 · 마이크로 눈앞 사물에 대해 묻고, 외국어를 번역하고, 길 안내를 받을 수 있어요. 지금 나온 제품은 대부분 화면 없이 소리로 답해 줘요.'),
       ('가격 정보는 믿을 만해요?', '제조사 발표나 공식 판매 페이지, 그 발표를 전한 기사로 확인한 가격만 적었어요. 확인 안 된 가격은 비워 두고 공식 사이트로 안내해요.')],
