@@ -26,6 +26,7 @@ _APP = {
     'pros': [[p['k'], p['n'], p['who'], p['when'], p['sum'], p['items'], p['tip'], p['src']] for p in _PROS],
     'dev': [[d['k'], d['c'], d['n'], d['m'], d['ai'], d['do'], d['kr'], d['p'], d['note'], d['t'] if d['t'] in _ap_T else '', d['src']] for d in _DEV],
     'pl': {k: plans_for(k) for k in list(PRICE) + list(PLAN_ALIAS) if k in _ap_T and plans_for(k)},
+    'nw': [[t['s'], t['n'].split(' (')[0], t['add'], t['tasks'][:6], t['d'][:50]] for t in sorted([t for t in LIVE if t.get('add')], key=lambda t: t['add'], reverse=True)[:60]],
     'rv': {k: v for k, v in REVIEWS.items() if v},
     'news': [{'t': n.get('title', ''), 'b': n.get('body', ''), 'w': n.get('why', ''), 'd': n.get('date', ''), 's': n.get('src', ''), 'u': n.get('url', ''), 'c': n.get('cat', '')}
              for n in json.load(open('news/items.json', encoding='utf-8'))[:12]],
