@@ -2559,7 +2559,7 @@ if a >= 0 and b > a:
     H = H[:a] + HUB + H[b:]
 H = re.sub(r'전체 \d+가지 →', '전체 %d가지 →' % C['tasks'], H)
 # AI만렙 자체 조사 (첫 화면)
-_SELF = ('<!--SELF--><section class="box" style="margin:14px 0"><h2 style="margin:2px 0 8px">📊 AI만렙 자체 조사·자료</h2><ul style="margin:0;padding-left:18px;line-height:1.9">'
+_SELF = ('<!--SELF--><a href="/app/" style="display:block;background:#5b4cf0;color:#fff;border-radius:14px;padding:14px 16px;margin:14px 0;text-decoration:none"><b style="font-size:18px">📱 AI만렙 앱 — 내가 쓸 AI 찾기</b><br><span style="font-size:14px">직업·할 일로 AI 찾기 + 바로 쓰는 요청문 + 오늘의 AI 뉴스. 홈 화면에 설치해 쓰세요 →</span></a><section class="box" style="margin:14px 0"><h2 style="margin:2px 0 8px">📊 AI만렙 자체 조사·자료</h2><ul style="margin:0;padding-left:18px;line-height:1.9">'
          '<li><a href="/report/"><b>12월 AI 도구 동향 리포트</b></a> — 등록 AI 전체를 나라·쓰임새·무료 시작 분야로 분석, 데이터 내려받기 가능</li>'
          '<li><a href="/stats/"><b>한국인이 가장 많이 쓰는 AI 순위</b></a> — 공개 이용자 통계 출처·날짜 표시</li>'
          '<li><a href="/commercial/"><b>AI로 만든 결과물, 돈 버는 데 써도 될까?</b></a> — 공식 약관·도움말로 확인한 상업적 이용 조건</li>'
@@ -2670,6 +2670,7 @@ for _f in ('saved/index.html', 'search/index.html'):
             open(_f, 'w').write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1))
     except Exception:
         pass
+exec(open(os.path.join(HERE, 'app_page.py'), encoding='utf-8').read())
 # 고유한 글이 적은 목록형 페이지는 검색 색인에서 뺀다(tools/quality.py, 글을 보강하면 자동 해제)
 _sp.run(['python3', os.path.join(HERE, 'quality.py')], check=False)
 # noindex 페이지는 사이트맵에서 뺀다(검색 제외 페이지가 사이트맵에 남지 않게)
