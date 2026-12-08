@@ -2727,6 +2727,8 @@ print('am.js injected', _inj)
 # 12/8 회장님 지시: 커뮤니티를 모든 페이지 상단 메뉴에(AI 찾기 바로 뒤)
 _NAVA = '<a href="/tasks/">AI 찾기</a><a href="/tools/">'
 _NAVB = '<a href="/tasks/">AI 찾기</a><a href="/community/">커뮤니티</a><a href="/tools/">'
+import hashlib as _hl
+_RV = _hl.md5(open('assets/room.js', 'rb').read()).hexdigest()[:8]
 _nv = 0
 for _r, _ds, _fs in os.walk('.'):
     if '/.git' in _r or 'node_modules' in _r:
@@ -2739,6 +2741,11 @@ for _r, _ds, _fs in os.walk('.'):
             _h = open(_p, encoding='utf-8').read()
         except Exception:
             continue
+        _h0 = _h
         if _NAVA in _h and _NAVB not in _h:
-            open(_p, 'w', encoding='utf-8').write(_h.replace(_NAVA, _NAVB, 1)); _nv += 1
+            _h = _h.replace(_NAVA, _NAVB, 1); _nv += 1
+        if '/assets/room.js' in _h:
+            _h = re.sub(r'/assets/room\.js(\?v=[0-9a-f]+)?"', '/assets/room.js?v=%s"' % _RV, _h)
+        if _h != _h0:
+            open(_p, 'w', encoding='utf-8').write(_h)
 print('nav community', _nv)
