@@ -40,4 +40,11 @@ PROS = [
          items=[('claude-code', '코딩'), ('codex', '코딩')],
          tip='목적지에 도착하면 AI에게 대화 내용을 요약해 팀에 보내게 한대요. 한 번 묻고 끝내지 말고 길게 주고받을수록 결과가 좋다고 해요.',
          src=[('Business Insider (AOL 게재)', 'https://www.aol.com/articles/andrew-ng-shares-ai-brainstorming-050109089.html')]),
+    dict(k='sundar-pichai', n='순다르 피차이', who='구글 · 알파벳 CEO',
+         when='2025년 6월 블룸버그 테크 행사, 2025년 11월 구글 개발자 팟캐스트',
+         sum='쉬는 시간에 AI 코딩 도구로 나만의 웹페이지를 만들고 있다고 밝혔어요. 말로 원하는 걸 설명하면 AI가 코드를 써 주는 「바이브 코딩」이에요.',
+         items=[('cursor', 'AI 코딩 편집기로 웹페이지 만들기'), ('replit', '말로 설명해 웹앱 만들기')],
+         tip='큰 시스템처럼 꼭 정확해야 하는 코드에는 바이브 코딩을 쓰지 않는다고 해요. 작은 도구 · 시제품부터 해 보라는 뜻이에요.',
+         src=[('Business Insider (2025-06, 블룸버그 테크)', 'https://www.businessinsider.nl/sundar-pichai-is-vibe-coding-it-feels-so-delightful-to-be-a-coder/'),
+              ('TechSpot (2025-11)', 'https://www.techspot.com/news/110434-google-ceo-vibe-coding-reshaping-who-gets-write.html')]),
 ]
