@@ -2724,3 +2724,21 @@ for _r, _ds, _fs in os.walk('.'):
         open(_p, 'w', encoding='utf-8').write(_h2); _inj += 1
 print('am.js injected', _inj)
 
+# 12/8 회장님 지시: 커뮤니티를 모든 페이지 상단 메뉴에(AI 찾기 바로 뒤)
+_NAVA = '<a href="/tasks/">AI 찾기</a><a href="/tools/">'
+_NAVB = '<a href="/tasks/">AI 찾기</a><a href="/community/">커뮤니티</a><a href="/tools/">'
+_nv = 0
+for _r, _ds, _fs in os.walk('.'):
+    if '/.git' in _r or 'node_modules' in _r:
+        continue
+    for _f in _fs:
+        if not _f.endswith('.html'):
+            continue
+        _p = os.path.join(_r, _f)
+        try:
+            _h = open(_p, encoding='utf-8').read()
+        except Exception:
+            continue
+        if _NAVA in _h and _NAVB not in _h:
+            open(_p, 'w', encoding='utf-8').write(_h.replace(_NAVA, _NAVB, 1)); _nv += 1
+print('nav community', _nv)
