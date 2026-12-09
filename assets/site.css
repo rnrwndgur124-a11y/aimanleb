@@ -545,3 +545,39 @@ html.amapp .cta.g:hover,html.amapp .btn.gh:hover{background:#252a38!important;bo
 html.amapp .bg.t:hover,html.amapp .bg.ck:hover{background:rgba(255,181,71,.18)!important}
 html.amapp input:focus,html.amapp textarea:focus,html.amapp select:focus{background:#1b1f2b!important;color:#eef0f4!important;border-color:#ffb547!important}
 html.amapp a:active,html.amapp button:active,html.amapp li:active,html.amapp label:active{filter:brightness(1.15)}
+
+/* ===== 12/10 회장님 「블랙 골드 테마, 어플처럼」: 웹사이트 전체를 앱과 같은 남색 검정 + 금색 ===== */
+html.amdk{--bg:#10131b;--bg2:#1b1f2b;--card:#1b1f2b;--tx:#eef0f4;--sub:#a7aebc;--mut:#8b93a3;--ln:rgba(255,255,255,.09);--brand:#ffb547;--brand2:#ff8a2b;--brandbg:rgba(255,181,71,.12);--ink:#eef0f4;--lime:rgba(255,181,71,.18);color-scheme:dark}
+html.amdk body{background:#10131b!important;color:#eef0f4}
+html.amdk .ghost,html.amdk .pill,html.amdk .lobby,html.amdk .llog div,html.amdk .chips button,html.amdk .rooms button,html.amdk .cpanel,html.amdk .clog2 div,html.amdk .bx,html.amdk .kw,html.amdk .mbox,html.amdk .fire,html.amdk .course,html.amdk .course .art em,html.amdk .course.lock .st,html.amdk .steps i,html.amdk .feat .bubble,html.amdk .nc,html.amdk .nc .why,html.amdk .pr,html.amdk .pr button,html.amdk .tl,html.amdk .wd,html.amdk .band .cta,html.amdk .demo .row div,html.amdk .quiz .q button.wrong,html.amdk .tip .bad,html.amdk .done-box .cta,html.amdk .herox input[type=search],html.amdk .herox p a,html.amdk .herox .ftb a,html.amdk .what table tbody tr:nth-child(even),html.amdk .home4,html.amdk .hub .hg a,html.amdk .mgrp .hg a,html.amdk .affn,html.amdk .hvsr a,html.amdk .tpx,html.amdk .exin,html.amdk .exout,html.amdk .lesson .aiw,html.amdk .cta.g,html.amdk .home4 form input[type=search],html.amdk .home4 form input[type=text],html.amdk .home4 .tfx .tc .c,html.amdk .home4 .bg,html.amdk .home4 .tfx .tc .c.u,html.amdk .home4 .tfx .ta .go,html.amdk .home4 .tl2 .go,html.amdk .home4 .tfs .nl a.b,html.amdk .home4 #ask textarea,html.amdk .home4 #ask input,html.amdk .home4 .hchat input,html.amdk .home4 .hchat textarea,html.amdk .home4 .wrap>section>div textarea,html.amdk .home4 #ask .tabs button,html.amdk .home4 #ask [role=tab],html.amdk .home4 #ask .chips button,html.amdk .home4 #ask .ex button,html.amdk .home4 .vs .sug button,html.amdk .home4 .vs button:not(#go):not(.go),html.amdk .home4 #ask .on,html.amdk .home4 #ask [aria-selected=true],html.amdk .home4 textarea,html.amdk .home4 #daily textarea,html.amdk .home4 #daily .dq,html.amdk .home4 .rel a,html.amdk .home4 .vs .pop a,html.amdk .home4 .vs a.chip,html.amdk .home4 [class*=pop] a,html.amdk .home4 .vs .tabs,html.amdk .home4 #ask>div:first-child,html.amdk .home4 .vs [role=tablist],html.amdk .home4 .vs label,html.amdk .home4 .vs .mdl,html.amdk .home4 .vs .chk,html.amdk .home4 .vs .models>*,html.amdk .home4 button:not(.on):not([class*=go]):not(#go),html.amdk .home4 #daily button,html.amdk .home4 #daily .dl,html.amdk .home4 #daily a.dl,html.amdk .home4 .wrap>section>div button,html.amdk .home4 .hvsr a,html.amdk .home4 #tpH>div[style*="pre-wrap"],html.amdk .svbig{background:#1b1f2b!important;color:#eef0f4;border-color:rgba(255,255,255,.09)!important}
+html.amdk .tl2 .ds,html.amdk .tl2 p{color:#a7aebc}
+html.amdk h1,html.amdk h2,html.amdk h3,html.amdk h4,html.amdk strong,html.amdk b,html.amdk th{color:#f4f5f8}
+html.amdk table,html.amdk td,html.amdk th{border-color:rgba(255,255,255,.09)!important}
+html.amdk tr,html.amdk td{background:transparent!important}
+html.amdk input,html.amdk select,html.amdk textarea{background:#1b1f2b!important;color:#f4f5f8!important;border:1px solid rgba(255,255,255,.14)!important}
+html.amdk input::placeholder,html.amdk textarea::placeholder{color:#7b8394}
+html.amdk [style*="background:#fff"],html.amdk [style*="background: #fff"],html.amdk [style*="background:#FFF"],html.amdk [style*="background:#f"],html.amdk [style*="background: #f"],html.amdk [style*="background:white"]{background:#1b1f2b!important}
+html.amdk [style*="color:#111"],html.amdk [style*="color:#222"],html.amdk [style*="color:#333"],html.amdk [style*="color:#0"],html.amdk [style*="color:#1f2937"],html.amdk [style*="color:#374151"]{color:#eef0f4!important}
+html.amdk [style*="color:#444"],html.amdk [style*="color:#555"],html.amdk [style*="color:#666"],html.amdk [style*="color:#6b7280"],html.amdk [style*="color:#4b5563"]{color:#a7aebc!important}
+html.amdk a{color:#ffb547}
+html.amdk *{-webkit-tap-highlight-color:transparent}
+html.amdk .tl2 li:hover,html.amdk .todo a:hover,html.amdk #amside a:hover,html.amdk .amdice button:hover,html.amdk .amsg a:hover,html.amdk .amsg a.on,html.amdk .lq label:hover,html.amdk .tst button:hover{background:#252a38!important}
+html.amdk .cta.g:hover,html.amdk .btn.gh:hover{background:#252a38!important;border-color:rgba(255,181,71,.45)!important;color:#eef0f4!important}
+html.amdk .bg.t:hover,html.amdk .bg.ck:hover{background:rgba(255,181,71,.18)!important}
+html.amdk input:focus,html.amdk textarea:focus,html.amdk select:focus{background:#1b1f2b!important;color:#eef0f4!important;border-color:#ffb547!important}
+html.amdk a:active,html.amdk button:active,html.amdk li:active,html.amdk label:active{filter:brightness(1.15)}
+/* 추가: 웹사이트 전용(머리·꼬리는 보이게) */
+html.amdk header.top{background:rgba(10,12,18,.9)!important;border-bottom:1px solid rgba(255,181,71,.14)!important}
+html.amdk header.top nav a{color:#c9cfdb}html.amdk header.top nav a:hover{background:rgba(255,181,71,.08);color:#ffb547}html.amdk header.top nav a.on{color:#ffb547}
+html.amdk .logo,html.amdk .logo span{color:#f4f5f8}
+html.amdk footer{background:#07080d!important;border-top:1px solid rgba(255,181,71,.12)}
+html.amdk footer a{color:#c9cfdb}
+html.amdk .cta,html.amdk .hbtn{background:linear-gradient(135deg,#ffc66b,#ff9d2e)!important;color:#14110a!important;box-shadow:0 8px 22px -10px rgba(255,170,60,.55)!important}
+html.amdk .bg.u,html.amdk .srt button.on,html.amdk #amlf button.on{background:#ffb547!important;border-color:#ffb547!important;color:#14110a!important}
+html.amdk .card,html.amdk .tps>div,html.amdk .tps section,html.amdk article,html.amdk details,html.amdk .box{background-color:#161a24;border-color:rgba(255,255,255,.08)!important}
+html.amdk .crumb,html.amdk .crumb a,html.amdk .meta,html.amdk .small{color:#8b93a3}
+html.amdk code,html.amdk pre,html.amdk kbd{background:#1b1f2b;color:#ffd590}
+html.amdk hr{border-color:rgba(255,255,255,.08)}
+html.amdk mark{background:rgba(255,181,71,.25);color:#fff}
+html.amdk ::selection{background:rgba(255,181,71,.35)}
+html.amdk .ct th{background:#1b1f2b!important}

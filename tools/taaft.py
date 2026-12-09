@@ -3505,7 +3505,7 @@ for _r, _ds, _fs in os.walk('.'):
 print('am.js injected', _inj)
 
 # 앱 안에서 연 페이지는 그리기 전에 표시(웹사이트 머리가 번쩍 보이지 않게)
-_AMHD = '<script id="amappd">try{if(location.pathname.indexOf("/app/")!=0&&(/[?&]src=app/.test(location.search)||matchMedia("(display-mode: standalone)").matches||sessionStorage.getItem("am_app")=="1"))document.documentElement.classList.add("amapp")}catch(e){}</script><style id="amappst">html.amapp,html.amapp body{background:#10131b!important;color:#eef0f4}html.amapp:not(.amok) body{visibility:hidden;animation:amvis 0s linear 1.2s forwards}@keyframes amvis{to{visibility:visible}}</style>'
+_AMHD = '<script id="amappd">try{document.documentElement.classList.add("amdk");if(location.pathname.indexOf("/app/")!=0&&(/[?&]src=app/.test(location.search)||matchMedia("(display-mode: standalone)").matches||sessionStorage.getItem("am_app")=="1"))document.documentElement.classList.add("amapp")}catch(e){}</script><style id="amappst">html.amdk,html.amdk body{background:#10131b;color:#eef0f4}html.amapp,html.amapp body{background:#10131b!important;color:#eef0f4}html.amapp:not(.amok) body{visibility:hidden;animation:amvis 0s linear 1.2s forwards}@keyframes amvis{to{visibility:visible}}</style>'
 _hd = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules') or _r.startswith('./app'):
@@ -3518,10 +3518,13 @@ for _r, _ds, _fs in os.walk('.'):
             _h = open(_p, encoding='utf-8').read()
         except Exception:
             continue
-        if 'id="amappst"' in _h or '<head>' not in _h or '/assets/site.css' not in _h:
+        if '<head>' not in _h or '/assets/site.css' not in _h:
             continue
-        if 'id="amappd"' in _h:
-            _h = re.sub(r'<script id="amappd">.*?</script>', '', _h, count=1, flags=re.S)
+        if 'id="amappst">html.amdk' in _h:
+            continue
+        # 12/10 블랙 골드: 예전 앱 표시 코드(amdk 없는 것)를 새것으로 바꿈
+        _h = re.sub(r'<script id="amappd">.*?</script>', '', _h, count=1, flags=re.S)
+        _h = re.sub(r'<style id="amappst">.*?</style>', '', _h, count=1, flags=re.S)
         open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head>' + _AMHD, 1)); _hd += 1
 print('amapp head', _hd)
 
@@ -3707,15 +3710,16 @@ if _hx is not None:
     # 방문·접속자 기록 스크립트가 찾는 채팅 칸은 숨겨서 남겨 둔다(화면에는 안 보임)
     _hx.append(_BS('<div hidden aria-hidden="true"><form id="cf"><input id="cin"><button id="cbtn" type="button"></button></form><div id="clog"></div></div>', 'html.parser'))
     # 12/9 회장님 「홈을 흰 바탕으로」: 다른 페이지와 같은 밝은 화면(누를 때 하얗게 바뀌어 보이지 않게)
-    _lt = _b.new_tag('style', id='homelight')
-    _lt.string = ('html:not(.amapp) .herox{background:radial-gradient(900px 380px at 15% -20%,rgba(109,91,255,.13),transparent 60%),radial-gradient(700px 360px at 95% 0,rgba(168,85,247,.09),transparent 60%),#fff!important;color:#111827!important}'
-                  'html:not(.amapp) .herox h1{color:#111827!important}html:not(.amapp) .herox .hsub{color:#4b5563!important}'
-                  'html:not(.amapp) .herox input[type=search]{border:1px solid #d6d9e6!important;box-shadow:0 6px 18px rgba(30,30,80,.08)!important}'
-                  'html:not(.amapp) .herox p a{background:#f4f3ff!important;border-color:#e3e0fb!important;color:#3b3768!important}'
-                  'html:not(.amapp) .herox p a:last-child{background:none!important;border:0!important;color:#5b4cf0!important}'
-                  'html:not(.amapp) .fdtabs button{border-color:#dfe2ee;color:#1f2937}html:not(.amapp) .fdl,html:not(.amapp) .fdl li+li{border-color:#e6e8f0}'
-                  'html:not(.amapp) .fdr:hover{background:#faf7ff}html:not(.amapp) .fdi{background:#f3f4f8}html:not(.amapp) .fdg em{background:#f1f2f7;color:#374151}'
-                  'html:not(.amapp) .fdt small{color:#6b7280;opacity:1}html:not(.amapp) .fdm{color:#5b4cf0}html:not(.amapp) .fdtabs button[aria-selected=true]{background:#5b4cf0;border-color:#5b4cf0;color:#fff}')
+    # 12/10 회장님 「블랙 골드 테마, 어플처럼」: 첫 화면도 앱과 같은 남색 검정 + 금색
+    _lt = _b.new_tag('style', id='homedark')
+    _lt.string = ('html.amdk .herox{background:radial-gradient(900px 380px at 15% -20%,rgba(255,181,71,.16),transparent 60%),radial-gradient(700px 360px at 95% 0,rgba(255,138,43,.10),transparent 60%),#10131b!important;color:#eef0f4!important}'
+                  'html.amdk .herox h1{color:#f6f3ea!important}html.amdk .herox .hsub{color:#a7aebc!important}'
+                  'html.amdk .herox input[type=search]{background:#1b1f2b!important;color:#f4f5f8!important;border:1px solid rgba(255,181,71,.35)!important;box-shadow:0 8px 26px -12px rgba(255,170,60,.35)!important}'
+                  'html.amdk .herox p a{background:#1b1f2b!important;border-color:rgba(255,255,255,.1)!important;color:#e6e8ee!important}'
+                  'html.amdk .herox p a:last-child{background:none!important;border:0!important;color:#ffb547!important}'
+                  'html.amdk .fdtabs button{border-color:rgba(255,255,255,.12);color:#c9cfdb;background:transparent}html.amdk .fdl,html.amdk .fdl li+li{border-color:rgba(255,255,255,.08)}'
+                  'html.amdk .fdr:hover{background:#1b1f2b}html.amdk .fdi{background:#1b1f2b}html.amdk .fdg em{background:#232838;color:#c9cfdb}'
+                  'html.amdk .fdt small{color:#8b93a3;opacity:1}html.amdk .fdm{color:#ffb547}html.amdk .fdtabs button[aria-selected=true]{background:#ffb547;border-color:#ffb547;color:#14110a}')
     if _b.head:
         _b.head.append(_lt)
     open('index.html', 'w', encoding='utf-8').write(str(_b))
