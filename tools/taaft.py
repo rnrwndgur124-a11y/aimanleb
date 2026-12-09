@@ -3465,6 +3465,26 @@ for _lp in ['tool/chatgpt'] + ['vs/' + d for d in os.listdir('vs') if 'chatgpt' 
             open(_lf, 'w', encoding='utf-8').write(_ls.replace('</main>', _LABX + '</main>', 1))
 # 고유한 글이 적은 목록형 페이지는 검색 색인에서 뺀다(tools/quality.py, 글을 보강하면 자동 해제)
 _sp.run(['python3', os.path.join(HERE, 'quality.py')], check=False)
+
+# 12/10 애드센스 측정 반영: 검색에 열린 페이지에서 검색 제외된 「대안(/alt/)」 페이지로 가는 링크를 없앤다(심사 로봇이 얇은 페이지를 덜 보게)
+_alt_off = 0
+for _r, _ds, _fs in os.walk('.'):
+    if _r.startswith('./.git') or _r.startswith('./alt') or _r.startswith('./app'):
+        continue
+    for _f in _fs:
+        if not _f.endswith('.html'):
+            continue
+        _p = os.path.join(_r, _f)
+        try:
+            _h = open(_p, encoding='utf-8').read()
+        except Exception:
+            continue
+        if 'href="/alt/' not in _h or 'noindex' in _h[:6000]:
+            continue
+        _h2 = re.sub(r'<a [^>]*href="/alt/[^"]*"[^>]*>.*?</a>', '', _h, flags=re.S)
+        if _h2 != _h:
+            open(_p, 'w', encoding='utf-8').write(_h2); _alt_off += 1
+print('alt links removed on indexed pages', _alt_off)
 # noindex 페이지는 사이트맵에서 뺀다(검색 제외 페이지가 사이트맵에 남지 않게)
 _sm = open('sitemap.xml').read()
 def _keep(m):
