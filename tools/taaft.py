@@ -1768,6 +1768,48 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /success/ AI 성공사례 (회장님 채널 AI성공학 영상 짝 글, 12/9) =====
+def _yt(v):
+    return ('<div style="position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin:10px 0 16px;background:#000">'
+            '<iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0" title="AI성공학 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%%;height:100%%;border:0"></iframe></div>' % v)
+_SC = [
+ ('base44', 'vvSHqx-DQcg', '혼자 만든 바이브코딩 앱, 6개월 만에 1,060억에 팔린 이유 — Base44 사례 정리',
+  '이스라엘 개발자 마오르 슐로모가 혼자 시작한 바이브코딩 앱 Base44가 6개월 만에 Wix에 8천만 달러(약 1,060억 원)에 팔린 과정과 배울 점.',
+  '<p>말로 설명만 하면 앱을 만들어 주는 「바이브코딩」 서비스 Base44는 이스라엘 개발자 마오르 슐로모(Maor Shlomo)가 투자 없이 혼자 시작한 회사예요. 2025년 6월 18일 웹사이트 제작 회사 Wix가 이 회사를 <b>현금 8천만 달러</b>(약 1,060억 원)에 사들인다고 발표했어요. 회사를 만든 지 약 6개월 만이었어요.</p>'
+  '<h2>숫자로 보는 Base44</h2><ul><li><b>매각 금액</b>: 현금 8천만 달러 + 2029년까지 성과에 따라 추가 지급</li><li><b>투자</b>: 외부 투자 없이 창업자 혼자 지분 100%</li><li><b>이용자</b>: 출시 3주 만에 1만 명, 6개월 만에 약 25만 명</li><li><b>직원</b>: 매각 직전에야 8명을 뽑았고, 이들에게 8천만 달러 중 2,500만 달러를 잔류 보너스로 나눴어요. 그래서 「완전한 1인 회사」는 아니었다는 지적도 있어요.</li></ul>'
+  '<h2>AI만렙이 본 배울 점 3가지</h2><ol><li><b>AI를 「개발팀」처럼 썼어요.</b> 혼자서 기획·개발·고객 응대까지 맡을 수 있었던 건 AI 코딩 도구 덕분이에요. 한국에서도 <a href="/task/coding/">코딩 AI</a>와 <a href="/task/web-app/">말로 앱 만드는 AI</a>로 같은 방식의 실험을 바로 해 볼 수 있어요.</li>'
+  '<li><b>돈보다 쓰는 사람을 먼저 모았어요.</b> 투자를 받지 않고 이용자를 빠르게 늘려 「이 시장이 진짜 있다」는 걸 숫자로 보여 줬고, 그게 큰 회사가 사들인 이유가 됐어요.</li>'
+  '<li><b>팔 때도 혼자가 아니었어요.</b> 성장이 빨라지자 사람을 뽑아 팀을 꾸렸어요. 1인 창업은 시작 방식이지, 끝까지 혼자 하라는 뜻은 아니에요.</li></ol>'
+  '<h2>나도 해 보고 싶다면</h2><p>처음엔 무료로 쓸 수 있는 말로 앱 만들기 AI로 작은 도구 하나를 만들어 보세요. <a href="/free/">무료 AI 모음</a>에서 「코딩」 탭을 고르면 지금 바로 써 볼 수 있는 AI가 나와요.</p>',
+  [('TechCrunch (2025-06-18)', 'https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash'), ('Calcalist', 'https://www.calcalistech.com/ctechnews/article/s1iflnlelx'), ('Globes', 'https://en.globes.co.il/en/article-wix-acquires-israeli-vibe-coding-co-base44-1001513267'), ('Dataconomy', 'https://dataconomy.com/2025/06/19/wix-acquires-ai-coding-startup-base44-for-80m/')]),
+ ('pieter-levels', 'mZFtTZYz_y8', '직원 없이 AI 앱으로 한 달 1억 — 피터 레벨스에게 배울 5가지',
+  '네덜란드 1인 개발자 피터 레벨스가 AI 사진 서비스 Photo AI로 한 달 10만 달러 넘게 버는 방법과 우리가 따라 할 수 있는 점.',
+  '<p>피터 레벨스(Pieter Levels, @levelsio)는 회사 없이 혼자 여러 인터넷 서비스를 만들어 운영하는 네덜란드 개발자예요. 그중 2023년 2월에 내놓은 <b>Photo AI</b>(셀카 몇 장을 올리면 AI가 프로필·화보 사진을 만들어 주는 서비스)가 가장 큰 돈을 벌어요. 출시 뒤 한 달 매출이 10만 달러(약 1억 3천만 원)를 넘었고, 본인이 공개한 2026년 3월 기준 한 달 매출은 약 10만 5천 달러예요.</p>'
+  '<h2>배울 점 5가지</h2><ol><li><b>혼자 만들고 혼자 운영해요.</b> AI 모델 설정을 잠깐 도와준 개발자 말고는 직원 없이 운영한다고 밝혔어요.</li>'
+  '<li><b>매출을 공개해요.</b> 한 달 매출을 SNS에 그대로 올리면서 관심을 모았고, 그게 곧 광고가 됐어요.</li>'
+  '<li><b>어려운 기술 대신 「사람들이 원하는 결과」를 팔아요.</b> 사진작가 없이 잘 나온 사진을 얻는다는 결과 하나에 집중했어요.</li>'
+  '<li><b>단순한 도구로 빠르게 만들어요.</b> 화려한 기술보다 익숙한 도구로 빨리 내놓고 고치는 쪽을 택했어요. 요즘은 코드도 AI 코딩 도구로 쓴다고 밝혔어요.</li>'
+  '<li><b>여러 개를 만들어 되는 걸 키워요.</b> Photo AI 말고도 인테리어 AI, 원격 근무 구인 사이트 등을 함께 운영하며, 반응 좋은 서비스에 힘을 실어요.</li></ol>'
+  '<h2>한국에서 따라 해 보기</h2><p>내가 잘 아는 분야에서 「사람들이 돈 내고 맡기는 일」 하나를 골라 AI로 대신해 주는 작은 서비스를 만들어 보세요. 사진·디자인은 <a href="/task/image/">그림 AI</a>, 서비스 화면은 <a href="/task/web-app/">말로 앱 만드는 AI</a>로 시작할 수 있어요. 숫자를 공개하며 만드는 과정을 기록하면 그 자체로 홍보가 돼요.</p>',
+  [('Indie Hackers', 'https://www.indiehackers.com/post/tech/pieter-levels-just-passed-100-000-a-month-in-revenue-with-photoai-NToMGI3ZjwSBOfTywZnG'), ('levels.io (본인 공개)', 'https://levels.io/'), ('Medium · The Startup', 'https://medium.com/swlh/how-pieter-levels-makes-at-least-210k-a-month-from-his-laptop-with-zero-employees-47d8046f43cd')]),
+]
+for _k, _v, _ti, _de, _bd, _src in _SC:
+    _b = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🎬 AI 성공사례 · AI성공학</span><h1>%s</h1>' % E(_ti) + _yt(_v)
+          + '<p class="small">영상: 유튜브 <a href="https://www.youtube.com/@AI%%EC%%84%%B1%%EA%%B3%%B5%%ED%%95%%9996" target="_blank" rel="noopener">AI성공학</a> · 아래 글은 영상 내용을 공개 기사와 본인 발표로 다시 확인해 정리했어요(2026-12-09 확인).</p>'
+          + _bd + '<h2>출처</h2><ul>' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, E(n)) for n, u in _src) + '</ul>'
+          + '<p><a class="cta g" href="/success/">AI 성공사례 더 보기</a></p>')
+    page('/success/%s/' % _k, _ti + ' | AI만렙', _de, 'AI 성공사례', _b, [], _ti[:20])
+_hub = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🎬 AI 성공사례</span><h1>AI로 성공한 사람들 — 사례 모음</h1>'
+        + '<p>혼자서, 또는 아주 작은 팀으로 AI를 써서 큰 성과를 낸 사례를 영상과 글로 정리해요. 숫자는 기사와 본인 발표로 확인한 것만 적어요. 영상은 AI만렙 운영자의 유튜브 채널 <a href="https://www.youtube.com/@AI%EC%84%B1%EA%B3%B5%ED%95%9996" target="_blank" rel="noopener">AI성공학</a>에 올라와요.</p>'
+        + ''.join('<div style="border:1px solid var(--ln);border-radius:16px;padding:14px;margin:12px 0"><a href="/success/%s/" style="text-decoration:none;color:inherit"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" style="width:100%%;border-radius:12px;aspect-ratio:16/9;object-fit:cover"><h2 style="margin:10px 0 4px;font-size:19px">%s</h2><p class="small" style="margin:0">%s</p></a></div>' % (k, v, E(t), E(d)) for k, v, t, d, _b2, _s2 in _SC))
+page('/success/', 'AI 성공사례 — AI로 돈 번 1인 창업가 이야기 | AI만렙', 'AI로 혼자 큰 성과를 낸 사람들의 사례를 영상과 확인된 숫자로 정리했어요.', 'AI 성공사례', _hub, [], 'AI 성공사례')
+_sm = open('sitemap.xml').read()
+for _u in ['/success/'] + ['/success/%s/' % x[0] for x in _SC]:
+    if '<loc>https://aimanleb.com%s</loc>' % _u not in _sm:
+        _sm = _sm.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (_u, TODAY))
+open('sitemap.xml', 'w').write(_sm)
+
+
 # ===== /account-delete/ 계정 삭제 (12/9, 구글 플레이 계정 삭제 요건) =====
 _DELB = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">👤 계정</span><h1>AI만렙 계정 삭제</h1>'
   + '<p>AI만렙(앱·웹)에 로그인한 계정과 그 계정에 연결된 정보를 지울 수 있어요. 지우면 되돌릴 수 없어요.</p>'

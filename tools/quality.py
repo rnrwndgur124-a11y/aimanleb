@@ -15,7 +15,7 @@ import os
 import re
 import sys
 
-MIN = 600
+MIN = 800  # 12/9: 600→800 (자동 생성 느낌 줄이기)
 MINS = {'tool': 900}  # 12/9 회장님 「떨어질 이유 없애」: 같은 틀로 찍은 AI 소개(/tool/)는 기준을 높여 고유 글이 많은 것만 검색에 남김
 GATE = None  # None = 모든 페이지 (WHITE 제외). 애드센스 통과 기준(회장님 지시 2026-12-06): 모든 페이지에 같은 잣대
 WHITE = {'', 'about', 'contact', 'privacy', 'terms'}
