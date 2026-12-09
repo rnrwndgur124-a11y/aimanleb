@@ -295,7 +295,8 @@ for _t in T:
             _ps.append(_p)
         if len(_ps) >= 3: break
     _blk = ''
-    if _ps and not _t['st'].startswith('서비스 종료'):
+    # 12/9 애드센스: 기능과 안 맞는 틀 요청문 방지 — 범용 대화형 AI이면서 자체 첫 요청(GUIDE)이 없을 때만 보여 줌
+    if _ps and not _t['st'].startswith('서비스 종료') and 'chat' in tasks_of(_t) and not globals().get('GUIDE', {}).get(_t['s']):
         _blk += ('<h2>📎 %s에 바로 붙여 쓰는 요청문</h2><p class="small" style="color:#666">복사해서 %s 입력창에 붙여 넣고, 괄호 안만 내 상황으로 바꾸세요.</p>' % (E(_t['n']), E(_t['n']))
                  + ''.join('<div class="pr"><b class="t">%s · %s</b><span class="tx">%s</span><button type="button">복사</button> <a class="small" href="/how/%s/">활용법 보기 →</a></div>' % (E(_p[0]), E(_p[2]), E(_p[3]), _p[1]) for _p in _ps))
     _rel = []
@@ -606,7 +607,7 @@ print('level quiz', len(_LQ))
 # ── 첫 화면 「AI만렙이 확인한 숫자」 + /criteria/ 소개 기준 ──
 _n_ko = sum(1 for t in LIVE if t['ko'] == 'Y')
 _n_kr = sum(1 for t in LIVE if t['nat'] == '한국')
-_n_pr = len([s for s in PRICE if any(t['s'] == s for t in LIVE)])
+_n_pr = len([s for s in PRICE if price_date(s) and any(t['s'] == s for t in LIVE)])  # 12/9: 홈 숫자 하나로 맞춤(확인 날짜 있는 것만)
 _n_cu = len([s for s in CU if any(t['s'] == s for t in LIVE)])
 _n_gd = len([t for t in LIVE if t['s'] in GUIDE])
 _n_free = sum(1 for t in LIVE if t['fr'] in ('Y', 'L'))
@@ -766,13 +767,13 @@ for _t in LIVE:
     _anc = '<h2>🚀 처음 써 보기 (3분)</h2>' if '<h2>🚀 처음 써 보기 (3분)</h2>' in _h else ('<h2>💰 요금</h2>' if '<h2>💰 요금</h2>' in _h else None)
     if not _anc:
         continue
-    _blk = ('<!--RVW-->' + _RV_CSS + '<h2>💬 이용자 한마디<span class="rvn small" style="color:#888;font-weight:400"></span></h2>'
+    _blk = ('<!--RVW-->' + _RV_CSS + '<details class="rvd" style="margin:14px 0"><summary style="cursor:pointer;font-weight:800;font-size:17px">💬 이용자 한마디<span class="rvn small" style="color:#888;font-weight:400"></span></summary>'
             '<div class="rvw" id="rvw" data-s="%s"><ul class="rvl"><li class="em">불러오는 중…</li></ul>'
             '<form class="rvf"><textarea maxlength="150" placeholder="%s 써 보니 어땠나요? 좋았던 점·아쉬운 점을 한 줄로 (5~150자)" aria-label="한마디"></textarea>'
             '<div class="row"><select aria-label="별점"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>'
             '<button>남기기</button><small>익명 · 한 번만 · 링크·전화번호 불가</small></div></form><p class="rvm small" style="margin:6px 0 0;color:#5b4cf0"></p>'
             '<p class="small" style="color:#999;margin:4px 0 0">부적절한 글은 <a href="mailto:rnrwndgur124@naver.com?subject=%s">알려 주세요</a>. 확인 후 지워요.</p></div>' % (_t['s'], E(_t['n']), quote('[AI만렙 한마디 신고] ' + _t['s']))
-            + _RV_JS + '<!--/RVW-->')
+            + '</details>' + _RV_JS + '<!--/RVW-->')
     _h = _h.replace(_anc, _blk + _anc, 1)
     open(_f, 'w', encoding='utf-8').write(_h); _nrv += 1
 print('review blocks', _nrv)

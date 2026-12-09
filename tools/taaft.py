@@ -314,11 +314,11 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'var mine=0;try{mine=+localStorage.getItem(K)||0}catch(e){}if(mine){mark(mine);R.querySelector(".rtm").textContent="내 평가: "+mine+"점 — 고마워요!"}'
         'bs.forEach(function(b){b.onmouseenter=function(){if(!mine)mark(+b.dataset.v)};b.onclick=function(){if(mine)return;var v=+b.dataset.v;fetch(B+"/"+uid()+".json",{method:"PUT",body:String(v)}).then(function(r){'
         'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>'
-        '<div class="rv" id="rv" data-s="%s"><h2>✍️ 써 본 분의 한 줄 후기</h2><div class="rvl"></div>'
+        '<details class="rv" id="rv" data-s="%s" style="margin:14px 0"><summary style="cursor:pointer;font-weight:800;font-size:17px">✍️ 써 보셨나요? 한 줄 후기 남기기</summary><div class="rvl"></div>'
         '<p class="small" style="margin:6px 0">직접 써 보셨다면 한 줄 남겨 주세요. 무엇에 써 봤는지 · 좋았던 점 · 아쉬운 점을 적어 주시면 다른 분께 큰 도움이 돼요. (익명 · 한 번만 · 운영자가 확인한 뒤 올라가요)</p>'
         '<textarea class="rvt" maxlength="300" rows="3" placeholder="예) 블로그 글 초안 쓸 때 써 봤어요. 한국어는 자연스러운데 긴 글은 끊겨서 나눠서 요청해야 했어요." style="width:100%%;box-sizing:border-box;border:1px solid #ccd;border-radius:10px;padding:8px;font-size:15px"></textarea>'
         '<p><button type="button" class="cta g rvb">후기 보내기</button> <span class="small rvm" style="color:#5b4cf0"></span></p>'
-        '<p class="small" style="color:#888">개인정보 · 광고 · 욕설 · 다른 사람 비방은 올라가지 않아요.</p></div>'
+        '<p class="small" style="color:#888">개인정보 · 광고 · 욕설 · 다른 사람 비방은 올라가지 않아요.</p></details>'
         '<script>(function(){var R=document.getElementById("rv");if(!R)return;var s=R.dataset.s,K="am_rv_"+s,B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rv/"+s,m=R.querySelector(".rvm"),b=R.querySelector(".rvb"),t=R.querySelector(".rvt");'
         'function uid(){var u;try{u=localStorage.getItem("tw_uid");if(!u){u="u"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("tw_uid",u)}}catch(e){u="u"+Math.random().toString(36).slice(2,14)}return u}'
         'try{if(localStorage.getItem(K)){t.style.display="none";b.style.display="none";m.textContent="후기 고마워요! 확인 후 올라가요."}}catch(e){}'
@@ -2621,7 +2621,7 @@ HUBL = [('/tools/', '🧰', 'AI 도구 전체', '%d개' % C['ai'], '무료·한�
         ('/free/', '💚', '무료 AI', '%d개' % C['free'], '가입만 하면 무료로 시작'),
         ('/for/', '👥', '직업별 AI', '%d개 직업' % C['roles'], '교사·마케터·개발자·사장님…'),
         ('/lists/', '📚', 'AI 모음집', '%d개' % C['lists'], '주제별로 묶어 보기'),
-        ('/new/', '🆕', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], '추가된 날짜순'),
+        ('/new/', '🆕', '새로 들어온 AI', '날짜순', '추가된 날짜순'),
         ('/news/', '📰', 'AI 뉴스', '%d개' % C['news'], '쉬운 말 요약 + 원문 링크'),
         ('/deals/', '🎁', 'AI 혜택', '%d개' % C['deals'], '할인·무료 체험·학생 혜택'),
         ('/events/', '📅', 'AI 행사', '%d개' % C['events'], '다가오는 행사 일정'),
@@ -2738,7 +2738,7 @@ def dcnt(d):
     return ('%s가지' % m.group(1)) if m else None
 MENU = [('🔎 AI 찾기', [('/search/', '통합 검색', None, 'AI·활용법·뉴스·행사를 한 번에'), ('/tasks/', '할 일로 AI 찾기', '%d가지' % C['tasks'], ''), ('/tools/', 'AI 도구 전체', '%d개' % C['ai'], ''),
                       ('/for/', '직업별 AI', '%d개 직업' % C['roles'], ''), ('/free/', '무료 AI', '%d개' % C['free'], ''), ('/lists/', 'AI 모음집', '%d개' % C['lists'], ''),
-                      ('/new/', '새로 들어온 AI', '최근 7일 %d개' % C['new_week'], ''), ('/companies/', '회사별 AI', '%d곳' % C['companies'], '구글·오픈AI·네이버…'), ('/countries/', '나라별 AI 지도', '%d개 나라' % C['countries'], '미국·한국·중국…'), ('/mini-tools/', '미니 도구', '%d개' % C['mini'], '계산기·비교·답글·요청문'), ('/find/', '나한테 맞는 AI 찾기', None, '30초 테스트'), ('/saved/', '내 AI 보관함', None, '☆ 누른 AI 모아 보기')]
+                      ('/new/', '새로 들어온 AI', '날짜순', ''), ('/companies/', '회사별 AI', '%d곳' % C['companies'], '구글·오픈AI·네이버…'), ('/countries/', '나라별 AI 지도', '%d개 나라' % C['countries'], '미국·한국·중국…'), ('/mini-tools/', '미니 도구', '%d개' % C['mini'], '계산기·비교·답글·요청문'), ('/find/', '나한테 맞는 AI 찾기', None, '30초 테스트'), ('/saved/', '내 AI 보관함', None, '☆ 누른 AI 모아 보기')]
                       + [('/tools/%s/' % d, '분야별: ' + DIRN.get(d, d), dcnt(d), '') for d in ('chat', 'search', 'image', 'video', 'voice', 'work', 'code', 'kr') if os.path.isdir('tools/' + d)]),
         ('⚖️ 비교·순위', [('/ai-ranking/', 'AI 성능 순위', None, '사람들이 직접 뽑은 순위'), ('/popular/', '인기 AI', None, '많이 보는 AI'), ('/vs/', 'AI 비교', '1:1 %d쌍' % C['vs'], '같은 질문을 AI 여러 개에 한 번에'), ('/compare/', '나란히 비교', None, '무료·요금·한국어 한 표'), ('/what/', 'AI 종류·요금', '%d종' % C['what'], ''),
                        ('/price/', '가격대별 AI 요금', None, '1만 원 이하·3만 원 이하'), ('/calc/', 'AI 구독료 계산기', None, ''), ('/models/', 'AI 모델 가격', '%d개 모델' % C['models'], 'API 요금'),
