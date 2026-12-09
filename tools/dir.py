@@ -146,10 +146,10 @@ ST = CSS2 + '''<span class="meta" style="color:var(--brand);font-weight:700">�
 <tr><td>4</td><td><a href="/what/copilot/">마이크로소프트 코파일럿</a></td><td>-</td><td>196만 명</td><td>-</td></tr>
 <tr><td>5</td><td><a href="/what/grok/">그록</a></td><td>-</td><td>129만 명</td><td>-</td></tr>
 <tr><td>5</td><td><a href="/what/perplexity/">퍼플렉시티</a></td><td>-</td><td>129만 명</td><td>-</td></tr>
-<tr><td>7</td><td>에이닷</td><td>-</td><td>110만 명</td><td>-</td></tr>
+<tr><td>7</td><td><a href="/tool/adot/">에이닷</a></td><td>-</td><td>110만 명</td><td>-</td></tr>
 <tr><td>8</td><td><a href="/what/notebooklm/">제미나이 노트북 (노트북LM)</a></td><td>-</td><td>54만 명</td><td>-</td></tr>
 <tr><td>9</td><td><a href="/what/wrtn/">뤼튼</a></td><td>-</td><td>38만 명</td><td>-</td></tr>
-<tr><td>10</td><td>젠스파크</td><td>-</td><td>32만 명</td><td>-</td></tr>
+<tr><td>10</td><td><a href="/tool/genspark/">젠스파크</a></td><td>-</td><td>32만 명</td><td>-</td></tr>
 </tbody></table></div>
 <p class="small" style="color:#777">출처: 와이즈앱·리테일 한국 스마트폰 사용자 표본조사(월 1회 이상 앱을 켠 사람 수). 4월 수치는 2026년 5월 발표, 9월 수치는 2026년 10월 13일 발표, 10월 수치는 2026년 11월 10일 발표(연합뉴스 보도). “-”는 그 달 발표에서 확인하지 못한 값이에요. 9월 순위 4~10위는 9월 발표 기준이에요.</p>
 <h2>숫자로 보는 한국 AI</h2>

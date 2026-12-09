@@ -2776,6 +2776,31 @@ for _r, _ds, _fs in os.walk('.'):
         open(_p, 'w', encoding='utf-8').write(_h2); _fvn += 1
 print('logo pages', _fvn)
 
+# 12/9 회장님 「AI 이름 옆엔 항상 로고」: /tool/·/what/ 으로 가는 이름 링크(속성 없는 <a>)마다 작은 로고
+def _fvsmall(s):
+    u = _FVURL.get(s, '')
+    if not u.startswith('http') or 'apps.apple.com' in u:
+        return ''
+    return '<img class="fvi" src="https://www.google.com/s2/favicons?domain=%s&amp;sz=64" alt="" width="18" height="18" loading="lazy" decoding="async" onload="if(this.naturalWidth&lt;32)this.remove()" onerror="this.remove()">' % u.split('/')[2]
+_FVA = re.compile(r'<a href="/(tool|what)/([a-z0-9-]+)/">(?!<img)(?=(?:<b>)?[^<]{1,40}(?:</b>)?</a>)')
+_fva = 0
+for _r, _ds, _fs in os.walk('.'):
+    if _r.startswith('./.git') or _r.startswith('./node_modules') or _r.startswith('./app') or _r.startswith('./go'):
+        continue
+    if 'index.html' not in _fs:
+        continue
+    _p = os.path.join(_r, 'index.html')
+    try:
+        _h = open(_p, encoding='utf-8').read()
+    except Exception:
+        continue
+    if '<a href="/tool/' not in _h and '<a href="/what/' not in _h:
+        continue
+    _h2 = _FVA.sub(lambda m: m.group(0) + _fvsmall(m.group(2)) if m.group(2) in _FVURL else m.group(0), _h)
+    if _h2 != _h:
+        open(_p, 'w', encoding='utf-8').write(_h2); _fva += 1
+print('name logos pages', _fva)
+
 # 12/8 회장님 지시: 커뮤니티를 모든 페이지 상단 메뉴에(AI 찾기 바로 뒤)
 _NAVA = '<a href="/tasks/">AI 찾기</a><a href="/tools/">'
 _NAVB = '<a href="/tasks/">AI 찾기</a><a href="/community/">커뮤니티</a><a href="/tools/">'
