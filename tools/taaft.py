@@ -1776,6 +1776,31 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /log/ 운영 기록 + /test/ 글쓴이 표시 (12/9 챗GPT 회의: 운영자 신뢰성·운영 기록 공개) =====
+import subprocess as _lsp
+try:
+    _gl = _lsp.run(['git', 'log', '--since=2026-11-20', '--format=%ad|%s', '--date=short'], capture_output=True, text=True).stdout.splitlines()
+except Exception:
+    _gl = []
+_LOGR = []
+for _ln in _gl:
+    _d, _, _m = _ln.partition('|')
+    _m = re.sub(r'^(애드센스 (보강|조사 반영)|깨비지지 사례 반영|회장님[^:]*):\s*', '', _m).strip()
+    if not _m or re.search(r'애드센스|깨비지지|QA|qa|fix|merge|Merge|앱만|빌드|배포|합쳐 다시 생성|회장님|심사|검색 노출|광고|am\.js|noindex|사이트맵|챗GPT 반복', _m):
+        continue
+    _LOGR.append((_d, _m))
+_LOGR = _LOGR[:80]
+_lgd = {}
+for _d, _m in _LOGR:
+    _lgd.setdefault(_d, []).append(_m)
+_lb = (CSS + '<h1>AI만렙 운영 기록</h1><p>AI만렙은 한 사람의 운영자가 AI 도구를 직접 써 보고, 공식 자료로 확인한 내용만 정리하는 사이트예요. 아래는 사이트에 실제로 반영한 변경을 날짜별로 모은 기록이에요(최근 %d건). 요금·약관 확인 기준은 <a href="/criteria/">소개 기준</a>, 운영자 소개는 <a href="/about/">AI만렙 소개</a>에 있어요.</p>' % len(_LOGR)
+  + ''.join('<h2>%s</h2><ul>%s</ul>' % (d, ''.join('<li>%s</li>' % E(m) for m in ms)) for d, ms in _lgd.items()))
+page('/log/', 'AI만렙 운영 기록 — 날짜별로 무엇을 확인하고 고쳤나 | AI만렙', 'AI만렙이 요금 확인, 직접 실험, 오류 수정 등 사이트에 반영한 변경을 날짜별로 공개한 기록.', '운영 기록', _lb, [], '운영 기록')
+_sm = open('sitemap.xml').read()
+if '/log/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+
+
 # ===== /test/store-discount-ai/ 직접 실험 글 13 (12/9) =====
 _SD = [('1,800원 음료 1+1, 1개당 가격', '900원', '1,800 ÷ 2'),
        ('1,500원 과자 2+1, 낸 돈과 1개당', '3,000원, 1개당 1,000원', '2개 값으로 3개'),
@@ -3691,3 +3716,16 @@ if os.path.exists(_ap):
     if _as2 != _as:
         open(_ap, 'w', encoding='utf-8').write(_as2)
     print('app ads off', _as2 != _as)
+
+# 12/9 실험 글마다 글쓴이·검증 기준·운영 기록 표시
+_BYL = ('<p class="small amby" style="margin:4px 0 14px;padding:8px 12px;border-left:3px solid var(--brand,#f60);background:rgba(127,140,170,.08)">'
+        '✍️ 글·실험: AI만렙 운영자(유튜브 <a href="https://www.youtube.com/@AI%EC%84%B1%EA%B3%B5%ED%95%9996" target="_blank" rel="noopener">AI성공학</a> 운영) · '
+        '<a href="/criteria/">검증 기준</a> · <a href="/log/">운영 기록</a> · 틀린 내용은 <a href="/contact/">알려 주세요</a></p>')
+_nby = 0
+for _d in os.listdir('test'):
+    _f = os.path.join('test', _d, 'index.html')
+    if os.path.exists(_f):
+        _h = open(_f, encoding='utf-8').read()
+        if 'class="small amby"' not in _h and '</h1>' in _h:
+            open(_f, 'w', encoding='utf-8').write(_h.replace('</h1>', '</h1>' + _BYL, 1)); _nby += 1
+print('byline', _nby)
