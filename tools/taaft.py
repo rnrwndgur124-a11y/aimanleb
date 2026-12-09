@@ -1768,6 +1768,42 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /report/free-limits-2026-12/ 조사 글: 공식 요금표로 확인한 무료 한도 (12/9 애드센스 보강) =====
+_LT = {t['s']: t for t in LIVE}
+_fl = []
+for _s, _ps in PRICE.items():
+    if _s not in _LT or not price_date(_s):
+        continue
+    for _nm, _pr, _nt in _ps:
+        if re.match(r'^0(원|달러)', _pr.replace(',', '')) and _nt.strip():
+            _paid = low_price(_s)
+            _fl.append((_s, _LT[_s], _nm, _nt.strip(), _paid, price_date(_s)))
+            break
+_fl.sort(key=lambda x: (x[0] not in USERS, x[1]['n']))
+if _fl:
+    _GN = {}
+    for _x in _fl:
+        _g = next((GOF[k] for k in tasks_of(_x[1]) if k in GOF), '기타')
+        _GN.setdefault(_g, []).append(_x)
+    _fb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만렙 조사</span><h1>무료로 어디까지 쓸 수 있을까? — 공식 요금표로 확인한 AI %d개의 무료 한도 (2026년 12월)</h1>' % len(_fl)
+      + '<p>「무료」라고 해도 AI마다 한 달에 쓸 수 있는 양, 워터마크, 저장 기간이 다 달라요. AI만렙이 각 서비스의 <b>공식 요금표·도움말</b>을 직접 확인해 무료 요금제의 한도를 기록한 %d개를 분야별로 모았어요. 무료 한도는 자주 바뀌니 확인 날짜를 함께 보세요.</p>' % len(_fl)
+      + '<h2>먼저 알아 둘 점</h2><ul><li><b>무료 = 맛보기</b>인 경우가 많아요. 크레딧이 한 달에 몇 번 만들 정도로 정해져 있고, 다 쓰면 다음 달까지 기다리거나 유료로 올려야 해요.</li>'
+      + '<li><b>워터마크·상업적 이용</b>: 그림·영상 AI는 무료로 만든 결과에 워터마크가 붙거나 돈 버는 데 쓰지 못하게 하는 경우가 있어요. 상업적으로 쓸 거면 <a href="/commercial/">상업적 이용 확인된 AI</a>를 보세요.</li>'
+      + '<li><b>유료로 올리면 얼마?</b> 표 오른쪽에 공식 요금표에서 확인한 가장 싼 유료 요금을 함께 적었어요.</li></ul>'
+      + ''.join('<h2>%s</h2><div style="overflow-x:auto"><table class="ct"><tr><th>AI</th><th>무료로 되는 것(공식 요금표)</th><th>가장 싼 유료</th><th>확인한 날</th></tr>%s</table></div>' % (E(g), ''.join('<tr><td><a href="/tool/%s/">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (x[0], E(x[1]['n'].split(' (')[0]), E(x[3]), E(x[4] or '—'), x[5]) for x in L)) for g, L in sorted(_GN.items(), key=lambda kv: -len(kv[1])))
+      + '<h2>무료로 최대한 쓰는 요령</h2><ol><li>같은 일을 하는 무료 AI 2~3개를 번갈아 쓰면 한도에 덜 걸려요. <a href="/free/">무료 AI 모음</a>에서 분야별로 찾을 수 있어요.</li>'
+      + '<li>크레딧을 쓰기 전에 요청문을 먼저 다듬으세요. 한 번에 원하는 결과가 나오면 크레딧이 덜 들어요.</li>'
+      + '<li>유료로 올릴 땐 한 달만 결제해 보고, 실제로 매달 쓰는지 확인한 뒤 연 결제를 고르세요. 전체 요금 비교는 <a href="/report/ai-price-2026-12/">AI 유료 요금 조사</a>에 있어요.</li></ol>'
+      + '<h2>조사 방법</h2><p class="small">대상: AI만렙에 등록된 AI 중 공식 요금표·도움말에서 무료 요금제의 한도를 확인하고 날짜를 기록한 %d개. 무료 한도는 서비스 사정에 따라 예고 없이 바뀔 수 있어요. 확인 날짜가 30일 지나면 다시 확인해 고쳐요.</p>' % len(_fl))
+    page('/report/free-limits-2026-12/', 'AI 무료로 어디까지? 공식 요금표로 확인한 무료 한도 %d개 (2026년 12월) | AI만렙' % len(_fl),
+         'AI만렙이 공식 요금표로 확인한 AI %d개의 무료 요금제 한도(크레딧·횟수·워터마크)와 가장 싼 유료 요금을 분야별로 정리했어요.' % len(_fl),
+         'AI 무료 한도 조사', _fb, [('무료 한도는 자주 바뀌나요?', '네. 서비스가 예고 없이 바꾸기도 해요. 표의 확인 날짜를 보고, 중요하면 공식 요금표를 다시 확인하세요.')], 'AI 무료 한도 조사')
+    _sm = open('sitemap.xml').read()
+    if '/report/free-limits-2026-12/<' not in _sm:
+        open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/report/free-limits-2026-12/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+    print('free limits report', len(_fl))
+
+
 # ===== /test/chatgpt-6-questions/ 직접 실험 글 (12/9 AI만렙 운영자가 챗GPT에 직접 넣어 본 결과) =====
 _TQ = [
  ('쇼핑몰 사과 문자', '택배가 3일 늦게 와서 화가 난 손님에게 보낼 사과 문자를 써 줘. 나는 작은 쇼핑몰 사장이고 3문장 이내.',
