@@ -3746,3 +3746,10 @@ for _d in os.listdir('test'):
         if 'class="small amby"' not in _h and '</h1>' in _h:
             open(_f, 'w', encoding='utf-8').write(_h.replace('</h1>', '</h1>' + _BYL, 1)); _nby += 1
 print('byline', _nby)
+
+# 12/10 회장님 「블랙 골드 테마, 글씨 잘 보이게, 전반적으로 검사」: 모든 페이지 색을 훑어 어두운 테마 덮어쓰기 규칙을 다시 만든다
+try:
+    import runpy as _rp
+    _rp.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'darkgold.py'), run_name='__main__')
+except Exception as _e:
+    print('darkgold error', _e)
