@@ -1768,6 +1768,54 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /report/ai-price-2026-12/ 조사 글: 공식 요금표로 확인한 AI 유료 요금 비교 (12/9 애드센스 보강) =====
+_FX = 1318.96  # 유럽중앙은행 고시(frankfurter) 2026-12-08: 1달러 = 1,318.96원
+_rows = []
+for _t in LIVE:
+    _s = _t['s']
+    if not price_date(_s):
+        continue
+    _lp = low_price(_s)
+    _m = re.match(r'^([\d,.]+)(원|달러)/월', _lp or '')
+    if not _m:
+        continue
+    _v = float(_m.group(1).replace(',', ''))
+    _krw = _v if _m.group(2) == '원' else _v * _FX
+    _rows.append((_krw, _t, _lp, price_date(_s), _m.group(2)))
+_rows.sort(key=lambda x: x[0])
+if _rows:
+    _n = len(_rows); _won = sum(1 for r in _rows if r[4] == '원'); _usd = _n - _won
+    _b1 = sum(1 for r in _rows if r[0] < 10000); _b2 = sum(1 for r in _rows if 10000 <= r[0] < 20000); _b3 = sum(1 for r in _rows if 20000 <= r[0] < 40000); _b4 = _n - _b1 - _b2 - _b3
+    _med = _rows[_n // 2][0]
+    _fr = sum(1 for r in _rows if r[1]['fr'] == 'Y')
+    _pop = [r for r in _rows if r[1]['s'] in USERS]
+    def _w(x): return '{:,}원'.format(int(round(x, -2)))
+    def _tr(r): return '<tr><td><a href="/tool/%s/">%s</a></td><td>%s</td><td>약 %s</td><td>%s</td></tr>' % (r[1]['s'], E(r[1]['n'].split(' (')[0]), E(r[2]), _w(r[0]), r[3])
+    _rb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">📊 AI만렙 조사</span><h1>AI 유료 요금, 한 달에 얼마? — 공식 요금표 %d개를 직접 확인한 결과 (2026년 12월)</h1>' % _n
+      + '<p>AI만렙이 각 서비스의 <b>공식 요금표·도움말</b>을 직접 열어 확인한 AI %d개의 「가장 싼 유료 월 요금」을 모아 비교했어요. 확인 날짜가 없는 요금, 기사로만 본 요금은 넣지 않았어요. 달러 요금은 유럽중앙은행 고시 환율(2026년 12월 8일, 1달러 = 1,318.96원)로 바꿔 「약」으로 적었어요. 실제 카드 결제 금액은 카드사 환율·해외 결제 수수료·부가세 때문에 조금 더 나올 수 있어요.</p>' % _n
+      + '<h2>한눈에 보는 결과</h2><ul>'
+      + '<li>가장 싼 유료 요금의 <b>가운데값은 약 %s</b>이에요. 절반은 이보다 싸고, 절반은 비싸요.</li>' % _w(_med)
+      + '<li>한 달 1만 원 미만 <b>%d개</b> · 1만~2만 원 <b>%d개</b> · 2만~4만 원 <b>%d개</b> · 4만 원 이상 <b>%d개</b></li>' % (_b1, _b2, _b3, _b4)
+      + '<li>원화로 값을 매긴 서비스는 <b>%d개</b>뿐이고, <b>%d개</b>는 달러로만 받아요. 해외 AI는 환율이 오르면 같은 요금제도 더 비싸져요.</li>' % (_won, _usd)
+      + '<li>%d개 중 <b>%d개</b>는 유료 요금제가 있어도 <b>가입만 하면 무료로 시작</b>할 수 있어요. 먼저 무료로 써 보고 결제해도 늦지 않아요.</li></ul>' % (_n, _fr)
+      + '<h2>사람들이 많이 쓰는 AI의 유료 요금</h2><p>한국 이용자가 많은 AI(와이즈앱·리테일 월간 이용자 기준)만 골랐어요.</p>'
+      + '<div style="overflow-x:auto"><table class="ct"><tr><th>AI</th><th>가장 싼 유료 요금</th><th>원화로</th><th>확인한 날</th></tr>' + ''.join(_tr(r) for r in _pop) + '</table></div>'
+      + '<h2>가장 싸게 시작하는 유료 AI 10개</h2><div style="overflow-x:auto"><table class="ct"><tr><th>AI</th><th>요금</th><th>원화로</th><th>확인한 날</th></tr>' + ''.join(_tr(r) for r in _rows[:10]) + '</table></div>'
+      + '<h2>결제 전에 꼭 볼 것 3가지</h2><ol><li><b>연 결제 할인</b>: 많은 서비스가 1년치를 한 번에 내면 월 요금이 싸져요(위 표의 요금표 메모에 연 결제 금액이 함께 적힌 곳이 많아요). 대신 중간에 해지하면 환불 조건을 꼭 확인하세요.</li>'
+      + '<li><b>1인 요금인지</b>: 「(1인)」이라고 적힌 요금은 사람 수만큼 곱해져요. 팀으로 쓰면 비용이 금방 커져요.</li>'
+      + '<li><b>크레딧 제한</b>: 그림·영상·음성 AI는 요금제마다 한 달에 만들 수 있는 양(크레딧)이 정해져 있어요. 싼 요금제는 금방 바닥날 수 있어요.</li></ol>'
+      + '<p>내가 쓰는 AI의 한 달 구독료를 원화로 모아 보려면 <a href="/calc/">AI 요금 계산기</a>를, 무료로 시작할 수 있는 AI만 보려면 <a href="/free/">무료 AI 모음</a>을 보세요.</p>'
+      + '<h2>조사 방법</h2><p class="small">대상: AI만렙에 등록된 AI 중 공식 요금표·도움말에서 월 요금을 확인하고 확인 날짜를 기록한 %d개. 기준: 각 AI에서 가장 싼 「월 단위 유료 요금」(무료·1회 결제·평생 이용권 제외). 확인 날짜가 30일이 지나면 다시 확인해 고쳐요. 표의 이용자 수 출처는 와이즈앱·리테일 월간 이용자 발표예요.</p>' % _n)
+    page('/report/ai-price-2026-12/', 'AI 유료 요금 비교 2026년 12월 — 공식 요금표 %d개 직접 확인 | AI만렙' % _n,
+         'AI만렙이 공식 요금표로 직접 확인한 AI %d개의 가장 싼 유료 월 요금을 원화로 비교. 가운데값 약 %s, 1만 원 미만 %d개.' % (_n, _w(_med), _b1),
+         'AI 요금 조사', _rb, [('달러 요금은 어떻게 원화로 바꿨어요?', '유럽중앙은행 고시 환율(2026년 12월 8일, 1달러 = 1,318.96원)로 바꿨어요. 실제 결제는 카드사 환율과 해외 결제 수수료 때문에 조금 더 나올 수 있어요.'),
+                               ('요금이 바뀌면요?', '확인 날짜가 30일이 지나면 공식 요금표를 다시 확인해 고쳐요. 틀린 곳을 보면 문의하기로 알려 주세요.')], 'AI 요금 조사')
+    _sm = open('sitemap.xml').read()
+    if '/report/ai-price-2026-12/<' not in _sm:
+        open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/report/ai-price-2026-12/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+    print('price report', _n, _w(_med))
+
+
 # ===== /success/ AI 성공사례 (회장님 채널 AI성공학 영상 짝 글, 12/9) =====
 def _yt(v):
     return ('<div style="position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin:10px 0 16px;background:#000">'
