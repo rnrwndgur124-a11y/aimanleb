@@ -3706,6 +3706,18 @@ if _hx is not None:
             _sc.decompose(); _rm += 1
     # 방문·접속자 기록 스크립트가 찾는 채팅 칸은 숨겨서 남겨 둔다(화면에는 안 보임)
     _hx.append(_BS('<div hidden aria-hidden="true"><form id="cf"><input id="cin"><button id="cbtn" type="button"></button></form><div id="clog"></div></div>', 'html.parser'))
+    # 12/9 회장님 「홈을 흰 바탕으로」: 다른 페이지와 같은 밝은 화면(누를 때 하얗게 바뀌어 보이지 않게)
+    _lt = _b.new_tag('style', id='homelight')
+    _lt.string = ('html:not(.amapp) .herox{background:radial-gradient(900px 380px at 15% -20%,rgba(109,91,255,.13),transparent 60%),radial-gradient(700px 360px at 95% 0,rgba(168,85,247,.09),transparent 60%),#fff!important;color:#111827!important}'
+                  'html:not(.amapp) .herox h1{color:#111827!important}html:not(.amapp) .herox .hsub{color:#4b5563!important}'
+                  'html:not(.amapp) .herox input[type=search]{border:1px solid #d6d9e6!important;box-shadow:0 6px 18px rgba(30,30,80,.08)!important}'
+                  'html:not(.amapp) .herox p a{background:#f4f3ff!important;border-color:#e3e0fb!important;color:#3b3768!important}'
+                  'html:not(.amapp) .herox p a:last-child{background:none!important;border:0!important;color:#5b4cf0!important}'
+                  'html:not(.amapp) .fdtabs button{border-color:#dfe2ee;color:#1f2937}html:not(.amapp) .fdl,html:not(.amapp) .fdl li+li{border-color:#e6e8f0}'
+                  'html:not(.amapp) .fdr:hover{background:#faf7ff}html:not(.amapp) .fdi{background:#f3f4f8}html:not(.amapp) .fdg em{background:#f1f2f7;color:#374151}'
+                  'html:not(.amapp) .fdt small{color:#6b7280;opacity:1}html:not(.amapp) .fdm{color:#5b4cf0}html:not(.amapp) .fdtabs button[aria-selected=true]{background:#5b4cf0;border-color:#5b4cf0;color:#fff}')
+    if _b.head:
+        _b.head.append(_lt)
     open('index.html', 'w', encoding='utf-8').write(str(_b))
 print('home trimmed', _rm)
 
