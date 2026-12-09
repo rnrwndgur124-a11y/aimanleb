@@ -372,6 +372,15 @@ var h='<div class="x4-prof" data-go="onb"><div class="x4-av">'+(R?E(R[2]):"🙂"
 M.innerHTML=h;var h2=G("v-more")&&G("v-more").querySelector("h2");if(h2)h2.style.display="none"}
 document.addEventListener("click",function(e){var t=e.target.closest("[data-x4inst]");if(!t)return;var b=G("apinb");if(b&&b.style.display!="none"&&getComputedStyle(b).display!="none"){b.click();return}var tp=G("x4tip");if(tp)tp.style.display=tp.style.display=="block"?"none":"block"});
 
+/* ---------- 직업별 AI: 추천 AI만, 직업 누르면 바로 결과 ---------- */
+function x4jobfix(){var R=G("aprr");if(!R||!R.children.length||R.querySelector("#x4jb"))return;
+[].forEach.call(R.querySelectorAll(".apc"),function(c){if(/바로 쓰는 요청문|맞는 이유/.test(c.textContent))c.remove()});
+[].forEach.call(R.querySelectorAll("h3"),function(h){if(/고른 이유/.test(h.textContent))h.remove()});
+[].forEach.call(R.querySelectorAll("p"),function(p){if(p.querySelector('a[href^="/for/"]'))p.remove()});
+R.insertAdjacentHTML("afterbegin",'<button type="button" id="x4jb" class="x4-fl" style="margin:4px 0 12px">← 다른 직업 고르기</button>');
+var c=G("aprc"),q=G("apr");if(c)c.style.display="none";if(q&&q.parentNode)q.parentNode.style.display="none";var v=G("v-job");if(v)v.scrollIntoView({block:"start"});window.scrollTo(0,0)}
+document.addEventListener("click",function(e){if(!e.target.closest("#x4jb"))return;var R=G("aprr"),c=G("aprc"),q=G("apr");if(R)R.innerHTML="";if(c)c.style.display="";if(q&&q.parentNode)q.parentNode.style.display="";window.scrollTo(0,0)});
+(function w(){var R=G("aprr");if(!R){setTimeout(w,300);return}if(window.MutationObserver)new MutationObserver(function(){x4jobfix()}).observe(R,{childList:true});x4jobfix()})();
 /* ---------- 탭바 ---------- */
 var TABS=[["home","홈",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/>'],["pro","따라하기",'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8z" fill="currentColor" stroke="none"/>'],["box","내 AI",'<path d="M12 3a9 9 0 1 0 9 9h-9z" fill="currentColor" stroke="none"/><path d="M14 2.2V10h7.8A8 8 0 0 0 14 2.2z" fill="currentColor" stroke="none"/>'],["com","채팅",'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor" stroke="none"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2l-3-2h-5a2 2 0 0 1-2-2" fill="none"/>'],["news","소식",'<rect x="4" y="3" width="16" height="18" rx="3" fill="currentColor" stroke="none"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#1b1f2b"/>'],["more","더보기",'<path d="M4 7h16M4 12h16M4 17h16"/>']];
 function tabx(){var n=document.querySelector(".aptab");if(!n||n.dataset.x4)return;n.dataset.x4="1";n.innerHTML=TABS.map(function(t){return'<button type="button" data-tab="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+t[2]+'</svg>'+t[1]+'</button>'}).join("")}
