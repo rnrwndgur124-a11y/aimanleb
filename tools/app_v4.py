@@ -186,7 +186,7 @@ mid+='<div class="x4-h"><b>AI 지수</b><a href="/new/">새 AI 전체 →</a></d
 +(TD.length?'<div class="ai-sec"><h4>🆕 '+tdl+' 새로 들어온 AI</h4><div class="ai-chs">'+TD.slice(0,6).map(CH).join("")+'</div></div>':"")
 +((st.h&&st.h.length)?'<div class="ai-sec"><h4>🔥 새 AI 중 핫한 것</h4>'+st.h.slice(0,3).map(function(x,i){return'<a class="ai-hot" href="/tool/'+x[0]+'/"><i>'+(i+1)+'</i>'+LG(x[2],34)+'<span><b>'+E(x[1])+'</b><small>'+E(x[5])+'</small></span>'+(x[3]=="Y"?'<em>무료</em>':"")+'</a>'}).join("")+'</div>':"")
 +'<div class="ai-sec"><h4>💚 무료로 바로 시작 <a href="/free/">'+(st.fy||st.f).toLocaleString("ko-KR")+'개 보기 →</a></h4>'+((st.fn&&st.fn.length)?'<div class="ai-chs">'+st.fn.slice(0,6).map(CH).join("")+'</div>':"")+'</div></div>'}
-mid+='<div id="x4fx"></div>';
+
 var hero=el.querySelector(".apd-hero");if(hero)hero.insertAdjacentHTML("afterend",mid);else el.insertAdjacentHTML("beforeend",mid);
 fx(function(F){var w=G("x4fx");if(!w||!F)return;var T=tot();w.innerHTML='<div class="x4-h"><b>달러 환율</b><em>'+E(F.d)+' 기준</em></div><div class="x4-box x4-fx"><div><b>1달러 = '+F.r.toLocaleString("ko-KR",{maximumFractionDigits:2})+'원</b><small>유럽중앙은행 고시 환율(frankfurter) · 카드 결제 환율과 조금 달라요</small></div>'+(T.d?'<span>내 달러 구독<br>$'+(Math.round(T.d*100)/100)+' ≈ '+won(T.d*F.r)+'/월</span>':'<span style="color:var(--x-mute);font-weight:500">달러 요금 AI를<br>담으면 원화로 계산</span>')+'</div>'});
 /* 주요 일정 */

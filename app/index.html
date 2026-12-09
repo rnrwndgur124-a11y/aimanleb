@@ -80,7 +80,7 @@ var my=A().ls("am_app_role")||"",R=(D.roles||[]).filter(function(r){return r[0]=
 var sv=saveTip(D,b,nm);if(sv)h+='<div class="apc" style="border-color:#fde68a;background:#fffbeb;margin:0 0 12px" data-go="box"><b style="color:#92400e">💡 '+E(sv.t)+'</b><p class="m" style="margin:4px 0 0;color:#78350f">'+E(sv.d)+'</p></div>';
 h+='<button class="apd-search" type="button" data-go="find"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>이거 해 주는 AI 있어? 예: PPT, 자막, 번역</button>';
 h+='<div class="apd-sec"><b>사람들이 많이 쓰는 AI</b><a data-go="pop">전체 순위</a></div><div class="apd-list" id="apdpop"><div class="apd-li"><span style="color:#9ca3af;font-weight:400">불러오는 중…</span></div></div>';
-if(D.nw&&D.nw.length)h+='<div class="apd-sec"><b>방금 들어온 AI</b><a data-go="find">AI 찾기</a></div><div class="apd-list">'+D.nw.slice(0,5).map(function(x){return'<div class="apd-li" data-room="'+x[0]+'"><span>'+E(x[1])+'<br><small style="font-weight:400;color:#6b7280">'+E(x[4])+'</small></span><em style="font-style:normal;font-size:12px;color:#c9a24b;font-weight:800;white-space:nowrap">'+E(String(x[2]).slice(5).replace("-","."))+' 등록</em></div>'}).join("")+'</div>';
+/* 방금 들어온 AI: 홈 AI 지수와 중복이라 뺌(12/9 회장님) */
 h+='<div class="apd-sec"><b>AI 대가들의 조합</b><a data-go="pro">전체 보기</a></div><div class="apd-row">'+D.pros.map(function(p){return'<div class="apd-card" data-go="pro"><div class="n">'+E(p[1])+'</div><div class="m">'+E(p[2])+'</div><div class="t">'+p[5].slice(0,4).map(function(it){return E(nm(it[0]))}).join(" · ")+'</div></div>'}).join("")+'</div>';
 h+='<div class="apd-sec"><b>지금 대화 중인 채팅방</b><a data-go="com">커뮤니티</a></div><div class="apd-list" id="apdch"><div class="apd-li"><span style="color:#9ca3af;font-weight:400">불러오는 중…</span></div></div>';
 h+='<div class="apd-sec"><b>오늘의 AI 뉴스</b><a data-go="news">더 보기</a></div><div class="apd-list">'+D.news.slice(0,3).map(function(n){return'<div class="apd-li" data-go="news"><span style="font-weight:500">'+E(n.t)+'</span></div>'}).join("")+'</div>';
@@ -288,7 +288,7 @@ mid+='<div class="x4-h"><b>AI 지수</b><a href="/new/">새 AI 전체 →</a></d
 +(TD.length?'<div class="ai-sec"><h4>🆕 '+tdl+' 새로 들어온 AI</h4><div class="ai-chs">'+TD.slice(0,6).map(CH).join("")+'</div></div>':"")
 +((st.h&&st.h.length)?'<div class="ai-sec"><h4>🔥 새 AI 중 핫한 것</h4>'+st.h.slice(0,3).map(function(x,i){return'<a class="ai-hot" href="/tool/'+x[0]+'/"><i>'+(i+1)+'</i>'+LG(x[2],34)+'<span><b>'+E(x[1])+'</b><small>'+E(x[5])+'</small></span>'+(x[3]=="Y"?'<em>무료</em>':"")+'</a>'}).join("")+'</div>':"")
 +'<div class="ai-sec"><h4>💚 무료로 바로 시작 <a href="/free/">'+(st.fy||st.f).toLocaleString("ko-KR")+'개 보기 →</a></h4>'+((st.fn&&st.fn.length)?'<div class="ai-chs">'+st.fn.slice(0,6).map(CH).join("")+'</div>':"")+'</div></div>'}
-mid+='<div id="x4fx"></div>';
+
 var hero=el.querySelector(".apd-hero");if(hero)hero.insertAdjacentHTML("afterend",mid);else el.insertAdjacentHTML("beforeend",mid);
 fx(function(F){var w=G("x4fx");if(!w||!F)return;var T=tot();w.innerHTML='<div class="x4-h"><b>달러 환율</b><em>'+E(F.d)+' 기준</em></div><div class="x4-box x4-fx"><div><b>1달러 = '+F.r.toLocaleString("ko-KR",{maximumFractionDigits:2})+'원</b><small>유럽중앙은행 고시 환율(frankfurter) · 카드 결제 환율과 조금 달라요</small></div>'+(T.d?'<span>내 달러 구독<br>$'+(Math.round(T.d*100)/100)+' ≈ '+won(T.d*F.r)+'/월</span>':'<span style="color:var(--x-mute);font-weight:500">달러 요금 AI를<br>담으면 원화로 계산</span>')+'</div>'});
 /* 주요 일정 */
