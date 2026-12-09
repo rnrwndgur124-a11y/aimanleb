@@ -19,6 +19,9 @@ MIN = 800  # 12/9: 600→800 (자동 생성 느낌 줄이기)
 MINS = {'tool': 900}  # 12/9 회장님 「떨어질 이유 없애」: 같은 틀로 찍은 AI 소개(/tool/)는 기준을 높여 고유 글이 많은 것만 검색에 남김
 GATE = None  # None = 모든 페이지 (WHITE 제외). 애드센스 통과 기준(회장님 지시 2026-12-06): 모든 페이지에 같은 잣대
 WHITE = {'', 'about', 'contact', 'privacy', 'terms'}
+# 12/9 저녁 회장님 「무조건 통과」 + 챗GPT 토론: 같은 틀 페이지는 심사 기간에 고유 글이 많은 것만 검색에 남긴다.
+# 섹션별 상한(고유 글 많은 순, /tool/은 직접 쓴 「처음 써 보기」 안내가 있는 AI 우선). 승인 뒤에도 바로 풀지 않는다.
+CAPS = {'tool': 200, 'task': 50, 'for': 40}
 SKIP = ('./.git', './assets', './og', './node_modules', './_src', './backup')
 QG = '<meta name="robots" content="noindex,follow" data-qg="1">'
 ADS = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+"[^>]*></script>')
@@ -70,6 +73,17 @@ def main(root='.'):
             fnorm[x] += 1
     added = removed = kept = 0
     by = collections.Counter()
+    cand = collections.defaultdict(list)
+    dec = {}
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+        from aiguide import G as _G
+        gk = set(_G)
+    except Exception:
+        gk = set()
+
+    def pri(top, parts):
+        return 1 if (top == 'tool' and len(parts) > 3 and parts[2] in gk) else 0
     for f, (s, L, N) in pages.items():
         parts = f.split('/')  # ['.', 'for', 'civil', 'index.html']
         top = '' if len(parts) < 3 else parts[1]
@@ -89,6 +103,17 @@ def main(root='.'):
         if other_noindex:
             continue  # 다른 규칙으로 이미 검색 제외된 페이지는 건드리지 않음
         mn = MINS.get(top, MIN)
+        if top in CAPS and len(parts) > 3 and uniq >= mn:
+            cand[top].append((pri(top, parts), uniq, f))
+        dec[f] = (top, uniq, mn, has_qg)
+    for top, lst in cand.items():
+        lst.sort(reverse=True)
+        for _p, _u, f in lst[CAPS[top]:]:
+            t, u, mn, hq = dec[f]
+            dec[f] = (t, -1, mn, hq)
+    for f, (top, uniq, mn, has_qg) in dec.items():
+        s = pages[f][0]
+        parts = f.split('/')
         if uniq < mn and not has_qg:
             s2 = ADS.sub(ADS_KEEP, s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + QG, 1))
             if s2 != s:
