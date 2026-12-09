@@ -152,6 +152,20 @@ DESCRIPTION:AI 검색·에이전트 오픈소스 발표와 노트북 실
 URL:https://luma.com/1j9tw0oj
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-14-e3808cebaaa8eb9190ec9d98@aimanleb.com
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:[출시] 「모두의 AI」 첫 공개 행사
+LOCATION:서울 광진구 파이팩토리(오후)
+DESCRIPTION:과기정통부가 정식 출시 하루 전 SKT 에이닷올 
+ · KT 이음큐브 · 카카오 톡톡박사를 처음 공개해요. 세 
+ 회사가 주요 기능을 소개하고 현장 체험도 검토 중이에
+ 요. 비용: 발표 행사. 출처: 뉴스핌 https://www.newspim.com/new
+ s/view/20261209001233 · 전체 일정 https://aimanleb.com/events/
+URL:https://www.newspim.com/news/view/20261209001233
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-14-3230323620eb8db0ec9db4ed@aimanleb.com
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261214
