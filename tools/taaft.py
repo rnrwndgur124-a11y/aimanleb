@@ -3663,7 +3663,7 @@ _FCSS = ('<style>.amfd{max-width:1100px;margin:22px auto 0;padding:0 16px}.amfd 
 _RAIL = ('<nav class="amrail" aria-label="빠른 메뉴">' + ''.join('<a href="%s"><span aria-hidden="true">%s</span>%s</a>' % x for x in [
   ('/', '🏠', '홈'), ('/search/', '🔍', '검색'), ('/tasks/', '✅', '할 일'), ('/rank/', '🏆', '순위'), ('/compare/', '⚖️', '비교'),
   ('/free/', '🆓', '무료'), ('/test/', '🧪', '실험실'), ('/devices/', '🕶️', '기기'), ('/news/', '📰', '뉴스'), ('/deals/', '🎁', '혜택')]) + '</nav>')
-OWN = (_FCSS + _RAIL + '<section class="amfd" id="own"><h2>한눈에 보기</h2><p class="small" style="margin:0">AI만렙이 직접 실험·조사한 글부터, 한국 사람이 많이 쓰는 AI, 무료로 시작하는 AI, AI 기기까지 탭으로 골라 보세요.</p>'
+OWN = (_FCSS + '<section class="amfd" id="own"><h2>한눈에 보기</h2><p class="small" style="margin:0">AI만렙이 직접 실험·조사한 글부터, 한국 사람이 많이 쓰는 AI, 무료로 시작하는 AI, AI 기기까지 탭으로 골라 보세요.</p>'
   + '<div class="fdtabs" role="tablist" aria-label="AI 목록 고르기">'
   + ''.join('<button type="button" role="tab" id="fdb-%s" aria-controls="fdp-%s" aria-selected="%s">%s<i>%s</i></button>' % (k, k, 'true' if i == 0 else 'false', lb, _fdmk(n)) for i, (k, lb, n, _r, _u, _m) in enumerate(_FDT))
   + '</div>'
