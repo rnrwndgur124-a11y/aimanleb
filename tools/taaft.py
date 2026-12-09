@@ -1536,8 +1536,8 @@ cbody = (CSS + '<style>.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:
          'function rate(s){if(R[s]!==undefined)return;R[s]=null;fetch(B+s+".json").then(function(r){return r.json()}).then(function(d){var a=d?Object.values(d).filter(function(x){return typeof x==="number"}):[];R[s]=a.length?(a.reduce(function(x,y){return x+y},0)/a.length).toFixed(1)+"점 ("+a.length+"명)":"아직 없음";draw()}).catch(function(){R[s]="—";draw()})}'
          'function draw(){var L=S.map(function(x){return D[x.value]}).filter(Boolean);try{history.replaceState(null,"",L.length?"?a="+L.map(function(x){return x.s}).join(","):location.pathname)}catch(e){}'
          'if(!L.length){T.innerHTML="<tr><td style=\\"color:#888\\">위에서 AI를 골라 주세요.</td></tr>";return}L.forEach(function(x){rate(x.s)});'
-         'var rows=[["","",function(x){return "<b><a href=\\"/tool/"+x.s+"/\\">"+esc(x.n)+"</a></b><div class=\\"small\\" style=\\"color:#666\\">"+esc(x.co)+" · "+esc(x.nat)+"</div>"}],["한 줄","",function(x){return esc(x.d)}],["무료","",function(x){return esc(x.fr)}],["한국어","",function(x){return esc(x.ko)}],'
-         '["요금","",function(x){return x.p.length?li(x.p):"<a href=\\"/tool/"+x.s+"/\\">공식 요금 확인</a>"}],["이럴 때","",function(x){return esc(x.use)}],["잘하는 것","",function(x){return li(x.g)}],["알아 둘 점","",function(x){return li(x.b)}],["할 일","",function(x){return esc(x.tk.join(", "))}],["⭐ 별점","",function(x){return R[x.s]||"불러오는 중"}]];'
+         'var rows=[["","",function(x){return "<b><a href=\\"/tool/"+x.s+"/\\">"+esc(x.n)+"</a></b><div class=\\"small\\" style=\\"color:#666\\">"+esc(x.co)+" · "+esc(x.nat)+"</div>"}],["💰 요금","",function(x){return x.p.length?li(x.p):"<a href=\\"/go/"+x.s+"/\\" target=\\"_blank\\" rel=\\"nofollow noopener\\">공식 사이트에서 요금 보기 ↗</a>"}],["무료","",function(x){return esc(x.fr)}],["한국어","",function(x){return esc(x.ko)}],["한 줄","",function(x){return esc(x.d)}],'
+         '["이럴 때","",function(x){return esc(x.use)}],["잘하는 것","",function(x){return li(x.g)}],["알아 둘 점","",function(x){return li(x.b)}],["할 일","",function(x){return esc(x.tk.join(", "))}],["⭐ 별점","",function(x){return R[x.s]||"불러오는 중"}]];'
          'T.innerHTML=rows.map(function(r){return "<tr><th>"+r[0]+"</th>"+L.map(function(x){return "<td>"+r[2](x)+"</td>"}).join("")+"</tr>"}).join("")}'
          'S.forEach(function(x){x.onchange=draw});try{var a=(new URLSearchParams(location.search).get("a")||"").split(",");a.slice(0,3).forEach(function(v,i){if(D[v])S[i].value=v})}catch(e){}draw()})();</script>')
 page('/compare/', 'AI 나란히 비교 - 챗GPT·클로드·제미나이 등 무료·요금·한국어 한눈에 | AI만렙', 'AI를 2~3개 골라 무료 여부, 한국어 지원, 확인된 요금, 잘하는 것, 알아 둘 점, 이용자 별점을 한 표로 비교해요.',
@@ -2704,7 +2704,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=27" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=28" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):

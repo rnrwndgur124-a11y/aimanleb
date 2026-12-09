@@ -548,3 +548,6 @@ var t=rgb(cs.color);if(t&&L(t)<.5){if(S(t)>40){var k=.55;e.style.setProperty('co
 var bd=rgb(cs.borderTopColor);if(bd&&parseFloat(cs.borderTopWidth)>0&&L(bd)>.75&&S(bd)<30)e.style.setProperty('border-color','rgba(255,255,255,.10)','important')}}}
 function run(){fix();if(window.MutationObserver){var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){fix()},120)}).observe(document.body,{childList:true,subtree:true})}}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
+
+/* 나란히 비교 칸 수(--n) 맞추기 */
+(function(){function fx(){var t=document.getElementById('ct');if(!t)return;var r=t.querySelector('tr:nth-child(2)')||t.querySelector('tr');if(!r)return;var n=r.querySelectorAll('td').length||3;t.style.setProperty('--n',n)}function go(){var t=document.getElementById('ct');if(!t)return;fx();if(window.MutationObserver)new MutationObserver(fx).observe(t,{childList:true,subtree:true})}if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
