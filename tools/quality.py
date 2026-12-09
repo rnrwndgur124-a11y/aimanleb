@@ -16,6 +16,7 @@ import re
 import sys
 
 MIN = 600
+MINS = {'tool': 900}  # 12/9 회장님 「떨어질 이유 없애」: 같은 틀로 찍은 AI 소개(/tool/)는 기준을 높여 고유 글이 많은 것만 검색에 남김
 GATE = None  # None = 모든 페이지 (WHITE 제외). 애드센스 통과 기준(회장님 지시 2026-12-06): 모든 페이지에 같은 잣대
 WHITE = {'', 'about', 'contact', 'privacy', 'terms'}
 SKIP = ('./.git', './assets', './og', './node_modules', './_src', './backup')
@@ -87,16 +88,17 @@ def main(root='.'):
         other_noindex = (not has_qg) and re.search(r'<meta[^>]+robots[^>]+noindex', s[:6000])
         if other_noindex:
             continue  # 다른 규칙으로 이미 검색 제외된 페이지는 건드리지 않음
-        if uniq < MIN and not has_qg:
+        mn = MINS.get(top, MIN)
+        if uniq < mn and not has_qg:
             s2 = ADS.sub(ADS_KEEP, s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + QG, 1))
             if s2 != s:
                 open(f, 'w', encoding='utf-8').write(s2)
                 added += 1
                 by[parts[1]] += 1
-        elif uniq >= MIN and has_qg:
+        elif uniq >= mn and has_qg:
             open(f, 'w', encoding='utf-8').write(s.replace(QG, '', 1).replace(ADS_KEEP, ADS_TAG))
             removed += 1
-        elif uniq < MIN:
+        elif uniq < mn:
             if ADS.search(s):
                 open(f, 'w', encoding='utf-8').write(ADS.sub(ADS_KEEP, s))
             kept += 1
