@@ -1768,6 +1768,27 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /account-delete/ 계정 삭제 (12/9, 구글 플레이 계정 삭제 요건) =====
+_DELB = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">👤 계정</span><h1>AI만렙 계정 삭제</h1>'
+  + '<p>AI만렙(앱·웹)에 로그인한 계정과 그 계정에 연결된 정보를 지울 수 있어요. 지우면 되돌릴 수 없어요.</p>'
+  + '<h2>지워지는 것</h2><ul><li>로그인 계정 정보: 계정 고유 번호(uid), 이름, 이메일 — <b>바로 삭제</b></li><li>이 기기에 저장된 내 AI 목록·결제 캘린더·직업·알림 설정 — <b>바로 삭제</b></li>'
+  + '<li>채팅방에 남긴 글: 계정과 연결되지 않은 익명 글이라 자동으로 지워지지 않아요. 지우고 싶은 글이 있으면 아래 메일로 채팅방 이름과 글 내용을 보내 주시면 <b>7일 안에</b> 지워 드려요.</li></ul>'
+  + '<p class="small">법에 따라 보관해야 하는 정보는 없어요. 로그인 기록은 구글 Firebase에 남지 않도록 계정과 함께 지워져요.</p>'
+  + '<h2>지금 바로 지우기</h2><div id="adl" style="border:1px solid var(--ln);border-radius:16px;padding:16px;margin:8px 0 14px"><p id="adls">로그인 상태를 확인하는 중…</p><button type="button" id="adlb" class="cta" style="background:#e5484d;border:0;color:#fff;font-weight:800;padding:13px 18px;border-radius:12px;cursor:pointer" hidden>내 계정 지우기</button><p id="adlm" class="small" style="margin-top:8px"></p></div>'
+  + '<h2>앱에서 지우는 법</h2><ol><li>AI만렙 앱 아래 탭 <b>더보기</b>를 눌러요.</li><li><b>계정 → 계정 삭제</b>를 눌러요.</li><li><b>내 계정 지우기</b>를 누르고 한 번 더 확인해요.</li></ol>'
+  + '<h2>메일로 요청하기</h2><p>로그인이 안 되거나 앱이 없으면 <a href="mailto:rnrwndgur124@naver.com?subject=AI%EB%A7%8C%EB%A0%99%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">rnrwndgur124@naver.com</a>으로 「계정 삭제 요청」과 로그인한 이메일 주소를 보내 주세요. 본인 확인 뒤 <b>7일 안에</b> 지우고 결과를 메일로 알려 드려요.</p>'
+  + '<p class="small"><a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a></p>'
+  + '<script type="module">const B="https://www.gstatic.com/firebasejs/13.4.0/",C={apiKey:"AIzaSyCMKWVGmU4JDZ55aJ0ZAQmSihq6ZtZG9Gw",authDomain:"tuzaworld-f5ebf.firebaseapp.com",projectId:"tuzaworld-f5ebf",appId:"1:813245243832:web:2a6054b1af922d847e6f4d"};const $=i=>document.getElementById(i);'
+  + 'try{const [A,U]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js")]);const app=A.getApps().find(a=>a.name=="amlg")||A.initializeApp(C,"amlg"),au=U.getAuth(app);'
+  + 'U.onAuthStateChanged(au,u=>{if(!u){$("adls").innerHTML="지금 로그인돼 있지 않아요. 지울 계정으로 <a href=\\"/app/\\">로그인</a>한 뒤 다시 와 주세요. 또는 아래 메일로 요청해 주세요.";$("adlb").hidden=true;return}$("adls").textContent="로그인한 계정: "+(u.email||u.displayName||"구글 계정");$("adlb").hidden=false});'
+  + 'let step=0;$("adlb").onclick=async()=>{const u=au.currentUser;if(!u)return;if(step==0){step=1;$("adlb").textContent="정말 지울게요 (되돌릴 수 없어요)";$("adlm").textContent="한 번 더 누르면 계정이 지워져요.";return}$("adlb").disabled=true;'
+  + 'const wipe=()=>{try{Object.keys(localStorage).filter(k=>/^(am_|tw_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}};'
+  + 'try{await U.deleteUser(u)}catch(e){if(e&&e.code=="auth/requires-recent-login"){try{const pv=u.providerData.some(p=>p.providerId=="google.com")?new U.GoogleAuthProvider():null;if(!pv)throw e;await U.reauthenticateWithPopup(u,pv);await U.deleteUser(u)}catch(e2){$("adlb").disabled=false;$("adlm").textContent="본인 확인이 필요해요. 다시 로그인한 뒤 눌러 주세요. 안 되면 아래 메일로 요청해 주세요.";return}}else{$("adlb").disabled=false;$("adlm").textContent="지우지 못했어요. 잠시 뒤 다시 하거나 메일로 요청해 주세요.";return}}'
+  + 'wipe();$("adls").textContent="계정을 지웠어요. 그동안 써 주셔서 고마워요.";$("adlb").hidden=true;$("adlm").textContent=""}}catch(e){$("adls").textContent="불러오지 못했어요. 아래 메일로 요청해 주세요."}</script>')
+page('/account-delete/', 'AI만렙 계정 삭제 방법 · 삭제 요청 | AI만렙', 'AI만렙 앱·웹 계정과 연결된 정보를 지우는 방법: 앱의 더보기 → 계정 삭제, 이 페이지에서 바로 삭제, 또는 메일로 요청.',
+     '계정 삭제', _DELB, [('지운 계정은 되살릴 수 있나요?', '아니요. 지우면 되돌릴 수 없어요. 다시 쓰려면 새로 로그인하면 돼요.'), ('채팅방 글도 지워지나요?', '채팅 글은 익명이라 계정과 연결돼 있지 않아요. 지우고 싶은 글은 메일로 알려 주시면 7일 안에 지워 드려요.')], '계정 삭제')
+
+
 # ===== /price/ 가격대별 AI (확인된 요금만) =====
 FXP = 1400
 def _won(v):
@@ -2749,7 +2770,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=30" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=31" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):
