@@ -3438,6 +3438,68 @@ for _r, _ds, _fs in os.walk('.'):
             open(_p, 'w', encoding='utf-8').write(_h)
 print('nav community', _nv)
 
+# 12/9 저녁 회장님 「화면 구성은 세계 1위처럼」: 검색 바로 아래 「탭 + 개수 + 한 줄 목록」 피드, 넓은 화면엔 왼쪽 아이콘 메뉴
+# (첫 탭은 애드센스 기준에 맞춰 AI만렙이 직접 실험·조사한 글)
+from devices import DEVICES as _DV
+def _fdmk(n):
+    return '{:,}'.format(n)
+_own_items = re.findall(r'<a href="([^"]+)" style="text-decoration:none"><b>(.*?)</b><br><span class="small">(.*?)</span></a>', OWN)
+def _fdrow(href, ico, name, sub, tags):
+    return ('<li><a class="fdr" href="%s"><span class="fdi">%s</span><span class="fdt"><b>%s</b><small>%s</small></span>'
+            '<span class="fdg">%s</span><span class="fda" aria-hidden="true">›</span></a></li>') % (href, ico, name, sub, ''.join('<em>%s</em>' % E(x) for x in tags))
+def _fdico(t):
+    u = t.get('url', '')
+    if u.startswith('http') and 'apps.apple.com' not in u:
+        return '<img src="https://www.google.com/s2/favicons?domain=%s&amp;sz=64" alt="" width="28" height="28" loading="lazy" decoding="async" onerror="this.replaceWith(\'🤖\')">' % u.split('/')[2]
+    return '🤖'
+def _fdtags(t):
+    g = [FREE.get(t['fr'], '')]
+    if t['ko'] in KO: g.append(KO[t['ko']])
+    if price_date(t['s']): g.append('요금 확인')
+    return [x for x in g if x]
+_TBY = {t['s']: t for t in LIVE}
+def _ucnt(v):
+    try: return int(v[0].replace(',', '').replace('만 명', '').strip())
+    except Exception: return 0
+_hot = [k for k, v in sorted(USERS.items(), key=lambda kv: -_ucnt(kv[1])) if k in _TBY][:12]
+_new = sorted(LIVE, key=lambda t: t['add'] or '', reverse=True)[:12]
+_frl = [t for t in LIVE if t['fr'] == 'Y']
+_frs = sorted(_frl, key=lambda t: (t['s'] not in USERS, -_ucnt(USERS.get(t['s'], ('0', '')))))[:12]
+_lab_rows = ''.join(_fdrow(h, '🧪' if '/test/' in h else ('📊' if '/report/' in h else '🎬'), re.sub(r'^\S+\s', '', ti), de, ['직접 실험' if '/test/' in h else ('자체 조사' if '/report/' in h else '사례')]) for h, ti, de in _own_items)
+_hot_rows = ''.join(_fdrow('/tool/%s/' % k, _fdico(_TBY[k]), E(_TBY[k]['n']), '한국 월 사용자 %s (%s, 와이즈앱·리테일)' % USERS[k], _fdtags(_TBY[k])) for k in _hot)
+_new_rows = ''.join(_fdrow('/tool/%s/' % t['s'], _fdico(t), E(t['n']), E(t['d'][:60]), ['%s 등록' % t['add'][5:].replace('-', '/')] + _fdtags(t)[:1]) for t in _new)
+_fr_rows = ''.join(_fdrow('/tool/%s/' % t['s'], _fdico(t), E(t['n']), E(t['d'][:60]), _fdtags(t)) for t in _frs)
+_dv_rows = ''.join(_fdrow('/devices/#%s' % d['k'], '🕶️', E(d['n']), E(d['c'] + ' · ' + d['p']), [d['c']]) for d in _DV[:12])
+_FDT = [('lab', '🧪 직접 실험·조사', len(_own_items), _lab_rows, '/test/', '실험실 전체 보기'),
+        ('hot', '🔥 한국인이 많이 쓰는 AI', len(_hot), _hot_rows, '/rank/', 'AI 순위 전체 보기'),
+        ('new', '🧰 AI 도구 · 최신순', len(LIVE), _new_rows, '/new/', '최근 등록된 AI 전체'),
+        ('free', '🆓 무료 AI', len(_frl), _fr_rows, '/free/', '무료 AI 전체 보기'),
+        ('dev', '🕶️ AI 기기', len(_DV), _dv_rows, '/devices/', 'AI 기기 전체 보기')]
+_FCSS = ('<style>.amfd{max-width:1100px;margin:22px auto 0;padding:0 16px}.amfd h2{font-size:20px;margin:0 0 4px}'
+  '.fdtabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.fdtabs::-webkit-scrollbar{display:none}'
+  '.fdtabs button{flex:none;border:1px solid var(--ln,#2a3352);background:transparent;color:inherit;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}'
+  '.fdtabs button i{font-style:normal;font-weight:700;font-size:12px;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(127,140,170,.18)}'
+  '.fdtabs button[aria-selected=true]{background:#ff7a1a;border-color:#ff7a1a;color:#fff}.fdtabs button[aria-selected=true] i{background:rgba(255,255,255,.25)}'
+  '.fdtabs button:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}'
+  '.fdl{list-style:none;margin:0;padding:0;border:1px solid var(--ln,#2a3352);border-radius:16px;overflow:hidden}.fdl li+li{border-top:1px solid var(--ln,#2a3352)}'
+  '.fdr{display:flex;align-items:center;gap:12px;padding:12px 14px;text-decoration:none;color:inherit}.fdr:hover{background:rgba(255,122,26,.07)}'
+  '.fdi{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(127,140,170,.14);display:flex;align-items:center;justify-content:center;font-size:21px;overflow:hidden}.fdi img{width:28px;height:28px;border-radius:6px}'
+  '.fdt{flex:1;min-width:0;display:flex;flex-direction:column}.fdt b{font-size:16px;line-height:1.35}.fdt small{font-size:13px;opacity:.72;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+  '.fdg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:38%}.fdg em{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(127,140,170,.16);white-space:nowrap}'
+  '.fda{flex:none;font-size:22px;opacity:.45}.fdm{display:block;text-align:right;margin:10px 2px 0;font-weight:700;color:#ff7a1a;text-decoration:none}'
+  '@media(max-width:620px){.fdg{display:none}.fdt b{font-size:15.5px}}'
+  '.amrail{display:none}@media(min-width:1380px){.amrail{display:flex;flex-direction:column;gap:6px;position:fixed;left:14px;top:96px;z-index:30;padding:8px;border-radius:18px;border:1px solid var(--ln,#2a3352);background:rgba(14,20,40,.92)}'
+  '.amrail a{display:flex;flex-direction:column;align-items:center;gap:2px;width:62px;padding:8px 0;border-radius:12px;text-decoration:none;color:#dfe5f5;font-size:11px;font-weight:700}.amrail a span{font-size:20px}.amrail a:hover,.amrail a:focus-visible{background:rgba(255,122,26,.18);outline:none}}'
+  '</style>')
+_RAIL = ('<nav class="amrail" aria-label="빠른 메뉴">' + ''.join('<a href="%s"><span aria-hidden="true">%s</span>%s</a>' % x for x in [
+  ('/', '🏠', '홈'), ('/search/', '🔍', '검색'), ('/tasks/', '✅', '할 일'), ('/rank/', '🏆', '순위'), ('/compare/', '⚖️', '비교'),
+  ('/free/', '🆓', '무료'), ('/test/', '🧪', '실험실'), ('/devices/', '🕶️', '기기'), ('/news/', '📰', '뉴스'), ('/deals/', '🎁', '혜택')]) + '</nav>')
+OWN = (_FCSS + _RAIL + '<section class="amfd" id="own"><h2>한눈에 보기</h2><p class="small" style="margin:0">AI만렙이 직접 실험·조사한 글부터, 한국 사람이 많이 쓰는 AI, 무료로 시작하는 AI, AI 기기까지 탭으로 골라 보세요.</p>'
+  + '<div class="fdtabs" role="tablist" aria-label="AI 목록 고르기">'
+  + ''.join('<button type="button" role="tab" id="fdb-%s" aria-controls="fdp-%s" aria-selected="%s">%s<i>%s</i></button>' % (k, k, 'true' if i == 0 else 'false', lb, _fdmk(n)) for i, (k, lb, n, _r, _u, _m) in enumerate(_FDT))
+  + '</div>'
+  + ''.join('<div role="tabpanel" id="fdp-%s" aria-labelledby="fdb-%s"%s><ol class="fdl">%s</ol><a class="fdm" href="%s">%s ›</a></div>' % (k, k, '' if i == 0 else ' hidden', r, u, m) for i, (k, lb, n, r, u, m) in enumerate(_FDT))
+  + '</section><script>(function(){var b=document.querySelectorAll(".fdtabs button");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){var on=y===x;y.setAttribute("aria-selected",on);document.getElementById(y.getAttribute("aria-controls")).hidden=!on});});});})();</script>')
 # 12/9 애드센스: 직접 조사·실험 글을 첫 화면 위쪽에 (home_useful.py 이후에 실행되도록 맨 끝)
 _H = open('index.html', encoding='utf-8').read()
 _H = re.sub(r'<!--OWN-->.*?<!--/OWN-->', '', _H, flags=re.S)
