@@ -1768,6 +1768,26 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /test/ 직접 실험 모음 (12/9) =====
+_TL = [('/test/excel-formulas-chatgpt/', '챗GPT가 알려 준 엑셀 수식, 진짜 맞을까? — 5개 직접 돌려 봄', '수식 3개를 가짜 직원 99명 표로 실제 계산해 확인, 엑셀 버전 주의점'),
+       ('/test/scam-text-chatgpt/', '부모님이 받은 사기 문자, 챗GPT가 걸러낼까? — 4개 실험', '자녀 사칭·공단 사칭·대출 사기를 공식 자료로 다시 확인'),
+       ('/test/cafe-owner-chatgpt/', '카페 사장님이 챗GPT에 가게 일 5개를 맡겨 봤다', '리뷰 답글·인스타 홍보·원가율·알바 공고·2026년 최저시급'),
+       ('/test/chatgpt-6-questions/', '챗GPT에 실무 질문 6개를 직접 넣어 봤다', '계산·맞춤법·번역·유튜브 제목·없는 제품 질문 채점')]
+_tlb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>AI 직접 실험실 — 실제로 넣어 보고 확인한 결과만</h1>'
+  + '<p>「AI가 이것도 해 준대」라는 말은 많지만, 실제로 넣어 보면 다를 때가 많아요. AI만렙 운영자가 회사·가게·집에서 자주 하는 일을 AI에 <b>직접 넣어 보고</b>, 숫자는 다시 계산하고, 법·제도는 공식 자료로 확인해서 정리해요.</p>'
+  + '<h2>실험 원칙</h2><ol><li><b>날짜와 조건을 적어요.</b> 어느 날, 어떤 계정·설정으로 넣었는지 밝혀요. AI 답은 같은 질문이어도 때마다 달라질 수 있어요.</li>'
+  + '<li><b>맞았는지 직접 확인해요.</b> 계산은 다시 계산하고, 수식은 실제로 돌려 보고, 최저임금·공공기관 번호 같은 정보는 정부·기관 공식 자료와 대조해요.</li>'
+  + '<li><b>답을 그대로 옮기지 않아요.</b> 요약하고 필요한 부분만 짧게 인용해요. 지어낸 후기·점수는 넣지 않아요.</li>'
+  + '<li><b>개인정보는 넣지 않아요.</b> 실험용 문자·표는 AI만렙이 만든 가짜 자료예요.</li></ol>'
+  + '<h2>실험 목록</h2>' + ''.join('<div style="border:1px solid var(--ln);border-radius:16px;padding:14px;margin:10px 0"><a href="%s" style="text-decoration:none;color:inherit"><b style="font-size:18px">%s</b><p class="small" style="margin:6px 0 0">%s</p></a></div>' % (u, E(t), E(d)) for u, t, d in _TL)
+  + '<h2>함께 보면 좋은 조사</h2><ul><li><a href="/report/ai-price-2026-12/">AI 유료 요금, 한 달에 얼마? — 공식 요금표 직접 확인</a></li><li><a href="/report/free-limits-2026-12/">무료로 어디까지? — AI 무료 한도 조사</a></li></ul>'
+  + '<p class="small">실험해 봤으면 하는 일이 있으면 <a href="/contact/">문의하기</a>로 알려 주세요.</p>')
+page('/test/', 'AI 직접 실험실 — 챗GPT 등 AI에 실제로 넣어 보고 확인한 결과 | AI만렙', 'AI만렙 운영자가 엑셀 수식, 사기 문자 판별, 가게 업무, 실무 질문을 AI에 직접 넣어 보고 계산·공식 자료로 확인한 실험 모음.', 'AI 직접 실험', _tlb, [], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+if '<loc>https://aimanleb.com/test/</loc>' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/test/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+
+
 # ===== /test/excel-formulas-chatgpt/ 직접 실험 글 4 (12/9, 수식 1·2·4는 리브레오피스로 실제 계산해 확인) =====
 _XQ = [
  ('부서별 합계', "부서가 '영업'인 사람들의 매출액 합계", '=SUMIF(B2:B100,"영업",C2:C100)', '◎', '실제로 돌려 봄: 직원 99명 가짜 표에서 결과 37,350,000이 파이썬으로 직접 더한 값과 같았어요.'),
