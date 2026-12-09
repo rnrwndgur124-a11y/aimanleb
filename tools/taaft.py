@@ -2745,6 +2745,37 @@ for _r, _ds, _fs in os.walk('.'):
         open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head>' + _AMHD, 1)); _hd += 1
 print('amapp head', _hd)
 
+# 12/9 회장님: AI 이름 옆에 회사 로고(공식 사이트 아이콘). 아이콘이 없거나 작으면 지우고 첫 글자 그대로
+_FVURL = {x['s']: x['url'] for x in T}
+def _fvimg(s):
+    u = _FVURL.get(s, '')
+    if not u.startswith('http') or 'apps.apple.com' in u:
+        return ''
+    h = u.split('/')[2]
+    return '<img class="fv" src="https://www.google.com/s2/favicons?domain=%s&amp;sz=64" alt="" loading="lazy" decoding="async" onload="if(this.naturalWidth&lt;32)this.remove()" onerror="this.remove()">' % h
+_FVRX = re.compile(r'(<span class="ic" style="background:[^"]*" data-l="[^"]*" aria-hidden="true">)(</span>)(.{0,500}?href="/tool/([a-z0-9-]+)/")', re.S)
+_FVTH = re.compile(r'(<div class="th3"><span class="ic" style="background:[^"]*" data-l="[^"]*" aria-hidden="true">)(</span>)')
+_fvn = 0
+for _r, _ds, _fs in os.walk('.'):
+    if _r.startswith('./.git') or _r.startswith('./node_modules') or _r.startswith('./app') or _r.startswith('./go'):
+        continue
+    if 'index.html' not in _fs:
+        continue
+    _p = os.path.join(_r, 'index.html')
+    try:
+        _h = open(_p, encoding='utf-8').read()
+    except Exception:
+        continue
+    if 'class="ic"' not in _h:
+        continue
+    _h2 = _FVRX.sub(lambda m: m.group(1) + _fvimg(m.group(4)) + m.group(2) + m.group(3), _h)
+    _pp = _r.strip('./').split('/')
+    if len(_pp) == 2 and _pp[0] == 'tool':
+        _h2 = _FVTH.sub(lambda m: m.group(1) + _fvimg(_pp[1]) + m.group(2), _h2, count=1)
+    if _h2 != _h:
+        open(_p, 'w', encoding='utf-8').write(_h2); _fvn += 1
+print('logo pages', _fvn)
+
 # 12/8 회장님 지시: 커뮤니티를 모든 페이지 상단 메뉴에(AI 찾기 바로 뒤)
 _NAVA = '<a href="/tasks/">AI 찾기</a><a href="/tools/">'
 _NAVB = '<a href="/tasks/">AI 찾기</a><a href="/community/">커뮤니티</a><a href="/tools/">'

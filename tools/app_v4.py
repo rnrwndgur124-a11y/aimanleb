@@ -23,6 +23,8 @@ _ap_v4_css = ('<style>'
  '.x4-pills{display:flex;flex-wrap:wrap;gap:8px}.x4-pills a{border-radius:99px;padding:9px 14px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff}'
  '.x4-pros{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px}.x4-pros::-webkit-scrollbar{display:none}.x4-pros div{flex:0 0 82px;text-align:center;cursor:pointer}'
  '.x4-av{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#1a1408;background:linear-gradient(140deg,#ffd98a,#ff8a2b);box-shadow:0 0 0 2px var(--x-card),0 0 0 4px #ff8a2b}'
+ '.x4-av{overflow:hidden;padding:0}.x4-av svg{display:block;width:100%;height:100%}.x4-h3{display:flex;align-items:center;gap:10px}.x4-avs{display:inline-flex!important;width:44px!important;height:44px!important;margin:0!important;flex:0 0 44px;box-shadow:0 0 0 2px var(--x-card),0 0 0 3.5px #ff8a2b!important}'
+ '.x4-lg{display:inline-block;vertical-align:-4px;margin-right:7px;border-radius:5px;background:#fff;padding:1.5px;object-fit:contain;box-sizing:border-box}.amcc b .x4-lg{vertical-align:-5px}#apqr h3 .x4-lg{vertical-align:-5px}.x4-rec .x4-iml{background:#fff!important;position:relative}.x4-rec .x4-iml .x4-lg{width:56px;height:56px;margin:0;padding:4px;border-radius:12px;position:relative;z-index:1}.x4-rec .x4-iml:has(.x4-lg){font-size:0}'
  '.x4-pros b{display:block;font-size:12.5px;color:var(--x-ink)}.x4-pros small{font-size:11px;color:var(--x-mute)}'
  '.x4-fab{display:none;position:fixed;right:16px;bottom:96px;z-index:55;width:58px;height:58px;border-radius:50%;border:2px solid #ff8a2b;background:#1b1f2b;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}'
  'html.apmode .x4-fab{display:flex}html.apmode body:has(#v-onb.on) .x4-fab,html.apmode body:has(#v-find.on) .x4-fab,html.apmode body:has(#v-ai.on) .x4-fab{display:none}'
@@ -93,6 +95,50 @@ function ini(t){t=String(t).replace(/^[\s(]+/,"");return t.charAt(0)}
 function spark(a){if(!a||!a.length)return"";var mx=Math.max.apply(null,a.concat([1])),w=100/(a.length-1||1);var pts=a.map(function(v,i){return(i*w).toFixed(1)+","+(26-v/mx*22).toFixed(1)}).join(" ");return'<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="#ff8a2b" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'}
 function bars(a){var mx=Math.max.apply(null,a.concat([1])),w=100/a.length;return'<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+a.map(function(v,i){var h=Math.max(1.5,v/mx*26);return'<rect x="'+(i*w+1).toFixed(1)+'" y="'+(28-h).toFixed(1)+'" width="'+(w-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1" fill="'+(i==a.length-1?"#ffb547":"rgba(255,138,43,.45)")+'"/>'}).join("")+'</svg>'}
 
+function x4av(id){var P={
+"jensen-huang":{bg:"#e2483d",sk:"#f1c9a5",h:"swept",hc:"#d9dadc",hs:"#9a9ca0",o:"leather",g:0,b:0},
+"andrej-karpathy":{bg:"#3b82f6",sk:"#f3d1b5",h:"messy",hc:"#4a3426",o:"hoodie",oc:"#5b6170",g:0,b:"stubble"},
+"ethan-mollick":{bg:"#10b981",sk:"#f3d1b5",h:"short",hc:"#6b4a33",o:"sweater",oc:"#2c4a7a",g:"round",b:"full",bc:"#6b4a33"},
+"simon-willison":{bg:"#8b5cf6",sk:"#f3d1b5",h:"short",hc:"#7a5a3c",o:"shirt",oc:"#3f6fb5",g:"square",b:"full",bc:"#8a6a48"},
+"satya-nadella":{bg:"#0ea5e9",sk:"#c98d62",h:"bald",o:"suit",oc:"#2b2f3a",g:"rimless",b:"stubble",bc:"#6d6a66"},
+"andrew-ng":{bg:"#f59e0b",sk:"#f0c8a0",h:"short",hc:"#1d1b1a",o:"shirt",oc:"#4f7fd1",g:0,b:0},
+"sundar-pichai":{bg:"#22c55e",sk:"#c48a5e",h:"short",hc:"#1f1a17",o:"zip",oc:"#30343e",g:"rimless",b:"stubble",bc:"#3a2f28"}}[id];
+if(!P)return"";var s='<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><clipPath id="c'+id+'"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#c'+id+')"><rect width="100" height="100" fill="'+P.bg+'"/>';
+var oc=P.o=="leather"?"#18181b":P.oc;
+s+='<rect x="43" y="60" width="14" height="14" fill="'+P.sk+'"/>';
+s+='<path d="M6 104 Q10 76 50 71 Q90 76 94 104Z" fill="'+oc+'"/>';
+if(P.o=="leather")s+='<path d="M41 72 L50 90 L59 72 Z" fill="#2b2b30"/><path d="M38 72 L30 104 M62 72 L70 104" stroke="#3a3a42" stroke-width="2.5"/><path d="M36 73 L44 86 M64 73 L56 86" stroke="#4a4a52" stroke-width="3" stroke-linecap="round"/><path d="M26 82 Q30 80 33 86" stroke="#55555e" stroke-width="1.5" fill="none"/>';
+if(P.o=="suit")s+='<path d="M42 72 L50 92 L58 72Z" fill="#f4f4f6"/><path d="M42 72 L50 84 L38 100 Z M58 72 L50 84 L62 100Z" fill="#1f222b"/>';
+if(P.o=="hoodie")s+='<path d="M30 76 Q50 92 70 76" stroke="#474c58" stroke-width="5" fill="none"/><path d="M46 84 L45 96 M54 84 L55 96" stroke="#e5e7eb" stroke-width="1.5"/>';
+if(P.o=="shirt")s+='<path d="M42 71 L50 82 L58 71 L55 70 L50 76 L45 70Z" fill="#ffffff" opacity=".9"/><circle cx="50" cy="88" r="1.2" fill="#fff"/><circle cx="50" cy="96" r="1.2" fill="#fff"/>';
+if(P.o=="sweater")s+='<path d="M42 72 Q50 80 58 72" stroke="#f4f4f6" stroke-width="3" fill="none"/>';
+if(P.o=="zip")s+='<path d="M50 74 L50 104" stroke="#9aa0ab" stroke-width="1.6"/><path d="M42 71 L50 76 L58 71" stroke="#4a4f5c" stroke-width="3" fill="none"/>';
+s+='<ellipse cx="29.5" cy="46" rx="4" ry="6" fill="'+P.sk+'"/><ellipse cx="70.5" cy="46" rx="4" ry="6" fill="'+P.sk+'"/>';
+s+='<ellipse cx="50" cy="44" rx="20.5" ry="24" fill="'+P.sk+'"/>';
+if(P.b=="stubble")s+='<path d="M31 46 Q33 66 50 69 Q67 66 69 46 Q66 60 50 62 Q34 60 31 46Z" fill="'+(P.bc||P.hc)+'" opacity=".35"/>';
+if(P.b=="full")s+='<path d="M30 44 Q31 70 50 72 Q69 70 70 44 Q67 58 58 58 Q50 54 42 58 Q33 58 30 44Z" fill="'+(P.bc||P.hc)+'"/>';
+if(P.h=="swept")s+='<path d="M29 42 Q27 18 48 16 Q70 14 72 36 Q70 26 60 24 Q50 30 34 28 Q31 33 31 44Z" fill="'+P.hc+'"/><path d="M36 26 Q50 22 66 25" stroke="'+P.hs+'" stroke-width="2" fill="none"/><path d="M40 21 Q55 17 68 26" stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".6"/>';
+if(P.h=="short")s+='<path d="M29 42 Q28 18 50 17 Q72 18 71 42 Q69 30 62 27 Q50 31 38 27 Q31 30 29 42Z" fill="'+P.hc+'"/>';
+if(P.h=="messy")s+='<path d="M28 42 Q25 22 38 17 L42 12 L46 17 L52 11 L56 17 L62 13 L64 19 Q74 24 72 42 Q69 29 60 27 Q50 32 38 28 Q31 31 28 42Z" fill="'+P.hc+'"/>';
+if(P.h=="bald")s+='<path d="M30 40 Q30 22 50 20 Q70 22 70 40" stroke="#000" stroke-opacity=".06" stroke-width="3" fill="none"/><ellipse cx="44" cy="27" rx="7" ry="3" fill="#fff" opacity=".22"/>';
+s+='<path d="M37 38 Q41 35.5 45 37.5 M55 37.5 Q59 35.5 63 38" stroke="'+(P.hc||"#3a2a20")+'" stroke-width="2.2" stroke-linecap="round" fill="none"/>';
+s+='<ellipse cx="41.5" cy="44" rx="2.3" ry="2.6" fill="#1f1a17"/><ellipse cx="58.5" cy="44" rx="2.3" ry="2.6" fill="#1f1a17"/><circle cx="42.3" cy="43.2" r=".7" fill="#fff"/><circle cx="59.3" cy="43.2" r=".7" fill="#fff"/>';
+s+='<path d="M50 46 Q48.5 52 50.5 53" stroke="#000" stroke-opacity=".25" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+s+='<path d="M43 58 Q50 '+(P.b=="full"?"62":"63.5")+' 57 58" stroke="#7a3a2a" stroke-width="2" fill="'+(P.b=="full"?"none":"#fff")+'" stroke-linecap="round"/>';
+s+='<ellipse cx="37" cy="53" rx="3.5" ry="2" fill="#ff7a7a" opacity=".18"/><ellipse cx="63" cy="53" rx="3.5" ry="2" fill="#ff7a7a" opacity=".18"/>';
+if(P.g=="round")s+='<circle cx="41.5" cy="44" r="6.5" fill="none" stroke="#2b2b30" stroke-width="2"/><circle cx="58.5" cy="44" r="6.5" fill="none" stroke="#2b2b30" stroke-width="2"/><path d="M48 44 L52 44" stroke="#2b2b30" stroke-width="2"/>';
+if(P.g=="square")s+='<rect x="34" y="38.5" width="15" height="11" rx="3" fill="none" stroke="#1f1f24" stroke-width="2.2"/><rect x="51" y="38.5" width="15" height="11" rx="3" fill="none" stroke="#1f1f24" stroke-width="2.2"/><path d="M49 43 L51 43" stroke="#1f1f24" stroke-width="2"/>';
+if(P.g=="rimless")s+='<rect x="34.5" y="39.5" width="14" height="9.5" rx="4" fill="#fff" fill-opacity=".12" stroke="#cfd3da" stroke-width="1.1"/><rect x="51.5" y="39.5" width="14" height="9.5" rx="4" fill="#fff" fill-opacity=".12" stroke="#cfd3da" stroke-width="1.1"/><path d="M48.5 43 L51.5 43" stroke="#cfd3da" stroke-width="1.2"/>';
+return s+'</g></svg>'}
+function avh(p){var v=x4av(p[0]);return v||E(ini(p[1]))}
+function lgh(s,z){var a=A().D.ai[s];if(!a||!/^https?:/.test(a[4])||/apps\.apple\.com/.test(a[4]))return"";var h=a[4].split("/")[2];z=z||20;return'<img class="x4-lg" src="https://www.google.com/s2/favicons?domain='+h+'&sz=64" width="'+z+'" height="'+z+'" alt="" loading="lazy" onload="if(this.naturalWidth<32)this.remove()" onerror="this.remove()">'}
+var NM=null;function nmap(){if(NM)return NM;NM={};var D=A().D;Object.keys(D.ai).forEach(function(s){NM[D.ai[s][0].split(" (")[0]]=s});return NM}
+function deco(){if(!A()||!A().D)return;var root=document.querySelector(".ap")||document.body;
+[].forEach.call(root.querySelectorAll("[data-room]:not([data-lg])"),function(el){el.setAttribute("data-lg","1");var s=el.dataset.room;if(el.closest(".x4-rec")){var im=el.querySelector(".im");var l=lgh(s,56);if(im&&l){im.classList.add("x4-iml");im.insertAdjacentHTML("afterbegin",l)}return}if(el.closest(".x4-pros,.x4-feat"))return;var tg=el.querySelector(":scope>span")||el.querySelector(":scope>b")||(el.children.length==0||el.tagName=="A"?el:null);if(!tg)return;var l2=lgh(s,el.classList.contains("amcc")?22:20);if(l2)tg.insertAdjacentHTML("afterbegin",l2)});
+[].forEach.call(root.querySelectorAll("[data-qa]:not([data-lg])"),function(el){el.setAttribute("data-lg","1");var l=lgh(el.dataset.qa,18);if(l)el.insertAdjacentHTML("afterbegin",l)});
+var M=nmap();[].forEach.call(root.querySelectorAll(".apd-hero .chips span:not([data-lg]),.x4-feat .c span:not([data-lg]),.amup .n:not([data-lg]),#apqr h3:not([data-lg]),.x4-jobs p span:not([data-lg])"),function(el){el.setAttribute("data-lg","1");var tx=(el.firstChild&&el.firstChild.nodeType==3?el.firstChild.nodeValue:el.textContent).trim(),s=M[tx];if(s){var l=lgh(s,el.tagName=="H3"?24:18);if(l)el.insertAdjacentHTML("afterbegin",l)}})}
+var DT;function decoSoon(){clearTimeout(DT);DT=setTimeout(deco,60)}
+if(window.MutationObserver)new MutationObserver(decoSoon).observe(document.documentElement,{childList:true,subtree:true});
 /* ---------- 홈 ---------- */
 var TK=null;
 function home(){var el=G("apdash");if(!el||!A()||!A().D||G("x4hi"))return;var D=A().D,R=role(),t=new Date();
@@ -120,7 +166,7 @@ ev.sort(function(a,b){return a.d-b.d});
 var low="";if(ev.length)low+='<div class="x4-h"><b>주요 일정</b><a href="/events/">AI 행사 전체 →</a></div><div class="x4-box x4-cal">'+ev.slice(0,5).map(function(x){var d=x.e||x.d;return'<div '+(x.go?'data-go="'+x.go+'"':'data-href="'+x.href+'"')+'><div class="dt"><b>'+(d.getMonth()+1)+'/'+d.getDate()+'</b><small>'+(x.e?"까지":WK.charAt(d.getDay()))+'</small></div><div class="tx"><b>'+E(x.t)+'</b><small>'+E(x.s||"")+'</small></div><span class="x4-dd'+(x.n<=3?" hot":"")+'">'+ddt(x.n)+'</span></div>'}).join("")+'</div>'+(T.paid.length&&!T.paid.some(function(s){return T.b[s].d})?'<p class="small" style="margin:-4px 2px 8px;color:var(--x-mute)">유료 AI 결제일을 넣으면 여기에 함께 떠요 → <a data-go="box" style="cursor:pointer">결제일 넣기</a></p>':"");
 var DL=(D.dl||[]).map(function(x){return{t:x[0],w:x[1],n:ddv(pd(x[2]))}}).filter(function(x){return x.n>=0}).sort(function(a,b){return a.n-b.n});
 if(DL.length)low+='<div class="x4-h"><b>곧 끝나는 AI 혜택</b><a href="/deals/">혜택 전체 →</a></div><div class="x4-box x4-cal">'+DL.slice(0,3).map(function(x){return'<div data-href="/deals/"><div class="tx"><b>🎁 '+E(x.t)+'</b><small>'+E(x.w)+'</small></div><span class="x4-dd'+(x.n<=7?" hot":"")+'">'+ddt(x.n)+'</span></div>'}).join("")+'</div>';
-if(D.pros&&D.pros.length)low+='<div class="x4-h"><b>AI 고수들</b><a data-go="pro">조합 따라하기 →</a></div><div class="x4-pros">'+D.pros.map(function(p){return'<div data-go="pro"><div class="x4-av">'+E(ini(p[1]))+'</div><b>'+E(p[1])+'</b><small>'+E(String(p[2]).split(" ")[0])+'</small></div>'}).join("")+'</div>';
+if(D.pros&&D.pros.length)low+='<div class="x4-h"><b>AI 고수들</b><a data-go="pro">조합 따라하기 →</a></div><div class="x4-pros">'+D.pros.map(function(p){return'<div data-go="pro"><div class="x4-av">'+avh(p)+'</div><b>'+E(p[1])+'</b><small>'+E(String(p[2]).split(" ")[0])+'</small></div>'}).join("")+'</div>';
 var secs=[].slice.call(el.querySelectorAll(".apd-sec")),pin=secs.filter(function(s){return/^AI 대가들/.test(s.textContent)})[0];
 secs.forEach(function(x){if(/^오늘의 AI 뉴스/.test(x.textContent)&&document.documentElement.classList.contains("apmode")){x.style.display="none";var y=x.nextElementSibling;if(y)y.style.display="none"}});if(pin){var nx=pin.nextElementSibling;pin.style.display="none";if(nx&&nx.classList.contains("apd-row"))nx.style.display="none";pin.insertAdjacentHTML("beforebegin",low)}else el.insertAdjacentHTML("beforeend",low);
 var tk=(R?R[4]:Object.keys(D.tasks)).filter(function(k){return D.tasks[k]}).slice(0,10);
@@ -133,11 +179,12 @@ var T=[];try{T=JSON.parse(L("am_trk")||"[]")}catch(e){}var p=D.pros[0],pick=D.pr
 var jobs=(D.roles||[]).map(function(r){var seen={},a=[];r[4].slice(0,4).forEach(function(k){(D.tt[k]||[]).slice(0,3).forEach(function(s){if(!seen[s]&&D.ai[s]&&a.length<4){seen[s]=1;a.push(s)}})});return[r,a]}).filter(function(x){return x[1].length>=3});
 var my=L("am_app_role");jobs.sort(function(a,b){return(b[0][0]==my)-(a[0][0]==my)});
 var h='<div id="x4trk"><div class="x4-trk"><b>AI 고수의 조합을<br>그대로 따라할 수 있다면?</b><p>고수들이 인터뷰 · 영상 · 글에서 직접 밝힌 AI 조합을 보고, 버튼 한 번으로 따라 담아요. 말한 시점 뒤 바뀌었을 수 있어요</p></div>'
-+'<div class="x4-feat" data-go="pro"><div class="r"><div class="x4-av">'+E(ini(pick[1]))+'</div><div><b>'+E(pick[1])+'</b><small>'+E(pick[2])+'</small></div></div><div class="c">'+pick[5].map(function(it){return'<span>'+E(nm(it[0]))+'</span>'}).join("")+'</div><p>'+E(pick[1])+'은(는) 일마다 어떤 AI를 고를까요? 아래에서 출처와 함께 확인하세요</p></div>'
++'<div class="x4-feat" data-go="pro"><div class="r"><div class="x4-av">'+avh(pick)+'</div><div><b>'+E(pick[1])+'</b><small>'+E(pick[2])+'</small></div></div><div class="c">'+pick[5].map(function(it){return'<span>'+E(nm(it[0]))+'</span>'}).join("")+'</div><p>'+E(pick[1])+'은(는) 일마다 어떤 AI를 고를까요? 아래에서 출처와 함께 확인하세요</p></div>'
 +'<button class="x4-cta" type="button" data-x4trk="'+E(pick[0])+'">⭐ '+E(pick[1])+' 조합 따라하기</button>'
-+(jobs.length?'<div class="x4-h"><b>직업별 추천 조합</b><em>AI만렙 편집</em></div><div class="x4-jobs">'+jobs.map(function(x){return'<div><b>'+E(x[0][2]||"")+' '+E(x[0][1])+'</b><p>'+x[1].map(function(s){return E(nm(s))}).join(" · ")+'</p><button type="button" data-x4use="'+x[1].join(",")+'">+ 내 AI에 담기</button></div>'}).join("")+'</div>':"")
++(jobs.length?'<div class="x4-h"><b>직업별 추천 조합</b><em>AI만렙 편집</em></div><div class="x4-jobs">'+jobs.map(function(x){return'<div><b>'+E(x[0][2]||"")+' '+E(x[0][1])+'</b><p>'+x[1].map(function(s){return'<span>'+E(nm(s))+'</span>'}).join(" · ")+'</p><button type="button" data-x4use="'+x[1].join(",")+'">+ 내 AI에 담기</button></div>'}).join("")+'</div>':"")
 +'<div class="x4-h"><b>고수들이 밝힌 AI 조합</b><em>출처 확인</em></div></div>';
 var ap=G("appro");if(ap)ap.insertAdjacentHTML("beforebegin",h);
+[].forEach.call(document.querySelectorAll("#appro .apc"),function(c,i){var p=D.pros[i],h=c.querySelector("h3");if(p&&h&&!h.querySelector(".x4-av")){h.insertAdjacentHTML("afterbegin",'<span class="x4-av x4-avs">'+avh(p)+'</span>');h.classList.add("x4-h3")}});var cap=G("x4cap");if(!cap&&ap)ap.insertAdjacentHTML("afterend",'<p id="x4cap" class="small" style="color:var(--x-mute);margin-top:8px">인물 그림은 특징을 살려 그린 캐리커처예요. 실제 사진이 아니에요.</p>');
 [].forEach.call(document.querySelectorAll("#appro [data-pick]"),function(b,i){var id=(D.pros[i]||[])[0];b.dataset.x4id=id||"";if(T.indexOf(id)>=0){b.textContent="✓ 따라하는 중 · 내 AI에서 보기";b.classList.add("on")}else b.textContent="⭐ 이 조합 따라하기"})}
 document.addEventListener("click",function(e){var t=e.target.closest("[data-pick]");if(t&&t.dataset.x4id){var T=[];try{T=JSON.parse(L("am_trk")||"[]")}catch(x){}if(T.indexOf(t.dataset.x4id)<0){T.push(t.dataset.x4id);L("am_trk",JSON.stringify(T))}}
 var c=e.target.closest("[data-x4trk]");if(c){var b=document.querySelector('#appro [data-x4id="'+c.dataset.x4trk+'"]');if(b){b.click();b.scrollIntoView({block:"center",behavior:"smooth"})}c.textContent="✓ 따라하는 중이에요";return}
