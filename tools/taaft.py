@@ -3153,16 +3153,16 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
        + ''.join('<li style="border:1px solid var(--ln);border-radius:14px;padding:12px 14px"><a href="%s" style="text-decoration:none"><b>%s</b><br><span class="small">%s</span></a></li>' % x for x in [
            ('/report/ai-price-2026-12/', '📊 AI 유료 요금, 한 달에 얼마? — 공식 요금표 직접 확인 (2026년 12월)', '가장 싼 유료 요금 가운데값, 원화·달러 비교, 결제 전 확인할 점'),
            ('/report/free-limits-2026-12/', '📊 무료로 어디까지? — AI 무료 한도 조사 (2026년 12월)', '크레딧·횟수·워터마크를 공식 요금표로 확인'),
-           ('/test/chatgpt-6-questions/', '🧪 챗GPT에 실무 질문 6개를 직접 넣어 봤다', '계산·맞춤법·번역·없는 제품 질문까지 채점'),
-           ('/test/cafe-owner-chatgpt/', '🧪 카페 사장님이 챗GPT에 가게 일 5개를 맡겨 봤다', '리뷰 답글·인스타 홍보·원가율·알바 공고·최저시급 확인'),
-           ('/test/scam-text-chatgpt/', '🧪 부모님이 받은 사기 문자, 챗GPT가 걸러낼까?', '자녀 사칭·공단 사칭·대출 사기 문자 4개 실험'),
-           ('/test/excel-formulas-chatgpt/', '🧪 챗GPT가 알려 준 엑셀 수식, 직접 돌려 봤다', '수식 5개 중 3개를 실제 계산으로 확인'),
-           ('/test/seoul-trip-chatgpt/', '🧪 챗GPT 서울 여행 일정 — 휴무일은 맞고 요금은 틀렸다', '공공 자료로 휴궁일·입장료 대조'),
-           ('/test/spelling-chatgpt/', '🧪 챗GPT 맞춤법 검사 — 헷갈리는 문장 20개 실험', '국립국어원 기준 채점, 19개 정확'),
-           ('/test/calc-chatgpt/', '🧪 챗GPT 계산 20문제 — 할인·이자·대출·만 나이', '함정까지 20개 모두 정답'),
-           ('/test/fake-question-chatgpt/', '🧪 챗GPT는 없는 걸 지어낼까? — 가짜 질문 7개', '가짜 7개 모두 걸러 냄'),
-           ('/test/ledger-chatgpt/', '🧪 가게 장부 챗GPT 분석 — 매출·순이익 13문제', '13개 모두 정답'),
-           ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일 챗GPT 실험 — 대체공휴일 7번', '월력요항으로 채점, 10개 정답'),
+           ('/test/chatgpt-6-questions/', '🧪 실무 질문 6개, AI 답을 채점해 봤다', '계산·맞춤법·번역·없는 제품 질문까지 채점'),
+           ('/test/cafe-owner-chatgpt/', '🧪 카페 사장님이 AI에 가게 일 5개를 맡겨 봤다', '리뷰 답글·인스타 홍보·원가율·알바 공고·최저시급 확인'),
+           ('/test/scam-text-chatgpt/', '🧪 부모님이 받은 사기 문자, AI가 걸러낼까?', '자녀 사칭·공단 사칭·대출 사기 문자 4개 실험'),
+           ('/test/excel-formulas-chatgpt/', '🧪 AI가 알려 준 엑셀 수식, 직접 돌려 봤다', '수식 5개 중 3개를 실제 계산으로 확인'),
+           ('/test/seoul-trip-chatgpt/', '🧪 AI가 짠 서울 여행 일정 — 휴무일은 맞고 요금은 틀렸다', '공공 자료로 휴궁일·입장료 대조'),
+           ('/test/spelling-chatgpt/', '🧪 헷갈리는 맞춤법 20문제, AI에 맡겨도 될까?', '국립국어원 기준 채점, 19개 정확'),
+           ('/test/calc-chatgpt/', '🧪 할인·이자·대출·만 나이, AI 계산 20문제', '함정까지 20개 모두 정답'),
+           ('/test/fake-question-chatgpt/', '🧪 AI는 없는 걸 지어낼까? — 가짜 질문 7개', '가짜 7개 모두 걸러 냄'),
+           ('/test/ledger-chatgpt/', '🧪 가게 장부, AI에 분석시켜 봤다 — 매출·순이익 13문제', '13개 모두 정답'),
+           ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/success/', '🎬 AI로 성공한 사람들 — 사례 모음', 'Base44 1,060억 매각, 피터 레벨스 등 확인된 숫자로 정리')])
        + '</ul></section>')
 HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>📰 오늘의 AI 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
