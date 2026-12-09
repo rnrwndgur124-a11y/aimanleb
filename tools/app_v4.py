@@ -183,7 +183,7 @@ var T=[];try{T=JSON.parse(L("am_trk")||"[]")}catch(e){}
 var h='<div id="x4trk"><div class="x4-trk"><b>부자들의 AI 포트폴리오</b><p>누가, 어떤 AI를, 어디에 쓰는지</p></div>'
 +D.pros.map(function(p){var on=T.indexOf(p[0])>=0;return'<div class="x4-pc"><div class="hd"><div class="x4-av">'+avh(p)+'</div><div class="nm"><b>'+E(p[1])+'</b><small>'+E(p[2])+'</small></div></div>'
 +'<p class="ds">'+E(p[4])+'</p>'
-+'<div class="ls">'+p[5].map(function(it){return'<div class="it" data-room="'+it[0]+'"><b>'+E(nm(it[0]))+'</b><span>'+E(it[1])+'</span></div>'}).join("")+'</div>'
++'<div class="ls">'+p[5].filter(function(it){return!/빠짐|안내서|출처|\d{4}년/.test(it[1])}).map(function(it){return'<div class="it" data-room="'+it[0]+'"><b>'+E(nm(it[0]))+'</b><span>'+E(it[1])+'</span></div>'}).join("")+'</div>'
 +'<div class="ft"><button type="button" class="x4-fl'+(on?' on':'')+'" data-x4pk="'+E(p[0])+'">'+(on?"✓ 따라하는 중":"⭐ 이 조합 따라하기")+'</button></div></div>'}).join("")
 +'</div>';
 var bk=v.querySelector(".apback");(bk||h2||v.firstChild).insertAdjacentHTML("afterend",h)}
