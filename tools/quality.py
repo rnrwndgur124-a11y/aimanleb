@@ -22,6 +22,8 @@ WHITE = {'', 'about', 'contact', 'privacy', 'terms'}
 # 12/9 저녁 회장님 「무조건 통과」 + 챗GPT 토론: 같은 틀 페이지는 심사 기간에 고유 글이 많은 것만 검색에 남긴다.
 # 섹션별 상한(고유 글 많은 순, /tool/은 직접 쓴 「처음 써 보기」 안내가 있는 AI 우선). 승인 뒤에도 바로 풀지 않는다.
 CAPS = {'tool': 200, 'task': 50, 'for': 40}
+# 12/9 애드센스 조사(구글 도움말·운영자 후기): 로그인해야 쓰는 도구·앱 화면에는 광고를 넣지 않는다(검색 노출은 유지)
+NOADS = {'app', 'vs'}
 SKIP = ('./.git', './assets', './og', './node_modules', './_src', './backup')
 QG = '<meta name="robots" content="noindex,follow" data-qg="1">'
 ADS = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+"[^>]*></script>')
@@ -114,6 +116,10 @@ def main(root='.'):
     for f, (top, uniq, mn, has_qg) in dec.items():
         s = pages[f][0]
         parts = f.split('/')
+        if top in NOADS and len(parts) == 3:
+            if ADS.search(s):
+                open(f, 'w', encoding='utf-8').write(ADS.sub(ADS_KEEP, s))
+            continue
         if uniq < mn and not has_qg:
             s2 = ADS.sub(ADS_KEEP, s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + QG, 1))
             if s2 != s:

@@ -323,10 +323,10 @@ RATE = ('<div class="rt" id="rt" data-s="%s"><h2>⭐ 이용자 별점</h2><div c
         'bs.forEach(function(b){b.onmouseenter=function(){if(!mine)mark(+b.dataset.v)};b.onclick=function(){if(mine)return;var v=+b.dataset.v;fetch(B+"/"+uid()+".json",{method:"PUT",body:String(v)}).then(function(r){'
         'mine=v;try{localStorage.setItem(K,v)}catch(e){}mark(v);R.querySelector(".rtm").textContent=r.ok?"평가 고마워요! ("+v+"점)":"이미 평가하셨어요";load()})}});R.querySelector(".rtb").onmouseleave=function(){mark(mine)};load()})();</script>'
         '<details class="rv" id="rv" data-s="%s" style="margin:14px 0"><summary style="cursor:pointer;font-weight:800;font-size:17px">✍️ 써 보셨나요? 한 줄 후기 남기기</summary><div class="rvl"></div>'
-        '<p class="small" style="margin:6px 0">직접 써 보셨다면 한 줄 남겨 주세요. 무엇에 써 봤는지 · 좋았던 점 · 아쉬운 점을 적어 주시면 다른 분께 큰 도움이 돼요. (익명 · 한 번만 · 운영자가 확인한 뒤 올라가요)</p>'
+        '<p class="small" style="margin:6px 0">익명 · 한 번만 · 운영자 확인 후 공개</p>'
         '<textarea class="rvt" maxlength="300" rows="3" placeholder="예) 블로그 글 초안 쓸 때 써 봤어요. 한국어는 자연스러운데 긴 글은 끊겨서 나눠서 요청해야 했어요." style="width:100%%;box-sizing:border-box;border:1px solid #ccd;border-radius:10px;padding:8px;font-size:15px"></textarea>'
         '<p><button type="button" class="cta g rvb">후기 보내기</button> <span class="small rvm" style="color:#5b4cf0"></span></p>'
-        '<p class="small" style="color:#888">개인정보 · 광고 · 욕설 · 다른 사람 비방은 올라가지 않아요.</p></details>'
+        '</details>'
         '<script>(function(){var R=document.getElementById("rv");if(!R)return;var s=R.dataset.s,K="am_rv_"+s,B="https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/rv/"+s,m=R.querySelector(".rvm"),b=R.querySelector(".rvb"),t=R.querySelector(".rvt");'
         'function uid(){var u;try{u=localStorage.getItem("tw_uid");if(!u){u="u"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("tw_uid",u)}}catch(e){u="u"+Math.random().toString(36).slice(2,14)}return u}'
         'try{if(localStorage.getItem(K)){t.style.display="none";b.style.display="none";m.textContent="후기 고마워요! 확인 후 올라가요."}}catch(e){}'
@@ -571,7 +571,7 @@ def side(t, sims, vsl):
         h += '</div>'
     if vsl:
         h += '<div class="sbx"><h3>나란히 비교</h3><p>' + ''.join(vsl[:4]) + '</p></div>'
-    h += '<div class="sbx nl"><h3>📮 이번 주 AI 소식 3줄</h3><p class="small">새로 나온 AI · 요금 변경 · 무료 혜택을 한 번에.</p><a class="cta g" href="/newsletter/">구독하기</a></div>'
+    pass  # 12/9 애드센스: AI 상세 페이지마다 반복되던 뉴스레터 칸 제거(반복 문구 줄이기)
     return h + '</aside>'
 THCSS = ('<style>.th3{display:flex;gap:16px;align-items:flex-start;margin:4px 0 14px}.th3>.ic,.tps li .ic{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}.th3>.ic{width:72px;height:72px;border-radius:18px;flex:none;font-size:30px}'
          '.th3 .thm{flex:1;min-width:0}.th3 h1{margin:0 0 4px;font-size:32px;line-height:1.2;overflow-wrap:anywhere}.th3 .thd{margin:0 0 8px;font-size:17px;color:#333}'
@@ -3618,3 +3618,12 @@ if _hx is not None:
     _hx.append(_BS('<div hidden aria-hidden="true"><form id="cf"><input id="cin"><button id="cbtn" type="button"></button></form><div id="clog"></div></div>', 'html.parser'))
     open('index.html', 'w', encoding='utf-8').write(str(_b))
 print('home trimmed', _rm)
+
+# 12/9 애드센스 조사: 앱 화면(/app/)은 광고 없이(앱 화면은 회장님 지시 없이 내용 변경 안 함 — 광고 코드만 뺌)
+_ap = 'app/index.html'
+if os.path.exists(_ap):
+    _as = open(_ap, encoding='utf-8').read()
+    _as2 = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+"[^>]*></script>', '<!--ads-off-qg-->', _as)
+    if _as2 != _as:
+        open(_ap, 'w', encoding='utf-8').write(_as2)
+    print('app ads off', _as2 != _as)
