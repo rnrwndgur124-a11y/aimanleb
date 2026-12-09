@@ -40,7 +40,7 @@ json.dump(_APP, open('assets/app.json', 'w', encoding='utf-8'), ensure_ascii=Fal
 json.dump({
     'name': 'AI만렙 — 내가 쓸 AI 찾기', 'short_name': 'AI만렙',
     'description': '내 직업·할 일에 맞는 AI 찾기, 바로 쓰는 요청문, 오늘의 AI 뉴스',
-    'start_url': '/app/?src=pwa', 'scope': '/', 'display': 'standalone', 'background_color': '#0b0d12', 'theme_color': '#0b0d12', 'lang': 'ko',
+    'start_url': '/app/?src=pwa', 'scope': '/', 'display': 'standalone', 'background_color': '#10131b', 'theme_color': '#10131b', 'lang': 'ko',
     'icons': [{'src': '/assets/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'}, {'src': '/assets/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
     'shortcuts': [{'name': 'AI 찾기', 'url': '/app/#find'}, {'name': 'AI 뉴스', 'url': '/app/#news'}],
 }, open('app/manifest.webmanifest', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
