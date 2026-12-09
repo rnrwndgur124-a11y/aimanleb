@@ -250,3 +250,5 @@ var iv=setInterval(function(){if(A()&&A().D){clearInterval(iv);var on=document.q
 _ap_body = _ap_d_css + _ap_body + _ap_tab + _ap_d_js
 exec(open(os.path.join(HERE, 'app_v3.py'), encoding='utf-8').read())
 _ap_body = _ap_v3_head + _ap_body + _ap_v3
+exec(open(os.path.join(HERE, 'app_v4.py'), encoding='utf-8').read())
+_ap_body = _ap_body + _ap_v4

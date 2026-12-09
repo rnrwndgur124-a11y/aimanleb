@@ -28,6 +28,10 @@ _APP = {
     'pl': {k: plans_for(k) for k in list(PRICE) + list(PLAN_ALIAS) if k in _ap_T and plans_for(k)},
     'nw': [[t['s'], t['n'].split(' (')[0], t['add'], t['tasks'][:6], t['d'][:50]] for t in sorted([t for t in LIVE if t.get('add')], key=lambda t: t['add'], reverse=True)[:60]],
     'rv': {k: v for k, v in REVIEWS.items() if v},
+    'ev': [[e[0], e[1], e[2], e[8]] for e in sorted([e for e in EVENTS if e[1] >= TODAY], key=lambda e: e[0])[:12]],
+    'dl': [[d[0], d[1][:40], d[3]] for d in DEALS if d[3] and d[3][:10] >= TODAY][:12],
+    'st': {'n': len(LIVE), 'f': len([t for t in LIVE if t['fr'] in ('Y', 'L')]), 'k': len([t for t in LIVE if t['ko'] == 'Y']),
+           'd': [len([t for t in LIVE if t.get('add') == (TODAY_D - datetime.timedelta(days=i)).isoformat()]) for i in range(13, -1, -1)]},
     'news': [{'t': n.get('title', ''), 'b': n.get('body', ''), 'w': n.get('why', ''), 'd': n.get('date', ''), 's': n.get('src', ''), 'u': n.get('url', ''), 'c': n.get('cat', '')}
              for n in json.load(open('news/items.json', encoding='utf-8'))[:12]],
 }
@@ -36,7 +40,7 @@ json.dump(_APP, open('assets/app.json', 'w', encoding='utf-8'), ensure_ascii=Fal
 json.dump({
     'name': 'AI만렙 — 내가 쓸 AI 찾기', 'short_name': 'AI만렙',
     'description': '내 직업·할 일에 맞는 AI 찾기, 바로 쓰는 요청문, 오늘의 AI 뉴스',
-    'start_url': '/app/?src=pwa', 'scope': '/', 'display': 'standalone', 'background_color': '#ffffff', 'theme_color': '#5b4cf0', 'lang': 'ko',
+    'start_url': '/app/?src=pwa', 'scope': '/', 'display': 'standalone', 'background_color': '#0b0d12', 'theme_color': '#0b0d12', 'lang': 'ko',
     'icons': [{'src': '/assets/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'}, {'src': '/assets/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
     'shortcuts': [{'name': 'AI 찾기', 'url': '/app/#find'}, {'name': 'AI 뉴스', 'url': '/app/#news'}],
 }, open('app/manifest.webmanifest', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

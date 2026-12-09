@@ -3,7 +3,7 @@
 # - 색: 짙은 남색 + 샴페인 골드 포인트, 흰 카드에 부드러운 그림자
 # - 「이 앱은 이렇게 만들어요」·자주 묻는 질문은 더보기 탭으로 옮긴다(내용은 그대로)
 _ap_v3_head = ('<script>(function(){try{var m=matchMedia("(max-width: 820px)").matches||matchMedia("(display-mode: standalone)").matches'
-               '||/[?&]src=(twa|pwa|app)/.test(location.search);if(m)document.documentElement.classList.add("apmode")}catch(e){}})();</script>')
+               '||/[?&]src=(twa|pwa|app)/.test(location.search);if(m){document.documentElement.classList.add("apmode");var tc=document.querySelector(\'meta[name="theme-color"]\');if(tc)tc.setAttribute("content","#0b0d12")}}catch(e){}})();</script>')
 
 _ap_v3_css = '''<style>
 .ap{--navy:#0b1220;--navy2:#1b2440;--gold:#c9a24b;--gold2:#f1d48b;--bg:#f3f4f7;--card:#fff;--sh:0 1px 2px rgba(11,18,32,.04),0 10px 28px rgba(11,18,32,.07)}
@@ -56,6 +56,48 @@ html.apmode .apbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:60;h
 .apbar button i{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px #fff;display:none}
 .apbar button i.on{display:block}
 html.apmode #v-home>p:first-child{display:none}.ap .apd-quick{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:16px;margin:0 0 12px}.ap .apd-quick b{display:block;font-size:16px;color:var(--navy)}.ap .apd-quick span{display:block;font-size:13px;color:#6b7280;margin:4px 0 10px}.ap .apd-quick button{border:1px solid #e4e6ec;background:#fff;border-radius:99px;padding:9px 13px;margin:0 6px 8px 0;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;min-height:40px}.ap .apd-quick button:disabled{background:#0b1220;color:#f1d48b;border-color:#0b1220}.ap .aps input{border:1px solid #e9eaef!important;border-radius:16px!important;box-shadow:var(--sh);min-height:52px;font-size:16px!important;padding:12px 16px!important;background:#fff}.ap .apchips button{background:#fff;border:1px solid #e9eaef;border-radius:99px;font-weight:600;color:var(--navy)}.apqx h3{font-size:18px;font-weight:800;color:#0b1220;margin:26px 2px 10px;letter-spacing:-.02em}.apqx .tg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.apqx .tg button{text-align:left;background:#fff;border:0;border-radius:16px;box-shadow:0 1px 2px rgba(11,18,32,.04),0 10px 28px rgba(11,18,32,.07);padding:14px;cursor:pointer;min-height:72px;color:#0b1220;font-weight:700;font-size:14.5px;line-height:1.35}.apqx .tg button small{display:block;margin-top:6px;font-size:12px;font-weight:800;color:#c9a24b}.ap .aptq{display:block;cursor:pointer;background:linear-gradient(135deg,#fffaf0,#fff);border:1px solid #f1e3bf;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(11,18,32,.04),0 10px 28px rgba(11,18,32,.06)}.ap .aptq span{display:block;font-size:12px;font-weight:800;color:#a8812f;letter-spacing:.01em}.ap .aptq b{display:block;font-size:17px;color:#0b1220;margin:6px 0 8px;line-height:1.4;letter-spacing:-.02em}.ap .aptq em{font-style:normal;font-size:13.5px;font-weight:700;color:#0b1220}.ap .amcc{background:#fff!important;border:0!important;border-radius:18px!important;padding:16px!important;box-shadow:0 1px 2px rgba(11,18,32,.04),0 10px 28px rgba(11,18,32,.07)}.ap .amcc:hover{box-shadow:0 1px 2px rgba(11,18,32,.06),0 14px 34px rgba(11,18,32,.12)}.ap .amcc b{color:#0b1220;font-size:16.5px;letter-spacing:-.02em}.ap .amcc .k{opacity:1;color:#a8812f;font-weight:700}.ap .amcc .p{color:#475069;opacity:1}html.apmode body:has(#v-onb.on) .aptab{display:none!important}.ap .aponb{border-radius:24px;padding:22px;margin:4px 0 18px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(201,162,75,.32) 0%,rgba(201,162,75,0) 46%),linear-gradient(160deg,#0b1220 0%,#141b2e 55%,#1f2948 100%);box-shadow:0 18px 40px rgba(11,18,32,.28)}.ap .aponb small{display:block;color:#f1d48b;font-weight:800;font-size:12.5px;letter-spacing:.02em}.ap .aponb b{display:block;font-size:25px;line-height:1.3;letter-spacing:-.03em;margin:8px 0 14px}.ap .aponb ul{list-style:none;margin:0;padding:0}.ap .aponb li{font-size:14.5px;color:rgba(255,255,255,.82);margin:7px 0;padding-left:24px;position:relative}.ap .aponb li:before{content:"✓";position:absolute;left:0;color:#f1d48b;font-weight:900}.ap #apoc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ap #apoc button{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:12px;min-height:60px;font-weight:700;font-size:14.5px;color:#0b1220;box-shadow:0 1px 2px rgba(11,18,32,.04),0 8px 20px rgba(11,18,32,.06);margin:0;cursor:pointer;line-height:1.3}.ap #apoc button i{font-style:normal;font-size:22px;flex:none}.ap #apskip{margin-top:10px}#apinfo{margin-top:22px}#apinfo h2{font-size:18px}
+
+/* ===== 다크 테마 (앱 모드) — 회장님 12/9 11:08 「더리치처럼 어두운 게 가시성 좋다」 ===== */
+html.apmode,html.apmode body{background:#0b0d12!important;color:#e7e9ee;color-scheme:dark}
+html.apmode .ap{--card:#151821;--line2:rgba(255,255,255,.07);--sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.35);color:#e7e9ee}
+html.apmode .ap h1,html.apmode .ap h2,html.apmode .ap h3,html.apmode .ap b,html.apmode .ap strong{color:#f4f5f8}
+html.apmode .ap p,html.apmode .ap li,html.apmode .ap .small,html.apmode .ap .m,html.apmode .ap small{color:#a7aebc}
+html.apmode .ap a{color:#f1d48b}
+html.apmode .ap [style*="color:#666"],html.apmode .ap [style*="color:#6b7280"],html.apmode .ap [style*="color:#9ca3af"],html.apmode .ap [style*="color: #666"]{color:#9aa3b2!important}
+html.apmode .ap [style*="color:#111827"],html.apmode .ap [style*="color:#0b1220"],html.apmode .ap [style*="color:#1f2937"]{color:#f4f5f8!important}
+html.apmode .ap .apc,html.apmode .ap .apd-list,html.apmode .ap .apd-card,html.apmode .ap .apd-search,html.apmode .ap .apd-quick,html.apmode .ap .amrq,html.apmode .ap .amup,html.apmode .ap .amcc,html.apmode .apqx .tg button,html.apmode .ap #apoc button{background:#151821!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:none!important;color:#e7e9ee!important}
+html.apmode .ap .apd-li{border-bottom-color:rgba(255,255,255,.06)!important}
+html.apmode .ap .apd-li span,html.apmode .ap .apd-card .n,html.apmode .apqx .tg button{color:#f4f5f8}
+html.apmode .ap .apd-card .m,html.apmode .ap .apd-card .t{color:#a7aebc}
+html.apmode .ap .apd-sec b{color:#f4f5f8}html.apmode .ap .apd-sec a{color:#8b93a3}
+html.apmode .ap .apd-hero{border:1px solid rgba(241,212,139,.16)!important;box-shadow:0 18px 44px rgba(0,0,0,.45)!important}
+html.apmode .ap .apb{background:linear-gradient(90deg,#f1d48b,#c9a24b)!important;color:#15110a!important;border:0!important}
+html.apmode .ap .apb.g,html.apmode .ap .amrb.g{background:#1d212b!important;color:#f4f5f8!important;border:1px solid rgba(255,255,255,.08)!important}
+html.apmode .ap .amrb:not(.g){background:linear-gradient(90deg,#f1d48b,#c9a24b)!important;color:#15110a!important}
+html.apmode .ap .apback{background:#151821;color:#c9ced8;box-shadow:none;border:1px solid rgba(255,255,255,.06)}
+html.apmode .ap input,html.apmode .ap select,html.apmode .ap textarea,html.apmode .ap .aps input,html.apmode .ap .amrs,html.apmode .ap .amrd input,html.apmode .ap .amrd select{background:#151821!important;color:#f4f5f8!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:none!important}
+html.apmode .ap input::placeholder,html.apmode .ap textarea::placeholder{color:#6f7787}
+html.apmode .ap .apchips button,html.apmode .ap .aptabs button{background:#151821!important;color:#e7e9ee!important;border:1px solid rgba(255,255,255,.08)!important}
+html.apmode .ap .aptabs button.on{background:#f1d48b!important;color:#15110a!important}
+html.apmode .ap .apd-quick button{background:#1d212b;color:#f4f5f8;border-color:rgba(255,255,255,.08)}
+html.apmode .ap .apd-quick button:disabled{background:#f1d48b;color:#15110a}
+html.apmode .ap [style*="#fffbeb"]{background:rgba(201,162,75,.10)!important;border-color:rgba(201,162,75,.30)!important}
+html.apmode .ap [style*="#fffbeb"] b,html.apmode .ap [style*="color:#92400e"]{color:#f1d48b!important}
+html.apmode .ap [style*="color:#78350f"]{color:#d9c48f!important}
+html.apmode .ap .apdue{background:rgba(234,88,12,.12);border-color:rgba(251,146,60,.35)}html.apmode .ap .apdue b{color:#fdba74}html.apmode .ap .apdue span{color:#fbbf77}
+html.apmode .ap .aptq{background:linear-gradient(135deg,rgba(201,162,75,.14),rgba(201,162,75,.04));border:1px solid rgba(201,162,75,.30);box-shadow:none}
+html.apmode .ap .aptq b,html.apmode .ap .aptq em{color:#f4f5f8}html.apmode .ap .aptq span{color:#f1d48b}
+html.apmode .ap .amrn{color:#c9ced8}html.apmode .ap .amrn b{color:#f4f5f8}html.apmode .ap .amrn a{color:#f1d48b}
+html.apmode .ap .amrn .dd{background:rgba(241,212,139,.14);color:#f1d48b}html.apmode .ap .amrn .dd.hot{background:rgba(248,113,113,.16);color:#fca5a5}
+html.apmode .ap .amup .r{border-bottom-color:rgba(255,255,255,.06)}html.apmode .ap .amup .r .n,html.apmode .ap .amup .r .w b{color:#f4f5f8}html.apmode .ap .amup .r .w{color:#a7aebc}
+html.apmode .ap .amr{background:rgba(255,255,255,.03)!important;border-color:rgba(255,255,255,.07)!important}
+html.apmode .ap .apnew{background:#f1d48b;color:#15110a}
+html.apmode .aptab{background:rgba(11,13,18,.94)!important;border-top:1px solid rgba(255,255,255,.06)!important}
+html.apmode .aptab button{color:#6f7787!important}html.apmode .aptab button.on{color:#f1d48b!important}html.apmode .aptab button.on svg{stroke:#f1d48b}
+html.apmode .apbar{background:rgba(11,13,18,.88);border-bottom:1px solid rgba(255,255,255,.05)}
+html.apmode .apbar .lg{color:#f4f5f8}html.apmode .apbar button{background:#151821;color:#f4f5f8;box-shadow:none;border:1px solid rgba(255,255,255,.06)}
+html.apmode .apbar button i{box-shadow:0 0 0 2px #151821}
+html.apmode .ap details,html.apmode .ap summary{color:#c9ced8}
 </style>'''
 
 _ap_v3_html = ('<div class="apbar" role="banner"><div class="lg"><img src="/assets/logo.svg" alt="" width="28" height="28">AI만렙<small>앱</small></div>'

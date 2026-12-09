@@ -1,0 +1,210 @@
+# 앱 v4: 금융 앱 홈 구성을 AI로 옮긴 층 (홈 지수·일정·혜택, 고수 조합 따라하기, 내 AI 지갑, 채팅방 태그, 소식 피드, 더보기 묶음, 떠 있는 탭바)
+_ap_v4_css = ('<style>'
+ '.ap{--x-card:#fff;--x-ink:#111827;--x-mute:#6b7280;--x-line:#e5e7eb;--x-soft:#f5f6fa;--x-gold:#b8892f;--x-gold2:#f1d48b}'
+ 'html.apmode .ap{--x-card:#151821;--x-ink:#f4f5f8;--x-mute:#9aa3b2;--x-line:rgba(255,255,255,.07);--x-soft:#1b1f29;--x-gold:#f1d48b;--x-gold2:#c9a24b}'
+ '.x4-hi{margin:2px 0 10px}.x4-hi b{display:block;font-size:22px;letter-spacing:-.03em;color:var(--x-ink)}.x4-hi span{font-size:13px;color:var(--x-mute)}'
+ '.x4-tick{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--x-line);background:var(--x-card);border-radius:14px;padding:11px 14px;margin:0 0 12px;cursor:pointer;text-align:left;overflow:hidden}'
+ '.x4-tick i{font-style:normal}.x4-tick span{flex:1;font-size:14px;color:var(--x-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s}'
+ '.x4-tiles{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px}.x4-tiles::-webkit-scrollbar{display:none}'
+ '.x4-tiles a,.x4-tiles button{flex:0 0 76px;height:84px;border-radius:18px;border:1px solid var(--x-line);background:var(--x-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--x-ink);text-decoration:none;cursor:pointer;padding:0}'
+ '.x4-tiles i{font-style:normal;font-size:24px;line-height:1}'
+ '.x4-tiles .g1{background:linear-gradient(140deg,#f6e2a8,#c9a24b);border:0;color:#1a1408}'
+ '.x4-box{border:1px solid var(--x-line);background:var(--x-card);border-radius:18px;padding:14px 16px;margin:0 0 12px}'
+ '.x4-h{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}.x4-h b{font-size:17px;color:var(--x-ink);letter-spacing:-.02em}.x4-h a,.x4-h em{font-size:12.5px;color:var(--x-mute);font-style:normal;text-decoration:none;cursor:pointer}'
+ '.x4-sum div{display:flex;gap:10px;padding:8px 0;cursor:pointer;align-items:flex-start}.x4-sum div+div{border-top:1px solid var(--x-line)}.x4-sum i{font-style:normal;flex:0 0 22px;height:22px;border-radius:7px;background:var(--x-soft);color:var(--x-gold);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}.x4-sum span{font-size:14.5px;line-height:1.45;color:var(--x-ink)}'
+ '.x4-idx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}.x4-idx>div{border:1px solid var(--x-line);background:var(--x-card);border-radius:16px;padding:12px 14px}'
+ '.x4-idx small{display:block;font-size:12px;color:var(--x-mute)}.x4-idx b{display:block;font-size:22px;letter-spacing:-.03em;color:var(--x-ink);margin:4px 0 2px}.x4-idx em{font-style:normal;font-size:12px;color:#16a34a;font-weight:700}.x4-idx svg{display:block;width:100%;height:28px;margin-top:6px}'
+ '.x4-fx{display:flex;justify-content:space-between;align-items:center;gap:10px}.x4-fx b{font-size:16px;color:var(--x-ink)}.x4-fx small{display:block;font-size:11.5px;color:var(--x-mute);margin-top:2px}.x4-fx span{font-size:13px;color:var(--x-gold);font-weight:700;text-align:right}'
+ '.x4-cal>div{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}.x4-cal>div+div{border-top:1px solid var(--x-line)}'
+ '.x4-cal .dt{flex:0 0 46px;text-align:center;border-radius:12px;background:var(--x-soft);padding:6px 0}.x4-cal .dt b{display:block;font-size:16px;color:var(--x-ink)}.x4-cal .dt small{font-size:11px;color:var(--x-mute)}'
+ '.x4-cal .tx{flex:1;min-width:0}.x4-cal .tx b{display:block;font-size:14.5px;color:var(--x-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.x4-cal .tx small{font-size:12px;color:var(--x-mute)}'
+ '.x4-dd{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:99px;padding:4px 9px;background:var(--x-soft);color:var(--x-ink)}.x4-dd.hot{background:#fde68a;color:#7c2d12}html.apmode .x4-dd.hot{background:rgba(241,212,139,.18);color:#f1d48b}'
+ '.x4-pills{display:flex;flex-wrap:wrap;gap:8px}.x4-pills a{border-radius:99px;padding:9px 14px;font-size:13.5px;font-weight:700;text-decoration:none;color:#fff}'
+ '.x4-pros{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px}.x4-pros::-webkit-scrollbar{display:none}.x4-pros div{flex:0 0 82px;text-align:center;cursor:pointer}'
+ '.x4-av{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#1a1408;background:linear-gradient(140deg,#f6e2a8,#c9a24b);box-shadow:0 0 0 2px var(--x-card),0 0 0 4px #c9a24b}'
+ '.x4-pros b{display:block;font-size:12.5px;color:var(--x-ink)}.x4-pros small{font-size:11px;color:var(--x-mute)}'
+ '.x4-fab{display:none;position:fixed;right:16px;bottom:96px;z-index:55;width:58px;height:58px;border-radius:50%;border:2px solid #c9a24b;background:#151821;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}'
+ 'html.apmode .x4-fab{display:flex}html.apmode body:has(#v-onb.on) .x4-fab,html.apmode body:has(#v-find.on) .x4-fab,html.apmode body:has(#v-ai.on) .x4-fab{display:none}'
+ 'html.apmode .aptab{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border-radius:26px!important;border:1px solid rgba(255,255,255,.08)!important;background:rgba(21,24,33,.96)!important;padding:8px 2px 7px!important;box-shadow:0 12px 30px rgba(0,0,0,.5)}'
+ 'html.apmode .aptab button{color:#7b8394!important;font-size:10.5px!important;font-weight:600}html.apmode .aptab button.on{color:#f1d48b!important;font-weight:800}'
+ '.x4-trk{text-align:center;padding:8px 4px 4px}.x4-trk b{display:block;font-size:23px;line-height:1.3;letter-spacing:-.03em;color:var(--x-ink)}.x4-trk p{margin:8px 0 0;font-size:14px;color:var(--x-mute)}'
+ '.x4-feat{border-radius:20px;padding:16px;margin:14px 0;background:linear-gradient(160deg,rgba(201,162,75,.22),rgba(201,162,75,.04));border:1px solid rgba(201,162,75,.4)}'
+ '.x4-feat .r{display:flex;align-items:center;gap:12px}.x4-feat .x4-av{margin:0;width:52px;height:52px;font-size:19px}.x4-feat .r b{font-size:16px;color:var(--x-ink)}.x4-feat .r small{display:block;font-size:12.5px;color:var(--x-mute)}'
+ '.x4-feat .c{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.x4-feat .c span{background:var(--x-card);border:1px solid var(--x-line);border-radius:99px;padding:5px 11px;font-size:13px;color:var(--x-ink);font-weight:600}'
+ '.x4-feat p{margin:8px 0 0;font-size:13px;color:var(--x-mute);text-align:center}'
+ '.x4-cta{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:15.5px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#f6e2a8,#c9a24b);color:#1a1408;margin:8px 0 14px}'
+ '.x4-jobs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px}.x4-jobs::-webkit-scrollbar{display:none}.x4-jobs>div{flex:0 0 70%;border:1px solid var(--x-line);background:var(--x-card);border-radius:16px;padding:14px}'
+ '.x4-jobs b{color:var(--x-ink);font-size:15px}.x4-jobs p{margin:6px 0 10px;font-size:13px;color:var(--x-mute);line-height:1.5}.x4-jobs button{border:1px solid rgba(201,162,75,.5);background:none;color:var(--x-gold);border-radius:99px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}'
+ '.x4-wal{border-radius:22px;padding:18px;margin:6px 0 14px;background:linear-gradient(150deg,#1b1f2b,#0f1218);border:1px solid rgba(241,212,139,.18);color:#e7e9ee}'
+ '.x4-wal .t{display:flex;justify-content:space-between;align-items:center}.x4-wal .t span{font-size:13.5px;color:#a7aebc}.x4-wal .t div{display:flex;gap:6px}'
+ '.x4-wal .t button{border:1px solid rgba(255,255,255,.1);background:#232836;color:#f1d48b;border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:800;cursor:pointer}'
+ '.x4-wal .v{font-size:32px;font-weight:800;letter-spacing:-.03em;color:#fff;margin:10px 0 2px}.x4-wal .s{font-size:13px;color:#a7aebc}'
+ '.x4-wal .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin:14px 0 6px;overflow:hidden}.x4-wal .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f6e2a8,#c9a24b)}'
+ '.x4-wal .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.07);padding:11px 0 0;margin-top:12px;font-size:14px;color:#c9ced8}.x4-wal .row b{color:#fff}'
+ '.x4-wal input{width:120px;background:#232836!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:10px;padding:6px 8px;font-size:14px}'
+ '.x4-tags{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}.x4-tags::-webkit-scrollbar{display:none}.x4-tags button{flex:0 0 auto;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}'
+ '.x4-tags button.on{background:linear-gradient(90deg,#f6e2a8,#c9a24b);color:#1a1408;border-color:transparent}'
+ '.x4-rec{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px}.x4-rec::-webkit-scrollbar{display:none}.x4-rec div{flex:0 0 46%;cursor:pointer}'
+ '.x4-rec .im{height:120px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;margin-bottom:8px}.x4-rec b{display:block;font-size:14.5px;color:var(--x-ink)}.x4-rec small{font-size:12px;color:var(--x-mute)}'
+ '.x4-st{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px}.x4-st::-webkit-scrollbar{display:none}.x4-st button{flex:0 0 66px;border:0;background:none;cursor:pointer;padding:0;color:var(--x-mute);font-size:12px}'
+ '.x4-st i{display:flex;width:60px;height:60px;margin:0 auto 6px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:24px;background:var(--x-card);border:2px solid var(--x-line)}'
+ '.x4-st button.on i{border-color:#c9a24b;box-shadow:0 0 0 3px rgba(201,162,75,.18)}.x4-st button.on{color:var(--x-ink);font-weight:700}'
+ '.x4-fd{border-bottom:1px solid var(--x-line);padding:14px 0 16px}.x4-fd .k{display:inline-block;background:var(--x-soft);color:var(--x-mute);border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:700}'
+ '.x4-fd .w{display:flex;align-items:center;gap:10px;margin:10px 0 8px}.x4-fd .w i{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#1a1408;background:linear-gradient(140deg,#f6e2a8,#c9a24b);font-size:14px}.x4-fd .w b{display:block;font-size:14px;color:var(--x-ink)}.x4-fd .w small{font-size:12px;color:var(--x-mute)}'
+ '.x4-fd h3{margin:4px 0 6px;font-size:16.5px;line-height:1.4;color:var(--x-ink)}.x4-fd p{margin:0;font-size:14.5px;line-height:1.6;color:var(--x-mute)}.x4-fd .cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+ '.x4-fd .mo{border:0;background:none;color:var(--x-mute);font-size:14px;padding:8px 0 0;cursor:pointer}.x4-fd .ex{display:none;margin-top:10px}.x4-fd.open .ex{display:block}.x4-fd.open .cl{display:block}.x4-fd.open .mo{display:none}'
+ '.x4-prof{display:flex;align-items:center;gap:14px;border-radius:20px;padding:16px;background:var(--x-card);border:1px solid var(--x-line);cursor:pointer;margin:4px 0 8px}'
+ '.x4-prof .x4-av{margin:0;width:58px;height:58px;font-size:26px}.x4-prof b{display:block;font-size:17px;color:var(--x-ink)}.x4-prof small{font-size:13px;color:var(--x-mute)}.x4-prof em{margin-left:auto;font-style:normal;color:var(--x-mute);font-size:20px}'
+ '.x4-mg{margin:18px 0 0}.x4-mg>b{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--x-ink);margin:0 0 4px}.x4-mg a,.x4-mg button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:13px 2px;font-size:15.5px;color:var(--x-ink);text-decoration:none;cursor:pointer;text-align:left}'
+ '.x4-mg a:after,.x4-mg button:after{content:"\\203A";color:var(--x-mute);font-size:22px;line-height:1}.x4-mg+.x4-mg{border-top:1px solid var(--x-line);padding-top:14px}'
+ '.x4-new{background:#dc2626;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;margin-left:8px}'
+ '.x4-tip{display:none;font-size:13px;color:var(--x-mute);padding:0 2px 8px}'
+ 'html.apmode .ap .apg button{background:#151821!important;border-color:rgba(255,255,255,.07)!important;color:#a7aebc}html.apmode .ap .apg button b{color:#f4f5f8!important}html.apmode .ap .apg button i{background:rgba(201,162,75,.12)!important;color:#f1d48b!important}'
+ 'html.apmode .ap .apins{background:#151821!important;border:1px solid rgba(255,255,255,.07)!important}html.apmode .ap .apins b{color:#f4f5f8}'
+ 'html.apmode #v-pro>.apback,html.apmode #v-box>.apback,html.apmode #v-com>.apback,html.apmode #v-news>.apback,html.apmode #v-more>.apback,html.apmode #v-pro>p.small,html.apmode #v-box>p.small{display:none!important}'
+ 'html.apmode .ap .x4-mg a{color:var(--x-ink)!important}'
+ '</style>')
+
+_ap_v4_html = ('<button class="x4-fab" type="button" data-go="find" aria-label="이거 해 주는 AI 찾기">'
+ '<svg viewBox="0 0 32 32" width="30" height="30"><path d="M14 5l2.4 6.6L23 14l-6.6 2.4L14 23l-2.4-6.6L5 14l6.6-2.4z" fill="#f1d48b"/><path d="M24 3l1 2.6 2.6 1-2.6 1L24 10l-1-2.4-2.6-1 2.6-1z" fill="#f6c453"/><path d="M8 22l.7 1.8 1.8.7-1.8.7L8 27l-.7-1.8-1.8-.7 1.8-.7z" fill="#fff"/></svg></button>')
+
+_ap_v4_js = r"""<script>(function(){
+function A(){return window.AP}function G(i){return document.getElementById(i)}
+function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function L(k,v){var a=A();if(a&&a.ls)return v===undefined?a.ls(k):a.ls(k,v);try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function nm(s){var D=A().D;return D.ai[s]?D.ai[s][0].split(" (")[0]:s}
+function box(){try{return JSON.parse(L("am_app_box")||"{}")}catch(e){return{}}}
+function won(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
+function today(){var t=new Date();t.setHours(0,0,0,0);return t}
+function pd(s){var p=String(s).slice(0,10).split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+function ddv(d){return Math.round((d-today())/864e5)}
+function ddt(n){return n==0?"오늘":n<0?"진행 중":"D-"+n}
+var WK="일월화수목금토";
+function role(){var my=L("am_app_role")||"";return(A().D.roles||[]).filter(function(r){return r[0]==my})[0]}
+function money(p){p=p||"";if(/^무료/.test(p)||/^0\s*원/.test(p))return[0,0];var q=p.split(" · ").slice(1).join(" · ")||p,m=q.match(/([\d,]+)\s*원\s*\/\s*월/),m2=q.match(/([\d.]+)\s*달러\s*\/\s*월/);if(m)return[+m[1].replace(/,/g,""),0];if(m2)return[0,+m2[1]];return null}
+function tot(){var b=box(),k=0,d=0,n=0,paid=[];Object.keys(b).forEach(function(s){if(!b[s].u)return;n++;var m=money(b[s].p);if(m&&(m[0]||m[1])){k+=m[0];d+=m[1];paid.push(s)}});return{k:k,d:d,n:n,paid:paid,b:b}}
+var FX=null;try{FX=JSON.parse(L("am_fx")||"null")}catch(e){}
+function fx(cb){if(FX&&Date.now()-FX.t<6*36e5)return cb(FX);var u1="https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW",u2="https://api.frankfurter.app/latest?from=USD&to=KRW";
+function go(u,next){fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var r=j&&j.rates&&j.rates.KRW;if(!r)throw 0;FX={r:r,d:j.date,t:Date.now()};L("am_fx",JSON.stringify(FX));cb(FX)}).catch(function(){next?go(next):cb(null)})}go(u1,u2)}
+var PAL=["linear-gradient(140deg,#6d5efc,#3b2fb5)","linear-gradient(140deg,#14b8a6,#0f766e)","linear-gradient(140deg,#f97316,#b45309)","linear-gradient(140deg,#ec4899,#9d174d)","linear-gradient(140deg,#0ea5e9,#1e40af)","linear-gradient(140deg,#84cc16,#3f6212)","linear-gradient(140deg,#a855f7,#6b21a8)","linear-gradient(140deg,#f43f5e,#9f1239)"];
+function pal(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return PAL[Math.abs(h)%PAL.length]}
+function ini(t){t=String(t).replace(/^[\s(]+/,"");return t.charAt(0)}
+function spark(a){if(!a||!a.length)return"";var mx=Math.max.apply(null,a.concat([1])),w=100/(a.length-1||1);var pts=a.map(function(v,i){return(i*w).toFixed(1)+","+(26-v/mx*22).toFixed(1)}).join(" ");return'<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="#c9a24b" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'}
+function bars(a){var mx=Math.max.apply(null,a.concat([1])),w=100/a.length;return'<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+a.map(function(v,i){var h=Math.max(1.5,v/mx*26);return'<rect x="'+(i*w+1).toFixed(1)+'" y="'+(28-h).toFixed(1)+'" width="'+(w-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1" fill="'+(i==a.length-1?"#f1d48b":"rgba(201,162,75,.45)")+'"/>'}).join("")+'</svg>'}
+
+/* ---------- 홈 ---------- */
+var TK=null;
+function home(){var el=G("apdash");if(!el||!A()||!A().D||G("x4hi"))return;var D=A().D,R=role(),t=new Date();
+var st=D.st||null,newT=st?st.d[st.d.length-1]:0;
+var top='<div class="x4-hi" id="x4hi"><b>반가워요'+(R?", "+E(R[1])+"님":"")+' 👋</b><span>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 ('+WK.charAt(t.getDay())+')'+(newT?' · 오늘 새로 들어온 AI '+newT+'개':'')+'</span></div>';
+if(D.news&&D.news.length)top+='<button class="x4-tick" type="button" data-go="news"><i>📢</i><span id="x4tk">'+E(D.news[0].t)+'</span></button>';
+var TL=[["📅","결제 캘린더","box","g1"],["🧮","요금 계산기","/calc/"],["⚖️","AI 비교","/compare/"],["🏆","AI 순위","/rank/"],["📝","내 요청문","ask"],["🎟️","AI 행사","/events/"],["🎁","AI 혜택","/deals/"],["🆓","무료 AI","/free/"],["🕶️","AI 기기","dev"]];
+top+='<div class="x4-tiles">'+TL.map(function(x){var c=x[3]?' class="'+x[3]+'"':"";return x[2].charAt(0)=="/"?'<a href="'+x[2]+'"'+c+'><i>'+x[0]+'</i>'+x[1]+'</a>':'<button type="button" data-go="'+x[2]+'"'+c+'><i>'+x[0]+'</i>'+x[1]+'</button>'}).join("")+'</div>';
+el.insertAdjacentHTML("afterbegin",top);
+var mid="";
+if(D.news&&D.news.length>=3)mid+='<div class="x4-h"><b>오늘의 AI 한눈 요약</b><em>'+E(D.news[0].d)+' 기준</em></div><div class="x4-box x4-sum">'+D.news.slice(0,3).map(function(n,i){return'<div data-go="news"><i>'+(i+1)+'</i><span>'+E(n.t)+'</span></div>'}).join("")+'</div>';
+if(st){var wk=st.d.slice(-7).reduce(function(a,b){return a+b},0),cum=[],c=st.n-st.d.reduce(function(a,b){return a+b},0);st.d.forEach(function(v){c+=v;cum.push(c)});
+mid+='<div class="x4-h"><b>AI 지수</b><a href="/stats/">AI 통계 →</a></div><div class="x4-idx">'
++'<div><small>AI만렙 등록 AI</small><b>'+st.n.toLocaleString("ko-KR")+'개</b>'+(wk?'<em>▲ '+wk+' (7일)</em>':'<em style="color:var(--x-mute)">이번 주 그대로</em>')+spark(cum)+'</div>'
++'<div><small>최근 14일 새로 들어온 AI</small><b>+'+st.d.reduce(function(a,b){return a+b},0)+'</b><em style="color:var(--x-mute);font-weight:500">하루 단위</em>'+bars(st.d)+'</div>'
++'<div><small>무료로 시작 가능</small><b>'+st.f.toLocaleString("ko-KR")+'개</b><em style="color:var(--x-mute);font-weight:500">전체의 '+Math.round(st.f/st.n*100)+'%</em></div>'
++'<div><small>한국어 지원</small><b>'+st.k.toLocaleString("ko-KR")+'개</b><em style="color:var(--x-mute);font-weight:500">전체의 '+Math.round(st.k/st.n*100)+'%</em></div></div>'}
+mid+='<div id="x4fx"></div>';
+var hero=el.querySelector(".apd-hero");if(hero)hero.insertAdjacentHTML("afterend",mid);else el.insertAdjacentHTML("beforeend",mid);
+fx(function(F){var w=G("x4fx");if(!w||!F)return;var T=tot();w.innerHTML='<div class="x4-h"><b>달러 환율</b><em>'+E(F.d)+' 기준</em></div><div class="x4-box x4-fx"><div><b>1달러 = '+F.r.toLocaleString("ko-KR",{maximumFractionDigits:2})+'원</b><small>유럽중앙은행 고시 환율(frankfurter) · 카드 결제 환율과 조금 달라요</small></div>'+(T.d?'<span>내 달러 구독<br>$'+(Math.round(T.d*100)/100)+' ≈ '+won(T.d*F.r)+'/월</span>':'<span style="color:var(--x-mute);font-weight:500">달러 요금 AI를<br>담으면 원화로 계산</span>')+'</div>'});
+/* 주요 일정 */
+var ev=[],T=tot(),NP=window.AMROOM&&AMROOM.nextPay;if(NP)T.paid.forEach(function(s){var b=T.b[s];if(!b.d)return;var np=NP(b.d,b.c);if(np)ev.push({d:np.n,n:np.dd,t:"💳 "+nm(s)+" 결제일",s:String(b.p).split(" · ")[0]+(b.c=="y"?" · 1년":" · 매달"),go:"box"})});
+(D.ev||[]).forEach(function(e){var s=pd(e[0]),en=pd(e[1]),n=ddv(s);if(ddv(en)<0)return;ev.push({d:n<0?today():s,e:n<0?en:null,n:n,t:(e[3]=="kr"?"🇰🇷 ":e[3]=="launch"?"🚀 ":"🌍 ")+e[2],s:(e[0]==e[1]?"":e[0].slice(5).replace("-","/")+" ~ "+e[1].slice(5).replace("-","/")),href:"/events/"})});
+ev.sort(function(a,b){return a.d-b.d});
+var low="";if(ev.length)low+='<div class="x4-h"><b>주요 일정</b><a href="/events/">AI 행사 전체 →</a></div><div class="x4-box x4-cal">'+ev.slice(0,5).map(function(x){var d=x.e||x.d;return'<div '+(x.go?'data-go="'+x.go+'"':'data-href="'+x.href+'"')+'><div class="dt"><b>'+(d.getMonth()+1)+'/'+d.getDate()+'</b><small>'+(x.e?"까지":WK.charAt(d.getDay()))+'</small></div><div class="tx"><b>'+E(x.t)+'</b><small>'+E(x.s||"")+'</small></div><span class="x4-dd'+(x.n<=3?" hot":"")+'">'+ddt(x.n)+'</span></div>'}).join("")+'</div>'+(T.paid.length&&!T.paid.some(function(s){return T.b[s].d})?'<p class="small" style="margin:-4px 2px 8px;color:var(--x-mute)">유료 AI 결제일을 넣으면 여기에 함께 떠요 → <a data-go="box" style="cursor:pointer">결제일 넣기</a></p>':"");
+var DL=(D.dl||[]).map(function(x){return{t:x[0],w:x[1],n:ddv(pd(x[2]))}}).filter(function(x){return x.n>=0}).sort(function(a,b){return a.n-b.n});
+if(DL.length)low+='<div class="x4-h"><b>곧 끝나는 AI 혜택</b><a href="/deals/">혜택 전체 →</a></div><div class="x4-box x4-cal">'+DL.slice(0,3).map(function(x){return'<div data-href="/deals/"><div class="tx"><b>🎁 '+E(x.t)+'</b><small>'+E(x.w)+'</small></div><span class="x4-dd'+(x.n<=7?" hot":"")+'">'+ddt(x.n)+'</span></div>'}).join("")+'</div>';
+if(D.pros&&D.pros.length)low+='<div class="x4-h"><b>AI 고수들</b><a data-go="pro">조합 따라하기 →</a></div><div class="x4-pros">'+D.pros.map(function(p){return'<div data-go="pro"><div class="x4-av">'+E(ini(p[1]))+'</div><b>'+E(p[1])+'</b><small>'+E(String(p[2]).split(" ")[0])+'</small></div>'}).join("")+'</div>';
+var secs=[].slice.call(el.querySelectorAll(".apd-sec")),pin=secs.filter(function(s){return/^AI 대가들/.test(s.textContent)})[0];
+secs.forEach(function(x){if(/^오늘의 AI 뉴스/.test(x.textContent)&&document.documentElement.classList.contains("apmode")){x.style.display="none";var y=x.nextElementSibling;if(y)y.style.display="none"}});if(pin){var nx=pin.nextElementSibling;pin.style.display="none";if(nx&&nx.classList.contains("apd-row"))nx.style.display="none";pin.insertAdjacentHTML("beforebegin",low)}else el.insertAdjacentHTML("beforeend",low);
+var tk=(R?R[4]:Object.keys(D.tasks)).filter(function(k){return D.tasks[k]}).slice(0,10);
+if(tk.length)el.insertAdjacentHTML("beforeend",'<div class="x4-h"><b>'+(R?E(R[1])+"에게 맞는 AI 테마":"나에게 맞는 AI 테마")+'</b><a href="/tasks/">전체 →</a></div><div class="x4-pills">'+tk.map(function(k){return'<a href="/task/'+k+'/" style="background:'+pal(k)+'">'+E(D.tasks[k][1]||"")+' '+E(D.tasks[k][0])+'</a>'}).join("")+'</div>');
+clearInterval(TK);if(D.news&&D.news.length>1){var ti=0;TK=setInterval(function(){var s=G("x4tk");if(!s){clearInterval(TK);return}ti=(ti+1)%Math.min(5,D.news.length);s.style.opacity=0;setTimeout(function(){s.textContent=D.news[ti].t;s.style.opacity=1},350)},4000)}}
+
+/* ---------- 고수 조합 따라하기 ---------- */
+function trk(){var v=G("v-pro");if(!v||!A().D)return;var D=A().D,old=G("x4trk");if(old)old.remove();var h2=v.querySelector("h2");if(h2)h2.style.display="none";
+var T=[];try{T=JSON.parse(L("am_trk")||"[]")}catch(e){}var p=D.pros[0],pick=D.pros.filter(function(x){return T.indexOf(x[0])<0})[0]||p;
+var jobs=(D.roles||[]).map(function(r){var seen={},a=[];r[4].slice(0,4).forEach(function(k){(D.tt[k]||[]).slice(0,3).forEach(function(s){if(!seen[s]&&D.ai[s]&&a.length<4){seen[s]=1;a.push(s)}})});return[r,a]}).filter(function(x){return x[1].length>=3});
+var my=L("am_app_role");jobs.sort(function(a,b){return(b[0][0]==my)-(a[0][0]==my)});
+var h='<div id="x4trk"><div class="x4-trk"><b>AI 고수의 조합을<br>그대로 따라할 수 있다면?</b><p>고수들이 인터뷰 · 영상 · 글에서 직접 밝힌 AI 조합을 보고, 버튼 한 번으로 따라 담아요. 말한 시점 뒤 바뀌었을 수 있어요</p></div>'
++'<div class="x4-feat" data-go="pro"><div class="r"><div class="x4-av">'+E(ini(pick[1]))+'</div><div><b>'+E(pick[1])+'</b><small>'+E(pick[2])+'</small></div></div><div class="c">'+pick[5].map(function(it){return'<span>'+E(nm(it[0]))+'</span>'}).join("")+'</div><p>'+E(pick[1])+'은(는) 일마다 어떤 AI를 고를까요? 아래에서 출처와 함께 확인하세요</p></div>'
++'<button class="x4-cta" type="button" data-x4trk="'+E(pick[0])+'">⭐ '+E(pick[1])+' 조합 따라하기</button>'
++(jobs.length?'<div class="x4-h"><b>직업별 추천 조합</b><em>AI만렙 편집</em></div><div class="x4-jobs">'+jobs.map(function(x){return'<div><b>'+E(x[0][2]||"")+' '+E(x[0][1])+'</b><p>'+x[1].map(function(s){return E(nm(s))}).join(" · ")+'</p><button type="button" data-x4use="'+x[1].join(",")+'">+ 내 AI에 담기</button></div>'}).join("")+'</div>':"")
++'<div class="x4-h"><b>고수들이 밝힌 AI 조합</b><em>출처 확인</em></div></div>';
+var ap=G("appro");if(ap)ap.insertAdjacentHTML("beforebegin",h);
+[].forEach.call(document.querySelectorAll("#appro [data-pick]"),function(b,i){var id=(D.pros[i]||[])[0];b.dataset.x4id=id||"";if(T.indexOf(id)>=0){b.textContent="✓ 따라하는 중 · 내 AI에서 보기";b.classList.add("on")}else b.textContent="⭐ 이 조합 따라하기"})}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-pick]");if(t&&t.dataset.x4id){var T=[];try{T=JSON.parse(L("am_trk")||"[]")}catch(x){}if(T.indexOf(t.dataset.x4id)<0){T.push(t.dataset.x4id);L("am_trk",JSON.stringify(T))}}
+var c=e.target.closest("[data-x4trk]");if(c){var b=document.querySelector('#appro [data-x4id="'+c.dataset.x4trk+'"]');if(b){b.click();b.scrollIntoView({block:"center",behavior:"smooth"})}c.textContent="✓ 따라하는 중이에요";return}
+var u=e.target.closest("[data-x4use]");if(u){var bx=box(),D=A().D;u.dataset.x4use.split(",").forEach(function(s){if(!D.ai[s])return;bx[s]=bx[s]||{};bx[s].u=true;bx[s].g=D.ai[s][6]});A().sbox(bx);if(A().badge)A().badge();if(window.APS)APS();u.textContent="✓ 담았어요";u.disabled=true}
+var hr=e.target.closest("[data-href]");if(hr){location.href=hr.dataset.href}});
+
+/* ---------- 내 AI 지갑 ---------- */
+function wal(){var v=G("v-box");if(!v)return;var o=G("x4wal");if(o)o.remove();var T=tot(),hide=L("am_hide")=="1",cur=L("am_cur")=="$"?"$":"₩",bud=+(L("am_budget")||0);
+function draw(F){var o=G("x4wal");if(o)o.remove();var r=F&&F.r,krw=T.k+(r?T.d*r:0),usd=r?T.k/r+T.d:null,big;
+if(cur=="$"&&usd!=null)big="$"+(Math.round(usd*100)/100).toLocaleString("en-US");else big=r||!T.d?won(krw):(T.k?won(T.k)+" + ":"")+"$"+T.d;
+var NP=window.AMROOM&&AMROOM.nextPay,now=new Date(),mo=now.getMonth(),cnt=0,sum=0;T.paid.forEach(function(s){var b=T.b[s],m=money(b.p);if(!m)return;var amt=m[0]+(r?m[1]*r:0);if(b.c=="y"){if(!b.d||!NP)return;var np=NP(b.d,b.c);if(!np||np.n.getMonth()!=mo||np.n.getFullYear()!=now.getFullYear())return;cnt++;sum+=amt*12;return}if(b.d&&NP){var n2=NP(b.d,b.c);if(n2&&(n2.n.getMonth()!=mo||n2.n.getFullYear()!=now.getFullYear()))return}cnt++;sum+=amt});
+var H=function(x){return hide?"●●●●":x},pct=bud?Math.min(100,Math.round(krw/bud*100)):0;
+var h='<div class="x4-wal" id="x4wal"><div class="t"><span>내 AI 지갑 · 한 달 구독료</span><div><button type="button" data-x4w="hide" aria-label="금액 숨기기">'+(hide?"🔒":"🔓")+'</button>'+(r?'<button type="button" data-x4w="cur">'+(cur=="$"?"$":"₩")+' ⌄</button>':"")+'</div></div>'
++'<div class="v">'+H(T.n?big:"₩0")+'</div><div class="s">'+(T.n?"쓰는 AI "+T.n+"개 · 유료 "+T.paid.length+"개"+(T.d&&r?" · 달러는 "+E(F.d)+" 환율로 계산":""):"아래에서 쓰는 AI를 담으면 바로 계산돼요")+'</div>'
++(bud?'<div class="bar"><i style="width:'+pct+'%"></i></div><div class="s">월 예산 '+H(won(bud))+' 중 '+(hide?"●●":pct+"%")+(krw>bud?' · <b style="color:#fca5a5">예산 초과</b>':'')+' <a data-x4w="bud" style="cursor:pointer;margin-left:6px">바꾸기</a></div>':'<div class="row" style="border:0;margin-top:8px;padding-top:4px"><span>한 달 AI 예산을 정해 두면 넘을 때 알려 드려요</span><button type="button" data-x4w="bud" style="border:1px solid rgba(241,212,139,.4);background:none;color:#f1d48b;border-radius:99px;padding:6px 11px;font-weight:800;cursor:pointer;font-size:12.5px;white-space:nowrap">예산 정하기</button></div>')
++'<div id="x4bud" style="display:none;margin-top:10px"><input id="x4budi" inputmode="numeric" placeholder="예: 50000" value="'+(bud||"")+'"> 원 <button type="button" data-x4w="save" style="border:0;background:#f1d48b;color:#15110a;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer">저장</button></div>'
++'<div class="row"><span>'+(mo+1)+'월 남은 결제 '+cnt+'건</span><b>'+H(won(sum))+'</b></div>'
++'<div class="row"><span>1년이면</span><b>'+H(won(krw*12))+'</b></div></div>';
+var h2=v.querySelector("h2");if(h2)h2.insertAdjacentHTML("afterend",h);else v.insertAdjacentHTML("afterbegin",h)}
+draw(FX&&Date.now()-FX.t<864e5?FX:null);if(T.d||cur=="$")fx(function(F){if(F&&G("x4wal"))draw(F)});else fx(function(){})}
+document.addEventListener("click",function(e){var w=e.target.closest("[data-x4w]");if(!w)return;var k=w.dataset.x4w;
+if(k=="hide"){L("am_hide",L("am_hide")=="1"?"0":"1");wal()}
+if(k=="cur"){L("am_cur",L("am_cur")=="$"?"₩":"$");wal()}
+if(k=="bud"){var b=G("x4bud");if(b){b.style.display="block";G("x4budi").focus()}}
+if(k=="save"){var n=+(String(G("x4budi").value).replace(/[^\d]/g,""))||0;L("am_budget",String(n));wal()}});
+
+/* ---------- 채팅방 (모임) ---------- */
+var CT="all";
+var TAGS=[["all","#인기"],["mine","#내 AI"],["chat","#대화"],["image","#그림"],["video","#영상"],["coding","#코딩"],["writing","#글쓰기"],["music","#음악"],["ppt","#PPT"],["translate","#번역"]];
+function comx(){var v=G("v-com"),D=A().D;if(!v||!D)return;var o=G("x4com");if(o)o.remove();var R=role(),bx=box(),mine=Object.keys(bx).filter(function(s){return bx[s].u});
+var rec=[];(mine.length?mine:[]).forEach(function(s){if(rec.indexOf(s)<0&&D.ai[s])rec.push(s)});if(R)R[4].forEach(function(k){(D.tt[k]||[]).slice(0,2).forEach(function(s){if(rec.indexOf(s)<0&&D.ai[s])rec.push(s)})});["chatgpt","claude","gemini","perplexity"].forEach(function(s){if(rec.indexOf(s)<0&&D.ai[s])rec.push(s)});rec=rec.slice(0,8);
+var tg=TAGS.filter(function(t){return t[0]=="all"||t[0]=="mine"&&mine.length||D.tt[t[0]]});
+var h='<div id="x4com"><div class="x4-h" style="margin-top:6px"><b>'+(R?E(R[1])+"님을 위한 추천 채팅방":"추천 채팅방")+'</b></div><div class="x4-rec">'+rec.map(function(s){return'<div data-room="'+s+'"><div class="im" style="background:'+pal(s)+'">'+E(ini(nm(s)))+'</div><b>'+E(nm(s))+'</b><small>'+(mine.indexOf(s)>=0?"내가 쓰는 AI":"써 본 사람한테 묻기")+'</small></div>'}).join("")+'</div>'
++'<div class="x4-h"><b>이런 채팅방은 어때요?</b></div><div class="x4-tags">'+tg.map(function(t){return'<button type="button" data-x4t="'+t[0]+'"'+(CT==t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join("")+'</div></div>';
+var c=G("amcom");if(c)c.insertAdjacentHTML("beforebegin",h);
+var p=v.querySelector("p.small");if(p)p.style.display="none";filt()}
+function filt(){var D=A().D,bx=box(),set=CT=="all"?null:CT=="mine"?Object.keys(bx).filter(function(s){return bx[s].u}):(D.tt[CT]||[]);var c=G("amcom");if(!c)return;
+[].forEach.call(c.querySelectorAll(".amcc"),function(a){a.style.display=!set||set.indexOf(a.dataset.room)>=0?"":"none"});[].forEach.call(c.querySelectorAll(".amc"),function(g){var any=[].some.call(g.querySelectorAll(".amcc"),function(a){return a.style.display!="none"});g.style.display=any?"":"none";var hh=g.previousElementSibling;if(hh&&hh.tagName=="H2")hh.style.display=any?"":"none"});
+var em=G("x4ce");if(set&&![].some.call(c.querySelectorAll(".amcc"),function(a){return a.style.display!="none"})){if(!em)c.insertAdjacentHTML("afterend",'<div id="x4ce" class="x4-box" style="text-align:center"><p style="margin:0 0 10px">이 주제 채팅방은 아직 조용해요</p><button class="x4-cta" type="button" data-go="find" style="margin:0">원하는 AI 찾아서 첫 글 남기기</button></div>')}else if(em)em.remove()}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-x4t]");if(!t)return;CT=t.dataset.x4t;[].forEach.call(document.querySelectorAll("[data-x4t]"),function(b){b.classList.toggle("on",b==t)});filt()});
+
+/* ---------- 소식 피드 ---------- */
+var FC="all",CE={"AI 모델":"🧠","AI 비서":"🤖","업무 AI":"💼","이미지":"🎨","영상":"🎬","음성 AI":"🎙️","코딩":"💻","기기":"🕶️","AI 가전":"🏠","정부 AI":"🏛️","업계":"📈","음악":"🎵"};
+function feed(){var v=G("v-news"),D=A().D;if(!v||!D||!D.news)return;var h2=v.querySelector("h2");if(h2)h2.textContent="AI 소식";var p=v.querySelector("p.small");if(p)p.style.display="none";
+var cats=[];D.news.forEach(function(n){if(cats.indexOf(n.c)<0)cats.push(n.c)});var o=G("x4st");if(o)o.remove();
+var st='<div class="x4-st" id="x4st"><button type="button" data-x4f="all"'+(FC=="all"?' class="on"':'')+'><i>✨</i>전체</button>'+cats.map(function(c){return'<button type="button" data-x4f="'+E(c)+'"'+(FC==c?' class="on"':'')+'><i>'+(CE[c]||"📰")+'</i>'+E(c)+'</button>'}).join("")+'</div>';
+var N=G("apnews");if(!N)return;N.insertAdjacentHTML("beforebegin",st);
+N.innerHTML=D.news.filter(function(n){return FC=="all"||n.c==FC}).map(function(n){return'<div class="x4-fd"><span class="k">'+E(n.c)+'</span><div class="w"><i>'+E(ini(n.s))+'</i><div><b>'+E(n.s)+'</b><small>'+E(n.d)+'</small></div></div><h3>'+E(n.t)+'</h3><p class="cl">'+E(n.b)+'</p><button type="button" class="mo" data-x4mo>더 보기</button><div class="ex"><p style="margin-bottom:10px"><b style="color:var(--x-gold)">왜 중요해요?</b> '+E(n.w)+'</p><a class="apb g" href="'+E(n.u)+'" target="_blank" rel="noopener">원문 · '+E(n.s)+' ↗</a></div></div>'}).join("")}
+document.addEventListener("click",function(e){var f=e.target.closest("[data-x4f]");if(f){FC=f.dataset.x4f;feed();return}var m=e.target.closest("[data-x4mo]");if(m)m.closest(".x4-fd").classList.add("open")});
+
+/* ---------- 더보기 ---------- */
+function morex(){var M=G("apmore"),D=A().D;if(!M||!D)return;var R=role(),att={};try{att=JSON.parse(L("am_att")||"{}")}catch(e){}var bx=box(),u=Object.keys(bx).filter(function(s){return bx[s].u}).length;
+var G1=[["📲","홈 화면",[["inst","홈 화면에 앱 추가하기",1]]],["🎁","혜택",[["/deals/","AI 혜택 모아보기"],["/free/","무료 AI 모음"],["/compare/","AI 요금 · 기능 비교"]]],["☀️","데일리",[["/newsletter/","뉴스레터 「이번 주 AI 소식」"],["news","AI 소식"],["set","소식 · 결제 알림 설정"],["/events/","AI 행사 캘린더"],["box","내 결제 캘린더"]]],["🎓","배우기",[["/guide/","AI 활용법"],["/prompts/","프롬프트 모음"],["ask","내 요청문"],["job","직업별 AI 추천"]]],["🧪","실험실",[["/find/","나에게 맞는 AI 찾기"],["/calc/","AI 요금 계산기"],["pop","많이 쓰는 AI 순위"],["dev","AI 기기"]]],["⭐","서비스",[["/submit/","AI 서비스 등록 신청"],["onb","내 직업 바꾸기"],["mailto:rnrwndgur124@naver.com","고객센터 · 문의"]]]];
+var h='<div class="x4-prof" data-go="onb"><div class="x4-av">'+(R?E(R[2]):"🙂")+'</div><div><b>'+(R?E(R[1])+" 회원":"AI만렙 회원")+'</b><small>쓰는 AI '+u+'개 · 🔥 '+(att.streak||1)+'일 연속 출석</small></div><em>›</em></div>'
++G1.map(function(g){return'<div class="x4-mg"><b><span>'+g[0]+'</span>'+g[1]+'</b>'+g[2].map(function(x){var nw=x[2]?'<span class="x4-new">NEW</span>':"";var lab='<span>'+x[1]+nw+'</span>';if(x[0]=="inst")return'<button type="button" data-x4inst>'+lab+'</button><div class="x4-tip" id="x4tip">안드로이드 크롬: 오른쪽 위 ⋮ → 「홈 화면에 추가」 · 아이폰 사파리: 아래 공유 버튼 → 「홈 화면에 추가」</div>';return/^(\/|mailto:)/.test(x[0])?'<a href="'+x[0]+'">'+lab+'</a>':'<button type="button" data-go="'+x[0]+'">'+lab+'</button>'}).join("")+'</div>'}).join("")
++'<p class="small" style="margin-top:18px"><a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/community/#rules">채팅방 이용 규칙</a></p>';
+M.innerHTML=h;var h2=G("v-more")&&G("v-more").querySelector("h2");if(h2)h2.style.display="none"}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-x4inst]");if(!t)return;var b=G("apinb");if(b&&b.style.display!="none"&&getComputedStyle(b).display!="none"){b.click();return}var tp=G("x4tip");if(tp)tp.style.display=tp.style.display=="block"?"none":"block"});
+
+/* ---------- 탭바 ---------- */
+var TABS=[["home","홈",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/>'],["pro","따라하기",'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8z" fill="currentColor" stroke="none"/>'],["box","내 AI",'<path d="M12 3a9 9 0 1 0 9 9h-9z" fill="currentColor" stroke="none"/><path d="M14 2.2V10h7.8A8 8 0 0 0 14 2.2z" fill="currentColor" stroke="none"/>'],["com","채팅",'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor" stroke="none"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2l-3-2h-5a2 2 0 0 1-2-2" fill="none"/>'],["news","소식",'<rect x="4" y="3" width="16" height="18" rx="3" fill="currentColor" stroke="none"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#151821"/>'],["more","더보기",'<path d="M4 7h16M4 12h16M4 17h16"/>']];
+function tabx(){var n=document.querySelector(".aptab");if(!n||n.dataset.x4)return;n.dataset.x4="1";n.innerHTML=TABS.map(function(t){return'<button type="button" data-tab="'+t[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+t[2]+'</svg>'+t[1]+'</button>'}).join("")}
+function hi(v){var m={home:"home",find:"home",pro:"pro",box:"box",com:"com",ai:"com",news:"news"}[v]||"more";[].forEach.call(document.querySelectorAll(".aptab button"),function(b){b.classList.toggle("on",b.dataset.tab==m)})}
+
+var old=window.APV;window.APV=function(v){if(old)old(v);hi(v);if(v=="home")setTimeout(home,0);if(v=="pro")trk();if(v=="box")wal();if(v=="com")comx();if(v=="news")feed();if(v=="more")morex()};
+var iv=setInterval(function(){if(!A()||!A().D)return;clearInterval(iv);tabx();var on=document.querySelector(".apv.on"),v=on?on.id.slice(2):"home";hi(v);home();if(v=="pro")trk();if(v=="box")wal();if(v=="com")comx();if(v=="news")feed();if(v=="more")morex();
+var d=G("apdash");if(d&&window.MutationObserver)new MutationObserver(function(){if(!G("x4hi"))home()}).observe(d,{childList:true});
+var c=G("amcom");if(c&&window.MutationObserver)new MutationObserver(function(){if(CT!="all")filt()}).observe(c,{childList:true})},150);
+})();</script>"""
+
+_ap_v4 = _ap_v4_css + _ap_v4_html + _ap_v4_js
