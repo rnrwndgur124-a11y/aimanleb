@@ -2220,7 +2220,16 @@ for _k, _v, _ti, _de, _bd, _src in _SC:
     page('/success/%s/' % _k, _ti + ' | AI만렙', _de, 'AI 성공사례', _b, [], _ti[:20])
 _hub = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🎬 AI 성공사례</span><h1>AI로 성공한 사람들 — 사례 모음</h1>'
         + '<p>혼자서, 또는 아주 작은 팀으로 AI를 써서 큰 성과를 낸 사례를 영상과 글로 정리해요. 숫자는 기사와 본인 발표로 확인한 것만 적어요. 영상은 AI만렙 운영자의 유튜브 채널 <a href="https://www.youtube.com/@AI%EC%84%B1%EA%B3%B5%ED%95%9996" target="_blank" rel="noopener">AI성공학</a>에 올라와요.</p>'
-        + ''.join('<div style="border:1px solid var(--ln);border-radius:16px;padding:14px;margin:12px 0"><a href="/success/%s/" style="text-decoration:none;color:inherit"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" style="width:100%%;border-radius:12px;aspect-ratio:16/9;object-fit:cover"><h2 style="margin:10px 0 4px;font-size:19px">%s</h2><p class="small" style="margin:0">%s</p></a></div>' % (k, v, E(t), E(d)) for k, v, t, d, _b2, _s2 in _SC))
+        + ''.join('<div style="border:1px solid var(--ln);border-radius:16px;padding:14px;margin:12px 0"><a href="/success/%s/" style="text-decoration:none;color:inherit"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" loading="lazy" style="width:100%%;border-radius:12px;aspect-ratio:16/9;object-fit:cover"><h2 style="margin:10px 0 4px;font-size:19px">%s</h2><p class="small" style="margin:0">%s</p></a></div>' % (k, v, E(t), E(d)) for k, v, t, d, _b2, _s2 in _SC)
+        + '<h2>두 사례를 나란히 놓고 보면</h2><div style="overflow-x:auto"><table class="ct"><tr><th></th><th>베이스44(Base44)</th><th>피터 레벨스(Photo AI)</th></tr>'
+        + '<tr><td>무엇을 팔았나</td><td>말로 설명하면 앱을 만들어 주는 서비스</td><td>셀카로 프로필·화보 사진을 만들어 주는 서비스</td></tr>'
+        + '<tr><td>사람 수</td><td>창업자 혼자 시작, 성장하며 소수 팀</td><td>사실상 혼자 운영</td></tr>'
+        + '<tr><td>돈을 번 방식</td><td>회사를 큰 기업(윅스)에 매각</td><td>매달 구독료를 받아 꾸준히 매출</td></tr>'
+        + '<tr><td>공통점</td><td colspan="2">투자를 받기 전에 「돈 내는 사람」을 먼저 증명했고, AI 코딩 도구로 혼자 만들 수 있는 범위를 크게 넓혔어요.</td></tr></table></div>'
+        + '<h2>AI만렙이 사례를 고르는 기준</h2><ul><li><b>숫자를 확인할 수 있는 사례만</b> 다뤄요. 매각 금액·매출은 기사나 본인이 직접 공개한 자료로 확인하고, 출처를 글 아래에 달아요.</li>'
+        + '<li><b>따라 할 수 있는 부분이 있는 사례</b>를 골라요. 「운이 좋았다」로 끝나는 이야기보다, 한국에서도 지금 바로 써 볼 수 있는 AI 도구와 방법이 있는 사례를 우선해요.</li>'
+        + '<li><b>과장하지 않아요.</b> 「누구나 한 달 1억」 같은 말은 쓰지 않아요. 두 사례 모두 수많은 시도 끝에 나온 결과이고, 같은 방법으로 해도 같은 결과가 나온다는 보장은 없어요.</li></ul>'
+        + '<h2>한국에서 시작한다면 먼저 확인할 것</h2><p>해외 사례를 그대로 옮기기 전에 세 가지를 확인하세요. 첫째, 쓰려는 AI 도구가 한국에서 결제·이용이 되는지(<a href="/report/ai-price-2026-12/">AI 요금 조사</a> 참고). 둘째, 만든 결과물을 돈 받고 팔아도 되는지(각 AI의 상업적 이용 조건). 셋째, 처음 한 달은 돈보다 「써 주는 사람 10명」을 목표로 잡는 것. AI를 실제 업무에 써 본 결과는 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>')
 page('/success/', 'AI 성공사례 — AI로 돈 번 1인 창업가 이야기 | AI만렙', 'AI로 혼자 큰 성과를 낸 사람들의 사례를 영상과 확인된 숫자로 정리했어요.', 'AI 성공사례', _hub, [], 'AI 성공사례')
 _sm = open('sitemap.xml').read()
 for _u in ['/success/'] + ['/success/%s/' % x[0] for x in _SC]:
