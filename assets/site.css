@@ -603,6 +603,7 @@ html.amdk #amsince a{color:#ffb547!important}
 html.amdk .btn{color:#14110a!important}
 html.amdk .dd{filter:saturate(.9) brightness(.85)}
 html.amdk .btn.gh{color:#eef0f4!important}
+html.amdk .grad{background:linear-gradient(135deg,#ffe3a3,#ffb547 55%,#ff9d2e)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 /* DKAUTO START (tools/darkgold.py가 만듦, 손으로 고치지 말 것) */
 html.amdk header.top{background:#1b1f2b!important;border-bottom-color:rgba(255,255,255,.12)!important}
 html.amdk .nav nav a{color:#eef0f4!important}
