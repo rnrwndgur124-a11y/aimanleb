@@ -166,6 +166,51 @@ ST = CSS2 + '''<span class="meta" style="color:var(--brand);font-weight:700">�
 SFAQ = [('한국에서 가장 많이 쓰는 AI는?', '챗GPT예요. 와이즈앱·리테일 조사에서 2026년 10월 한국 스마트폰 월간 사용자 2,551만 명으로 1위였고, 제미나이 914만 명, 클로드 500만 명이 뒤를 이었어요.'),
         ('한국 AI 사용률은 몇 %예요?', '마이크로소프트 AI 이코노미 인스티튜트 보고서 기준 2026년 6월 40.6%로 세계 12위예요. 한국은행 조사로는 직장인 66.5%가 업무에 생성형 AI를 써요.'),
         ('가장 빨리 크는 AI는?', '클로드예요. 2026년 10월 국내 월간 사용자 500만 명으로 1년 전(46만 명)보다 약 10배가 됐어요.')]
+
+# 12/9 회장님: 1~10위 아래에는 「순위 변동 · 분야별 1등 · 급상승·신규」만 (앱에서는 나머지 숨김)
+try:
+    _AJ = json.load(open('assets/app.json', encoding='utf-8'))
+except Exception:
+    _AJ = {}
+def _anm(s):
+    a = (_AJ.get('ai') or {}).get(s)
+    return a[0].split(' (')[0] if a else s
+_MV = [('chatgpt', '챗GPT', 1, 2470, 2551), ('gemini', '제미나이', 2, 987, 914), ('claude', '클로드', 3, 404, 500)]
+def _mvrow(x):
+    s, n, r, a, b = x; d = b - a; pc = d / a * 100
+    up = d >= 0
+    return ('<div class="mv"><span class="rk">%d위</span><a href="/tool/%s/"><b>%s</b></a><span class="kp">순위 그대로</span>'
+            '<span class="ch %s">%s%s만 명 (%s%.1f%%)</span></div>' % (r, s, n, 'up' if up else 'dn', '▲' if up else '▼', '{:,}'.format(abs(d)), '+' if up else '−', abs(pc)))
+_GEN = {'chatgpt', 'gemini', 'claude', 'copilot', 'grok', 'adot', 'wrtn', 'deepseek', 'meta-ai', 'genspark'}
+_CATS = [('chat', '💬 대화'), ('search', '🔎 검색'), ('image', '🖼️ 그림'), ('video', '🎬 영상'), ('coding', '💻 코딩'), ('tts', '🔊 목소리'), ('song', '🎵 노래'), ('ppt', '📊 PPT'), ('subtitle', '🎞️ 자막'), ('translate', '🌐 번역')]
+_USED = set()
+def _top(k):
+    L = (_AJ.get('tt') or {}).get(k) or []
+    _OV = {'coding': 'cursor'}
+    if _OV.get(k) in (_AJ.get('ai') or {}):
+        return _OV[k]
+    if k == 'chat':
+        return L[0] if L else ''
+    for x in L:
+        if x not in _GEN and x not in _USED:
+            _USED.add(x)
+            return x
+    return L[0] if L else ''
+_cat = ''.join('<a class="c1" href="/tool/%s/"><small>%s</small><b>%s</b></a>' % (t, lab, html.escape(_anm(t))) for k, lab in _CATS for t in [_top(k)] if t)
+_nw = (_AJ.get('nw') or [])[:3]
+_STX = ('<style>.stx .mv{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}.stx .mv .rk{flex:0 0 38px;font-weight:800;color:var(--sub)}.stx .mv a{flex:1;min-width:0;text-decoration:none;color:var(--tx);white-space:nowrap}@media(max-width:420px){.stx .mv .kp{display:none}}.stx .mv .kp{font-size:13px;color:var(--mut)}'
+        '.stx .ch{font-weight:800;font-size:14.5px;white-space:nowrap}.stx .ch.up{color:#16a34a}.stx .ch.dn{color:#dc2626}html.amapp .stx .ch.up{color:#4ade80}html.amapp .stx .ch.dn{color:#f87171}'
+        '.stx .cg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stx .c1{display:block;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;text-decoration:none;background:var(--card)}.stx .c1 small{display:block;font-size:13px;color:var(--sub)}.stx .c1 b{font-size:16.5px;color:var(--tx)}'
+        '.stx .hot{border:1px solid var(--ln);border-radius:14px;padding:13px 15px;margin-bottom:10px;background:var(--card)}.stx .hot b{color:var(--tx)}.stx .hot p{margin:4px 0 0;font-size:14px;color:var(--sub)}'
+        'html.amapp .stx-more,html.amapp .stx-src{display:none!important}</style>'
+        '<div class="stx"><h2>순위 변동 (9월 → 10월)</h2>' + ''.join(_mvrow(x) for x in _MV) +
+        '<p class="small" style="color:var(--mut)">4~10위는 10월 숫자가 아직 발표되지 않았어요. 발표되면 바로 반영해요.</p>'
+        '<h2>분야별 1등</h2><div class="cg">' + _cat + '</div><p class="small" style="color:var(--mut)">대화는 사용자 수 1위, 나머지는 그 일을 전문으로 하는 AI 중 AI만렙 추천 1위예요.</p>'
+        '<h2>급상승 · 새로 들어온 AI</h2><div class="hot"><b>🚀 급상승: <a href="/tool/claude/">클로드</a> ▲23.8%</b><p>9월 404만 → 10월 500만 명, 상위 3개 중 가장 빨리 늘었어요.</p></div>' +
+        ''.join('<div class="hot"><b>🆕 <a href="/tool/%s/">%s</a></b> <span class="small" style="color:var(--mut)">%s 등록</span><p>%s</p></div>' % (x[0], html.escape(x[1]), html.escape(str(x[2])[5:].replace('-', '.')), html.escape(x[4])) for x in _nw) + '</div>')
+_i1 = ST.index('<p class="small" style="color:#777">출처: 와이즈앱')
+_i2 = ST.index('<h2>숫자로 보는 한국 AI</h2>')
+ST = ST[:_i1] + ST[_i1:_i2].replace('<p class="small" style="color:#777">', '<p class="small stx-src" style="color:#777">', 1) + _STX + '<div class="stx-more">' + ST[_i2:] + '</div>'
 out.append(page('/stats/', 'AI 순위 2026 - 한국인이 가장 많이 쓰는 AI 앱 사용자 수·사용률 통계 | AI만렙',
                 '2026년 10월 한국 AI 앱 순위: 챗GPT 2,551만 명, 제미나이 914만 명, 클로드 500만 명. 한국 AI 사용률 40.6% 세계 12위, 직장인 66.5% 업무 활용까지 출처와 함께 정리.',
                 'AI 통계', ST, SFAQ, 'AI 순위 2026: 한국인이 가장 많이 쓰는 AI'))
