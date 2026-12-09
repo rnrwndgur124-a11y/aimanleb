@@ -2704,7 +2704,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=24" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=27" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):
@@ -2725,6 +2725,25 @@ for _r, _ds, _fs in os.walk('.'):
             _h2 = _h.replace('</body>', _AMJS + '</body>', 1)
         open(_p, 'w', encoding='utf-8').write(_h2); _inj += 1
 print('am.js injected', _inj)
+
+# 앱 안에서 연 페이지는 그리기 전에 표시(웹사이트 머리가 번쩍 보이지 않게)
+_AMHD = '<script id="amappd">try{if(location.pathname.indexOf("/app/")!=0&&(/[?&]src=app/.test(location.search)||matchMedia("(display-mode: standalone)").matches||sessionStorage.getItem("am_app")=="1"))document.documentElement.classList.add("amapp")}catch(e){}</script>'
+_hd = 0
+for _r, _ds, _fs in os.walk('.'):
+    if _r.startswith('./.git') or _r.startswith('./node_modules') or _r.startswith('./app'):
+        continue
+    for _f in _fs:
+        if not _f.endswith('.html'):
+            continue
+        _p = os.path.join(_r, _f)
+        try:
+            _h = open(_p, encoding='utf-8').read()
+        except Exception:
+            continue
+        if 'id="amappd"' in _h or '<head>' not in _h or '/assets/site.css' not in _h:
+            continue
+        open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head>' + _AMHD, 1)); _hd += 1
+print('amapp head', _hd)
 
 # 12/8 회장님 지시: 커뮤니티를 모든 페이지 상단 메뉴에(AI 찾기 바로 뒤)
 _NAVA = '<a href="/tasks/">AI 찾기</a><a href="/tools/">'

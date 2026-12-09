@@ -523,3 +523,28 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* 앱 안에서 연 페이지: 앱과 같은 위쪽 바 + 아래 탭바 */
+(function(){try{if(location.pathname.indexOf('/app/')==0)return;var d=document.documentElement,on=d.classList.contains('amapp');
+if(!on){var q=/[?&]src=app/.test(location.search),st=window.matchMedia&&matchMedia('(display-mode: standalone)').matches,ss=false;try{ss=sessionStorage.getItem('am_app')=='1'}catch(e){}if(q||st||ss){d.classList.add('amapp');on=true}}
+if(!on)return;try{sessionStorage.setItem('am_app','1')}catch(e){}
+var t=(document.title||'AI만렙').split(/\s[-|—·]\s|\s\|\s/)[0].replace(/^AI만렙\s*/,'')||'AI만렙';
+var top=document.createElement('div');top.className='amtop';top.innerHTML='<button type="button" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b></b><a href="/app/" aria-label="앱 홈"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>';
+top.querySelector('b').textContent=t;top.querySelector('button').onclick=function(){var r=document.referrer;if(history.length>1&&r&&r.indexOf(location.origin)==0)history.back();else location.href='/app/'};
+var T=[['home','홈','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>'],['pro','따라하기','<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.4l6-.8z" fill="currentColor"/>'],['box','내 AI','<path d="M12 3a9 9 0 1 0 9 9h-9z" fill="currentColor"/><path d="M14 2.2V10h7.8A8 8 0 0 0 14 2.2z" fill="currentColor"/>'],['com','채팅','<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="currentColor"/>'],['news','소식','<rect x="4" y="3" width="16" height="18" rx="3" fill="currentColor"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#1b1f2b" stroke-width="2"/>'],['more','더보기','<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']];
+var tab=document.createElement('nav');tab.className='amtab';tab.setAttribute('aria-label','앱 메뉴');tab.innerHTML=T.map(function(x){return'<a href="/app/?v='+x[0]+'"><svg viewBox="0 0 24 24">'+x[2]+'</svg>'+x[1]+'</a>'}).join('');
+function put(){document.body.appendChild(top);document.body.appendChild(tab);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#10131b')}
+if(document.body)put();else document.addEventListener('DOMContentLoaded',put)}catch(e){}})();
+
+/* 앱 안에서 연 페이지: 밝은 바탕·어두운 글씨가 남은 칸을 찾아 어둡게 (글씨 안 보이는 곳 없게) */
+(function(){if(!document.documentElement.classList.contains('amapp')&&!(function(){try{return location.pathname.indexOf('/app/')!=0&&(/[?&]src=app/.test(location.search)||matchMedia('(display-mode: standalone)').matches||sessionStorage.getItem('am_app')=='1')}catch(e){return false}})())return;
+function rgb(c){var m=String(c).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);if(!m)return null;return{r:+m[1],g:+m[2],b:+m[3],a:m[4]===undefined?1:+m[4]}}
+function L(o){return(.2126*o.r+.7152*o.g+.0722*o.b)/255}function S(o){return Math.max(o.r,o.g,o.b)-Math.min(o.r,o.g,o.b)}
+var SKIP={IMG:1,SVG:1,PATH:1,VIDEO:1,CANVAS:1,IFRAME:1,INS:1,SCRIPT:1,STYLE:1,NOSCRIPT:1,BR:1,svg:1,path:1,circle:1,rect:1,g:1,line:1,polyline:1,text:1};
+function fix(root){var all=(root||document.body).getElementsByTagName('*');for(var i=0;i<all.length;i++){var e=all[i];if(SKIP[e.tagName]||e.__amf)continue;if(e.closest&&e.closest('.amtop,.amtab'))continue;e.__amf=1;var cs=getComputedStyle(e);for(var pass=0;pass<2;pass++){var bg=rgb(cs.backgroundColor);
+if(bg&&bg.a>=.35&&L(bg)>.78){e.style.setProperty('background-color',S(bg)>18?'rgba('+bg.r+','+bg.g+','+bg.b+',.10)':'#1b1f2b','important')}
+var bi=cs.backgroundImage;if(bi&&bi.indexOf('gradient')>=0){var cols=bi.match(/rgba?\([^)]*\)/g)||[],lt=cols.filter(function(c){var o=rgb(c);return o&&o.a>.3&&L(o)>.8}).length;if(lt&&lt>=cols.length/2){e.style.setProperty('background-image','none','important');e.style.setProperty('background-color','#1b1f2b','important')}}
+var t=rgb(cs.color);if(t&&L(t)<.5){if(S(t)>40){var k=.55;e.style.setProperty('color','rgb('+Math.round(t.r+(255-t.r)*k)+','+Math.round(t.g+(255-t.g)*k)+','+Math.round(t.b+(255-t.b)*k)+')','important')}else e.style.setProperty('color','#e7e9ee','important')}
+var bd=rgb(cs.borderTopColor);if(bd&&parseFloat(cs.borderTopWidth)>0&&L(bd)>.75&&S(bd)<30)e.style.setProperty('border-color','rgba(255,255,255,.10)','important')}}}
+function run(){fix();if(window.MutationObserver){var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(function(){fix()},120)}).observe(document.body,{childList:true,subtree:true})}}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
