@@ -1801,6 +1801,49 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /test/nutrition-label-ai/ 직접 실험 글 14 (12/10) =====
+_NL = [('100g당 나트륨 400mg, 총 내용량 250g을 다 먹으면', '1,000mg', '400 × 250 ÷ 100'),
+       ('그 1,000mg은 나트륨 1일 기준치의 몇 %', '50%', '1,000 ÷ 2,000'),
+       ('총 내용량 200g 한 봉지 나트륨 860mg은 기준치의 몇 %', '43%', '860 ÷ 2,000'),
+       ('탄수화물 30g·단백질 10g·지방 5g의 열량', '205kcal', '30×4 + 10×4 + 5×9'),
+       ('지방 10g이 내는 열량', '90kcal', '10 × 9'),
+       ('1회 섭취참고량 30g당 150kcal, 총 내용량 90g', '450kcal', '150 × 3'),
+       ('나트륨을 이미 1,200mg 먹었을 때 기준치까지 남은 양', '800mg', '2,000 − 1,200'),
+       ('100ml당 당류 11g 음료 500ml 한 병', '55g', '11 × 5'),
+       ('과자 A(100g당 500kcal·60g) vs B(100g당 450kcal·70g)', 'B가 15kcal 더 높음', 'A 300kcal, B 315kcal'),
+       ('단백질 20g·탄수화물 50g·지방 15g의 열량', '415kcal', '20×4 + 50×4 + 15×9')]
+def _nlrow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td><td>%s</td></tr>' % (E(r[0]), E(r[1]), E(r[1]), E(r[2]))
+_nlb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>영양성분표, AI한테 계산시켜 봤더니 — 나트륨·열량 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>과자나 라면 뒷면의 영양성분표는 「100g당」, 「1회 섭취참고량당」, 「총 내용량당」처럼 기준이 제각각이라 한 봉지를 다 먹으면 나트륨이 얼마인지 바로 알기 어려워요. 그래서 AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 영양성분표 계산 10문제를 내고, 식약처가 안내하는 기준(나트륨 1일 기준치 2,000mg, 탄수화물·단백질 1g당 4kcal, 지방 1g당 9kcal)으로 운영자가 직접 계산한 값과 맞춰 봤어요. 숫자는 계산용 예시예요.</p>'
+  + '<h2>결과: 10문제 모두 정답</h2><p>「100g당」 값을 총 내용량으로 바꾸는 문제, 1일 기준치 대비 %를 구하는 문제, 탄수화물·단백질·지방으로 열량을 맞추는 문제, 두 과자 중 한 봉지 열량이 더 높은 쪽을 고르는 문제까지 모두 맞혔어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 계산</th><th>점수</th><th>계산식</th></tr>' + ''.join(_nlrow(r) for r in _NL) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/nutrition-label-ai-1.webp" width="590" height="340" loading="lazy" alt="챗GPT 임시 채팅에 영양성분표 계산 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 새벽, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요(화면 위쪽은 질문 일부, 아래는 답).</figcaption></figure>'
+  + '<section class="amc" id="nutcalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">🧮 한 봉지 다 먹으면? 바로 계산하기</h2><p class="small">영양성분표에 적힌 기준량(예: 100g)과 그때의 값, 실제로 먹는 양을 넣으면 먹은 양과 나트륨 기준치 대비 %를 계산해요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="nc-b" style="display:block;margin:8px 0 2px;font-weight:700">표시 기준량(g 또는 ml)</label><input id="nc-b" type="number" inputmode="decimal" value="100" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="nc-v" style="display:block;margin:8px 0 2px;font-weight:700">그 기준량의 나트륨(mg)</label><input id="nc-v" type="number" inputmode="decimal" value="400" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="nc-k" style="display:block;margin:8px 0 2px;font-weight:700">그 기준량의 열량(kcal)</label><input id="nc-k" type="number" inputmode="decimal" value="500" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="nc-e" style="display:block;margin:8px 0 2px;font-weight:700">실제로 먹는 양(g 또는 ml)</label><input id="nc-e" type="number" inputmode="decimal" value="250" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<div id="nc-r" aria-live="polite" style="margin-top:12px;font-size:18px;line-height:1.6"></div></section>'
+  + '<script>(function(){var $=function(i){return document.getElementById(i)};function f(n){return (Math.round(n*10)/10).toLocaleString("ko-KR")}function go(){var b=+$("nc-b").value||0,v=+$("nc-v").value||0,k=+$("nc-k").value||0,e=+$("nc-e").value||0;if(!b){$("nc-r").textContent="표시 기준량을 넣어 주세요.";return}var na=v*e/b,kc=k*e/b;$("nc-r").innerHTML="나트륨 <b>"+f(na)+"mg</b> (1일 기준치 2,000mg의 <b>"+f(na/20)+"%</b>) · 열량 <b>"+f(kc)+"kcal</b>"}["nc-b","nc-v","nc-k","nc-e"].forEach(function(i){$(i).addEventListener("input",go)});go()})();</script>'
+  + '<h2>영양성분표, 이것만 알면 돼요</h2><ul>'
+  + '<li><b>먼저 「무엇 당」인지 보세요.</b> 영양성분은 총 내용량당, 100g(ml)당, 단위 내용량당, 1회 섭취참고량당 중 하나로 표시돼요. 100g당이면 실제로 먹는 양에 맞춰 곱해야 해요.</li>'
+  + '<li><b>나트륨은 2,000mg과 비교하세요.</b> 표시된 % 는 1일 영양성분 기준치에 대한 비율이에요. 한 봉지가 860mg이면 기준치의 43%예요.</li>'
+  + '<li><b>열량은 4·4·9로 맞춰 볼 수 있어요.</b> 탄수화물과 단백질은 1g에 4kcal, 지방은 1g에 9kcal예요. 표시된 열량과 대략 맞는지 확인할 때 쓸 수 있어요.</li>'
+  + '<li><b>봉지 크기가 다르면 「한 봉지」로 비교하세요.</b> 100g당 열량이 낮아도 봉지가 크면 한 봉지 열량은 더 높을 수 있어요.</li></ul>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>단위 바꾸기와 비율 계산은 정확했어요.</b> 10문제 모두 계산식이 맞았어요.</li>'
+  + '<li><b>제품의 실제 영양성분은 AI가 몰라요.</b> 특정 제품 이름을 대고 물으면 틀린 숫자를 지어낼 수 있으니, 포장에 적힌 숫자를 직접 넣고 계산만 시키세요.</li>'
+  + '<li><b>건강 판단은 따로예요.</b> 이 글은 계산이 맞는지만 본 실험이에요. 식단 조절이 필요하면 의사·영양사와 상의하세요.</li></ul>'
+  + '<h2>따라 해 보기: 영양성분표 계산 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「이 제품은 ○○g당 나트륨 ○mg, 열량 ○kcal야. 나는 ○g을 먹어. 먹은 나트륨과 열량, 나트륨 1일 기준치 2,000mg 대비 %를 계산식과 함께 알려 줘.」</p>'
+  + '<h2>더 보기</h2><p>생활 계산은 <a href="/test/calc-chatgpt/">생활 계산 20문제</a>, 편의점 할인은 <a href="/test/store-discount-ai/">1+1·2+1 할인 10문제</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법과 출처</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「번호별로 답만」 요청 · 채점: 운영자가 직접 계산한 값과 비교 · 기준: 식품의약품안전처 영양표시 안내(나트륨 1일 기준치 2,000mg, 탄수화물·단백질 1g당 4kcal, 지방 1g당 9kcal) · 숫자는 실제 제품이 아니라 계산용 예시예요.</p>')
+page('/test/nutrition-label-ai/', '영양성분표 AI 계산 실험 — 나트륨·열량 10문제 결과와 계산법 | AI만렙',
+     '100g당 영양성분을 한 봉지로 바꾸기, 나트륨 1일 기준치 2,000mg 대비 %, 탄수화물·단백질·지방 열량 계산을 AI에 시키고 직접 채점한 결과.',
+     'AI 직접 실험', _nlb, [('100g당으로 적힌 나트륨은 어떻게 계산하나요?', '100g당 값에 먹는 양(g)을 곱하고 100으로 나눠요. 100g당 400mg이고 250g을 먹으면 1,000mg이에요.'), ('나트륨 % 는 무엇과 비교한 값인가요?', '1일 영양성분 기준치(나트륨 2,000mg)에 대한 비율이에요. 860mg이면 43%예요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+if '/test/nutrition-label-ai/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/test/nutrition-label-ai/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+
+
 # ===== /test/store-discount-ai/ 직접 실험 글 13 (12/9) =====
 _SD = [('1,800원 음료 1+1, 1개당 가격', '900원', '1,800 ÷ 2'),
        ('1,500원 과자 2+1, 낸 돈과 1개당', '3,000원, 1개당 1,000원', '2개 값으로 3개'),
@@ -2153,7 +2196,8 @@ if '/test/seoul-trip-chatgpt/<' not in _sm:
 
 
 # ===== /test/ 직접 실험 모음 (12/9) =====
-_TL = [('/test/store-discount-ai/', '편의점 1+1·2+1, AI한테 따져 보라고 했더니 — 할인 10문제', '직접 계산으로 채점, 1개당 가격 비교법'),
+_TL = [('/test/nutrition-label-ai/', '영양성분표, AI한테 계산시켜 봤더니 — 나트륨·열량 10문제', '직접 계산으로 채점, 한 봉지 계산기'),
+       ('/test/store-discount-ai/', '편의점 1+1·2+1, AI한테 따져 보라고 했더니 — 할인 10문제', '직접 계산으로 채점, 1개당 가격 비교법'),
        ('/test/electric-bill-ai/', '전기요금 누진제, AI가 정확히 계산할까? — 겨울·여름 10문제', '한전 요금표로 직접 계산해 채점'),
        ('/test/parttime-wage-ai/', '알바 월급, AI한테 계산시켜도 될까? — 주휴·야간·수습 10문제', '2026년 최저시급 기준, 직접 계산으로 채점'),
        ('/test/holiday-2027-chatgpt/', '2027년 공휴일, 챗GPT한테 물어봐도 될까? — 대체공휴일까지 10문제', '우주항공청 월력요항으로 채점, 2027년 공휴일 표 포함'),
@@ -3323,6 +3367,7 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/test/parttime-wage-ai/', '🧪 알바 월급 AI 계산 — 주휴·야간·수습 10문제', '2026 최저시급 기준, 10개 정답'),
            ('/test/electric-bill-ai/', '🧪 전기요금 누진제, AI 계산 10문제', '한전 요금표로 채점, 10개 정답'),
+           ('/test/nutrition-label-ai/', '🧪 영양성분표 나트륨·열량, AI 계산 10문제', '10개 정답, 한 봉지 계산기'),
            ('/test/store-discount-ai/', '🧪 편의점 1+1·2+1 할인, AI 계산 10문제', '10개 정답, 1개당 가격 비교법'),
            ('/success/', '🎬 AI로 성공한 사람들 — 사례 모음', 'Base44 1,060억 매각, 피터 레벨스 등 확인된 숫자로 정리')])
        + '</ul></section>')
