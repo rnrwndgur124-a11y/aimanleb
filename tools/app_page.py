@@ -43,6 +43,8 @@ _APP = {
     'rv': {k: v for k, v in REVIEWS.items() if v},
     'ev': [[e[0], e[1], e[2], e[8]] for e in sorted([e for e in EVENTS if e[1] >= TODAY], key=lambda e: e[0])[:12]],
     'dl': [[d[0], d[1][:40], d[3]] for d in DEALS if d[3] and d[3][:10] >= TODAY][:12],
+    'yt': [list(v) for v in __import__('success_videos').VIDEOS],
+    'ytc': __import__('success_videos').CHANNEL,
     'st': {'n': len(LIVE), 'fy': len([t for t in LIVE if t['fr'] == 'Y']), 'f': len([t for t in LIVE if t['fr'] in ('Y', 'L')]), 'k': len([t for t in LIVE if t['ko'] == 'Y']),
            'd': [len([t for t in LIVE if t.get('add') == (TODAY_D - datetime.timedelta(days=i)).isoformat()]) for i in range(13, -1, -1)],
            'td': _ap_mini([t for t in LIVE if t.get('add') == TODAY][:8]),
