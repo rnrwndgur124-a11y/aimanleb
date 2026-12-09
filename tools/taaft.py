@@ -2783,8 +2783,15 @@ if TODAY <= '2026-12-19':
 if TODAY < '2027-02-01':
     _wk.insert(1, ('9', '<li><b>📺 유튜버</b> · <a href="/youtube-monetization-check/">2027년 2월 1일부터 수익 창출 기준 두 배(8,000시간·쇼츠 2,000만) — 내 채널 남은 숫자 계산기</a></li>'))
 _nw = len([t for t in LIVE if t['add'] and _dd(t['add']) <= 7])
-WEEK = ('<section class="hfeed"><h2>🔄 이번 주 바뀐 것</h2><p class="small">「공식 변경」은 서비스가 발표한 날, 「AI만렙 확인」은 우리가 공식 자료를 다시 확인한 날이에요. 이번 주 새로 들어온 AI는 <a href="/new/">%d개</a>예요.</p><ul>%s</ul>'
-        '<p style="text-align:center"><a class="cta g" href="/changes/">문 닫거나 바뀐 AI 전체</a> <a class="cta g" href="/commercial/">상업적 이용 정리</a></p></section>' % (_nw, ''.join(x[1] for x in _wk[:8]))) if _wk else ''
+WEEK = ('<section class="hfeed"><h2>🔄 이번 주 바뀐 것</h2><p class="small">「공식 변경」은 서비스가 발표한 날, 「AI만렙 확인」은 우리가 공식 자료를 다시 확인한 날이에요.</p><ul>%s</ul>'
+        '<p style="text-align:center"><a class="cta g" href="/changes/">문 닫거나 바뀐 AI 전체</a> <a class="cta g" href="/commercial/">상업적 이용 정리</a></p></section>' % (''.join(x[1] for x in _wk[:8]),)) if _wk else ''
+OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실험한 글</h2><p class="small">공식 요금표를 직접 열어 보고, AI에 직접 질문을 넣어 본 결과예요. 날짜와 방법을 함께 적어요.</p><ul class="ownl" style="list-style:none;padding:0;margin:8px 0;display:grid;gap:8px">'
+       + ''.join('<li style="border:1px solid var(--ln);border-radius:14px;padding:12px 14px"><a href="%s" style="text-decoration:none"><b>%s</b><br><span class="small">%s</span></a></li>' % x for x in [
+           ('/report/ai-price-2026-12/', '📊 AI 유료 요금, 한 달에 얼마? — 공식 요금표 직접 확인 (2026년 12월)', '가장 싼 유료 요금 가운데값, 원화·달러 비교, 결제 전 확인할 점'),
+           ('/report/free-limits-2026-12/', '📊 무료로 어디까지? — AI 무료 한도 조사 (2026년 12월)', '크레딧·횟수·워터마크를 공식 요금표로 확인'),
+           ('/test/chatgpt-6-questions/', '🧪 챗GPT에 실무 질문 6개를 직접 넣어 봤다', '계산·맞춤법·번역·없는 제품 질문까지 채점'),
+           ('/success/', '🎬 AI로 성공한 사람들 — 사례 모음', 'Base44 1,060억 매각, 피터 레벨스 등 확인된 숫자로 정리')])
+       + '</ul></section>')
 HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>📰 오늘의 AI 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
        '<p style="text-align:center"><a class="cta g" href="/new/">새로 들어온 AI 전체</a> <a class="cta g" href="/news/">AI 뉴스 전체</a></p></section>' + WEEK
        + '<section class="hub"><h2>📂 AI만렙 모아 보기</h2><p class="hubs">숫자는 %d월 %d일 기준 실제 개수예요(페이지를 만들 때 자동으로 셉니다). 모든 메뉴는 <a href="/menu/">☰ 전체 메뉴</a>에 있어요. <b>AI만렙 공식 확인</b>: 요금 %d개 · 상업적 이용 조건 %d개 (등록 AI %d개 중, 30일 지나면 재확인 표시)</p><div class="hg">' % (TODAY_D.month, TODAY_D.day, len([1 for _s in PRICE if price_date(_s)]), len(CU), len([t for t in T if not t['st'].startswith('서비스 종료')]))
@@ -3055,3 +3062,15 @@ for _r, _ds, _fs in os.walk('.'):
         if _h != _h0:
             open(_p, 'w', encoding='utf-8').write(_h)
 print('nav community', _nv)
+
+# 12/9 애드센스: 직접 조사·실험 글을 첫 화면 위쪽에 (home_useful.py 이후에 실행되도록 맨 끝)
+_H = open('index.html', encoding='utf-8').read()
+_H = re.sub(r'<!--OWN-->.*?<!--/OWN-->', '', _H, flags=re.S)
+_oi = _H.find('<h2>가입 없이 지금 바로 써 보세요')
+if _oi < 0:
+    _oi = _H.find('가입 없이 지금 바로 써 보세요')
+_os = _H.rfind('<section', 0, _oi) if _oi > 0 else -1
+if _os > 0:
+    _H = _H[:_os] + '<!--OWN-->' + OWN + '<!--/OWN-->' + _H[_os:]
+    open('index.html', 'w', encoding='utf-8').write(_H)
+print('own section', _os)
