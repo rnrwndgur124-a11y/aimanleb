@@ -16,6 +16,17 @@ from pros import PROS as _PROS
 from devices import DEVICES as _DEV
 _ap_used = sorted({s for v in _ap_tools.values() for s in v} | {i[0] for _p in _PROS for i in _p['items']})
 _ap_T = {t['s']: t for t in LIVE}
+_AP_BIG = ('OpenAI', 'Google', '구글', 'Anthropic', 'Meta', '메타', 'Microsoft', '마이크로소프트', '네이버', 'NAVER', 'Naver', '카카오', 'Kakao', '삼성', 'Samsung', 'LG', 'SK', 'Apple', '애플', 'Amazon', '아마존', 'NVIDIA', '엔비디아', 'xAI', 'Adobe', '어도비', 'ByteDance', '바이트댄스', 'Alibaba', '알리바바', 'Mistral', 'DeepSeek', 'Perplexity', 'Canva', 'Notion', 'Figma', 'GitHub', 'Runway', 'ElevenLabs', 'Midjourney', 'Tencent', '텐센트', 'KT', '업스테이지', 'Upstage', '뤼튼')
+def _ap_new14():
+    _c = (TODAY_D - datetime.timedelta(days=3)).isoformat()
+    return [t for t in LIVE if (t.get('add') or '') >= _c and not t['st']]
+def _ap_hot():
+    def sc(t):
+        big = any(b.lower() in (t.get('co') or '').lower() for b in _AP_BIG)
+        return (not big, pop_tier(t['s']), t['ko'] != 'Y', {'Y': 0, 'L': 1, 'N': 2}[t['fr']], t['nat'] != '한국', '' if not t.get('add') else ''.join(chr(255 - ord(c)) for c in t['add']))
+    return sorted(_ap_new14(), key=sc)
+def _ap_mini(L):
+    return [[t['s'], t['n'].split(' (')[0], (t['url'].split('/')[2] if t['url'].startswith('http') and 'apps.apple.com' not in t['url'] else ''), t['fr'], t['ko'], t['d'][:34], t.get('co', '')] for t in L]
 _APP = {
     'tasks': {k: [TASKS[k][0], TASKS[k][2]] for k in TASKS if _ap_tools.get(k)},
     'tt': {k: v for k, v in _ap_tools.items() if v},
@@ -25,13 +36,19 @@ _APP = {
                (ROLE_ED.get(r[0], {}).get('ask') or [])[1:2], ROLE_ED.get(r[0], {}).get('why') or [], _ap_r5[r[0]]] for r in ROLES],
     'pros': [[p['k'], p['n'], p['who'], p['when'], p['sum'], p['items'], p['tip'], p['src']] for p in _PROS],
     'dev': [[d['k'], d['c'], d['n'], d['m'], d['ai'], d['do'], d['kr'], d['p'], d['note'], d['t'] if d['t'] in _ap_T else '', d['src']] for d in _DEV],
+
+
     'pl': {k: plans_for(k) for k in list(PRICE) + list(PLAN_ALIAS) if k in _ap_T and plans_for(k)},
     'nw': [[t['s'], t['n'].split(' (')[0], t['add'], t['tasks'][:6], t['d'][:50]] for t in sorted([t for t in LIVE if t.get('add')], key=lambda t: t['add'], reverse=True)[:60]],
     'rv': {k: v for k, v in REVIEWS.items() if v},
     'ev': [[e[0], e[1], e[2], e[8]] for e in sorted([e for e in EVENTS if e[1] >= TODAY], key=lambda e: e[0])[:12]],
     'dl': [[d[0], d[1][:40], d[3]] for d in DEALS if d[3] and d[3][:10] >= TODAY][:12],
-    'st': {'n': len(LIVE), 'f': len([t for t in LIVE if t['fr'] in ('Y', 'L')]), 'k': len([t for t in LIVE if t['ko'] == 'Y']),
-           'd': [len([t for t in LIVE if t.get('add') == (TODAY_D - datetime.timedelta(days=i)).isoformat()]) for i in range(13, -1, -1)]},
+    'st': {'n': len(LIVE), 'fy': len([t for t in LIVE if t['fr'] == 'Y']), 'f': len([t for t in LIVE if t['fr'] in ('Y', 'L')]), 'k': len([t for t in LIVE if t['ko'] == 'Y']),
+           'd': [len([t for t in LIVE if t.get('add') == (TODAY_D - datetime.timedelta(days=i)).isoformat()]) for i in range(13, -1, -1)],
+           'td': _ap_mini([t for t in LIVE if t.get('add') == TODAY][:8]),
+           'yd': _ap_mini([t for t in LIVE if t.get('add') == (TODAY_D - datetime.timedelta(days=1)).isoformat()][:8]),
+           'h': _ap_mini(_ap_hot()[:5]),
+           'fn': _ap_mini([t for t in sorted(_ap_new14(), key=lambda t: t['add'], reverse=True) if t['fr'] == 'Y'][:6])},
     'news': [{'t': n.get('title', ''), 'b': n.get('body', ''), 'w': n.get('why', ''), 'd': n.get('date', ''), 's': n.get('src', ''), 'u': n.get('url', ''), 'c': n.get('cat', '')}
              for n in json.load(open('news/items.json', encoding='utf-8'))[:12]],
 }

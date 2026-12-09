@@ -538,3 +538,10 @@ html.amapp .amtop{display:flex}html.amapp .amtab{display:flex}
 .ct td ul{padding-left:15px;margin:0}.ct td li{margin:0 0 4px}
 .ct tr:first-child td{font-size:16px;font-weight:800;padding-top:10px!important}
 }
+/* 12/9 앱에서 누르면 하얗게 변하던 것 막기 (hover·focus·active 밝은 배경 전부 어둡게) */
+html.amapp *{-webkit-tap-highlight-color:transparent}
+html.amapp .tl2 li:hover,html.amapp .todo a:hover,html.amapp #amside a:hover,html.amapp .amdice button:hover,html.amapp .amsg a:hover,html.amapp .amsg a.on,html.amapp .lq label:hover,html.amapp .tst button:hover{background:#252a38!important}
+html.amapp .cta.g:hover,html.amapp .btn.gh:hover{background:#252a38!important;border-color:rgba(255,181,71,.45)!important;color:#eef0f4!important}
+html.amapp .bg.t:hover,html.amapp .bg.ck:hover{background:rgba(255,181,71,.18)!important}
+html.amapp input:focus,html.amapp textarea:focus,html.amapp select:focus{background:#1b1f2b!important;color:#eef0f4!important;border-color:#ffb547!important}
+html.amapp a:active,html.amapp button:active,html.amapp li:active,html.amapp label:active{filter:brightness(1.15)}

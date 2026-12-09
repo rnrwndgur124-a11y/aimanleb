@@ -1695,11 +1695,41 @@ for g in GROUPS:
     if L:
         fsec.append('<h2>%s 무료 AI %d개</h2><ul class="tl2">%s</ul>' % (E(g), len(L), ''.join(row(t) for t in L[:12])) + ('<p class="small">더 보기: ' + ', '.join('<a href="/tool/%s/">%s</a>' % (t['s'], E(t['n'])) for t in L[12:]) + '</p>' if len(L) > 12 else ''))
 kfree = [t for t in FREE_T if t['ko'] == 'Y']
-fbody = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">💚 무료 AI</span><h1>무료로 쓰는 AI %d개 모음 (%d년 %d월)</h1>' % (len(FREE_T), TODAY_D.year, TODAY_D.month)
+def _fa_item(t):
+    _h = t['url'].split('/')[2] if t['url'].startswith('http') and 'apps.apple.com' not in t['url'] else ''
+    _gs = sorted({GOF[k] for k in tasks_of(t) if k in GOF})
+    _lg = ('<img src="https://www.google.com/s2/favicons?domain=%s&sz=64" width="44" height="44" alt="" loading="lazy" onload="if(this.naturalWidth<32)this.remove()" onerror="this.remove()">' % _h) if _h else ''
+    return ('<div class="fa-i" data-g="%s" data-q="%s"><a class="fa-m" href="/tool/%s/"><span class="fa-l" style="background:%s"><b>%s</b>%s</span><span class="fa-t"><b>%s</b><small>%s</small>%s</span></a>'
+            '<a class="fa-go" href="/go/%s/" target="_blank" rel="nofollow noopener">써 보기</a></div>'
+            % (E('|'.join(_gs)), E((t['n'] + ' ' + t['co'] + ' ' + t['d']).lower()), t['s'], color(t['s']), E(t['n'][0]), _lg, E(t['n'].split(' (')[0]), E(t['d'][:44] + ('…' if len(t['d']) > 44 else '')),
+               '<em>🇰🇷 한국어 잘 됨</em>' if t['ko'] == 'Y' else '', t['s']))
+_FA = rank(FREE_T)
+_fa_g = [g for g in GROUPS if any(GOF.get(k) == g for t in _FA for k in tasks_of(t))]
+FAPP = ('<div id="frapp" class="amkeep"><h2 class="fa-h">무료로 쓰는 AI <b>%d개</b></h2><p class="fa-s">돈 안 내고 바로 시작할 수 있어요</p>' % len(FREE_T)
+        + '<input id="faq" type="search" placeholder="🔍  AI 이름이나 할 일 검색 (예: 그림, 번역)" autocomplete="off">'
+        + '<div class="fa-tabs"><button class="on" data-fg="">⭐ 인기</button>' + ''.join('<button data-fg="%s">%s</button>' % (E(g), E(g)) for g in _fa_g) + '</div>'
+        + '<div id="falist">' + ''.join(_fa_item(t) for t in _FA) + '</div><button id="famore" type="button">더 보기</button><p id="fanone" hidden>찾는 AI가 없어요. 다른 말로 검색해 보세요.</p></div>'
+        + '<style>#frapp{display:none}html.amapp #frapp{display:block}html.amapp .frweb{display:none!important}html.amapp article:has(#frapp){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}'
+        '#frapp .fa-h{font-size:26px;margin:6px 2px 2px;color:#fff;letter-spacing:-.03em}#frapp .fa-h b{color:#ffb547}#frapp .fa-s{margin:0 2px 14px;color:#a7aebc;font-size:16px}'
+        '#faq{width:100%;box-sizing:border-box;font-size:17px;padding:15px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#1b1f2b!important;color:#fff!important;outline:none;margin-bottom:12px}#faq:focus{border-color:#ffb547!important}'
+        '.fa-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.fa-tabs::-webkit-scrollbar{display:none}'
+        '.fa-tabs button{flex:none;font-size:16px;font-weight:800;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:#1b1f2b!important;color:#d9dde5!important}'
+        '.fa-tabs button.on{background:linear-gradient(140deg,#ffd98a,#ff8a2b)!important;color:#1a1408!important;border-color:transparent}'
+        '.fa-i{display:flex;align-items:center;gap:10px;background:#1b1f2b;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;margin:0 0 10px}'
+        '.fa-m{flex:1;min-width:0;display:flex;align-items:center;gap:13px;text-decoration:none!important;color:#fff!important}'
+        '.fa-l{position:relative;flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}.fa-l b{color:#fff;font-size:22px}.fa-l img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:7px;box-sizing:border-box}'
+        '.fa-t{min-width:0}.fa-t b{display:block;font-size:18.5px;letter-spacing:-.02em;color:#fff}.fa-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;color:#a7aebc;margin-top:3px;line-height:1.4}.fa-t em{display:inline-block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:800;color:#7dd3a0;background:rgba(34,197,94,.13);border-radius:8px;padding:3px 8px}'
+        '.fa-go{flex:none;font-size:15px;font-weight:900;color:#1a1408!important;background:linear-gradient(140deg,#ffd98a,#ff8a2b);border-radius:12px;padding:11px 13px;text-decoration:none!important}'
+        '#famore{display:block;width:100%;font-size:17px;font-weight:800;padding:15px;border-radius:16px;border:1px solid rgba(255,181,71,.4);background:#1b1f2b!important;color:#ffb547!important;margin:4px 0 16px}#fanone{color:#a7aebc;text-align:center;font-size:16px;padding:20px 0}</style>'
+        + '<script>(function(){var L=document.getElementById("falist");if(!L)return;var I=[].slice.call(L.children),q=document.getElementById("faq"),mb=document.getElementById("famore"),no=document.getElementById("fanone"),G="",N=20;'
+          'function draw(){var v=(q.value||"").trim().toLowerCase(),c=0;I.forEach(function(e){var ok=(!G||e.dataset.g.split("|").indexOf(G)>=0)&&(!v||e.dataset.q.indexOf(v)>=0);if(ok)c++;e.style.display=ok&&c<=N?"":"none"});mb.hidden=c<=N;mb.textContent="더 보기 ("+(c-N)+"개 더)";no.hidden=c>0}'
+          'document.querySelectorAll(".fa-tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".fa-tabs button").forEach(function(x){x.classList.toggle("on",x==b)});G=b.dataset.fg;N=20;draw()}});'
+          'q.oninput=function(){N=20;draw()};mb.onclick=function(){N+=20;draw()};draw()})();</script>')
+fbody = (CSS + FAPP + '<div class="frweb">' + '<span class="meta" style="color:var(--brand);font-weight:700">💚 무료 AI</span><h1>무료로 쓰는 AI %d개 모음 (%d년 %d월)</h1>' % (len(FREE_T), TODAY_D.year, TODAY_D.month)
          + '<p>가입만 하면 <b>돈 안 내고 시작할 수 있는 AI</b>만 분야별로 모았어요. 그중 한국어가 잘 되는 건 %d개예요. 무료 범위(횟수·기능)는 서비스마다 달라서 각 AI 페이지에 적어 뒀어요.</p>' % len(kfree)
          + '<div class="gq" style="background:#f0fbf3;border:1px solid #c6ecd0;border-radius:14px;padding:12px"><b>⚡ 처음이면 이 5개</b><p>' + ' · '.join('<a href="/tool/%s/"><b>%s</b></a>' % (s_, E(n_)) for s_, n_ in [(t['s'], t['n']) for t in T if t['s'] in ('chatgpt', 'gemini', 'notebooklm', 'perplexity', 'papago')]) + '</p></div>'
          + ''.join(fsec)
-         + '<p><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a><a class="cta g" href="/price/">💰 가격대별 AI</a><a class="cta g" href="/compare/">⚖️ 나란히 비교</a></p>' + NOTE + SAVEJS)
+         + '<p><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a><a class="cta g" href="/price/">💰 가격대별 AI</a><a class="cta g" href="/compare/">⚖️ 나란히 비교</a></p></div>' + NOTE + SAVEJS)
 _VT = [t for t in T if t['s'] in VIDEOS and not t['st'].startswith('서비스 종료')]
 _VG = [('💬 대화·검색·업무', {'chat', 'search', 'research', 'summary', 'email', 'notes', 'meeting', 'translate', 'live-translate', 'agent', 'coding', 'web-app', 'ppt', 'phone-ai'}),
        ('🎬 영상·유튜브', {'video', 'video-edit', 'shorts', 'subtitle', 'avatar', 'thumbnail', 'dubbing', 'data-analysis'}),
@@ -2719,7 +2749,7 @@ print('sitemap urls', _sm2.count('<url>'))
 json.dump(page.__globals__['PD'], open(page.__globals__['PDF'], 'w'), ensure_ascii=False, sort_keys=True, indent=0)
 
 # 모든 페이지에 공통 기능(검색 단축키 Ctrl+K·/, 「무료만 보기」) 연결 — 여러 번 돌려도 한 번만 들어감
-_AMJS = '<script src="/assets/am.js?v=28" defer></script>'
+_AMJS = '<script src="/assets/am.js?v=29" defer></script>'
 _inj = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules'):
@@ -2742,7 +2772,7 @@ for _r, _ds, _fs in os.walk('.'):
 print('am.js injected', _inj)
 
 # 앱 안에서 연 페이지는 그리기 전에 표시(웹사이트 머리가 번쩍 보이지 않게)
-_AMHD = '<script id="amappd">try{if(location.pathname.indexOf("/app/")!=0&&(/[?&]src=app/.test(location.search)||matchMedia("(display-mode: standalone)").matches||sessionStorage.getItem("am_app")=="1"))document.documentElement.classList.add("amapp")}catch(e){}</script>'
+_AMHD = '<script id="amappd">try{if(location.pathname.indexOf("/app/")!=0&&(/[?&]src=app/.test(location.search)||matchMedia("(display-mode: standalone)").matches||sessionStorage.getItem("am_app")=="1"))document.documentElement.classList.add("amapp")}catch(e){}</script><style id="amappst">html.amapp,html.amapp body{background:#10131b!important;color:#eef0f4}html.amapp:not(.amok) body{visibility:hidden;animation:amvis 0s linear 1.2s forwards}@keyframes amvis{to{visibility:visible}}</style>'
 _hd = 0
 for _r, _ds, _fs in os.walk('.'):
     if _r.startswith('./.git') or _r.startswith('./node_modules') or _r.startswith('./app'):
@@ -2755,8 +2785,10 @@ for _r, _ds, _fs in os.walk('.'):
             _h = open(_p, encoding='utf-8').read()
         except Exception:
             continue
-        if 'id="amappd"' in _h or '<head>' not in _h or '/assets/site.css' not in _h:
+        if 'id="amappst"' in _h or '<head>' not in _h or '/assets/site.css' not in _h:
             continue
+        if 'id="amappd"' in _h:
+            _h = re.sub(r'<script id="amappd">.*?</script>', '', _h, count=1, flags=re.S)
         open(_p, 'w', encoding='utf-8').write(_h.replace('<head>', '<head>' + _AMHD, 1)); _hd += 1
 print('amapp head', _hd)
 
