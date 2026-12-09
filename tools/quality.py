@@ -24,6 +24,8 @@ WHITE = {'', 'about', 'contact', 'privacy', 'terms'}
 CAPS = {'tool': 200, 'task': 50, 'for': 40}
 # 12/9 애드센스 조사(구글 도움말·운영자 후기): 로그인해야 쓰는 도구·앱 화면에는 광고를 넣지 않는다(검색 노출은 유지)
 NOADS = {'app', 'vs'}
+# 구글 정책 「다른 곳 영상을 모아 끼워 넣기만 한 화면」에 해당할 수 있는 영상 모음은 심사 기간 검색·광고에서 뺀다
+FORCE_OFF = {'videos'}
 SKIP = ('./.git', './assets', './og', './node_modules', './_src', './backup')
 QG = '<meta name="robots" content="noindex,follow" data-qg="1">'
 ADS = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+"[^>]*></script>')
@@ -107,6 +109,8 @@ def main(root='.'):
         mn = MINS.get(top, MIN)
         if top in CAPS and len(parts) > 3 and uniq >= mn:
             cand[top].append((pri(top, parts), uniq, f))
+        if top in FORCE_OFF:
+            uniq = -1
         dec[f] = (top, uniq, mn, has_qg)
     for top, lst in cand.items():
         lst.sort(reverse=True)
