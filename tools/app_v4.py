@@ -26,6 +26,7 @@ _ap_v4_css = ('<style>'
  '.x4-av{overflow:hidden;padding:0}.x4-av svg{display:block;width:100%;height:100%}.x4-h3{display:flex;align-items:center;gap:10px}.x4-avs{display:inline-flex!important;width:44px!important;height:44px!important;margin:0!important;flex:0 0 44px;box-shadow:0 0 0 2px var(--x-card),0 0 0 3.5px #ff8a2b!important}'
  '.x4-lg{display:inline-block;vertical-align:-4px;margin-right:7px;border-radius:5px;background:#fff;padding:1.5px;object-fit:contain;box-sizing:border-box}.amcc b .x4-lg{vertical-align:-5px}#apqr h3 .x4-lg{vertical-align:-5px}.x4-rec .x4-iml{background:#fff!important;position:relative}.x4-rec .x4-iml .x4-lg{width:56px;height:56px;margin:0;padding:4px;border-radius:12px;position:relative;z-index:1}.x4-rec .x4-iml:has(.x4-lg){font-size:0}'
  '.x4-pc{border:1px solid var(--x-line);background:var(--x-card);border-radius:18px;padding:14px 16px;margin:0 0 12px}.x4-pc .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}.x4-pc .x4-av{width:52px;height:52px;margin:0;flex:0 0 52px}.x4-pc .nm b{display:block;font-size:17px;color:var(--x-ink)}.x4-pc .nm small{font-size:13px;color:var(--x-mute)}'
+ '.x4-pc .ds{margin:2px 0 10px;padding:11px 13px;border-radius:12px;background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.18);font-size:14.5px;line-height:1.55;color:var(--x-ink)!important}'
  '.x4-pc .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--x-line);cursor:pointer}.x4-pc .it b{flex:0 0 auto;font-size:15.5px;color:var(--x-ink);white-space:nowrap}.x4-pc .it span{flex:1;text-align:right;font-size:14px;color:var(--x-mute);line-height:1.4}'
  '.x4-pc .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--x-line);padding-top:10px;margin-top:2px}.x4-pc .ft span{font-size:11.5px;color:var(--x-mute);text-align:right}.x4-pc .ft a{color:var(--x-mute)!important}.x4-fl{border:1px solid rgba(255,138,43,.5);background:none;color:var(--x-gold);border-radius:99px;padding:8px 13px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}.x4-fl.on{background:linear-gradient(90deg,#ffd98a,#ff8a2b);color:#1a1206;border:0}'
  '.x4-pros b{display:block;font-size:12.5px;color:var(--x-ink)}.x4-pros small{font-size:11px;color:var(--x-mute)}'
@@ -181,6 +182,7 @@ function trk(){var v=G("v-pro");if(!v||!A().D)return;var D=A().D,old=G("x4trk");
 var T=[];try{T=JSON.parse(L("am_trk")||"[]")}catch(e){}
 var h='<div id="x4trk"><div class="x4-trk"><b>부자들의 AI 포트폴리오</b><p>누가, 어떤 AI를, 어디에 쓰는지</p></div>'
 +D.pros.map(function(p){var on=T.indexOf(p[0])>=0;return'<div class="x4-pc"><div class="hd"><div class="x4-av">'+avh(p)+'</div><div class="nm"><b>'+E(p[1])+'</b><small>'+E(p[2])+'</small></div></div>'
++'<p class="ds">'+E(p[4])+'</p>'
 +'<div class="ls">'+p[5].map(function(it){return'<div class="it" data-room="'+it[0]+'"><b>'+E(nm(it[0]))+'</b><span>'+E(it[1])+'</span></div>'}).join("")+'</div>'
 +'<div class="ft"><button type="button" class="x4-fl'+(on?' on':'')+'" data-x4pk="'+E(p[0])+'">'+(on?"✓ 따라하는 중":"⭐ 이 조합 따라하기")+'</button></div></div>'}).join("")
 +'</div>';
