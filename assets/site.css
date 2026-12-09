@@ -597,6 +597,11 @@ html.amdk .ag{color:#a7aebc!important}
 html.amdk .cta.g{color:#eef0f4!important}
 html.amdk small{color:#a7aebc}
 html.amdk th{color:#f4f5f8!important}
+html.amdk{--ink:#0b0d14}
+html.amdk .pstat{background:#0b0d14!important;border-bottom:1px solid rgba(255,181,71,.15)}html.amdk .pstat a{color:#ffb547!important}
+html.amdk #amsince a{color:#ffb547!important}
+html.amdk .btn{color:#14110a!important}
+html.amdk .dd{filter:saturate(.9) brightness(.85)}
 /* DKAUTO START (tools/darkgold.py가 만듦, 손으로 고치지 말 것) */
 html.amdk header.top{background:#1b1f2b!important;border-bottom-color:rgba(255,255,255,.12)!important}
 html.amdk .nav nav a{color:#eef0f4!important}
@@ -986,6 +991,16 @@ html.amdk #rq{border-color:rgba(255,255,255,.12)!important}
 html.amdk .hkf input{border-color:rgba(255,255,255,.12)!important}
 html.amdk .hkl li{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}
 html.amdk .hkl button{background:#1b1f2b!important;color:#ffb547!important}
+html.amdk .qk a{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}
+html.amdk .qk a small{color:#b4bac8!important}
+html.amdk .qk a:hover{border-color:rgba(255,181,71,.45)!important}
+html.amdk .fb{background:#1b1f2b!important;border-bottom-color:rgba(255,255,255,.12)!important}
+html.amdk .fb input[type=search]{border-color:rgba(255,255,255,.12)!important}
+html.amdk .fb input[type=search]:focus{border-color:rgba(255,181,71,.45)!important}
+html.amdk .fch button{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}
+html.amdk .fch button.on{border-color:rgba(255,181,71,.45)!important}
+html.amdk .fop select{border-color:rgba(255,255,255,.12)!important}
+html.amdk .fop b{color:#ffb547!important}
 html.amdk .mtg a{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}
 html.amdk .mtg a:hover{border-color:rgba(255,181,71,.45)!important}
 html.amdk .mtg small{color:#b4bac8!important}
@@ -1019,23 +1034,264 @@ html.amdk .res{border-color:rgba(255,181,71,.45)!important;background:#1b1f2b!im
 html.amdk .res .alt{color:#eef0f4!important}
 html.amdk [style*="background:#F1F2F7"]{background:#1b1f2b!important}
 html.amdk [style*="color:#6B7290"]{color:#b4bac8!important}
+html.amdk [style*="background:#FEF2F2"]{background:#1b1f2b!important}
+html.amdk [style*="background:#FEF3C7"]{background:#1b1f2b!important}
+html.amdk [style*="background:#FFF7ED"]{background:#1b1f2b!important}
+html.amdk [style*="background:#FFFBEB"]{background:#1b1f2b!important}
+html.amdk [style*="background:#c9cde0"]{background:#232838!important}
+html.amdk [style*="background:#cfd3e4"]{background:#232838!important}
+html.amdk [style*="background:#e5e7eb"]{background:#232838!important}
+html.amdk [style*="background:#e6f7ee"]{background:#1b1f2b!important}
+html.amdk [style*="background:#e7e5ff"]{background:#232838!important}
+html.amdk [style*="background:#e8f7ee"]{background:#1b1f2b!important}
+html.amdk [style*="background:#e9e6ff"]{background:#232838!important}
 html.amdk [style*="background:#eef"]{background:#1b1f2b!important}
+html.amdk [style*="background:#eef0f6"]{background:#1b1f2b!important}
+html.amdk [style*="background:#eef0fb"]{background:#1b1f2b!important}
+html.amdk [style*="background:#eef0ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#eef2ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#eef6ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#eefbf3"]{background:#1b1f2b!important}
+html.amdk [style*="background:#effaf3"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f0eeff"]{background:#1b1f2b!important}
 html.amdk [style*="background:#f0fbf3"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f1ece0"]{background:#232838!important}
+html.amdk [style*="background:#f1efff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f1f2f7"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f1f2f8"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f2f3f9"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f2fbf5"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f3f2ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f3f4f8"]{background:#1b1f2b!important}
 html.amdk [style*="background:#f4f2ff"]{background:#1b1f2b!important}
-html.amdk [style*="background:var(--card,#f5f7fb)"]{background:#1b1f2b!important}
-html.amdk [style*="background:#fff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f4f3ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f5f6fb"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f6f5ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f6f7fc"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f7f6ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f7f8ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#f8f9fd"]{background:#1b1f2b!important}
+html.amdk [style*="background:#faf7ff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#faf9ff"]{background:#1b1f2b!important}
 html.amdk [style*="background:#fafaff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fafbff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fbfaff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fbfbff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fcfcff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fde8e8"]{background:#232838!important}
+html.amdk [style*="background:#fee2e2"]{background:#232838!important}
+html.amdk [style*="background:#ffe4e4"]{background:#232838!important}
+html.amdk [style*="background:#ffefe0"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff0ee"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff1f1"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff1f2"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff3b0"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff4d6"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff4dc"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff5f3"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff7e0"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff7e6"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff7ed"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff8e6"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fff8f6"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fffaf0"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fffaf6"]{background:#1b1f2b!important}
+html.amdk [style*="background:#fffbeb"]{background:#1b1f2b!important}
+html.amdk [style*="background:var(--card,#f5f7fb)"]{background:#1b1f2b!important}
 html.amdk [style*="color:#0a7d33"]{color:#67f299!important}
+html.amdk [style*="color:#111827"]{color:#8da1cd!important}
+html.amdk [style*="color:#127a3e"]{color:#70eaa4!important}
+html.amdk [style*="color:#14110a"]{color:#c8b892!important}
+html.amdk [style*="color:#16a34a"]{color:#6feb9d!important}
+html.amdk [style*="color:#17803d"]{color:#74e69d!important}
+html.amdk [style*="color:#1a1408"]{color:#d8bb82!important}
+html.amdk [style*="color:#1d1d2b"]{color:#eef0f4!important}
+html.amdk [style*="color:#1d4ed8"]{color:#6f8feb!important}
+html.amdk [style*="color:#1e7a44"]{color:#7cdea4!important}
+html.amdk [style*="color:#1f1f1f"]{color:#eef0f4!important}
+html.amdk [style*="color:#1f2937"]{color:#eef0f4!important}
+html.amdk [style*="color:#1f9d55"]{color:#76e4a5!important}
+html.amdk [style*="color:#2a2a3a"]{color:#eef0f4!important}
+html.amdk [style*="color:#2a8a4a"]{color:#81d89e!important}
+html.amdk [style*="color:#333"]{color:#eef0f4!important}
+html.amdk [style*="color:#3730a3"]{color:#ffb547!important}
+html.amdk [style*="color:#374151"]{color:#eef0f4!important}
+html.amdk [style*="color:#3A4058"]{color:#eef0f4!important}
+html.amdk [style*="color:#3b2fd0"]{color:#ffb547!important}
+html.amdk [style*="color:#3b3768"]{color:#9894c6!important}
+html.amdk [style*="color:#3b44a8"]{color:#868cd4!important}
+html.amdk [style*="color:#4338ca"]{color:#ffb547!important}
+html.amdk [style*="color:#444"]{color:#eef0f4!important}
+html.amdk [style*="color:#4a4a63"]{color:#eef0f4!important}
+html.amdk [style*="color:#4b3fd0"]{color:#ffb547!important}
+html.amdk [style*="color:#4b5563"]{color:#eef0f4!important}
+html.amdk [style*="color:#4f3fe0"]{color:#ffb547!important}
+html.amdk [style*="color:#4f46e5"]{color:#ffb547!important}
 html.amdk [style*="color:#555"]{color:#eef0f4!important}
 html.amdk [style*="color:#5b4cf0"]{color:#ffb547!important}
+html.amdk [style*="color:#5f6475"]{color:#b4bac8!important}
 html.amdk [style*="color:#666"]{color:#b4bac8!important}
+html.amdk [style*="color:#667"]{color:#b4bac8!important}
+html.amdk [style*="color:#6b7280"]{color:#b4bac8!important}
+html.amdk [style*="color:#713F12"]{color:#e8aa72!important}
 html.amdk [style*="color:#777"]{color:#b4bac8!important}
+html.amdk [style*="color:#78350f"]{color:#ec9b6d!important}
+html.amdk [style*="color:#7d8594"]{color:#b4bac8!important}
 html.amdk [style*="color:#888"]{color:#b4bac8!important}
 html.amdk [style*="color:#889"]{color:#b4bac8!important}
+html.amdk [style*="color:#8a5a00"]{color:#f6c363!important}
+html.amdk [style*="color:#8a8aa0"]{color:#b4bac8!important}
+html.amdk [style*="color:#8a8fa3"]{color:#b4bac8!important}
+html.amdk [style*="color:#8b93a3"]{color:#b4bac8!important}
+html.amdk [style*="color:#92400e"]{color:#f09d6a!important}
 html.amdk [style*="color:#999"]{color:#b4bac8!important}
+html.amdk [style*="color:#9A3412"]{color:#ed8d6c!important}
+html.amdk [style*="color:#B45309"]{color:#f6a363!important}
+html.amdk [style*="color:#B91C1C"]{color:#e97171!important}
+html.amdk [style*="color:#a12121"]{color:#e37777!important}
 html.amdk [style*="color:#a15c00"]{color:#f6b763!important}
+html.amdk [style*="color:#b00020"]{color:#f6637e!important}
+html.amdk [style*="color:#b42318"]{color:#eb776f!important}
+html.amdk [style*="color:#b4470b"]{color:#f59865!important}
+html.amdk [style*="color:#b7791f"]{color:#e7b873!important}
+html.amdk [style*="color:#b91c1c"]{color:#e97171!important}
+html.amdk [style*="color:#be123c"]{color:#f0698a!important}
 html.amdk [style*="color:#c0262d"]{color:#e4767b!important}
-html.amdk [style*="color:#667"]{color:#b4bac8!important}
-html.amdk [style*="background:#f3f4f8"]{background:#1b1f2b!important}
+html.amdk [style*="color:#c2410c"]{color:#f58f65!important}
+html.amdk [style*="color:#d92d20"]{color:#ea7970!important}
+html.amdk [style*="color:#dc2626"]{color:#e87272!important}
+html.amdk [style*="color:#e11d48"]{color:#ec6e8a!important}
+html.amdk [style*="color:#e5484d"]{color:#ea7074!important}
 html.amdk [style*="background:var(--bg2,#f6f6f8)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(241, 242, 247)"]{background:#1b1f2b!important}
+html.amdk [style*="color: rgb(107, 114, 144)"]{color:#b4bac8!important}
+html.amdk [style*="background-color: rgb(254, 242, 242)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(254, 243, 199)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 247, 237)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 251, 235)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(201, 205, 224)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(207, 211, 228)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(229, 231, 235)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(230, 247, 238)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(231, 229, 255)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(232, 247, 238)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(233, 230, 255)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(238, 238, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(238, 240, 246)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(238, 240, 251)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(238, 240, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(238, 242, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(238, 246, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(238, 251, 243)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(239, 250, 243)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(240, 238, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(240, 251, 243)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(241, 236, 224)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(241, 239, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(241, 242, 247)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(241, 242, 248)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(242, 243, 249)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(242, 251, 245)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(243, 242, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(243, 244, 248)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(244, 242, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(244, 243, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(245, 246, 251)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(246, 245, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(246, 247, 252)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(247, 246, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(247, 248, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(248, 249, 253)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(250, 247, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(250, 249, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(250, 250, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(250, 251, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(251, 250, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(251, 251, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(252, 252, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(253, 232, 232)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(254, 226, 226)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(255, 228, 228)"]{background:#232838!important}
+html.amdk [style*="background-color: rgb(255, 239, 224)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 255, 255)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 240, 238)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 241, 241)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 241, 242)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 243, 176)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 244, 214)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 244, 220)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 245, 243)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 247, 224)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 247, 230)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 247, 237)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 248, 230)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 248, 246)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 250, 240)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 250, 246)"]{background:#1b1f2b!important}
+html.amdk [style*="background-color: rgb(255, 251, 235)"]{background:#1b1f2b!important}
+html.amdk [style*="color: rgb(10, 125, 51)"]{color:#67f299!important}
+html.amdk [style*="color: rgb(17, 24, 39)"]{color:#8da1cd!important}
+html.amdk [style*="color: rgb(18, 122, 62)"]{color:#70eaa4!important}
+html.amdk [style*="color: rgb(20, 17, 10)"]{color:#c8b892!important}
+html.amdk [style*="color: rgb(22, 163, 74)"]{color:#6feb9d!important}
+html.amdk [style*="color: rgb(23, 128, 61)"]{color:#74e69d!important}
+html.amdk [style*="color: rgb(26, 20, 8)"]{color:#d8bb82!important}
+html.amdk [style*="color: rgb(29, 29, 43)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(29, 78, 216)"]{color:#6f8feb!important}
+html.amdk [style*="color: rgb(30, 122, 68)"]{color:#7cdea4!important}
+html.amdk [style*="color: rgb(31, 31, 31)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(31, 41, 55)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(31, 157, 85)"]{color:#76e4a5!important}
+html.amdk [style*="color: rgb(42, 42, 58)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(42, 138, 74)"]{color:#81d89e!important}
+html.amdk [style*="color: rgb(51, 51, 51)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(55, 48, 163)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(55, 65, 81)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(58, 64, 88)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(59, 47, 208)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(59, 55, 104)"]{color:#9894c6!important}
+html.amdk [style*="color: rgb(59, 68, 168)"]{color:#868cd4!important}
+html.amdk [style*="color: rgb(67, 56, 202)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(68, 68, 68)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(74, 74, 99)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(75, 63, 208)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(75, 85, 99)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(79, 63, 224)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(79, 70, 229)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(85, 85, 85)"]{color:#eef0f4!important}
+html.amdk [style*="color: rgb(91, 76, 240)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(95, 100, 117)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(102, 102, 102)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(102, 102, 119)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(107, 114, 128)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(113, 63, 18)"]{color:#e8aa72!important}
+html.amdk [style*="color: rgb(119, 119, 119)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(120, 53, 15)"]{color:#ec9b6d!important}
+html.amdk [style*="color: rgb(125, 133, 148)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(136, 136, 136)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(136, 136, 153)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(138, 90, 0)"]{color:#f6c363!important}
+html.amdk [style*="color: rgb(138, 138, 160)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(138, 143, 163)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(139, 147, 163)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(146, 64, 14)"]{color:#f09d6a!important}
+html.amdk [style*="color: rgb(153, 153, 153)"]{color:#b4bac8!important}
+html.amdk [style*="color: rgb(154, 52, 18)"]{color:#ed8d6c!important}
+html.amdk [style*="color: rgb(180, 83, 9)"]{color:#f6a363!important}
+html.amdk [style*="color: rgb(185, 28, 28)"]{color:#e97171!important}
+html.amdk [style*="color: rgb(161, 33, 33)"]{color:#e37777!important}
+html.amdk [style*="color: rgb(161, 92, 0)"]{color:#f6b763!important}
+html.amdk [style*="color: rgb(176, 0, 32)"]{color:#f6637e!important}
+html.amdk [style*="color: rgb(180, 35, 24)"]{color:#eb776f!important}
+html.amdk [style*="color: rgb(180, 71, 11)"]{color:#f59865!important}
+html.amdk [style*="color: rgb(183, 121, 31)"]{color:#e7b873!important}
+html.amdk [style*="color: rgb(185, 28, 28)"]{color:#e97171!important}
+html.amdk [style*="color: rgb(190, 18, 60)"]{color:#f0698a!important}
+html.amdk [style*="color: rgb(192, 38, 45)"]{color:#e4767b!important}
+html.amdk [style*="color: rgb(194, 65, 12)"]{color:#f58f65!important}
+html.amdk [style*="color: rgb(217, 45, 32)"]{color:#ea7970!important}
+html.amdk [style*="color: rgb(220, 38, 38)"]{color:#e87272!important}
+html.amdk [style*="color: rgb(225, 29, 72)"]{color:#ec6e8a!important}
+html.amdk [style*="color: rgb(229, 72, 77)"]{color:#ea7074!important}
 /* DKAUTO END */

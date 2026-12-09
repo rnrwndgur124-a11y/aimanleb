@@ -239,7 +239,18 @@ def inline_rules(styles):
             if mc and raw not in seen:
                 seen.add(raw)
                 rules.append('html.amdk [style*="%s"]{color:%s!important}' % (raw.replace('"', ''), mc))
-    return rules
+    # 자바스크립트로 그린 칸은 브라우저가 style 값을 "color: rgb(1, 2, 3)" 꼴로 바꿔 두므로 그 꼴도 덮는다
+    extra = []
+    for r in rules:
+        m = re.match(r'html\.amdk \[style\*="(background-color|background|color)\s*:\s*(#[0-9a-fA-F]{3,6})"\]\{(.*)\}$', r)
+        if not m:
+            continue
+        c = parse_color(m.group(2))
+        if not c:
+            continue
+        prop = 'background-color' if m.group(1).startswith('background') else 'color'
+        extra.append('html.amdk [style*="%s: rgb(%d, %d, %d)"]{%s}' % (prop, c[0], c[1], c[2], m.group(3)))
+    return rules + extra
 
 
 def main():
@@ -251,7 +262,7 @@ def main():
     pages = 0
     for r, ds, fs in os.walk(ROOT):
         rel = os.path.relpath(r, ROOT)
-        if rel.startswith('.git') or rel.startswith('app') or rel.startswith('node_modules') or rel.startswith('tools'):
+        if rel.startswith('.git') or rel.startswith('app') or rel.startswith('node_modules'):
             continue
         for f in fs:
             if not f.endswith('.html'):
@@ -267,6 +278,14 @@ def main():
                 sources.append(m.group(2))
             for m in re.finditer(r'style="([^"]*)"', h):
                 styles.add(m.group(1))
+            # 스크립트가 만드는 칸의 색(문자열 속 color:#xxx)도 모은다
+            for m in re.finditer(r'(?:background-color|background|(?<![-\w])color)\s*:\s*#[0-9a-fA-F]{3,6}\b', h):
+                styles.add(m.group(0))
+    for jsf in ('am.js', 'room.js'):
+        jp = os.path.join(ROOT, 'assets', jsf)
+        if os.path.exists(jp):
+            for m in re.finditer(r'(?:background-color|background|(?<![-\w])color)\s*:\s*#[0-9a-fA-F]{3,6}\b', open(jp, encoding='utf-8').read()):
+                styles.add(m.group(0))
     # 같은 <style> 은 한 번만
     seen, uniq = set(), []
     for s in sources:
