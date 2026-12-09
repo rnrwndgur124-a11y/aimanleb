@@ -149,7 +149,7 @@ function home(){var el=G("apdash");if(!el||!A()||!A().D||G("x4hi"))return;var D=
 var st=D.st||null,newT=st?st.d[st.d.length-1]:0;
 var top='<div class="x4-hi" id="x4hi"><b>반가워요'+(R?", "+E(R[1])+"님":"")+' 👋</b><span>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 ('+WK.charAt(t.getDay())+')'+(newT?' · 오늘 새로 들어온 AI '+newT+'개':'')+'</span></div>';
 if(D.news&&D.news.length)top+='<button class="x4-tick" type="button" data-go="news"><i>📢</i><span id="x4tk">'+E(D.news[0].t)+'</span></button>';
-var TL=[["👑","부자들의<br>AI 포트폴리오","pro","g1 w"],["🏆","AI 순위","/stats/"],["📅","AI 결제<br>캘린더","box"],["🧮","요금 계산기","/calc/"],["⚖️","AI 비교","/compare/"],["📝","내 요청문","ask"],["🎟️","AI 행사","/events/"],["🎁","AI 혜택","/deals/"],["🆓","무료 AI","/free/"],["🕶️","AI 기기","dev"]];
+var TL=[["👑","부자들의<br>AI 포트폴리오","pro","g1 w"],["🏆","AI 순위","/stats/"],["💼","직업별 AI","job"],["📅","AI 결제<br>캘린더","box"],["🧮","요금 계산기","/calc/"],["⚖️","AI 비교","/compare/"],["📝","내 요청문","ask"],["🎟️","AI 행사","/events/"],["🎁","AI 혜택","/deals/"],["🆓","무료 AI","/free/"],["🕶️","AI 기기","dev"]];
 top+='<div class="x4-tiles">'+TL.map(function(x){var c=x[3]?' class="'+x[3]+'"':"";return x[2].charAt(0)=="/"?'<a href="'+x[2]+'"'+c+'><i>'+x[0]+'</i>'+x[1]+'</a>':'<button type="button" data-go="'+x[2]+'"'+c+'><i>'+x[0]+'</i>'+x[1]+'</button>'}).join("")+'</div>';
 el.insertAdjacentHTML("afterbegin",top);
 var mid="";
