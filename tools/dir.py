@@ -182,7 +182,7 @@ def _mvrow(x):
     return ('<div class="mv"><span class="rk">%d위</span><a href="/tool/%s/"><b>%s</b></a><span class="kp">순위 그대로</span>'
             '<span class="ch %s">%s%s만 명 (%s%.1f%%)</span></div>' % (r, s, n, 'up' if up else 'dn', '▲' if up else '▼', '{:,}'.format(abs(d)), '+' if up else '−', abs(pc)))
 _GEN = {'chatgpt', 'gemini', 'claude', 'copilot', 'grok', 'adot', 'wrtn', 'deepseek', 'meta-ai', 'genspark'}
-_CATS = [('chat', '💬 대화'), ('search', '🔎 검색'), ('image', '🖼️ 그림'), ('video', '🎬 영상'), ('coding', '💻 코딩'), ('tts', '🔊 목소리'), ('song', '🎵 노래'), ('ppt', '📊 PPT'), ('subtitle', '🎞️ 자막'), ('translate', '🌐 번역')]
+_CATS = [('chat', '💬 대화'), ('search', '🔎 검색'), ('writing', '✍️ 글쓰기'), ('image', '🖼️ 그림'), ('video', '🎬 영상'), ('coding', '💻 코딩'), ('tts', '🔊 목소리'), ('song', '🎵 노래'), ('ppt', '📊 PPT'), ('subtitle', '🎞️ 자막'), ('translate', '🌐 번역'), ('summary', '📄 요약'), ('meeting', '🗒️ 회의록'), ('excel', '📈 엑셀'), ('transcribe', '🎙️ 받아쓰기'), ('photo-edit', '🪄 사진 편집'), ('bg-remove', '✂️ 배경 지우기'), ('logo', '🔷 로고'), ('study', '📚 공부'), ('english', '🇺🇸 영어'), ('agent', '🤖 일 대신 해 주기'), ('web-app', '🌐 웹사이트 만들기'), ('shorts', '📱 쇼츠'), ('avatar', '🧑‍💼 AI 아바타')]
 _USED = set()
 def _top(k):
     L = (_AJ.get('tt') or {}).get(k) or []
@@ -197,15 +197,16 @@ def _top(k):
             return x
     return L[0] if L else ''
 _cat = ''.join('<a class="c1" href="/tool/%s/"><small>%s</small><b>%s</b></a>' % (t, lab, html.escape(_anm(t))) for k, lab in _CATS for t in [_top(k)] if t)
+_TK = (_AJ.get('tasks') or {})
+_catall = ''.join('<a class="c1" href="/task/%s/"><small>%s %s</small><b>%s</b></a>' % (k, html.escape((_TK.get(k) or ['',''])[1]), html.escape((_TK.get(k) or [k])[0]), html.escape(_anm(t))) for k in (_AJ.get('tt') or {}) if k not in [c[0] for c in _CATS] for t in [_top(k)] if t)
 _nw = (_AJ.get('nw') or [])[:3]
 _STX = ('<style>.stx .mv{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}.stx .mv .rk{flex:0 0 38px;font-weight:800;color:var(--sub)}.stx .mv a{flex:1;min-width:0;text-decoration:none;color:var(--tx);white-space:nowrap}@media(max-width:420px){.stx .mv .kp{display:none}}.stx .mv .kp{font-size:13px;color:var(--mut)}'
         '.stx .ch{font-weight:800;font-size:14.5px;white-space:nowrap}.stx .ch.up{color:#16a34a}.stx .ch.dn{color:#dc2626}html.amapp .stx .ch.up{color:#4ade80}html.amapp .stx .ch.dn{color:#f87171}'
         '.stx .cg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stx .c1{display:block;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;text-decoration:none;background:var(--card)}.stx .c1 small{display:block;font-size:13px;color:var(--sub)}.stx .c1 b{font-size:16.5px;color:var(--tx)}'
-        '.stx .hot{border:1px solid var(--ln);border-radius:14px;padding:13px 15px;margin-bottom:10px;background:var(--card)}.stx .hot b{color:var(--tx)}.stx .hot p{margin:4px 0 0;font-size:14px;color:var(--sub)}'
+        '.stx details.cm summary{cursor:pointer;margin:12px 0 4px;padding:13px;border:1px solid var(--ln);border-radius:14px;text-align:center;font-weight:800;color:var(--brand);list-style:none}.stx details.cm summary::-webkit-details-marker{display:none}.stx .hot{border:1px solid var(--ln);border-radius:14px;padding:13px 15px;margin-bottom:10px;background:var(--card)}.stx .hot b{color:var(--tx)}.stx .hot p{margin:4px 0 0;font-size:14px;color:var(--sub)}'
         'html.amapp .stx-more,html.amapp .stx-src{display:none!important}</style>'
         '<div class="stx"><h2>순위 변동 (9월 → 10월)</h2>' + ''.join(_mvrow(x) for x in _MV) +
         '<p class="small" style="color:var(--mut)">4~10위는 10월 숫자가 아직 발표되지 않았어요. 발표되면 바로 반영해요.</p>'
-        '<h2>분야별 1등</h2><div class="cg">' + _cat + '</div><p class="small" style="color:var(--mut)">대화는 사용자 수 1위, 나머지는 그 일을 전문으로 하는 AI 중 AI만렙 추천 1위예요.</p>'
         '<h2>급상승 · 새로 들어온 AI</h2><div class="hot"><b>🚀 급상승: <a href="/tool/claude/">클로드</a> ▲23.8%</b><p>9월 404만 → 10월 500만 명, 상위 3개 중 가장 빨리 늘었어요.</p></div>' +
         ''.join('<div class="hot"><b>🆕 <a href="/tool/%s/">%s</a></b> <span class="small" style="color:var(--mut)">%s 등록</span><p>%s</p></div>' % (x[0], html.escape(x[1]), html.escape(str(x[2])[5:].replace('-', '.')), html.escape(x[4])) for x in _nw) + '</div>')
 _i1 = ST.index('<p class="small" style="color:#777">출처: 와이즈앱')
