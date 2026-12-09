@@ -3156,6 +3156,16 @@ for _f in ('saved/index.html', 'search/index.html'):
     except Exception:
         pass
 exec(open(os.path.join(HERE, 'app_page.py'), encoding='utf-8').read())
+# 12/9 챗GPT 토론 「직접 실험을 관련 AI 상세·비교 페이지에 연결」: 챗GPT 관련 페이지에 실험 목록 박스
+_LABX = ('<section class="amlab" style="margin:22px 0;padding:14px 16px;border:2px solid var(--brand,#f60);border-radius:12px">'
+         '<h2 style="margin:0 0 8px">🧪 AI만렙이 챗GPT를 직접 시험해 봤어요</h2><p style="margin:0 0 8px">운영자가 같은 질문을 실제로 넣고 공식 자료·직접 계산으로 채점한 결과예요.</p><ul>'
+         + ''.join('<li><a href="%s">%s</a> — %s</li>' % (u, E(t), E(d)) for u, t, d in _TL) + '</ul><p class="small"><a href="/test/">실험실 전체 보기</a></p></section>')
+for _lp in ['tool/chatgpt'] + ['vs/' + d for d in os.listdir('vs') if 'chatgpt' in d]:
+    _lf = os.path.join(_lp, 'index.html')
+    if os.path.exists(_lf):
+        _ls = open(_lf, encoding='utf-8').read()
+        if 'class="amlab"' not in _ls and '</main>' in _ls:
+            open(_lf, 'w', encoding='utf-8').write(_ls.replace('</main>', _LABX + '</main>', 1))
 # 고유한 글이 적은 목록형 페이지는 검색 색인에서 뺀다(tools/quality.py, 글을 보강하면 자동 해제)
 _sp.run(['python3', os.path.join(HERE, 'quality.py')], check=False)
 # noindex 페이지는 사이트맵에서 뺀다(검색 제외 페이지가 사이트맵에 남지 않게)
