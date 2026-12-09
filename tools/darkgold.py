@@ -248,8 +248,9 @@ def inline_rules(styles):
         c = parse_color(m.group(2))
         if not c:
             continue
-        prop = 'background-color' if m.group(1).startswith('background') else 'color'
-        extra.append('html.amdk [style*="%s: rgb(%d, %d, %d)"]{%s}' % (prop, c[0], c[1], c[2], m.group(3)))
+        props = ('background-color', 'background') if m.group(1).startswith('background') else ('color',)
+        for prop in props:
+            extra.append('html.amdk [style*="%s: rgb(%d, %d, %d)"]{%s}' % (prop, c[0], c[1], c[2], m.group(3)))
     return rules + extra
 
 
