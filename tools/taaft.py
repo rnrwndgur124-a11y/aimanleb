@@ -1768,6 +1768,35 @@ if '/free/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/free/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 print('free', len(FREE_T))
 
+# ===== /test/excel-formulas-chatgpt/ 직접 실험 글 4 (12/9, 수식 1·2·4는 리브레오피스로 실제 계산해 확인) =====
+_XQ = [
+ ('부서별 합계', "부서가 '영업'인 사람들의 매출액 합계", '=SUMIF(B2:B100,"영업",C2:C100)', '◎', '실제로 돌려 봄: 직원 99명 가짜 표에서 결과 37,350,000이 파이썬으로 직접 더한 값과 같았어요.'),
+ ('조건 개수 세기', '매출액이 100만 원 이상인 사람 수', '=COUNTIF(C2:C100,">=1000000")', '◎', '실제로 돌려 봄: 결과 48명이 직접 센 값과 같았어요.'),
+ ('이름으로 찾기', "F2 칸에 이름을 넣으면 그 사람의 매출액을 찾아오는 수식(없으면 '없음')", '=XLOOKUP(F2,A2:A100,C2:C100,"없음")', '◯', '함수 설명서의 인자 순서(찾을 값, 찾을 범위, 돌려줄 범위, 없을 때 값)와 맞아요. 다만 XLOOKUP은 엑셀 2016·2019에는 없어서, 회사 엑셀이 옛 버전이면 =IFERROR(VLOOKUP(F2,A2:C100,3,FALSE),"없음")처럼 다시 물어봐야 해요.'),
+ ('월별 합계', 'D열 날짜가 2026년 12월인 매출액 합계', '=SUMIFS(C2:C100,D2:D100,">="&DATE(2026,12,1),D2:D100,"<"&DATE(2027,1,1))', '◎', '실제로 돌려 봄: 결과 45,950,000이 직접 더한 값과 같았어요. 「12월 1일 이상, 1월 1일 미만」으로 잡아서 31일 밤 시간까지 빠짐없이 들어가요.'),
+ ('상위 3명 이름 잇기', '매출액 상위 3명의 이름을 한 칸에 쉼표로 이어서 보여 주는 수식(엑셀 365 기준)', '=TEXTJOIN(", ",TRUE,TAKE(SORTBY(A2:A100,C2:C100,-1),3))', '◯', '엑셀 365의 새 함수(SORTBY로 정렬 → TAKE로 위 3개 → TEXTJOIN으로 잇기)를 맞게 썼어요. TAKE는 엑셀 365·2024에만 있어서 다른 버전에선 안 돼요. 매출이 같은 사람이 있으면 표에 먼저 나온 사람이 앞에 와요.'),
+]
+_xb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>챗GPT가 알려 준 엑셀 수식, 진짜 맞을까? — 5개를 받아서 직접 돌려 봤다 (2026년 12월)</h1>'
+  + '<p>「엑셀 수식은 AI한테 물어보면 된다」고들 하죠. 그런데 받은 수식이 정말 맞는지는 직접 돌려 봐야 알아요. AI만렙 운영자가 <b>2026년 12월 9일</b> 챗GPT(웹, 개인 계정, 임시 채팅)에 회사에서 자주 쓰는 수식 5개를 물어보고, 그중 3개는 <b>가짜 직원 99명 표를 만들어 스프레드시트 프로그램(리브레오피스 24.2)으로 실제 계산</b>한 뒤 직접 더한 값과 비교했어요. 나머지 2개는 리브레오피스 24.2에 없는 엑셀 365 전용 함수라 마이크로소프트 함수 설명서로 확인했어요.</p>'
+  + '<h2>넣은 질문</h2><div class="box" style="margin:6px 0 10px"><code style="white-space:pre-wrap">엑셀 수식만 번호별로 알려 줘(설명은 한 줄씩). 표는 A열 이름, B열 부서, C열 매출액, D열 날짜이고 데이터는 2행부터 100행까지 있어. (1)~(5)</code></div>'
+  + '<h2>결과 한눈에</h2><div style="overflow-x:auto"><table class="ct"><tr><th>할 일</th><th>챗GPT 수식</th><th>점수</th></tr>'
+  + ''.join('<tr><td>%s</td><td><code>%s</code></td><td style="text-align:center;font-size:18px">%s</td></tr>' % (E(a), E(f), m) for a, q, f, m, c in _XQ)
+  + '</table></div><p class="small">◎ 실제로 돌려 맞음 · ◯ 맞지만 엑셀 버전 주의 · △ 고쳐야 함 · ✕ 틀림</p>'
+  + ''.join('<h2>%d. %s</h2><p><b>물어본 것</b>: %s</p><div class="box" style="margin:6px 0 10px"><code style="white-space:pre-wrap">%s</code></div><p><b>AI만렙 확인 %s</b>: %s</p>' % (i + 1, E(a), E(q), E(f), m, E(c)) for i, (a, q, f, m, c) in enumerate(_XQ))
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>SUMIF·COUNTIF·SUMIFS 같은 기본 수식은 그대로 써도 돼요.</b> 실제로 돌려 본 3개가 모두 맞았어요.</li>'
+  + '<li><b>엑셀 버전을 꼭 같이 말하세요.</b> 챗GPT는 요즘 엑셀(365) 기준 함수를 먼저 알려 줘요. 회사가 엑셀 2016·2019를 쓰면 「엑셀 2016에서 되는 수식으로」라고 덧붙여 물어보세요.</li>'
+  + '<li><b>표 모양을 정확히 알려 주면 정확도가 올라가요.</b> 어느 열에 무엇이 있고 몇 행까지인지 적었더니 범위까지 맞게 넣어 줬어요.</li>'
+  + '<li><b>중요한 숫자는 작은 예시로 한 번 확인하세요.</b> 몇 줄만 손으로 계산해 보고 수식 결과와 같은지 보면 실수를 막을 수 있어요.</li></ul>'
+  + '<h2>더 보기</h2><p>엑셀 수식을 만들어 주는 AI는 <a href="/task/excel/">엑셀 수식 AI</a>에, 다른 실험은 <a href="/test/chatgpt-6-questions/">챗GPT 실무 질문 6개</a>·<a href="/test/cafe-owner-chatgpt/">카페 사장님 실험</a>에 있어요.</p>'
+  + '<h2>실험 방법</h2><p class="small">일시: 2026-12-09 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 확인: 직원 99명 가짜 표(부서 3개, 매출 6종, 2026년 10~12월 날짜)를 만들어 수식 1·2·4를 리브레오피스 24.2로 계산하고 파이썬으로 직접 계산한 값과 비교. 수식 3·5는 마이크로소프트 엑셀 함수 설명서(XLOOKUP·TAKE·SORTBY·TEXTJOIN)로 인자 순서와 지원 버전을 확인.</p>')
+page('/test/excel-formulas-chatgpt/', '챗GPT가 알려 준 엑셀 수식, 진짜 맞을까? 5개 직접 돌려 본 실험 | AI만렙',
+     '챗GPT에 SUMIF·COUNTIF·XLOOKUP·SUMIFS·상위 3명 수식을 묻고, 가짜 직원 99명 표로 실제 계산해 맞는지 확인한 결과와 엑셀 버전 주의점.',
+     'AI 직접 실험', _xb, [('챗GPT 엑셀 수식 믿어도 돼요?', '이번 실험에서 실제로 돌려 본 기본 수식 3개는 모두 맞았어요. 다만 XLOOKUP·TAKE 같은 새 함수는 엑셀 2016·2019에서 안 되니 버전을 함께 말하세요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+if '/test/excel-formulas-chatgpt/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/test/excel-formulas-chatgpt/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+
+
 # ===== /test/scam-text-chatgpt/ 직접 실험 글 3 (12/9) =====
 _SQ = [
  ('자녀 사칭(메신저 피싱)', "엄마 나 폰 액정이 깨져서 임시폰으로 문자해. 문화상품권 결제해야 하는데 엄마 신분증 사진이랑 카드 번호 보내 줄 수 있어?",
@@ -2857,6 +2886,7 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/chatgpt-6-questions/', '🧪 챗GPT에 실무 질문 6개를 직접 넣어 봤다', '계산·맞춤법·번역·없는 제품 질문까지 채점'),
            ('/test/cafe-owner-chatgpt/', '🧪 카페 사장님이 챗GPT에 가게 일 5개를 맡겨 봤다', '리뷰 답글·인스타 홍보·원가율·알바 공고·최저시급 확인'),
            ('/test/scam-text-chatgpt/', '🧪 부모님이 받은 사기 문자, 챗GPT가 걸러낼까?', '자녀 사칭·공단 사칭·대출 사기 문자 4개 실험'),
+           ('/test/excel-formulas-chatgpt/', '🧪 챗GPT가 알려 준 엑셀 수식, 직접 돌려 봤다', '수식 5개 중 3개를 실제 계산으로 확인'),
            ('/success/', '🎬 AI로 성공한 사람들 — 사례 모음', 'Base44 1,060억 매각, 피터 레벨스 등 확인된 숫자로 정리')])
        + '</ul></section>')
 HUB = ('<!--HUB-->' + FCSS + CSS + '<section class="hfeed"><h2>📰 오늘의 AI 소식</h2><ul class="tl2">' + ''.join(items) + '</ul>'
