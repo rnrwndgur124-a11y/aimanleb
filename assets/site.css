@@ -581,3 +581,15 @@ html.amdk hr{border-color:rgba(255,255,255,.08)}
 html.amdk mark{background:rgba(255,181,71,.25);color:#fff}
 html.amdk ::selection{background:rgba(255,181,71,.35)}
 html.amdk .ct th{background:#1b1f2b!important}
+html.amdk #amside{background:#141822!important;border-color:rgba(255,255,255,.08)!important;box-shadow:0 6px 22px rgba(0,0,0,.35)!important}
+html.amdk #amside a{color:#c9cfdb!important}html.amdk #amside a:hover{background:#1f2433!important}
+html.amdk #amside a.on{background:#ffb547!important;color:#14110a!important}html.amdk #amside hr{border-top-color:rgba(255,255,255,.08)!important}
+html.amdk #amsince{background:linear-gradient(90deg,rgba(255,181,71,.12),rgba(255,138,43,.06))!important;border-color:rgba(255,181,71,.3)!important;color:#eef0f4!important}
+html.amdk .amnew{background:rgba(255,181,71,.15)!important;color:#ffcf7d!important;border-color:rgba(255,181,71,.4)!important}
+html.amdk .bg{background:#232838!important;border-color:rgba(255,255,255,.1)!important;color:#dfe3ea!important}
+html.amdk .bg.t,html.amdk .bg.ck,html.amdk .bg.rk{background:rgba(255,181,71,.10)!important;border-color:rgba(255,181,71,.28)!important;color:#ffcf7d!important}
+html.amdk .bg.f{background:rgba(74,222,128,.12)!important;border-color:rgba(74,222,128,.3)!important;color:#86efac!important}
+html.amdk .bg.km,html.amdk .bg.kr{background:#232838!important;color:#dfe3ea!important}
+html.amdk .cmpb,html.amdk #ck6,html.amdk #rt,html.amdk #rvw,html.amdk .gq,html.amdk ul.tl2,html.amdk .tl2>li{background:#161a24!important;border-color:rgba(255,255,255,.08)!important;color:#eef0f4}
+html.amdk .y,html.amdk .n{background:transparent!important}
+html.amdk .ic{background:#1b1f2b}
