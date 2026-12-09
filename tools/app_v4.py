@@ -8,6 +8,7 @@ _ap_v4_css = ('<style>'
  '.x4-tiles{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px}.x4-tiles::-webkit-scrollbar{display:none}'
  '.x4-tiles a,.x4-tiles button{flex:0 0 76px;height:84px;border-radius:18px;border:1px solid var(--x-line);background:var(--x-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--x-ink);text-decoration:none;cursor:pointer;padding:0}'
  '.x4-tiles i{font-style:normal;font-size:24px;line-height:1}'
+ '.x4-tiles a,.x4-tiles button{text-align:center;line-height:1.25}.x4-tiles .w{flex:0 0 116px}html.apmode .ap .x4-tiles a{color:var(--x-ink)!important}html.apmode .ap .x4-tiles a.g1{color:#1a1206!important}'
  '.x4-tiles .g1{background:linear-gradient(140deg,#ffd98a,#ff8a2b);border:0;color:#1a1408}'
  '.x4-box{border:1px solid var(--x-line);background:var(--x-card);border-radius:18px;padding:14px 16px;margin:0 0 12px}'
  '.x4-h{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}.x4-h b{font-size:17px;color:var(--x-ink);letter-spacing:-.02em}.x4-h a,.x4-h em{font-size:12.5px;color:var(--x-mute);font-style:normal;text-decoration:none;cursor:pointer}'
@@ -98,7 +99,7 @@ function home(){var el=G("apdash");if(!el||!A()||!A().D||G("x4hi"))return;var D=
 var st=D.st||null,newT=st?st.d[st.d.length-1]:0;
 var top='<div class="x4-hi" id="x4hi"><b>반가워요'+(R?", "+E(R[1])+"님":"")+' 👋</b><span>'+(t.getMonth()+1)+'월 '+t.getDate()+'일 ('+WK.charAt(t.getDay())+')'+(newT?' · 오늘 새로 들어온 AI '+newT+'개':'')+'</span></div>';
 if(D.news&&D.news.length)top+='<button class="x4-tick" type="button" data-go="news"><i>📢</i><span id="x4tk">'+E(D.news[0].t)+'</span></button>';
-var TL=[["📅","결제 캘린더","box","g1"],["🧮","요금 계산기","/calc/"],["⚖️","AI 비교","/compare/"],["🏆","AI 순위","/rank/"],["📝","내 요청문","ask"],["🎟️","AI 행사","/events/"],["🎁","AI 혜택","/deals/"],["🆓","무료 AI","/free/"],["🕶️","AI 기기","dev"]];
+var TL=[["👑","부자들의<br>AI 포트폴리오","pro","g1 w"],["🏆","AI 순위","/stats/"],["📅","AI 결제<br>캘린더","box"],["🧮","요금 계산기","/calc/"],["⚖️","AI 비교","/compare/"],["📝","내 요청문","ask"],["🎟️","AI 행사","/events/"],["🎁","AI 혜택","/deals/"],["🆓","무료 AI","/free/"],["🕶️","AI 기기","dev"]];
 top+='<div class="x4-tiles">'+TL.map(function(x){var c=x[3]?' class="'+x[3]+'"':"";return x[2].charAt(0)=="/"?'<a href="'+x[2]+'"'+c+'><i>'+x[0]+'</i>'+x[1]+'</a>':'<button type="button" data-go="'+x[2]+'"'+c+'><i>'+x[0]+'</i>'+x[1]+'</button>'}).join("")+'</div>';
 el.insertAdjacentHTML("afterbegin",top);
 var mid="";
