@@ -9111,6 +9111,11 @@
 "/terms/": {
 "pub": "2026-12-01"
 },
+"/test/cafe-owner-chatgpt/": {
+"h": "8b94407bdf60",
+"mod": "2026-12-09",
+"pub": "2026-12-09"
+},
 "/test/chatgpt-6-questions/": {
 "h": "96bab9fa320e",
 "mod": "2026-12-09",
