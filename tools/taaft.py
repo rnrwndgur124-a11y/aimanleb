@@ -3517,3 +3517,31 @@ if _os > 0:
     _H = _H[:_os] + '<!--OWN-->' + OWN + '<!--/OWN-->' + _H[_os:]
     open('index.html', 'w', encoding='utf-8').write(_H)
 print('own section', _os)
+
+# 12/9 회장님 「많이 쓰는 것만 홈 화면에, 가시성 떨어뜨리지 말고」: 첫 화면은 검색 + 할 일 버튼 + 탭 목록 + 오늘의 AI 소식만 남긴다
+from bs4 import BeautifulSoup as _BS
+_H = open('index.html', encoding='utf-8').read()
+_b = _BS(_H, 'html.parser')
+_hx = _b.select_one('.home4 > .wrap > .herox')
+_rm = 0
+if _hx is not None:
+    for _sel in ['section.usef', 'nav.etabs', 'section.tfx', 'section.amcnt', 'section#daily', 'a.hqz', 'section.hfl', 'section.gtop', 'section.box']:
+        for _e in _hx.select(':scope > ' + _sel):
+            _e.decompose(); _rm += 1
+    _wr = _hx.parent
+    for _c in list(_wr.find_all(recursive=False)):
+        if _c is _hx or _c.name in ('script', 'style'):
+            continue
+        _h2 = _c.find(['h2'])
+        _tt = _h2.get_text(' ', strip=True) if _h2 else ''
+        if '오늘의 AI 소식' in _tt:
+            continue
+        _c.decompose(); _rm += 1
+    for _sc in _b.find_all('script'):
+        _st = _sc.string or ''
+        if 'function renderTabs(){' in _st or 'getElementById("tpH")' in _st:
+            _sc.decompose(); _rm += 1
+    # 방문·접속자 기록 스크립트가 찾는 채팅 칸은 숨겨서 남겨 둔다(화면에는 안 보임)
+    _hx.append(_BS('<div hidden aria-hidden="true"><form id="cf"><input id="cin"><button id="cbtn" type="button"></button></form><div id="clog"></div></div>', 'html.parser'))
+    open('index.html', 'w', encoding='utf-8').write(str(_b))
+print('home trimmed', _rm)
