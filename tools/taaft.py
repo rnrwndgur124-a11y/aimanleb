@@ -1810,6 +1810,53 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /brief/ 매일 아침 AI 요약 (12/11 시작, 회장님 「바로해」) =====
+try:
+    _BR = json.load(open('data/brief.json'))
+except Exception:
+    _BR = []
+_BR = sorted(_BR, key=lambda x: x['date'], reverse=True)
+def _brdate(d):
+    y, m, dd = d.split('-'); import datetime as _dtb
+    w = '월화수목금토일'[_dtb.date(int(y), int(m), int(dd)).weekday()]
+    return '%s년 %d월 %d일(%s)' % (y, int(m), int(dd), w)
+for _b in _BR:
+    _k = _b['key']
+    _bb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">☀️ 매일 아침 AI 요약</span><h1>%s — %s</h1>' % (E(_brdate(_b['date'])), E(_b['headline']))
+      + '<p>바쁜 아침, 오늘 알아 둘 AI 소식만 쉬운 말로 정리했어요. 공식 발표와 보도로 확인한 내용만 담고, 출처를 달았어요.</p>'
+      + '<h2>① %s</h2>' % E(_k['title']) + ''.join('<p>%s</p>' % E(p) for p in _k['body'])
+      + '<p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">💡 <b>이렇게 해 보세요:</b> %s</p>' % E(_k['tip'])
+      + '<p class="small">출처: <a href="%s" target="_blank" rel="noopener nofollow">%s</a></p>' % (E(_k['url']), E(_k['src']))
+      + '<h2>② 뉴스 요약</h2>' + ''.join('<h3>%s</h3><p>%s</p><p>👉 <b>나한테 의미:</b> %s</p><p class="small">출처: <a href="%s" target="_blank" rel="noopener nofollow">%s</a></p>' % (E(n['title']), E(n['body']), E(n['why']), E(n['url']), E(n['src'])) for n in _b['news'])
+      + '<h2>③ %s</h2><ol>' % E(_b['feature']['title']) + ''.join('<li>%s</li>' % E(s) for s in _b['feature']['steps']) + '</ol>'
+      + '<p class="small">%s 실험은 <a href="/test/source-links-ai/">여기</a>에 있어요.</p>' % E(_b['feature']['note'])
+      + '<h2>매일 아침 받아 보기</h2><p>AI만렙은 매일 아침 이렇게 세 가지(오늘 알아 둘 것·뉴스 요약·새 기능 설명)를 정리해요. 지난 요약은 <a href="/brief/">매일 아침 AI 요약 모음</a>, 더 많은 소식은 <a href="/news/">AI 뉴스</a>에서 볼 수 있어요.</p>')
+    page('/brief/%s/' % _b['date'], '%s 아침 AI 요약 — %s | AI만렙' % (_brdate(_b['date']), _b['headline']),
+         '%s 매일 아침 AI 요약: %s. 오늘 알아 둘 AI 소식, 뉴스 요약, 새 기능 쓰는 법을 쉬운 말로 정리했어요.' % (_brdate(_b['date']), _b['headline']),
+         '<a href="/brief/">매일 아침 AI 요약</a>', _bb, [], '%s 아침 AI 요약' % _brdate(_b['date']))
+if _BR:
+    _bl = ''.join('<li><a href="/brief/%s/"><b>%s</b> — %s</a></li>' % (b['date'], E(_brdate(b['date'])), E(b['headline'])) for b in _BR)
+    _bi = (CSS + '<h1>☀️ 매일 아침 AI 요약</h1><p>매일 아침 3분이면 끝나는 AI 소식 정리예요. 하루에 딱 세 가지만 담아요.</p><ol><li><b>오늘 꼭 알아 둘 것</b> — 내 생활이나 일에 바로 영향이 있는 AI 변화</li><li><b>뉴스 요약</b> — 국내·해외 AI 소식을 쉬운 말로, 「나한테 의미」까지</li><li><b>새 기능 설명</b> — 새로 나온 AI 기능을 따라 하기 쉽게 단계별로</li></ol>'
+      + '<p>공식 발표·도움말과 언론 보도로 확인한 내용만 쓰고, 항목마다 출처를 달아요. 틀린 내용을 발견하면 <a href="/contact/">알려 주세요</a>.</p>'
+      + '<h2>최신 요약</h2><ul>' + _bl + '</ul><p>더 많은 소식은 <a href="/news/">AI 뉴스</a>에 있어요.</p>')
+    page('/brief/', '매일 아침 AI 요약 — 오늘 알아 둘 AI 소식 3가지 | AI만렙', '매일 아침 3분, 오늘 알아 둘 AI 변화·뉴스 요약·새 기능 쓰는 법을 쉬운 말로 정리한 AI만렙 아침 요약 모음.', '매일 아침 AI 요약', _bi, [], '매일 아침 AI 요약')
+    _sm = open('sitemap.xml').read()
+    for _u in ['/brief/'] + ['/brief/%s/' % b['date'] for b in _BR]:
+        if _u + '<' not in _sm:
+            _sm = _sm.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (_u, TODAY))
+    open('sitemap.xml', 'w').write(_sm)
+
+
+# 12/11 AI 뉴스 페이지 위에 「매일 아침 AI 요약」 안내
+try:
+    _nh = open('news/index.html', encoding='utf-8').read()
+    if _BR and 'id="brief-cta"' not in _nh and '</h1>' in _nh:
+        _cta = '<p id="brief-cta" style="border:2px solid var(--brand,#f60);border-radius:12px;padding:10px 14px;margin:10px 0">☀️ <b>매일 아침 AI 요약</b> — 오늘 알아 둘 것·뉴스 요약·새 기능 설명 3가지만 쉬운 말로. <a href="/brief/%s/">오늘 요약 보기 →</a></p>' % _BR[0]['date']
+        open('news/index.html', 'w', encoding='utf-8').write(_nh.replace('</h1>', '</h1>' + _cta, 1))
+    elif _BR and 'id="brief-cta"' in _nh:
+        open('news/index.html', 'w', encoding='utf-8').write(re.sub(r'href="/brief/[0-9-]+/">오늘 요약 보기', 'href="/brief/%s/">오늘 요약 보기' % _BR[0]['date'], _nh))
+except Exception as _e:
+    print('brief cta error', _e)
 # ===== /test/hangul-jamo-ai/ 직접 실험 글 26 (12/10) =====
 _HJ = [('대한민국', '3'), ('인공지능', '3'), ('김치찌개', '1'), ('아이스크림', '1'), ('사과나무', '0'), ('컴퓨터', '1'), ('떡볶이', '2'), ('바다', '0'), ('햇살가득', '3'), ('닭갈비볶음밥', '5 (닭의 겹받침 ㄺ 포함)'),
        ('「오늘 아침 영어 수업은 정말 재미있었어요」의 ㅇ', '12'), ('「가방 안에 공책과 연필이 있어요」의 ㄱ', '4'), ('「강아지랑 고양이가 같이 놀아요」의 ㅇ', '9'),
