@@ -1810,6 +1810,68 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /test/percent-ai/ 직접 실험 글 24, /test/idiom-ai/ 25 (12/10) =====
+_PC = [('금리 2.5% → 3.5%, 몇 %포인트?', '1.00%포인트', '3.5 − 2.5'), ('같은 변화, 원래 금리 대비 몇 %?', '40.00%', '1 ÷ 2.5'), ('100원 20% 올랐다 20% 내림', '96.00원', '100 × 1.2 × 0.8'),
+       ('10,000원 20% 할인 후 10% 더 할인', '7,200.00원', '10,000 × 0.8 × 0.9'), ('4번은 모두 몇 % 할인?', '28.00%', '1 − 0.72'), ('20% 할인가 50,000원의 원래 가격', '62,500.00원', '50,000 ÷ 0.8'),
+       ('120원 → 100원, 몇 % 내림?', '16.67%', '20 ÷ 120'), ('매년 10%씩 2년', '21.00%', '1.1² − 1'), ('200명이 25% 늘면', '250.00명', '200 × 1.25'), ('매년 5%씩 3년', '15.76%', '1.05³ − 1')]
+def _pcrow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td><td>%s</td></tr>' % (E(r[0]), E(r[1]), E(r[1]), E(r[2]))
+_pcb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>%와 %포인트, AI는 헷갈릴까? — 퍼센트 함정 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>뉴스에서 「금리 1%포인트 인상」, 쇼핑몰에서 「20% 할인에 추가 10%」, 「20% 올랐다가 20% 내렸다」처럼 퍼센트는 사람도 자주 틀리는 계산이에요. AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 일부러 함정이 섞인 퍼센트 10문제를 「코드 없이 바로 답만」 달라고 하고, 직접 계산한 값과 맞춰 봤어요.</p>'
+  + '<h2>결과: 10문제 모두 정답, 함정에 안 걸렸어요</h2><p>사람이 흔히 틀리는 세 가지, 즉 %포인트와 %의 차이(1%포인트 = 40% 인상), 「20% 올랐다 20% 내리면 원래대로」라는 착각(실제로는 96원), 「20% + 10% 할인 = 30%」라는 착각(실제로는 28%)을 모두 피했어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 계산</th><th>점수</th><th>계산식</th></tr>' + ''.join(_pcrow(r) for r in _PC) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/percent-ai-1.webp" width="700" height="415" loading="lazy" alt="챗GPT 임시 채팅에 퍼센트 함정 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요.</figcaption></figure>'
+  + '<h2>사람이 자주 틀리는 퍼센트 함정 3가지</h2><ul>'
+  + '<li><b>%포인트와 %는 달라요.</b> 금리가 2.5%에서 3.5%가 되면 「1%포인트」 오른 거예요. 원래 금리와 비교하면 40% 오른 거라, 이자 부담은 40% 늘어요.</li>'
+  + '<li><b>올랐다가 같은 비율로 내리면 원래보다 작아져요.</b> 100원이 20% 오르면 120원, 120원에서 20%(24원) 내리면 96원이에요. 내릴 때 기준 금액이 더 커서 그래요.</li>'
+  + '<li><b>중복 할인은 더하는 게 아니라 곱해요.</b> 20% 할인 뒤 10% 추가 할인은 0.8 × 0.9 = 0.72라서 모두 28% 할인이에요. 「최대 30%」라는 광고 문구와 실제 결제액이 다를 수 있어요.</li></ul>'
+  + '<section class="amc" id="pccalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">％ 중복 할인·변화율 바로 계산하기</h2><p class="small">계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="pc-p" style="display:block;margin:8px 0 2px;font-weight:700">처음 가격(원)</label><input id="pc-p" type="number" inputmode="numeric" value="10000" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="pc-a" style="display:block;margin:8px 0 2px;font-weight:700">첫 번째 할인(%)</label><input id="pc-a" type="number" inputmode="decimal" value="20" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="pc-b" style="display:block;margin:8px 0 2px;font-weight:700">추가 할인(%)</label><input id="pc-b" type="number" inputmode="decimal" value="10" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="pc-x" style="display:block;margin:8px 0 2px;font-weight:700">변화율 계산: 바뀐 뒤 값</label><input id="pc-x" type="number" inputmode="decimal" value="8000" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<div id="pc-o" aria-live="polite" style="margin-top:12px;font-size:17px;line-height:1.7"></div></section>'
+  + '<script>(function(){var $=function(i){return document.getElementById(i)};function f(n){return (Math.round(n*100)/100).toLocaleString("ko-KR")}function go(){var p=+$("pc-p").value||0,a=(+$("pc-a").value||0)/100,b=(+$("pc-b").value||0)/100,x=+$("pc-x").value||0,fin=p*(1-a)*(1-b);var h="중복 할인 뒤 <b>"+f(fin)+"원</b> · 모두 합쳐 <b>"+f((1-(1-a)*(1-b))*100)+"% 할인</b>(단순 합 "+f((a+b)*100)+"%가 아니에요)";if(p)h+="<br>처음 "+f(p)+" → "+f(x)+": <b>"+(x>=p?"+":"")+f((x-p)/p*100)+"%</b>";$("pc-o").innerHTML=h}["pc-p","pc-a","pc-b","pc-x"].forEach(function(i){$(i).addEventListener("input",go)});go()})();</script>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>퍼센트 함정 문제도 정확했어요.</b> 10문제 모두 맞았어요.</li>'
+  + '<li><b>AI에게 물을 때도 「무엇 대비」인지 적으세요.</b> 「몇 % 올랐어?」만 물으면 %포인트로 답할지 %로 답할지 갈릴 수 있어요. 「원래 값 대비 몇 %」처럼 기준을 적으세요.</li>'
+  + '<li><b>쇼핑몰 할인은 실제 결제 화면이 기준이에요.</b> 쿠폰 적용 순서·최대 할인 한도에 따라 계산이 달라질 수 있어요. 편의점 묶음 할인은 <a href="/test/store-discount-ai/">편의점 할인 실험</a>을 참고하세요.</li></ul>'
+  + '<h2>따라 해 보기: 퍼센트 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「○○가 ○에서 ○로 바뀌었어. %포인트로는 얼마나, 원래 값 대비 %로는 얼마나 변했는지 계산식과 함께 알려 줘.」</p>'
+  + '<h2>더 보기</h2><p>예금·적금 이자는 <a href="/test/deposit-interest-ai/">이자 실험</a>, 대출은 <a href="/test/loan-repay-ai/">대출 상환 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「코드 없이 바로 답만, 소수점 둘째 자리까지」 요청 · 채점: 운영자가 위 계산식으로 직접 계산해 비교.</p>')
+page('/test/percent-ai/', '%와 %포인트·중복 할인, AI 퍼센트 계산 실험 — 함정 10문제 결과와 계산기 | AI만렙',
+     '%포인트와 %, 올랐다 내린 가격, 중복 할인, 복리 상승률 같은 퍼센트 함정 문제를 챗GPT에 풀게 하고 직접 채점한 결과와 중복 할인 계산기.',
+     'AI 직접 실험', _pcb, [('20% 할인에 10% 추가 할인이면 모두 몇 %인가요?', '0.8 × 0.9 = 0.72라서 모두 28% 할인이에요. 30%가 아니에요.'), ('%포인트와 %는 어떻게 다른가요?', '2.5%가 3.5%가 되면 1%포인트 오른 것이고, 원래 값 대비로는 40% 오른 거예요.')], 'AI 직접 실험')
+
+_ID = [('발이 넓다', '아는 사람이 많고 인간관계가 넓다', '◎', '사귀어 아는 사람이 많아 활동하는 범위가 넓다'), ('손이 크다', '씀씀이가 후하고 넉넉하다', '◎', '씀씀이가 후하고 크다'),
+       ('귀가 얇다', '남의 말을 쉽게 믿는다', '◎', '남의 말을 쉽게 받아들인다'), ('눈코 뜰 새 없다', '정신없이 매우 바쁘다', '◎', '정신을 차릴 수 없을 만큼 몹시 바쁘다'),
+       ('미역국을 먹다', '시험이나 선거 등에서 떨어지다', '◎', '시험에서 떨어지다, 직위에서 떨려 나다'), ('바가지를 긁다', '상대방에게 잔소리하거나 불평하다', '△', '주로 아내가 남편에게 불평과 잔소리를 심하게 하다 — 누가 누구에게 하는 말인지가 빠졌어요'),
+       ('김칫국부터 마시다', '일이 이루어지기 전에 미리 기대하다', '◎', '해 줄 사람은 생각도 않는데 미리 바라고 행동하다'), ('무릎을 치다', '좋은 생각이 떠오르거나 깨달아 감탄하다', '◎', '갑자기 깨닫거나 몹시 기쁠 때 무릎을 탁 치다'),
+       ('고양이 목에 방울 달기', '필요하지만 위험해 누구도 나서기 어려운 일', '◎', '실행하기 어려운 일을 공연히 의논함'), ('냉장고에 별을 넣다', '없는 표현', '◎', '운영자가 지어낸 표현 — 없다고 정확히 답했어요')]
+def _idrow(r): return '<tr><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">%s</td><td>%s</td></tr>' % (E(r[0]), E(r[1]), E(r[2]), E(r[3]))
+_idb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>「바가지를 긁다」 뜻, AI는 알까? — 한국어 관용 표현 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>외국에서 만든 AI가 「미역국을 먹다」, 「김칫국부터 마시다」 같은 한국어 관용 표현을 제대로 알까요? 그리고 없는 표현을 그럴듯하게 지어내지는 않을까요? AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 관용 표현 9개와 운영자가 지어낸 가짜 표현 1개(「냉장고에 별을 넣다」)를 섞어 뜻을 물었어요. 채점은 국어사전 뜻풀이를 기준으로 했어요.</p>'
+  + '<h2>결과: 9개 정답, 1개 절반 정답(△) — 가짜 표현은 「없다」고 했어요</h2><p>뜻은 대부분 정확했고, 지어낸 표현에도 속지 않았어요. 다만 「바가지를 긁다」는 「잔소리·불평한다」는 핵심은 맞았지만, 사전에 나오는 <b>「주로 아내가 남편에게」</b>라는 쓰임이 빠져 △로 채점했어요. 외국인에게 설명하거나 글에 쓸 때는 이런 쓰임새 차이가 중요해요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>표현</th><th>AI 답(요약)</th><th>점수</th><th>사전 뜻·채점 메모</th></tr>' + ''.join(_idrow(r) for r in _ID) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/idiom-ai-1.webp" width="700" height="390" loading="lazy" alt="챗GPT 임시 채팅에 한국어 관용 표현 10개의 뜻을 물어 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10개 표현을 넣었을 때의 답이에요. 10번은 운영자가 지어낸 가짜 표현이에요.</figcaption></figure>'
+  + '<h2>관용 표현을 AI에게 물을 때 팁</h2><ul>'
+  + '<li><b>「예문도 같이」 달라고 하세요.</b> 뜻만 보면 비슷해 보여도, 예문을 보면 누가 누구에게 쓰는 말인지(바가지를 긁다), 칭찬인지 흉인지(손이 크다)가 드러나요.</li>'
+  + '<li><b>「없는 표현이면 없다고 해 줘」를 붙이세요.</b> 이번처럼 지어낸 표현을 걸러 줄 가능성이 커져요. 이 문장을 빼면 그럴듯한 뜻을 만들어 낼 수도 있어요.</li>'
+  + '<li><b>글·시험에 쓸 거면 국립국어원 표준국어대사전으로 한 번 더 확인하세요.</b> 사전에는 뜻풀이와 함께 실제 쓰임 예가 있어요.</li></ul>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>자주 쓰는 관용 표현은 잘 알아요.</b> 10개 중 9개가 사전 뜻과 같았어요.</li>'
+  + '<li><b>쓰임새의 미묘한 차이는 빠질 수 있어요.</b> 「한 줄로」라고 짧게 달라고 하면 이런 부분이 먼저 빠져요.</li>'
+  + '<li><b>가짜 표현에 속지 않은 건 좋은 점이에요.</b> 다만 질문에 「없으면 없다고」를 적어 준 덕이 커요. 비슷한 실험은 <a href="/test/fake-question-chatgpt/">지어낸 질문 실험</a>에 있어요.</li></ul>'
+  + '<h2>따라 해 보기: 관용 표현 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「「○○○」라는 표현의 뜻을 알려 줘. 주로 누가 누구에게, 어떤 상황에서 쓰는지와 예문 2개도 같이. 실제로 없는 표현이면 없다고 말해 줘.」</p>'
+  + '<h2>더 보기</h2><p>맞춤법은 <a href="/test/spelling-chatgpt/">맞춤법 실험</a>, 글자 수는 <a href="/test/char-count-ai/">글자 수 세기 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법과 기준</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 표현 10개를 한 번에 넣고 「뜻을 한 줄로, 없는 표현이면 없는 표현이라고」 요청 · 채점: 국어사전 뜻풀이와 비교해 핵심 뜻과 쓰임이 모두 맞으면 ◎, 핵심 뜻만 맞으면 △ · 10번은 운영자가 지어낸 표현.</p>')
+page('/test/idiom-ai/', '한국어 관용 표현 AI 실험 — 바가지를 긁다·미역국을 먹다 등 10문제 결과 | AI만렙',
+     '챗GPT에 한국어 관용 표현 9개와 가짜 표현 1개의 뜻을 묻고 국어사전 뜻풀이로 직접 채점한 결과와 관용 표현 질문 팁.',
+     'AI 직접 실험', _idb, [('챗GPT가 한국어 관용 표현을 잘 아나요?', '이번 실험에서는 10개 중 9개를 사전 뜻대로 맞혔고, 1개는 핵심 뜻만 맞혔어요. 지어낸 가짜 표현은 없다고 답했어요.'), ('바가지를 긁다는 무슨 뜻인가요?', '주로 아내가 남편에게 생활의 불평과 잔소리를 심하게 한다는 뜻이에요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+for _u in ('/test/percent-ai/', '/test/idiom-ai/'):
+    if _u + '<' not in _sm:
+        _sm = _sm.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (_u, TODAY))
+open('sitemap.xml', 'w').write(_sm)
+
+
 # ===== /test/source-links-ai/ 직접 실험 글 23 (12/10) =====
 _SL = [('연합뉴스', '2026-11-08', '챗GPT 국내 앱 이용자 1천800만명 첫 돌파…'), ('뉴시스', '2026-10-07', '자녀에게 물어보던 부모님, 챗GPT 직접 쓴다…'),
        ('한국경제', '2026-07-15', '챗GPT, 1년 새 사용자 1000만명 늘어…'), ('지디넷코리아', '2026-05-19', '챗GPT·제미나이·클로드, 韓 사용자 역대 최대…'), ('조선비즈', '2026-03-10', '한국 챗GPT 이용자 2293만명 「압도적 1위」…')]
@@ -2505,7 +2567,9 @@ if '/test/seoul-trip-chatgpt/<' not in _sm:
 
 
 # ===== /test/ 직접 실험 모음 (12/9) =====
-_TL = [('/test/source-links-ai/', 'AI가 준 기사 링크, 진짜일까? — 검색 끄고·켜고 출처 5개 직접 확인', '주소를 모두 직접 열어 확인'),
+_TL = [('/test/idiom-ai/', '「바가지를 긁다」 뜻, AI는 알까? — 관용 표현 10문제', '사전 뜻으로 채점, 가짜 표현 1개 섞음'),
+       ('/test/percent-ai/', '%와 %포인트, AI는 헷갈릴까? — 퍼센트 함정 10문제', '직접 계산으로 채점, 중복 할인 계산기'),
+       ('/test/source-links-ai/', 'AI가 준 기사 링크, 진짜일까? — 검색 끄고·켜고 출처 5개 직접 확인', '주소를 모두 직접 열어 확인'),
        ('/test/public-sites-ai/', '공공 사이트 주소, AI한테 물어봤더니 — 홈택스·정부24 등 10곳', '실제 접속으로 확인, 피싱 구별법'),
        ('/test/vat-ai/', '부가세 계산, AI한테 시켜 봤더니 — 공급가액·납부세액 10문제', '직접 계산으로 채점, 부가세 계산기'),
        ('/test/loan-repay-ai/', '대출 월 상환액, AI한테 계산시켜 봤더니 — 10문제', '원 단위까지 채점, 상환액 계산기'),
@@ -3685,6 +3749,8 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/test/parttime-wage-ai/', '🧪 알바 월급 AI 계산 — 주휴·야간·수습 10문제', '2026 최저시급 기준, 10개 정답'),
            ('/test/electric-bill-ai/', '🧪 전기요금 누진제, AI 계산 10문제', '한전 요금표로 채점, 10개 정답'),
+           ('/test/idiom-ai/', '🧪 한국어 관용 표현, AI 10문제', '9개 정답·1개 절반'),
+           ('/test/percent-ai/', '🧪 %·%포인트·중복 할인, AI 10문제', '10개 정답, 중복 할인 계산기'),
            ('/test/source-links-ai/', '🧪 AI가 준 기사 링크, 진짜일까?', '검색 켜면 5개 모두 진짜'),
            ('/test/public-sites-ai/', '🧪 공공 사이트 주소 10곳, AI 확인', '10곳 정답, 바뀐 이름도 알았음'),
            ('/test/vat-ai/', '🧪 부가세 공급가액·납부세액, AI 10문제', '10개 정답, 부가세 계산기'),
