@@ -1810,6 +1810,63 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /test/unit-convert-ai/ 직접 실험 글 18, /test/date-weekday-ai/ 19 (12/10) =====
+_UC = [('전용 84㎡ → 평', '25.41평', '84 × 121 ÷ 400'), ('32평 → ㎡', '105.79㎡', '32 × 400 ÷ 121'), ('65인치 TV 대각선 → cm', '165.10cm', '65 × 2.54'),
+       ('고기 2근 → g', '1,200g', '600 × 2'), ('98.6°F → 섭씨', '37.00°C', '(98.6 − 32) × 5 ÷ 9'), ('−10°C → 화씨', '14.00°F', '−10 × 9 ÷ 5 + 32'),
+       ('10마일 → km', '16.09km', '10 × 1.609344'), ('5피트 10인치 → cm', '177.80cm', '70인치 × 2.54'), ('3파운드 → kg', '1.36kg', '3 × 0.45359237'), ('미국 1갤런 → L', '3.79L', '3.785411784L')]
+def _ucrow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td><td>%s</td></tr>' % (E(r[0]), E(r[1]), E(r[1]), E(r[2]))
+_ucb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>평·인치·화씨·파운드, AI한테 환산시켜 봤더니 — 생활 단위 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>집 넓이는 ㎡로 나오는데 머릿속은 「평」, 해외 직구 옷은 인치·파운드, 미국 여행 날씨는 화씨예요. 이런 단위 환산을 AI에 맡겨도 될지, AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 10문제를 내고 직접 계산한 값과 맞춰 봤어요. 1평은 400/121㎡, 고기 1근은 600g으로 기준을 적어 줬어요.</p>'
+  + '<h2>결과: 10문제 모두 정답</h2><p>소수점 둘째 자리 반올림까지 모두 맞았어요. 피트와 인치를 섞은 키(5피트 10인치), 영하 온도의 화씨 변환도 정확했어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 계산</th><th>점수</th><th>계산식</th></tr>' + ''.join(_ucrow(r) for r in _UC) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/unit-convert-ai-1.webp" width="700" height="390" loading="lazy" alt="챗GPT 임시 채팅에 생활 단위 환산 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요.</figcaption></figure>'
+  + '<h2>헷갈리기 쉬운 단위 3가지</h2><ul>'
+  + '<li><b>「근」은 재는 물건마다 달라요.</b> 고기는 보통 1근 600g으로 팔지만, 채소·과일은 375g으로 세는 곳도 있어요. 근·평 같은 옛 단위는 법정 계량 단위가 아니라서 가게마다 다를 수 있어요. AI에 물을 때 「1근 = 몇 g으로」를 꼭 적어 주세요.</li>'
+  + '<li><b>「평」은 전용면적인지 공급면적인지 먼저 보세요.</b> 같은 아파트도 전용 84㎡(약 25평)와 공급면적(흔히 「34평형」)이 달라요. 환산은 같은 공식이지만, 어느 면적을 넣었는지에 따라 숫자가 크게 달라져요.</li>'
+  + '<li><b>갤런·온스는 미국식과 영국식이 달라요.</b> 미국 1갤런은 약 3.79L, 영국 1갤런은 약 4.55L예요. 레시피·연비를 볼 때 어느 나라 기준인지 확인하세요.</li></ul>'
+  + '<section class="amc" id="uccalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">📐 생활 단위 바로 바꾸기</h2><p class="small">숫자를 넣으면 자주 쓰는 단위를 한꺼번에 바꿔요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="uc-v" style="display:block;margin:8px 0 2px;font-weight:700">숫자</label><input id="uc-v" type="number" inputmode="decimal" value="84" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<ul id="uc-o" aria-live="polite" style="margin-top:12px;font-size:16.5px;line-height:1.7;padding-left:18px"></ul></section>'
+  + '<script>(function(){var v=document.getElementById("uc-v"),o=document.getElementById("uc-o");function f(n){return (Math.round(n*100)/100).toLocaleString("ko-KR")}function go(){var x=+v.value||0;var L=[[x+"㎡",f(x*121/400)+"평"],[x+"평",f(x*400/121)+"㎡"],[x+"인치",f(x*2.54)+"cm"],[x+"cm",f(x/2.54)+"인치"],[x+"°F",f((x-32)*5/9)+"°C"],[x+"°C",f(x*9/5+32)+"°F"],[x+"마일",f(x*1.609344)+"km"],[x+"파운드",f(x*0.45359237)+"kg"],[x+"kg",f(x/0.45359237)+"파운드"],["미국 "+x+"갤런",f(x*3.785411784)+"L"]];o.innerHTML=L.map(function(a){return"<li>"+a[0]+" = <b>"+a[1]+"</b></li>"}).join("")}v.addEventListener("input",go);go()})();</script>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>정해진 환산식은 정확했어요.</b> 10문제 모두 계산식이 맞았어요.</li>'
+  + '<li><b>기준이 여러 개인 단위는 기준을 같이 적으세요.</b> 근(600g/375g), 갤런(미국/영국), 평형(전용/공급)처럼 기준이 갈리는 단위는 질문에 기준을 적어야 같은 답을 받아요.</li>'
+  + '<li><b>소수점 자리도 정해 주세요.</b> 「소수점 둘째 자리 반올림」처럼 적으면 답 모양이 깔끔하게 맞춰져요.</li></ul>'
+  + '<h2>따라 해 보기: 단위 환산 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「○○을 ○○ 단위로 바꿔 줘. 기준은 ○○(예: 1평 = 400/121㎡)이고, 소수점 둘째 자리에서 반올림해서 계산식과 함께 알려 줘.」</p>'
+  + '<h2>더 보기</h2><p>영양성분표 계산은 <a href="/test/nutrition-label-ai/">영양성분표 실험</a>, 해외 시차는 <a href="/test/timezone-ai/">시차 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법과 기준</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「번호별로 답만」 요청 · 채점: 국제 정의값(1인치 = 2.54cm, 1파운드 = 0.45359237kg, 1마일 = 1.609344km, 미국 1갤런 = 3.785411784L)과 1평 = 400/121㎡, 고기 1근 = 600g으로 운영자가 직접 계산.</p>')
+page('/test/unit-convert-ai/', '생활 단위 환산 AI 실험 — 평·인치·화씨·파운드 10문제 결과와 단위 계산기 | AI만렙',
+     '㎡↔평, 인치, 화씨↔섭씨, 마일, 파운드, 갤런, 근을 챗GPT에 환산시키고 직접 채점한 결과와 생활 단위 계산기.',
+     'AI 직접 실험', _ucb, [('84㎡는 몇 평인가요?', '1평 = 400/121㎡(약 3.3058㎡)로 계산하면 약 25.41평이에요.'), ('고기 한 근은 몇 g인가요?', '고기는 보통 600g으로 세지만, 채소·과일은 375g으로 세는 곳도 있어요. 근은 법정 단위가 아니라 가게마다 다를 수 있어요.')], 'AI 직접 실험')
+
+_DW = [('1988년 9월 17일', '토요일'), ('2002년 6월 4일', '화요일'), ('1945년 8월 15일', '수요일'), ('2030년 1월 1일', '화요일'), ('1999년 12월 31일', '금요일'),
+       ('2028년 2월 29일(윤일)', '화요일'), ('2026년 12월 25일', '금요일'), ('2045년 8월 15일', '화요일'), ('2026-12-10 → 2027-03-02 남은 날', '82일'), ('2026-12-10로부터 100일 뒤', '2027년 3월 20일')]
+def _dwrow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td></tr>' % (E(r[0]), E(r[1]), E(r[1]))
+_dwb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>이 날짜 무슨 요일? AI한테 물어봤더니 — 요일·D-day 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>생일·기념일·시험일이 무슨 요일인지, 며칠 남았는지는 달력을 넘겨 봐야 알 때가 많아요. AI가 달력 없이 맞힐 수 있는지, AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 「달력이나 코드 없이 바로 답만」 달라고 하고 10문제를 냈어요. 정답은 운영자가 프로그램(파이썬 날짜 계산)으로 확인한 값이에요.</p>'
+  + '<h2>결과: 10문제 모두 정답</h2><p>1945년 같은 옛 날짜, 2045년 같은 먼 미래, 4년에 한 번 오는 2월 29일, 해를 넘기는 D-day 계산까지 모두 맞혔어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 확인</th><th>점수</th></tr>' + ''.join(_dwrow(r) for r in _DW) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/date-weekday-ai-1.webp" width="700" height="415" loading="lazy" alt="챗GPT 임시 채팅에 날짜·요일 계산 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요.</figcaption></figure>'
+  + '<h2>주의: 「100일 뒤」와 「100일째」는 하루 차이예요</h2><p>10번에서 챗GPT는 12월 10일에 100일을 더한 <b>2027년 3월 20일</b>이라고 답했어요. 질문대로라면 맞는 답이에요. 그런데 연애 100일·아기 100일처럼 <b>시작한 날을 1일로 세는</b> 기념일이라면 100일째는 하루 앞인 3월 19일이에요. AI에 물을 때 「시작일을 1일로 세서 100일째」인지 「100일 뒤」인지 꼭 적어 주세요. 9번처럼 「시작일 빼고」라고 적은 것도 같은 이유예요.</p>'
+  + '<section class="amc" id="dwcalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">📅 요일·D-day 바로 계산하기</h2><p class="small">날짜를 고르면 요일, 오늘부터 남은 날, 시작일을 1일로 센 100일·200일·1년 기념일을 보여 줘요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="dw-d" style="display:block;margin:8px 0 2px;font-weight:700">날짜</label><input id="dw-d" type="date" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<ul id="dw-o" aria-live="polite" style="margin-top:12px;font-size:16.5px;line-height:1.7;padding-left:18px"></ul></section>'
+  + '<script>(function(){var W="일월화수목금토",d=document.getElementById("dw-d"),o=document.getElementById("dw-o");var t=new Date(Date.now()+9*3600000);d.value=t.toISOString().slice(0,10);function U(s){var p=s.split("-").map(Number);return Date.UTC(p[0],p[1]-1,p[2])}function F(ms){var x=new Date(ms);return x.getUTCFullYear()+"년 "+(x.getUTCMonth()+1)+"월 "+x.getUTCDate()+"일("+W[x.getUTCDay()]+")"}function go(){if(!d.value){o.textContent="";return}var a=U(d.value),n=U(new Date(Date.now()+9*3600000).toISOString().slice(0,10)),df=Math.round((a-n)/864e5);var h="<li>"+F(a)+"은 <b>"+W[new Date(a).getUTCDay()]+"요일</b></li><li>오늘부터 "+(df>0?"<b>"+df+"일 남음</b> (D-"+df+")":df<0?"<b>"+(-df)+"일 지남</b> (D+"+(-df)+")":"<b>오늘</b> (D-day)")+"</li>";[100,200,300,365,1000].forEach(function(k){h+="<li>시작일을 1일로 센 "+k+"일째: "+F(a+(k-1)*864e5)+"</li>"});o.innerHTML=h}d.addEventListener("input",go);go()})();</script>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>요일 계산은 정확했어요.</b> 80년 전 날짜부터 20년 뒤 날짜까지 10문제 모두 맞았어요.</li>'
+  + '<li><b>세는 방법을 적어 주세요.</b> 「시작일 포함인지」, 「며칠 뒤인지 며칠째인지」에 따라 답이 하루씩 달라져요.</li>'
+  + '<li><b>공휴일·대체공휴일은 따로 확인하세요.</b> 요일은 계산이라 정확하지만, 공휴일 지정은 정부 발표로 바뀔 수 있어요. 공휴일은 <a href="/test/holiday-2027-chatgpt/">2027년 공휴일 실험</a>을 참고하세요.</li></ul>'
+  + '<h2>따라 해 보기: D-day 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「○○○○년 ○월 ○일은 무슨 요일이야? 그리고 오늘(○월 ○일)부터 며칠 남았는지, 오늘은 빼고 세서 알려 줘.」</p>'
+  + '<h2>더 보기</h2><p>해외 시차는 <a href="/test/timezone-ai/">시차 실험</a>, 글자 수는 <a href="/test/char-count-ai/">글자 수 세기 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「달력이나 코드 없이 바로 답만」 요청 · 채점: 운영자가 파이썬 datetime(그레고리력)으로 확인한 요일·날짜 차이와 비교.</p>')
+page('/test/date-weekday-ai/', '날짜 요일·D-day AI 실험 — 10문제 결과와 요일·기념일 계산기 | AI만렙',
+     '1945년부터 2045년까지 날짜의 요일, 남은 날짜, 100일 뒤를 챗GPT에 계산시키고 직접 채점한 결과와 요일·D-day·기념일 계산기.',
+     'AI 직접 실험', _dwb, [('100일 기념일은 어떻게 세나요?', '시작한 날을 1일로 세면 시작일에 99일을 더한 날이 100일째예요. 「100일 뒤」는 100일을 더한 날이라 하루 차이가 나요.'), ('2028년 2월 29일은 무슨 요일인가요?', '화요일이에요. 2028년은 윤년이라 2월 29일이 있어요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+for _u in ('/test/unit-convert-ai/', '/test/date-weekday-ai/'):
+    if _u + '<' not in _sm:
+        _sm = _sm.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (_u, TODAY))
+open('sitemap.xml', 'w').write(_sm)
+
+
 # ===== /test/timezone-ai/ 직접 실험 글 16 (12/10) =====
 _TZ = [('서울 12/15 오전 10시 → 뉴욕', '12/14 오후 8시', '뉴욕 겨울 UTC−5, 14시간 느림'),
        ('서울 12/15 오후 3시 → 런던', '12/15 오전 6시', '런던 겨울 UTC+0, 9시간 느림'),
@@ -1854,10 +1911,12 @@ _CCS = [('오늘 점심은 김치찌개로 할까요?', 17, 14), ('AI만렙에�
 def _ccrow(r): return '<tr><td>「%s」</td><td>%d / %d</td><td>%d / %d</td><td style="text-align:center;font-size:18px">◎</td></tr>' % (E(r[0]), r[1], r[2], r[1], r[2])
 _ccb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>글자 수 세기, AI한테 시켜 봤더니 — 공백 포함·제외 20개 직접 채점 (2026년 12월)</h1>'
   + '<p>자기소개서·지원서·블로그 제목처럼 「공백 포함 ○자 이내」를 맞춰야 할 때가 많아요. AI는 글을 글자 단위가 아니라 조각(토큰) 단위로 읽기 때문에 글자 수 세기에 약하다는 말이 많아서, AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 직접 시켜 봤어요. 문장 10개마다 공백 포함·공백 제외 글자 수를 물었고, 「도구나 코드 없이 바로 답만」 달라고 했어요. 정답은 운영자가 프로그램으로 센 값이에요.</p>'
-  + '<h2>결과: 20개 모두 정답</h2><p>짧은 문장(11~20자)에서는 공백 포함·제외 모두 정확했어요. 숫자·영문·문장부호가 섞인 문장(2번, 3번, 7번)도 맞혔어요.</p>'
+  + '<h2>결과: 20개 모두 정답(긴 문단도 정답)</h2><p>짧은 문장(11~20자)에서는 공백 포함·제외 모두 정확했어요. 숫자·영문·문장부호가 섞인 문장(2번, 3번, 7번)도 맞혔어요.</p>'
   + '<div style="overflow-x:auto"><table class="ct"><tr><th>문장</th><th>AI 답(포함 / 제외)</th><th>직접 센 값</th><th>점수</th></tr>' + ''.join(_ccrow(r) for r in _CCS) + '</table></div>'
   + '<figure style="margin:16px 0"><img src="/img/test/char-count-ai-1.webp" width="700" height="410" loading="lazy" alt="챗GPT 임시 채팅에 글자 수 세기 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문장을 넣었을 때의 답이에요(위쪽은 문장 일부, 아래는 「공백 포함/공백 제외」 답).</figcaption></figure>'
-  + '<h2>그래도 자기소개서 글자 수는 AI 말만 믿지 마세요</h2><p>이번 실험은 20자 안팎의 짧은 문장이었어요. 자기소개서 한 문항(500~1,000자)처럼 긴 글은 문장이 길어질수록 한 글자만 어긋나도 제출 기준을 넘을 수 있어요. 그래서 운영자는 이렇게 나눠 쓰기를 권해요.</p><ul>'
+  + '<h2>긴 문단도 해 봤어요: 자기소개서 277자</h2><p>짧은 문장만으로는 부족해서, 같은 날 새 임시 채팅에 자기소개서처럼 쓴 다섯 문장짜리 문단(공백 포함 277자, 공백 제외 210자)을 넣고 같은 방식으로 물었어요. 챗GPT는 <b>277/210</b>으로 정확히 맞혔어요.</p>'
+  + '<figure style="margin:16px 0"><img src="/img/test/char-count-ai-2.webp" width="700" height="200" loading="lazy" alt="챗GPT가 자기소개서 문단의 글자 수를 277/210으로 답한 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 277자 문단을 넣고 「①/②」로 답만 달라고 했을 때의 답이에요(위쪽은 문단 끝부분).</figcaption></figure>'
+  + '<h2>그래도 제출 직전 글자 수는 직접 확인하세요</h2><p>이번에는 277자 문단까지 맞았지만, 한 번 맞았다고 매번 맞는다는 보장은 없어요. 자기소개서 한 문항(500~1,000자)은 한 글자만 어긋나도 제출 기준을 넘을 수 있어요. 그래서 운영자는 이렇게 나눠 쓰기를 권해요.</p><ul>'
   + '<li><b>AI에게 맡길 일:</b> 「700자 안으로 줄여 줘」, 「이 문단을 두 문장으로 줄여 줘」처럼 분량을 줄이는 글다듬기.</li>'
   + '<li><b>직접 확인할 일:</b> 마지막 글자 수 확인. 아래 글자 수 세기나 지원 사이트 입력창의 글자 수 표시로 확인하세요.</li>'
   + '<li><b>사이트마다 세는 방법이 달라요.</b> 줄바꿈을 1자로 세는 곳, 2자로 세는 곳, 바이트로 세는 곳이 있어요. 제출하는 곳의 안내를 먼저 보세요.</li></ul>'
@@ -2320,7 +2379,9 @@ if '/test/seoul-trip-chatgpt/<' not in _sm:
 
 
 # ===== /test/ 직접 실험 모음 (12/9) =====
-_TL = [('/test/char-count-ai/', '글자 수 세기, AI한테 시켜 봤더니 — 공백 포함·제외 20개', '직접 센 값으로 채점, 글자 수 세기 도구'),
+_TL = [('/test/date-weekday-ai/', '이 날짜 무슨 요일? AI한테 물어봤더니 — 요일·D-day 10문제', '직접 확인으로 채점, 요일·기념일 계산기'),
+       ('/test/unit-convert-ai/', '평·인치·화씨·파운드, AI한테 환산시켜 봤더니 — 10문제', '직접 계산으로 채점, 생활 단위 계산기'),
+       ('/test/char-count-ai/', '글자 수 세기, AI한테 시켜 봤더니 — 공백 포함·제외 20개', '직접 센 값으로 채점, 글자 수 세기 도구'),
        ('/test/timezone-ai/', '해외 시차, AI한테 계산시켜 봤더니 — 서머타임 포함 10문제', '직접 계산으로 채점, 세계 시각 계산기'),
        ('/test/deposit-interest-ai/', '예금·적금 이자, AI한테 계산시켜 봤더니 — 세후 이자 10문제', '직접 계산으로 채점, 이자 계산기'),
        ('/test/nutrition-label-ai/', '영양성분표, AI한테 계산시켜 봤더니 — 나트륨·열량 10문제', '직접 계산으로 채점, 한 봉지 계산기'),
@@ -3494,6 +3555,8 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/test/parttime-wage-ai/', '🧪 알바 월급 AI 계산 — 주휴·야간·수습 10문제', '2026 최저시급 기준, 10개 정답'),
            ('/test/electric-bill-ai/', '🧪 전기요금 누진제, AI 계산 10문제', '한전 요금표로 채점, 10개 정답'),
+           ('/test/date-weekday-ai/', '🧪 날짜 요일·D-day, AI 10문제', '10개 정답, 요일·기념일 계산기'),
+           ('/test/unit-convert-ai/', '🧪 평·인치·화씨 단위 환산, AI 10문제', '10개 정답, 단위 계산기'),
            ('/test/char-count-ai/', '🧪 글자 수 세기, AI 20개', '20개 정답, 글자 수 세기 도구'),
            ('/test/timezone-ai/', '🧪 해외 시차·서머타임, AI 계산 10문제', '10개 정답, 세계 시각 계산기'),
            ('/test/deposit-interest-ai/', '🧪 예금·적금 세후 이자, AI 계산 10문제', '10개 정답, 이자 계산기'),
