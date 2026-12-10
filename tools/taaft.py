@@ -1571,6 +1571,9 @@ if '/compare/<' not in sm:
 print('compare', len(CMP))
 
 # ===== /alt/<도구>/ ○○ 대안 =====
+ALT_OFF = True
+if ALT_OFF and os.path.isdir('alt'):
+    import shutil as _shalt; _shalt.rmtree('alt')
 ALT_N = 0
 # 대안을 찾는 이유·바꿀 때 챙길 것 (그 AI만의 설명, 확인된 사실만)
 ALT_WHY = {
@@ -1616,7 +1619,7 @@ ALTPIN = {'remove-bg': ['canva', 'photoroom', 'pixelcut', 'clipdrop'], 'whisk': 
           'hedra': ['heygen', 'd-id', 'aistudios'], 'blackbox': ['github-copilot', 'claude-code', 'codex'], 'kanana': ['chatgpt-kakao', 'adot', 'wrtn'], 'ownglyph': ['canva', 'miricanvas']}
 def _ended(t):
     return any(k in t['st'] for k in ('종료', '문을 닫', '배포 중지', '인수', '바뀌었어요'))
-for t in T:
+for t in ([] if ALT_OFF else T):  # 12/10 대안 페이지 전부 정리(애드센스: 같은 틀 대량 페이지 줄이기)
     if t['st'].startswith('서비스 종료') and not t['st']:
         continue
     alts = sorted([u for u in T if u['s'] != t['s'] and not u['st'].startswith('서비스 종료') and set(u['tasks']) & set(t['tasks'])],
@@ -1651,7 +1654,7 @@ for t in T:
           ('%s 비슷한 국산 AI는?' % t['n'], (', '.join(kr_a) + '가 있어요.') if kr_a else '겹치는 기능의 국산 AI는 아직 목록에 없어요. 할 일 페이지에서 「한국 AI」로 찾아보세요.')],
          '%s 대안' % t['n'], noindex=t['s'] not in ALT_INDEX)
 sm = open('sitemap.xml').read()
-add = ''.join('<url><loc>https://aimanleb.com/alt/%s/</loc><lastmod>%s</lastmod></url>\n' % (d, TODAY) for d in sorted(os.listdir('alt')) if os.path.isdir('alt/' + d) and '/alt/%s/<' % d not in sm)
+add = ''.join('<url><loc>https://aimanleb.com/alt/%s/</loc><lastmod>%s</lastmod></url>\n' % (d, TODAY) for d in sorted(os.listdir('alt') if os.path.isdir('alt') else []) if os.path.isdir('alt/' + d) and '/alt/%s/<' % d not in sm)
 if add:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', add + '</urlset>'))
 print('alt', ALT_N)
@@ -3524,12 +3527,12 @@ for _r, _ds, _fs in os.walk('.'):
             _h = open(_p, encoding='utf-8').read()
         except Exception:
             continue
-        if 'href="/alt/' not in _h or 'noindex' in _h[:6000]:
+        if 'href="/alt/' not in _h:
             continue
         _h2 = re.sub(r'<a [^>]*href="/alt/[^"]*"[^>]*>.*?</a>', '', _h, flags=re.S)
         if _h2 != _h:
             open(_p, 'w', encoding='utf-8').write(_h2); _alt_off += 1
-print('alt links removed on indexed pages', _alt_off)
+print('alt links removed', _alt_off)
 # noindex 페이지는 사이트맵에서 뺀다(검색 제외 페이지가 사이트맵에 남지 않게)
 _sm = open('sitemap.xml').read()
 def _keep(m):
