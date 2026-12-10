@@ -249,7 +249,7 @@ PRICE = {  # 확인된 요금만 (계산기와 같은 근거)
     'krea': [('무료', '0원', '하루 100유닛 · 상업 이용 불가 · krea.ai 요금표, 2026-12-03 확인'), ('Basic', '9달러/월', '연 결제 시 월 5달러 · 월 5,000유닛 · 상업 이용'), ('Pro', '35달러/월', '연 결제 시 월 21달러 · 월 20,000유닛 · 모든 영상 모델')],
     'firefly': [('무료', '0원', '매일 무료 생성 · adobe.com 한국 요금표, 2026-12-03 확인'), ('Standard', '15,200원/월', '부가세 포함 · 월 2,000크레딧(이미지 최대 400개 또는 5초 영상 20개) · 12-10 다시 확인'), ('Pro', '30,300원/월', '부가세 포함 · 월 4,000크레딧 · 할인은 /deals/ 참고'), ('Pro Plus', '75,800원/월', '부가세 포함 · 월 10,000크레딧'), ('Premium', '303,001원/월', '부가세 포함 · 월 50,000크레딧 · 유료 플랜은 표준 이미지·벡터 생성 무제한')],
     'hailuo': [('무료', '0원', '가입 크레딧으로 체험'), ('유료', '9.99달러/월부터', 'hailuoai.video 공식 사이트 표시가, 2026-12-03 확인 · 요금제별 크레딧은 결제 화면에서')],
-    'grok': [('무료', '0원', '사용량 제한'), ('Plus', '8달러/월', 'grok.com 요금표, 2026-12-03 확인 · 12-06 요금 정리 사이트로 다시 봄(변동 없음)'), ('Premium', '30달러/월', '같은 곳'), ('Super', '100달러/월', '같은 곳'), ('Ultra', '200달러/월', '같은 곳')],
+    'grok': [('무료', '0원', '사용량 제한'), ('Plus', '8달러/월', '연 결제 80달러(월 약 7달러) · 기본 사용량 · grok.com 요금표·공식 요금 문서(12-08 갱신)로 2026-12-10 저녁 다시 확인(월 요금 변동 없음) · 세금 별도'), ('Premium', '30달러/월', '연 결제 300달러(월 약 25달러) · Plus의 4배 · 그록 봇·영상 만들기 포함'), ('Super', '100달러/월', '연 결제 1,000달러(월 약 84달러) · Plus의 15배'), ('Ultra', '200달러/월', '연 결제 2,000달러(월 약 167달러) · Plus의 50배')],
     'midjourney': [('Basic', '10달러/월', '연 결제 시 월 8달러 · 미드저니 공식 요금 안내, 2026-12-05 저녁 재확인(변동 없음)'), ('Standard', '30달러/월', '연 결제 시 월 24달러'), ('Pro', '60달러/월', '연 결제 시 월 48달러'), ('Mega', '120달러/월', '연 결제 시 월 96달러')],
     'suno': [('무료', '0원', '하루 50곡 크레딧, 상업 이용·다운로드 불가'), ('Pro', '15,000원/월', '연 결제 시 월 12,000원 · suno.com 한국 요금표, 2026-12-03 확인(미국 요금표 12-05 재확인: Pro 10달러·Premier 30달러, 변동 없음)'), ('Premier', '45,000원/월', '연 결제 시 월 36,000원'), ('Platinum', '120달러/월', '연 결제 시 월 100달러 · 미국 요금표 기준(원화 가격은 한국 요금표 확인) · 2026-11-23 새로 생긴 최상위 요금제 · 2026-12-05 확인')],
     'miricanvas': [('무료', '0원', '평생 무료 · 템플릿 5만 개 이상 · 저장 공간 1GB'), ('Pro', '160,800원/년', '1인당 · 월 13,400원꼴 · 부가세 포함 · 무제한 배경 제거 · miricanvas.com 요금표, 2026-12-03 확인')],
@@ -1017,8 +1017,8 @@ PLANS = [  # (이름, 금액, 통화, 근거)
     ('클로드 Pro', 22, 'USD', 'claude.com 한국 요금표(부가세 포함, 월 결제), 2026-12-03 확인'),
     ('제미나이 AI Pro', 29000, 'KRW', 'Google One 한국 요금표, 2026-12-03 확인'),
     ('구글 AI Plus', 7500, 'KRW', 'Google One 한국 요금표, 2026-12-03 확인'),
-    ('그록 Plus', 8, 'USD', 'grok.com 요금표, 2026-12-03 확인'),
-    ('그록 Premium', 30, 'USD', 'grok.com 요금표, 2026-12-03 확인'),
+    ('그록 Plus', 8, 'USD', 'grok.com 요금표, 2026-12-03 확인 · 12-10 재확인'),
+    ('그록 Premium', 30, 'USD', 'grok.com 요금표, 2026-12-03 확인 · 12-10 재확인'),
     ('미드저니 Standard', 30, 'USD', '미드저니 공식, 2026-12-03 확인'),
     ('수노 Pro', 15000, 'KRW', 'suno.com 한국 요금, 2026-12-03 확인'),
     ('라이너 Pro', 23900, 'KRW', 'liner.com 한국 요금표, 2026-12-03 확인'),
@@ -2952,18 +2952,62 @@ for bk, bn, bf in BANDS:
         continue
     psec.append('<h2 id="%s">%s (%d개)</h2><table class="pt"><tr><th>AI</th><th>가장 싼 유료 요금</th><th>무료 요금제</th></tr>%s</table>' % (bk, bn, len(L), ''.join(
         '<tr><td><a href="/tool/%s/"><b>%s</b></a></td><td>%s %s%s</td><td>%s</td></tr>' % (t['s'], E(t['n']), E(lo[0]), E(lo[1]), (' <span class="small" style="color:#888">(약 %s원)</span>' % format(int(round(lo[2], -2)), ',') if '달러' in lo[1] else ''), '✅ 있음' if fr else '—') for t, fr, lo in L)))
+# 연 결제하면 얼마나 아낄까 (PRICE 메모에 공식 연 결제 금액이 적힌 것만)
+def _annual_rows():
+    out = []
+    for slug, pl in PRICE.items():
+        t = next((x for x in LIVE if x['s'] == slug), None)
+        if not t:
+            continue
+        for p_ in pl:
+            n_, v = p_[0], p_[1]
+            note = p_[2] if len(p_) > 2 else ''
+            m = re.match(r'([\d,.]+)(달러|원)/월$', v.replace(' ', ''))
+            if not m:
+                continue
+            mon = float(m.group(1).replace(',', '')); cur = m.group(2)
+            tot = None
+            for sg in note.split(' · '):
+                a = re.search(r'연 (?:결제|구독)(?: 시)? ([\d,.]+)(달러|원)', sg) or re.search(r'^연 ([\d,.]+)(달러|원)', sg.strip())
+                if a and a.group(2) == cur:
+                    tot = float(a.group(1).replace(',', '')); break
+                b = re.search(r'연 (?:결제|구독)(?: 시)? 월 ([\d,.]+)(달러|원)', sg)
+                if b and b.group(2) == cur:
+                    c = re.search(r'\(연 ([\d,.]+)(달러|원)\)', sg)
+                    tot = float(c.group(1).replace(',', '')) if c else float(b.group(1).replace(',', '')) * 12
+                    break
+            if tot and tot < mon * 12:
+                out.append((t, n_, mon, cur, tot))
+    return out
+AR = _annual_rows()
+def _amt(x, cur):
+    if cur == '원':
+        return '%s원' % format(int(round(x, -2)), ',')
+    s_ = ('%.2f' % x).rstrip('0').rstrip('.')
+    return '%s달러 <span class="small" style="color:#888">(약 %s원)</span>' % (s_, format(int(round(x * FXP, -3)), ','))
+AR.sort(key=lambda r: -(1 - r[4] / (r[2] * 12)))
+_big = [r for r in AR if (1 - r[4] / (r[2] * 12)) >= 0.3]
+asec = ('<h2 id="year">📅 연 결제하면 1년에 얼마나 아낄까 (%d개 요금제)</h2>' % len(AR)
+        + '<p>같은 요금제라도 <b>1년 치를 한 번에 내면</b> 대부분 더 싸요. 아래 표는 공식 요금표에 연 결제 금액이 적혀 있어 <b>확인된 것만</b> 모았어요. 「월 결제로 1년」은 월 요금 × 12개월, 「연 결제」는 한 번에 내는 1년 금액(한 달 금액만 나와 있으면 × 12)이에요. '
+        + '할인 폭은 보통 10~20%%지만, %d개 요금제는 30%% 넘게 아껴져요. 다만 연 결제는 <b>중간에 그만둬도 돌려받기 어려운 경우가 많아요</b>. 처음 쓰는 AI라면 한두 달은 월 결제로 써 보고, 계속 쓸 게 확실해졌을 때 바꾸는 게 안전해요.</p>' % len(_big)
+        + '<p class="small" style="color:#777">달러 요금은 1달러=%s원 예시로 바꿨어요. 실제 결제는 카드사 환율·해외 결제 수수료·부가세에 따라 달라지고, 앱스토어(아이폰·안드로이드)에서 결제하면 금액이 다를 수 있어요.</p>' % format(FXP, ',')
+        + '<div style="overflow-x:auto"><table class="pt" style="min-width:560px"><tr><th>AI · 요금제</th><th>월 결제로 1년</th><th>연 결제</th><th>아끼는 돈</th></tr>'
+        + ''.join('<tr><td><a href="/tool/%s/"><b>%s</b></a> %s</td><td>%s</td><td>%s</td><td><b>%s</b> (%d%%)</td></tr>' % (
+            t['s'], E(t['n']), E(n_), _amt(mon * 12, cur), _amt(tot, cur), _amt(mon * 12 - tot, cur), round(100 * (1 - tot / (mon * 12)))) for t, n_, mon, cur, tot in AR)
+        + '</table></div>')
 nfree = sum(1 for x in PB if x[1])
 pbody = (CSS + '<style>.pt{width:100%;border-collapse:collapse;margin:6px 0 14px}.pt th,.pt td{border-bottom:1px solid #eef0f6;padding:8px 6px;text-align:left;font-size:15px}.pt th{font-size:13px;color:#666}.pnav a{display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border:1px solid #e6e8f2;border-radius:999px;text-decoration:none;background:#fff}</style>'
          + '<span class="meta" style="color:var(--brand);font-weight:700">💰 가격대별 AI</span><h1>가격대별 AI 고르기 — 한 달 1만 원 이하부터</h1>'
          + '<p>공식 요금표로 <b>확인한 요금만</b> 넣었어요(%d개). 각 AI의 <b>가장 싼 유료 요금</b> 기준으로 나눴고, 그중 %d개는 무료 요금제도 있어요. 달러 요금은 <b>1달러=%s원 예시 환율</b>로 나눈 거라 실제 결제 금액은 카드 환율·세금에 따라 달라요.</p>' % (len(PB), nfree, format(FXP, ','))
-         + '<p class="pnav"><a href="#u10">💚 1만 원 이하</a><a href="#u30">💛 1만~3만 원</a><a href="#o30">🧡 3만 원 넘음</a><a href="/free/">💚 무료 AI만 보기</a></p>'
-         + ''.join(psec)
+         + '<p class="pnav"><a href="#u10">💚 1만 원 이하</a><a href="#u30">💛 1만~3만 원</a><a href="#o30">🧡 3만 원 넘음</a><a href="#year">📅 연 결제 할인</a><a href="/free/">💚 무료 AI만 보기</a></p>'
+         + ''.join(psec) + asec
          + '<p class="small" style="color:#888">요금은 각 AI 페이지에 적힌 확인 날짜 기준이에요. 바뀔 수 있으니 결제 전 공식 요금표를 꼭 확인하세요. 요금이 확인되지 않은 AI는 넣지 않았어요.</p>'
          + '<p><a class="cta g" href="/calc/">🧮 AI 구독료 원화 계산기</a><a class="cta g" href="/deals/">🎁 유료 AI 무료로 받는 혜택</a></p>' + NOTE)
 page('/price/', '가격대별 AI 요금 비교 (%d) - 한 달 1만 원 이하 AI·3만 원 이하 AI | AI만렙' % TODAY_D.year,
      '챗GPT·클로드·제미나이·미드저니·수노 등 %d개 AI를 공식 요금표 기준 가장 싼 유료 요금으로 나눴어요: 1만 원 이하, 1만~3만 원, 3만 원 넘음. 무료 요금제 여부 표시.' % len(PB),
      '가격대별 AI', pbody, [('한 달 1만 원 이하로 쓸 수 있는 AI는?', ', '.join(x[0]['n'] for x in sorted([x for x in PB if x[2][2] <= 10000], key=lambda x: x[2][2])) + ' 등이 있어요(1달러=1,400원 예시 기준).'),
-                            ('요금은 언제 기준이에요?', '각 AI 페이지에 적힌 공식 요금표 확인 날짜 기준이에요. 결제 전 공식 요금표를 다시 확인하세요.')], '가격대별 AI')
+                            ('요금은 언제 기준이에요?', '각 AI 페이지에 적힌 공식 요금표 확인 날짜 기준이에요. 결제 전 공식 요금표를 다시 확인하세요.'),
+                            ('AI 구독은 연 결제가 더 싸요?', '공식 요금표로 확인한 %d개 요금제 기준 대부분 10~20%% 싸고, 많이 아끼는 곳은 30~50%%까지 싸요. 중간 해지 때 환불이 어려울 수 있어 한두 달 써 본 뒤 바꾸는 게 안전해요.' % len(AR))], '가격대별 AI')
 sm = open('sitemap.xml').read()
 if '/price/<' not in sm:
     open('sitemap.xml', 'w').write(sm.replace('</urlset>', '<url><loc>https://aimanleb.com/price/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))

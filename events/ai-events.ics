@@ -49,6 +49,22 @@ DESCRIPTION:국내 기술 전시회(AI 포함). 12/11은 17시까지. 비
 URL:https://www.coex.co.kr/?p=62361
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-10-eba994ed838020414920ebb9@aimanleb.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:[출시] 메타 AI 비서 「뮤즈(Muse)」 한국 출시
+LOCATION:앱(아이폰·안드로이드)·muse.ai 웹
+DESCRIPTION:메타의 개인 AI 비서가 한국에 나왔어요. 이메
+ 일 보내기·쇼핑 목록·여행 계획을 대신 처리하고 11번
+ 가·마이리얼트립·요기요·올리브영·G마켓 등과 연결
+ 돼요. 결제·메일 발송 같은 일은 먼저 허락을 물어요. 
+ 비용: 기본 무료 · 유료 요금제 따로(금액 미공개). 출
+ 처: 메타 뉴스룸 https://about.fb.com/ko/news/2026/12/meta-muse-laun
+ ch-in-korea/ · 전체 일정 https://aimanleb.com/events/
+URL:https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-10-4149202620ed81b4eb9dbcec@aimanleb.com
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261210

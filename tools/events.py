@@ -1,6 +1,7 @@
 # AI 행사 일정 (확인된 것만). (시작, 끝, 이름, 장소, 한 줄 설명, 비용, 출처명, 출처 URL, 구분)
 # 구분: kr(국내) / world(해외) / launch(출시·서비스)
 EVENTS = [
+    ('2026-12-10', '2026-12-10', '메타 AI 비서 「뮤즈(Muse)」 한국 출시', '앱(아이폰·안드로이드)·muse.ai 웹', '메타의 개인 AI 비서가 한국에 나왔어요. 이메일 보내기·쇼핑 목록·여행 계획을 대신 처리하고 11번가·마이리얼트립·요기요·올리브영·G마켓 등과 연결돼요. 결제·메일 발송 같은 일은 먼저 허락을 물어요.', '기본 무료 · 유료 요금제 따로(금액 미공개)', '메타 뉴스룸', 'https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/', 'launch'),
     ('2026-12-17', '2026-12-20', '챗GPT 팝업 「성수」 (오픈AI 첫 한국 팝업)', '서울 성동구 성수동', '오픈AI가 처음 여는 챗GPT 체험 팝업이에요. 개인 비서 기능 「Dots」를 써 볼 수 있고 무신사·G마켓 등 국내 협력사 8곳이 함께해요. 장바구니 담기까지는 AI가 돕고 결제는 각 서비스에서 해요.', '공식 안내 확인', '코리아타임스', 'https://www.koreatimes.co.kr/business/companies/20261207/openai-brings-chatgpt-pop-up-experience-to-seouls-trendy-seongsu-dong', 'kr'),
     ('2027-01-25', '2027-01-29', '구글·캐글 「AI 평가(Evaluation) 5일 집중 과정」', '온라인', '구글과 캐글이 여는 무료 5일 온라인 과정이에요. AI 모델·에이전트가 잘 동작하는지 평가하는 방법을 배워요. 지금 등록을 받고 있어요.', '무료', '구글 블로그(The Neuron 12/8 요약 경유)', 'https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/', 'world'),
     ('2026-12-31', '2026-12-31', 'AI 앱 만들기 서비스 「로켓(Rocket.new)」 종료', '온라인', '12월 6일부터 앱 만들기·크레딧 기능이 멈췄고 12월 31일 문을 닫아요. 그 전에 프로젝트 내려받기·깃허브 동기화를 해 두세요. 이 서비스에 올린 홈페이지(내 도메인 포함)도 꺼져요.', '-', '유어스토리', 'https://yourstory.com/2026/11/ai-app-builder-rocketnew-to-shut-down-december-31', 'launch'),
