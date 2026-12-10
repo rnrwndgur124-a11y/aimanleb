@@ -1810,6 +1810,35 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /test/hangul-jamo-ai/ 직접 실험 글 26 (12/10) =====
+_HJ = [('대한민국', '3'), ('인공지능', '3'), ('김치찌개', '1'), ('아이스크림', '1'), ('사과나무', '0'), ('컴퓨터', '1'), ('떡볶이', '2'), ('바다', '0'), ('햇살가득', '3'), ('닭갈비볶음밥', '5 (닭의 겹받침 ㄺ 포함)'),
+       ('「오늘 아침 영어 수업은 정말 재미있었어요」의 ㅇ', '12'), ('「가방 안에 공책과 연필이 있어요」의 ㄱ', '4'), ('「강아지랑 고양이가 같이 놀아요」의 ㅇ', '9'),
+       ('14번 문장 거꾸로', '요어었있미재 말정 은업수 어영 침아 늘오'), ('15번 문장 거꾸로', '요어있 이필연 과책공 에안 방가'), ('16번 문장 거꾸로', '요아놀 이같 가이양고 랑지아강')]
+def _hjrow(i, r): return '<tr><td>%d</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td></tr>' % (i + 1, E(r[0]), E(r[1]))
+_hjb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>받침 세기·자음 세기·거꾸로 쓰기, AI가 한글을 글자 단위로 볼까? — 16문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>AI는 글을 글자 하나하나가 아니라 여러 글자를 묶은 조각(토큰)으로 읽어요. 그래서 「받침이 몇 개야?」, 「ㅇ이 몇 번 나와?」, 「거꾸로 써 줘」처럼 <b>글자 안을 들여다봐야 하는 문제</b>에 약하다는 말이 많아요. 끝말잇기·초성 퀴즈·국어 공부에 AI를 쓰려면 이게 중요해서, AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 「코드 없이 바로 답만」 달라고 하고 16문제를 냈어요. 정답은 운영자가 프로그램으로 한글을 자모 단위로 풀어 센 값이에요.</p>'
+  + '<h2>결과: 16문제 모두 정답</h2><p>예상과 달리 모두 맞았어요. 겹받침(닭의 ㄺ)도 받침 있는 글자로 셌고, 한 문장에서 첫소리와 받침에 나오는 ㅇ을 모두 셌고(12번), 띄어쓰기 위치까지 포함해 문장을 정확히 거꾸로 썼어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>#</th><th>문제</th><th>AI 답 = 정답</th><th>점수</th></tr>' + ''.join(_hjrow(i, r) for i, r in enumerate(_HJ)) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/hangul-jamo-ai-1.webp" width="700" height="330" loading="lazy" alt="챗GPT가 한글 자음 세기와 문장 거꾸로 쓰기 문제에 답한 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 같은 임시 채팅에서 받침 세기 10문제 다음에 낸 어려운 6문제(11~16번)의 답이에요.</figcaption></figure>'
+  + '<section class="amc" id="hjcalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">🔤 한글 받침·자음 세기 도구</h2><p class="small">글을 넣으면 받침 있는 글자 수, 고른 자음이 나오는 횟수(첫소리·받침), 거꾸로 쓴 글을 보여 줘요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="hj-t" style="display:block;margin:8px 0 2px;font-weight:700">글</label><input id="hj-t" type="text" value="강아지랑 고양이가 같이 놀아요" style="font-size:17px;padding:8px 10px;border-radius:10px;width:100%;box-sizing:border-box">'
+  + '<label for="hj-j" style="display:block;margin:8px 0 2px;font-weight:700">셀 자음</label><select id="hj-j" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:200px;width:100%"></select>'
+  + '<div id="hj-o" aria-live="polite" style="margin-top:12px;font-size:17px;line-height:1.7"></div></section>'
+  + '<script>(function(){var CH="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",JO=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];var t=document.getElementById("hj-t"),j=document.getElementById("hj-j"),o=document.getElementById("hj-o");j.innerHTML=CH.split("").map(function(c){return"<option"+(c=="ㅇ"?" selected":"")+">"+c+"</option>"}).join("");function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}function go(){var s=t.value,b=0,n=0,k=j.value;Array.from(s).forEach(function(c){var x=c.charCodeAt(0)-44032;if(x>=0&&x<11172){if(x%28)b++;if(CH[Math.floor(x/588)]==k)n++;var jo=JO[x%28];if(jo==k)n++}});o.innerHTML="받침 있는 글자 <b>"+b+"개</b> · 자음 "+k+" <b>"+n+"번</b>(첫소리·받침, 겹받침 속 자음은 제외)<br>거꾸로: <b>"+esc(Array.from(s).reverse().join(""))+"</b>"}t.addEventListener("input",go);j.addEventListener("input",go);go()})();</script>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>짧은 단어·문장은 글자 단위 문제도 정확했어요.</b> 16문제 모두 맞았어요. 「AI는 글자 수를 못 센다」는 말은 적어도 이 정도 길이에서는 맞지 않았어요.</li>'
+  + '<li><b>세는 기준은 꼭 적어 주세요.</b> 「겹받침도 한 글자로」, 「첫소리·받침 모두」처럼 기준을 적어서 답이 하나로 정해졌어요. 기준이 없으면 ㄺ을 ㄹ·ㄱ 두 번으로 셀지 등 답이 갈려요.</li>'
+  + '<li><b>긴 글·시험 채점은 도구로 확인하세요.</b> 이번은 문장 3개였어요. 글이 길어질수록 한 번만 어긋나도 답이 틀려지니, 중요한 건 위 도구로 한 번 더 확인하세요.</li></ul>'
+  + '<h2>따라 해 보기: 한글 퀴즈 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「「○○○」에서 받침이 있는 글자를 모두 찾아 줘. 겹받침도 한 글자로 세고, 글자마다 받침이 무엇인지 같이 적어 줘.」</p>'
+  + '<h2>더 보기</h2><p>글자 수는 <a href="/test/char-count-ai/">글자 수 세기 실험</a>, 관용 표현은 <a href="/test/idiom-ai/">관용 표현 실험</a>, 맞춤법은 <a href="/test/spelling-chatgpt/">맞춤법 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 받침 세기 10문제를 먼저 넣고, 같은 채팅에서 자음 세기·거꾸로 쓰기 6문제를 이어서 「코드 없이 바로 답만」 요청 · 채점: 운영자가 유니코드 한글 음절을 첫소리·가운뎃소리·받침으로 나누는 프로그램으로 센 값과 비교.</p>')
+page('/test/hangul-jamo-ai/', '한글 받침·자음 세기, 거꾸로 쓰기 AI 실험 — 16문제 결과와 한글 자음 세기 도구 | AI만렙',
+     '챗GPT에 받침 있는 글자 수, 문장 속 자음 개수, 문장 거꾸로 쓰기를 시키고 프로그램으로 센 값과 비교한 결과와 한글 받침·자음 세기 도구.',
+     'AI 직접 실험', _hjb, [('챗GPT가 한글 받침을 셀 수 있나요?', '이번 실험의 단어 10개와 문장 3개는 모두 맞혔어요. 겹받침을 어떻게 셀지 같은 기준을 질문에 적어 주면 더 정확해요.'), ('AI는 왜 글자 세기에 약하다고 하나요?', '글을 글자가 아니라 여러 글자를 묶은 조각(토큰) 단위로 읽기 때문이에요. 다만 짧은 문장에서는 정확한 경우가 많았어요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+if '/test/hangul-jamo-ai/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/test/hangul-jamo-ai/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+
+
 # ===== /test/percent-ai/ 직접 실험 글 24, /test/idiom-ai/ 25 (12/10) =====
 _PC = [('금리 2.5% → 3.5%, 몇 %포인트?', '1.00%포인트', '3.5 − 2.5'), ('같은 변화, 원래 금리 대비 몇 %?', '40.00%', '1 ÷ 2.5'), ('100원 20% 올랐다 20% 내림', '96.00원', '100 × 1.2 × 0.8'),
        ('10,000원 20% 할인 후 10% 더 할인', '7,200.00원', '10,000 × 0.8 × 0.9'), ('4번은 모두 몇 % 할인?', '28.00%', '1 − 0.72'), ('20% 할인가 50,000원의 원래 가격', '62,500.00원', '50,000 ÷ 0.8'),
@@ -2567,7 +2596,8 @@ if '/test/seoul-trip-chatgpt/<' not in _sm:
 
 
 # ===== /test/ 직접 실험 모음 (12/9) =====
-_TL = [('/test/idiom-ai/', '「바가지를 긁다」 뜻, AI는 알까? — 관용 표현 10문제', '사전 뜻으로 채점, 가짜 표현 1개 섞음'),
+_TL = [('/test/hangul-jamo-ai/', '받침 세기·자음 세기·거꾸로 쓰기, AI가 한글을 글자 단위로 볼까? — 16문제', '프로그램으로 센 값과 비교, 한글 자음 세기 도구'),
+       ('/test/idiom-ai/', '「바가지를 긁다」 뜻, AI는 알까? — 관용 표현 10문제', '사전 뜻으로 채점, 가짜 표현 1개 섞음'),
        ('/test/percent-ai/', '%와 %포인트, AI는 헷갈릴까? — 퍼센트 함정 10문제', '직접 계산으로 채점, 중복 할인 계산기'),
        ('/test/source-links-ai/', 'AI가 준 기사 링크, 진짜일까? — 검색 끄고·켜고 출처 5개 직접 확인', '주소를 모두 직접 열어 확인'),
        ('/test/public-sites-ai/', '공공 사이트 주소, AI한테 물어봤더니 — 홈택스·정부24 등 10곳', '실제 접속으로 확인, 피싱 구별법'),
@@ -3749,6 +3779,7 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/test/parttime-wage-ai/', '🧪 알바 월급 AI 계산 — 주휴·야간·수습 10문제', '2026 최저시급 기준, 10개 정답'),
            ('/test/electric-bill-ai/', '🧪 전기요금 누진제, AI 계산 10문제', '한전 요금표로 채점, 10개 정답'),
+           ('/test/hangul-jamo-ai/', '🧪 한글 받침·자음 세기, AI 16문제', '16개 정답, 자음 세기 도구'),
            ('/test/idiom-ai/', '🧪 한국어 관용 표현, AI 10문제', '9개 정답·1개 절반'),
            ('/test/percent-ai/', '🧪 %·%포인트·중복 할인, AI 10문제', '10개 정답, 중복 할인 계산기'),
            ('/test/source-links-ai/', '🧪 AI가 준 기사 링크, 진짜일까?', '검색 켜면 5개 모두 진짜'),
