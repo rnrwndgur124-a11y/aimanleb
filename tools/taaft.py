@@ -4067,6 +4067,23 @@ for _r, _ds, _fs in os.walk('.'):
         if _h != _h0:
             open(_p, 'w', encoding='utf-8').write(_h)
 print('nav community', _nv)
+# 12/10 챗GPT 검토 「직접 실험실을 상단 메뉴에」: 독창 콘텐츠를 앞에(커뮤니티 바로 뒤)
+_NAVC = '<a href="/community/">커뮤니티</a><a href="/tools/">'
+_NAVD = '<a href="/community/">커뮤니티</a><a href="/test/">🧪 직접 실험</a><a href="/tools/">'
+_nt = 0
+for _r, _ds, _fs in os.walk('.'):
+    if '/.git' in _r or 'node_modules' in _r or _r.startswith('./app'):
+        continue
+    for _f in _fs:
+        if _f.endswith('.html'):
+            _p = os.path.join(_r, _f)
+            try:
+                _h = open(_p, encoding='utf-8').read()
+            except Exception:
+                continue
+            if _NAVC in _h and _NAVD not in _h:
+                open(_p, 'w', encoding='utf-8').write(_h.replace(_NAVC, _NAVD, 1)); _nt += 1
+print('nav test', _nt)
 
 # 12/9 저녁 회장님 「화면 구성은 세계 1위처럼」: 검색 바로 아래 「탭 + 개수 + 한 줄 목록」 피드, 넓은 화면엔 왼쪽 아이콘 메뉴
 # (첫 탭은 애드센스 기준에 맞춰 AI만렙이 직접 실험·조사한 글)
@@ -4210,6 +4227,24 @@ for _d in os.listdir('tool'):
         if 'class="small amby"' not in _h and '</h1>' in _h and 'noindex' not in _h[:6000]:
             open(_f, 'w', encoding='utf-8').write(_h.replace('</h1>', '</h1>' + _BYL.replace('✍️ 글·실험:', '✍️ 정리·검수:'), 1)); _nby += 1
 print('byline', _nby)
+# 12/10 챗GPT 검토 「인기 AI 상세에 직접 실험 연결」: 챗GPT 상세에 운영자가 직접 해 본 실험 목록
+try:
+    _cf = 'tool/chatgpt/index.html'
+    _ch = open(_cf, encoding='utf-8').read()
+    _ch = re.sub(r'<!--TESTS-->.*?<!--/TESTS-->', '', _ch, flags=re.S)
+    _tl = [x for x in _TL if x[0].startswith('/test/')]
+    _box = ('<!--TESTS--><section class="amc" style="border:1px solid var(--brand,#f60);border-radius:14px;padding:12px 16px;margin:16px 0">'
+            '<h2 style="margin:0 0 6px">🧪 AI만렙이 챗GPT로 직접 해 본 실험 %d편</h2><p class="small" style="margin:0 0 8px">같은 질문을 실제로 넣고, 답을 운영자가 직접 계산·확인해 채점했어요. 잘한 것과 틀린 것을 그대로 적었어요.</p><ul>' % len(_tl)
+            + ''.join('<li><a href="%s">%s</a> <span class="small">— %s</span></li>' % (x[0], E(x[1]), E(x[2])) for x in _tl[:12])
+            + '</ul><p><a href="/test/">실험 전체 보기 →</a></p></section><!--/TESTS-->')
+    if '<!--FIT-->' in _ch:
+        _ch = _ch.replace('<!--FIT-->', _box + '<!--FIT-->', 1)
+    else:
+        _ch = _ch.replace('<h2>⭐ 이용자 별점</h2>', _box + '<h2>⭐ 이용자 별점</h2>', 1)
+    open(_cf, 'w', encoding='utf-8').write(_ch)
+    print('chatgpt tests box', len(_tl))
+except Exception as _e:
+    print('chatgpt tests box error', _e)
 
 # 12/10 회장님 「블랙 골드 테마, 글씨 잘 보이게, 전반적으로 검사」: 모든 페이지 색을 훑어 어두운 테마 덮어쓰기 규칙을 다시 만든다
 try:
