@@ -1810,6 +1810,71 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /test/loan-repay-ai/ 직접 실험 글 20, /test/vat-ai/ 21 (12/10) =====
+_LR = [('1억, 연 4%, 30년 원리금균등 월 상환액', '477,415원'), ('1번 30년 총 이자', '71,869,506원'), ('3,000만, 연 5%, 3년 원리금균등 월 상환액', '899,127원'), ('3번 총 이자', '2,368,569원'),
+       ('1억, 연 4%, 30년 원금균등 첫 달', '611,111원'), ('5,000만, 연 6% 만기일시 매달 이자', '250,000원'), ('2억, 연 4.2%, 40년 원리금균등 월 상환액', '860,925원'), ('5번 대출 마지막 달(360회차)', '278,704원'),
+       ('1번 첫 달 이자 / 원금', '333,333원 / 144,082원'), ('1억, 연 4% 만기일시 1년 이자 합계', '4,000,000원')]
+def _lrrow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td></tr>' % (E(r[0]), E(r[1]), E(r[1]))
+_lrb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>대출 월 상환액, AI한테 계산시켜 봤더니 — 원리금균등·원금균등 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>주택담보대출·신용대출을 알아볼 때 「매달 얼마씩 갚나」, 「이자만 총 얼마인가」가 제일 궁금해요. 원리금균등상환은 공식이 복잡해서 AI가 틀리기 쉬울 것 같았어요. 그래서 AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 「코드나 도구 없이 바로 답만」 달라고 하고 대출 계산 10문제를 냈어요. 정답은 운영자가 아래 공식으로 프로그램을 돌려 확인했어요. 숫자는 계산용 예시예요.</p>'
+  + '<h2>결과: 10문제 모두 정답(원 단위까지)</h2><p>30년·40년짜리 원리금균등 월 상환액, 총 이자, 원금균등 첫 달·마지막 달, 첫 달 상환액의 이자·원금 나누기까지 원 단위까지 모두 맞았어요. 예상보다 정확했어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 계산</th><th>점수</th></tr>' + ''.join(_lrrow(r) for r in _LR) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/loan-repay-ai-1.webp" width="700" height="415" loading="lazy" alt="챗GPT 임시 채팅에 대출 상환 계산 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요.</figcaption></figure>'
+  + '<h2>상환 방식 3가지, 이렇게 달라요</h2><ul>'
+  + '<li><b>원리금균등상환:</b> 매달 내는 돈(원금+이자)이 같아요. 처음엔 이자 비중이 크고 갈수록 원금 비중이 커져요. 1억·연 4%·30년이면 첫 달 47만 7,415원 중 이자가 33만 3,333원이에요.</li>'
+  + '<li><b>원금균등상환:</b> 매달 갚는 원금이 같고 이자는 남은 원금에만 붙어요. 첫 달 부담이 크고(61만 1,111원) 마지막 달은 작아요(27만 8,704원). 총 이자는 원리금균등보다 적어요.</li>'
+  + '<li><b>만기일시상환:</b> 매달 이자만 내고 원금은 만기에 한 번에 갚아요. 매달 부담은 가장 작지만 총 이자는 가장 많아요.</li></ul>'
+  + '<section class="amc" id="lrcalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">🏦 대출 상환액 바로 계산하기</h2><p class="small">고정금리·월 상환 기준이에요. 실제 은행 금액은 금리 변동, 거치 기간, 일 단위 이자 계산, 원 단위 처리 방식에 따라 조금 달라요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="lr-p" style="display:block;margin:8px 0 2px;font-weight:700">대출금(원)</label><input id="lr-p" type="number" inputmode="numeric" value="100000000" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="lr-r" style="display:block;margin:8px 0 2px;font-weight:700">연 금리(%)</label><input id="lr-r" type="number" inputmode="decimal" value="4" step="0.1" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="lr-y" style="display:block;margin:8px 0 2px;font-weight:700">기간(년)</label><input id="lr-y" type="number" inputmode="numeric" value="30" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<div id="lr-o" aria-live="polite" style="margin-top:12px;font-size:16.5px;line-height:1.7"></div></section>'
+  + '<script>(function(){var $=function(i){return document.getElementById(i)};function w(n){return Math.round(n).toLocaleString("ko-KR")+"원"}function go(){var P=+$("lr-p").value||0,r=(+$("lr-r").value||0)/1200,n=Math.round((+$("lr-y").value||0)*12);if(!P||!n){$("lr-o").textContent="대출금과 기간을 넣어 주세요.";return}var m=r?P*r/(1-Math.pow(1+r,-n)):P/n,eq=P/n;var h="<b>원리금균등</b>: 매달 "+w(m)+" · 총 이자 "+w(m*n-P)+"<br><b>원금균등</b>: 첫 달 "+w(eq+P*r)+" → 마지막 달 "+w(eq+eq*r)+" · 총 이자 "+w(P*r*(n+1)/2)+"<br><b>만기일시</b>: 매달 이자 "+w(P*r)+" · 총 이자 "+w(P*r*n);$("lr-o").innerHTML=h}["lr-p","lr-r","lr-y"].forEach(function(i){$(i).addEventListener("input",go)});go()})();</script>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>공식대로 하는 상환액 계산은 원 단위까지 정확했어요.</b></li>'
+  + '<li><b>총 이자는 반올림 방식에 따라 몇백 원 달라질 수 있어요.</b> 챗GPT의 총 이자(71,869,506원)는 반올림하기 전 월 상환액으로 계산한 값이에요. 반올림한 477,415원을 360번 내면 71,869,400원이 돼요. 실제 은행은 매달 원 단위 처리 규칙이 따로 있어요.</li>'
+  + '<li><b>내 대출에 맞는 금리·한도는 AI가 몰라요.</b> 금리는 신용점수·담보·우대 조건에 따라 달라요. 은행 상담이나 금융감독원 「금융상품 한눈에」 같은 공식 비교 서비스에서 확인하고, 계산만 AI에 맡기세요. 이 글은 대출 권유가 아니에요.</li></ul>'
+  + '<h2>따라 해 보기: 대출 계산 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「대출금 ○원, 연 ○% 고정금리, ○년, 원리금균등상환이야. 월 상환액과 총 이자, 첫 달 상환액 중 이자·원금을 계산식과 함께 알려 줘. 원리금균등·원금균등·만기일시 세 가지를 표로 비교해 줘.」</p>'
+  + '<h2>더 보기</h2><p>예금·적금 이자는 <a href="/test/deposit-interest-ai/">예금·적금 이자 실험</a>, 부가세는 <a href="/test/vat-ai/">부가세 계산 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법과 공식</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「코드나 도구 없이 바로 답만」 요청 · 채점: 월 금리 r = 연 금리 ÷ 12, 개월 수 n일 때 원리금균등 월 상환액 = 대출금 × r ÷ (1 − (1 + r)<sup>−n</sup>), 원금균등 = 대출금 ÷ n + 남은 원금 × r, 만기일시 월 이자 = 대출금 × r 공식으로 운영자가 프로그램을 돌려 확인.</p>')
+page('/test/loan-repay-ai/', '대출 월 상환액 AI 계산 실험 — 원리금균등·원금균등 10문제 결과와 상환액 계산기 | AI만렙',
+     '원리금균등·원금균등·만기일시 대출 월 상환액과 총 이자를 챗GPT에 계산시키고 원 단위까지 직접 채점한 결과와 대출 상환액 계산기.',
+     'AI 직접 실험', _lrb, [('1억 원을 연 4%로 30년 빌리면 월 상환액은?', '원리금균등상환이면 매달 약 477,415원이고, 30년 총 이자는 약 7,187만 원이에요.'), ('원리금균등과 원금균등 중 이자가 적은 건?', '같은 조건이면 원금균등의 총 이자가 더 적어요. 대신 처음 몇 년의 월 부담이 더 커요.')], 'AI 직접 실험')
+
+_VT = [('합계 110,000원 → 공급가액', '100,000원'), ('1번의 부가세', '10,000원'), ('공급가액 1,000,000원 → 합계', '1,100,000원'), ('합계 33,000원 → 공급가액 / 부가세', '30,000원 / 3,000원'),
+       ('합계 50,000원 → 공급가액 / 부가세', '45,455원 / 4,545원'), ('원가 8,000원 + 원가 기준 이익 25% + 부가세', '11,000원'), ('합계 22,000원 카드 매출, 수수료 1.5%', '330원'),
+       ('분기 매출 합계 5,500만, 매입 합계 2,200만 → 납부할 부가세', '3,000,000원'), ('공급가액 50,000원 20% 할인 후 합계', '44,000원'), ('합계 99,000원 → 부가세', '9,000원')]
+def _vtrow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td></tr>' % (E(r[0]), E(r[1]), E(r[1]))
+_vtb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>부가세 계산, AI한테 시켜 봤더니 — 공급가액·납부세액 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>가게·쇼핑몰·프리랜서 사장님은 견적서·세금계산서를 쓸 때마다 「부가세 포함 가격에서 공급가액이 얼마지?」를 계산해야 해요. AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 부가가치세 10% 계산 10문제를 내고 직접 계산한 값과 맞춰 봤어요. 부가세는 원 미만 버림, 공급가액은 합계에서 부가세를 뺀 값으로 기준을 적어 줬어요.</p>'
+  + '<h2>결과: 10문제 모두 정답</h2><p>딱 나누어떨어지지 않는 합계 50,000원(공급가액 45,455원·부가세 4,545원), 이익률을 붙인 판매가, 매출세액에서 매입세액을 빼는 분기 납부세액까지 모두 맞았어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 계산</th><th>점수</th></tr>' + ''.join(_vtrow(r) for r in _VT) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/vat-ai-1.webp" width="700" height="460" loading="lazy" alt="챗GPT 임시 채팅에 부가세 계산 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요.</figcaption></figure>'
+  + '<h2>부가세 계산, 이것만 알면 돼요</h2><ul>'
+  + '<li><b>합계 = 공급가액 × 1.1.</b> 일반과세자의 부가가치세율은 10%예요(부가가치세법 제30조).</li>'
+  + '<li><b>합계에서 부가세 빼기 = 합계 ÷ 11.</b> 합계 110,000원이면 부가세 10,000원, 공급가액 100,000원이에요. 11로 나눠 떨어지지 않으면 원 미만을 어떻게 처리할지(버림·반올림) 정해야 해요.</li>'
+  + '<li><b>내야 할 부가세 = 매출세액 − 매입세액.</b> 매출 합계 5,500만 원이면 매출세액 500만 원, 매입 합계 2,200만 원이면 매입세액 200만 원이라 300만 원을 내요. 매입세액은 세금계산서·카드 영수증 같은 증빙이 있어야 빼 줘요.</li>'
+  + '<li><b>간이과세자는 계산이 달라요.</b> 업종별 부가가치율을 곱하는 방식이라 위 공식이 그대로 맞지 않아요. 내 사업자 유형은 홈택스에서 확인하세요.</li></ul>'
+  + '<section class="amc" id="vtcalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">🧾 부가세 바로 계산하기</h2><p class="small">일반과세자 10% 기준이에요. 부가세는 원 미만 버림으로 계산해요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="vt-m" style="display:block;margin:8px 0 2px;font-weight:700">넣는 금액</label><select id="vt-m" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%"><option value="t">합계(부가세 포함)</option><option value="s">공급가액(부가세 별도)</option></select>'
+  + '<label for="vt-a" style="display:block;margin:8px 0 2px;font-weight:700">금액(원)</label><input id="vt-a" type="number" inputmode="numeric" value="50000" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<div id="vt-o" aria-live="polite" style="margin-top:12px;font-size:17px;line-height:1.7"></div></section>'
+  + '<script>(function(){var $=function(i){return document.getElementById(i)};function w(n){return n.toLocaleString("ko-KR")+"원"}function go(){var a=Math.round(+$("vt-a").value||0),t,s,v;if($("vt-m").value=="t"){t=a;v=Math.floor(a/11);s=a-v}else{s=a;v=Math.floor(a/10);t=s+v}$("vt-o").innerHTML="공급가액 <b>"+w(s)+"</b> · 부가세 <b>"+w(v)+"</b> · 합계 <b>"+w(t)+"</b>"}["vt-m","vt-a"].forEach(function(i){$(i).addEventListener("input",go)});go()})();</script>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>10% 공식 계산은 정확했어요.</b> 나누어떨어지지 않는 금액도 기준대로 맞혔어요.</li>'
+  + '<li><b>원 미만 처리 기준을 꼭 적으세요.</b> 버림·반올림에 따라 1원씩 달라져요. 세금계산서 프로그램이나 거래처 기준과 맞추세요.</li>'
+  + '<li><b>신고는 홈택스와 세무 전문가 기준으로 하세요.</b> 공제받을 수 있는 매입인지, 면세 품목인지 같은 판단은 계산이 아니라 세법 판단이라 AI 답만 믿으면 안 돼요.</li></ul>'
+  + '<h2>따라 해 보기: 부가세 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「부가세 포함 합계 ○원이야. 일반과세자 10% 기준으로 공급가액과 부가세를 계산해 줘. 부가세는 원 미만 버림, 공급가액은 합계에서 부가세를 뺀 값으로.」</p>'
+  + '<h2>더 보기</h2><p>가게 운영은 <a href="/test/cafe-owner-chatgpt/">카페 사장님 챗GPT 실험</a>, 할인 계산은 <a href="/test/store-discount-ai/">편의점 할인 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법과 출처</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「코드 없이 바로 답만」 요청 · 채점: 부가가치세법 제30조(세율 10%)와 질문에 적은 처리 기준(부가세 원 미만 버림)으로 운영자가 직접 계산 · 세무 판단은 국세청 홈택스·세무 전문가에게 확인하세요.</p>')
+page('/test/vat-ai/', '부가세 계산 AI 실험 — 공급가액·부가세·납부세액 10문제 결과와 부가세 계산기 | AI만렙',
+     '부가세 포함 합계에서 공급가액·부가세 나누기, 이익률 판매가, 분기 납부세액을 챗GPT에 계산시키고 직접 채점한 결과와 부가세 계산기.',
+     'AI 직접 실험', _vtb, [('부가세 포함 금액에서 공급가액은 어떻게 구하나요?', '합계를 11로 나눈 값이 부가세이고, 합계에서 부가세를 빼면 공급가액이에요. 110,000원이면 부가세 10,000원, 공급가액 100,000원이에요.'), ('내야 할 부가세는 어떻게 계산하나요?', '매출세액(매출 공급가액의 10%)에서 증빙이 있는 매입세액을 뺀 금액이에요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+for _u in ('/test/loan-repay-ai/', '/test/vat-ai/'):
+    if _u + '<' not in _sm:
+        _sm = _sm.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (_u, TODAY))
+open('sitemap.xml', 'w').write(_sm)
+
+
 # ===== /test/unit-convert-ai/ 직접 실험 글 18, /test/date-weekday-ai/ 19 (12/10) =====
 _UC = [('전용 84㎡ → 평', '25.41평', '84 × 121 ÷ 400'), ('32평 → ㎡', '105.79㎡', '32 × 400 ÷ 121'), ('65인치 TV 대각선 → cm', '165.10cm', '65 × 2.54'),
        ('고기 2근 → g', '1,200g', '600 × 2'), ('98.6°F → 섭씨', '37.00°C', '(98.6 − 32) × 5 ÷ 9'), ('−10°C → 화씨', '14.00°F', '−10 × 9 ÷ 5 + 32'),
@@ -2379,7 +2444,9 @@ if '/test/seoul-trip-chatgpt/<' not in _sm:
 
 
 # ===== /test/ 직접 실험 모음 (12/9) =====
-_TL = [('/test/date-weekday-ai/', '이 날짜 무슨 요일? AI한테 물어봤더니 — 요일·D-day 10문제', '직접 확인으로 채점, 요일·기념일 계산기'),
+_TL = [('/test/vat-ai/', '부가세 계산, AI한테 시켜 봤더니 — 공급가액·납부세액 10문제', '직접 계산으로 채점, 부가세 계산기'),
+       ('/test/loan-repay-ai/', '대출 월 상환액, AI한테 계산시켜 봤더니 — 10문제', '원 단위까지 채점, 상환액 계산기'),
+       ('/test/date-weekday-ai/', '이 날짜 무슨 요일? AI한테 물어봤더니 — 요일·D-day 10문제', '직접 확인으로 채점, 요일·기념일 계산기'),
        ('/test/unit-convert-ai/', '평·인치·화씨·파운드, AI한테 환산시켜 봤더니 — 10문제', '직접 계산으로 채점, 생활 단위 계산기'),
        ('/test/char-count-ai/', '글자 수 세기, AI한테 시켜 봤더니 — 공백 포함·제외 20개', '직접 센 값으로 채점, 글자 수 세기 도구'),
        ('/test/timezone-ai/', '해외 시차, AI한테 계산시켜 봤더니 — 서머타임 포함 10문제', '직접 계산으로 채점, 세계 시각 계산기'),
@@ -3555,6 +3622,8 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/test/parttime-wage-ai/', '🧪 알바 월급 AI 계산 — 주휴·야간·수습 10문제', '2026 최저시급 기준, 10개 정답'),
            ('/test/electric-bill-ai/', '🧪 전기요금 누진제, AI 계산 10문제', '한전 요금표로 채점, 10개 정답'),
+           ('/test/vat-ai/', '🧪 부가세 공급가액·납부세액, AI 10문제', '10개 정답, 부가세 계산기'),
+           ('/test/loan-repay-ai/', '🧪 대출 월 상환액·총 이자, AI 10문제', '10개 정답, 상환액 계산기'),
            ('/test/date-weekday-ai/', '🧪 날짜 요일·D-day, AI 10문제', '10개 정답, 요일·기념일 계산기'),
            ('/test/unit-convert-ai/', '🧪 평·인치·화씨 단위 환산, AI 10문제', '10개 정답, 단위 계산기'),
            ('/test/char-count-ai/', '🧪 글자 수 세기, AI 20개', '20개 정답, 글자 수 세기 도구'),
