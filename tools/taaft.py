@@ -1827,6 +1827,7 @@ for _b in _BR:
       + '<h2>① %s</h2>' % E(_k['title']) + ''.join('<p>%s</p>' % E(p) for p in _k['body'])
       + '<p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">💡 <b>이렇게 해 보세요:</b> %s</p>' % E(_k['tip'])
       + '<p class="small">출처: <a href="%s" target="_blank" rel="noopener nofollow">%s</a></p>' % (E(_k['url']), E(_k['src']))
+      + (('<p>👉 <a href="%s">%s</a></p>' % (E(_k['more'][0]), E(_k['more'][1]))) if _k.get('more') else '')
       + '<h2>② 뉴스 요약</h2>' + ''.join('<h3>%s</h3><p>%s</p><p>👉 <b>나한테 의미:</b> %s</p><p class="small">출처: <a href="%s" target="_blank" rel="noopener nofollow">%s</a></p>' % (E(n['title']), E(n['body']), E(n['why']), E(n['url']), E(n['src'])) for n in _b['news'])
       + '<h2>③ %s</h2><ol>' % E(_b['feature']['title']) + ''.join('<li>%s</li>' % E(s) for s in _b['feature']['steps']) + '</ol>'
       + '<p class="small">%s 실험은 <a href="/test/source-links-ai/">여기</a>에 있어요.</p>' % E(_b['feature']['note'])

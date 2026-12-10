@@ -11,7 +11,11 @@
    ],
    "tip": "평소 음성 대화를 쓰셨다면 오늘 한 번 켜서 목소리와 말투가 바뀐 걸 확인해 보세요. 어색하면 설정 > 음성에서 다른 목소리를 골라 보면 돼요.",
    "src": "오픈AI 도움말 「Retiring Advanced and Standard Voice in ChatGPT」",
-   "url": "https://help.openai.com/en/articles/20001638"
+   "url": "https://help.openai.com/en/articles/20001638",
+   "more": [
+    "/chatgpt-voice-live/",
+    "챗GPT 음성 변경 자세히 보기(요금제별 사용량 포함)"
+   ]
   },
   "news": [
    {
