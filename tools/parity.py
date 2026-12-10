@@ -675,6 +675,16 @@ for _t in LIVE:
     if _t['ko'] != 'Y': _n.append('한국어 화면·한국어 답이 꼭 필요한 분')
     if _cf == '불가': _n.append('무료로 만든 걸 수익 영상·판매에 쓰려는 분(무료 플랜은 상업적 이용 불가)')
     if _t['nat'] == '중국': _n.append('회사 자료·개인정보를 넣어야 하는 일(중국 회사 서비스)')
+    # 12/10 챗GPT 검토: 「안 맞을 수 있어요」에 실제 단점(AI만렙 정리 aiguide의 알아 둘 점)을 넣는다
+    try:
+        from aiguide import G as _AG
+    except Exception:
+        _AG = {}
+    for _b in (_AG.get(_t['s'], {}) or {}).get('bad', []):
+        if len(_n) >= 3:
+            break
+        if _b not in _n:
+            _n.append(_b)
     if not _n: _n.append('딱 맞는 AI인지 모르겠다면 아래 「비슷한 AI」와 비교해 보세요')
     # 비교 후보: 같은 첫 할 일의 다른 AI 상위 6개
     _peers = []
