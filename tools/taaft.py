@@ -1804,6 +1804,50 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /test/deposit-interest-ai/ 직접 실험 글 15 (12/10) =====
+_DI = [('1,000만 원, 연 3% 1년 정기예금 세전 이자', '300,000원', '10,000,000 × 3%'),
+       ('1번의 세후 이자(15.4% 뗀 뒤)', '253,800원', '300,000 × (1 − 0.154)'),
+       ('월 10만 원 12개월, 연 4% 적금 세전 이자', '26,000원', '100,000 × 4% × 78 ÷ 12'),
+       ('3번의 세후 이자', '21,996원', '26,000 × 0.846'),
+       ('500만 원, 연 2.5% 6개월 예금 세전 이자', '62,500원', '5,000,000 × 2.5% × 6 ÷ 12'),
+       ('2,000만 원, 연 3.2% 1년 예금 세후 이자', '541,440원', '640,000 × 0.846'),
+       ('1,000만 원, 연 3% 연복리 2년 세전 이자', '609,000원', '10,000,000 × (1.03² − 1)'),
+       ('연 3% 1년 예금으로 세후 50만 원 받으려면', '약 1,970만 원', '500,000 ÷ 0.846 ÷ 3%'),
+       ('월 30만 원 24개월, 연 3.5% 적금 세전 이자', '262,500원', '300,000 × 3.5% × 300 ÷ 12'),
+       ('120만 원 연 3.1% 예금 vs 월 10만 원 연 5% 적금', '예금이 4,700원 많음', '예금 37,200원, 적금 32,500원')]
+def _dirow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td><td>%s</td></tr>' % (E(r[0]), E(r[1]), E(r[1]), E(r[2]))
+_dib = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>예금·적금 이자, AI한테 계산시켜 봤더니 — 세후 이자 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>은행 앱에 적힌 「연 5% 적금」이 실제로 얼마를 주는지, 세금을 떼면 얼마가 남는지는 바로 계산하기 어려워요. 그래서 AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 예금·적금 이자 계산 10문제를 내고, 운영자가 직접 계산한 값과 맞춰 봤어요. 이자소득세는 일반 예금 기준 15.4%(소득세 14% + 지방소득세 1.4%)로 두었어요. 금리는 계산용 예시예요.</p>'
+  + '<h2>결과: 10문제 모두 정답</h2><p>세전·세후 이자, 6개월짜리 예금, 연복리, 거꾸로 「얼마를 넣어야 하나」를 구하는 문제, 그리고 금리 숫자만 보면 헷갈리는 예금 대 적금 비교까지 모두 맞혔어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 계산</th><th>점수</th><th>계산식</th></tr>' + ''.join(_dirow(r) for r in _DI) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/deposit-interest-ai-1.webp" width="700" height="460" loading="lazy" alt="챗GPT 임시 채팅에 예금·적금 이자 계산 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 오전, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요(위쪽은 질문 일부, 아래는 답).</figcaption></figure>'
+  + '<h2>가장 헷갈리는 문제: 연 5% 적금이 연 3.1% 예금보다 적다?</h2><p>10번 문제가 핵심이에요. 같은 120만 원인데 연 5% 적금(월 10만 원)의 이자가 연 3.1% 예금(한 번에 120만 원)보다 적어요. 적금은 첫 달에 넣은 돈만 12개월 내내 이자가 붙고, 마지막 달에 넣은 돈은 1개월치 이자만 붙기 때문이에요. 그래서 월 적금의 실제 이자는 대략 「같은 금리 예금」의 절반 남짓(12개월이면 78÷144, 약 54%)이에요. 챗GPT도 이 점을 반영해 예금이 4,700원 더 많다고 정확히 답했어요.</p>'
+  + '<section class="amc" id="dicalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">🧮 예금·적금 이자 바로 계산하기</h2><p class="small">단리 기준, 이자소득세 15.4%로 계산해요. 실제 은행 이자는 상품 조건(우대금리·중도해지·일 단위 계산)에 따라 조금 다를 수 있어요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="di-t" style="display:block;margin:8px 0 2px;font-weight:700">종류</label><select id="di-t" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%"><option value="d">정기예금(한 번에 넣기)</option><option value="s">적금(매달 넣기)</option></select>'
+  + '<label for="di-a" style="display:block;margin:8px 0 2px;font-weight:700">금액(원) — 예금은 전체, 적금은 한 달 금액</label><input id="di-a" type="number" inputmode="numeric" value="10000000" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="di-r" style="display:block;margin:8px 0 2px;font-weight:700">연 금리(%)</label><input id="di-r" type="number" inputmode="decimal" value="3" step="0.1" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<label for="di-m" style="display:block;margin:8px 0 2px;font-weight:700">기간(개월)</label><input id="di-m" type="number" inputmode="numeric" value="12" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:260px;width:100%">'
+  + '<div id="di-o" aria-live="polite" style="margin-top:12px;font-size:18px;line-height:1.6"></div></section>'
+  + '<script>(function(){var $=function(i){return document.getElementById(i)};function w(n){return Math.round(n).toLocaleString("ko-KR")+"원"}function go(){var t=$("di-t").value,a=+$("di-a").value||0,r=(+$("di-r").value||0)/100,m=Math.max(0,Math.round(+$("di-m").value||0));var it=t=="d"?a*r*m/12:a*r*(m*(m+1)/2)/12,pr=t=="d"?a:a*m;$("di-o").innerHTML="넣은 돈 <b>"+w(pr)+"</b> · 세전 이자 <b>"+w(it)+"</b> · 세금(15.4%) "+w(it*0.154)+" · <b>세후 이자 "+w(it*0.846)+"</b>"}["di-t","di-a","di-r","di-m"].forEach(function(i){$(i).addEventListener("input",go)});go()})();</script>'
+  + '<h2>이자 계산, 이것만 알면 돼요</h2><ul>'
+  + '<li><b>예금 이자 = 원금 × 연 금리 × 개월 ÷ 12.</b> 1,000만 원을 연 3%로 6개월 두면 15만 원이에요.</li>'
+  + '<li><b>적금 이자는 「넣은 달 수」를 다 더해서 계산해요.</b> 12개월 적금이면 첫 달 돈은 12개월, 둘째 달 돈은 11개월… 마지막 달 돈은 1개월치 이자가 붙어서, 합이 78개월치예요(1+2+…+12).</li>'
+  + '<li><b>세후 이자 = 세전 이자 × 0.846.</b> 일반 예·적금 이자에서는 15.4%가 미리 떼여요(소득세법 제129조 원천징수 14% + 지방소득세 1.4%).</li>'
+  + '<li><b>세금이 다른 경우도 있어요.</b> 비과세종합저축, 조합 예탁금 같은 상품은 세율이 다르고, 이자·배당이 한 해 2천만 원을 넘으면 금융소득종합과세 대상이 될 수 있어요. 내 상품 조건은 은행 상품 설명서에서 확인하세요.</li></ul>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>정해진 공식대로 하는 계산은 정확했어요.</b> 세전·세후·연복리·역산까지 10문제 모두 계산식이 맞았어요.</li>'
+  + '<li><b>「지금 어느 은행이 금리가 제일 높나」는 따로 확인하세요.</b> 금리는 자주 바뀌어서 AI가 옛날 숫자를 말할 수 있어요. 금리는 은행 앱이나 은행연합회 금리 비교에서 보고, 계산만 AI에 맡기는 게 안전해요.</li>'
+  + '<li><b>조건을 꼭 같이 알려 주세요.</b> 단리인지 복리인지, 세금을 뺄지 말지를 안 적으면 AI가 다른 기준으로 계산할 수 있어요. 이번 실험은 질문에 15.4%와 「단리」를 적어 줬어요.</li></ul>'
+  + '<h2>따라 해 보기: 이자 계산 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「적금이야. 매달 ○만 원씩 ○개월, 연 ○% 단리야. 이자소득세 15.4%를 떼고 세후 이자가 얼마인지, 계산식과 함께 알려 줘.」</p>'
+  + '<h2>더 보기</h2><p>생활 계산은 <a href="/test/calc-chatgpt/">생활 계산 20문제</a>, 가계부 정리는 <a href="/test/ledger-chatgpt/">가계부 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법과 출처</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「번호별로 답만」 요청 · 채점: 운영자가 직접 계산한 값과 비교 · 세율 기준: 소득세법 제129조(이자소득 원천징수세율 14%)와 지방소득세(소득세의 10%, 1.4%) · 금리는 실제 상품이 아니라 계산용 예시예요. 이 글은 투자 권유가 아니에요.</p>')
+page('/test/deposit-interest-ai/', '예금·적금 이자 AI 계산 실험 — 세후 이자 10문제 결과와 계산법 | AI만렙',
+     '예금·적금 세전·세후 이자(15.4%), 연복리, 예금 vs 적금 비교를 챗GPT에 시키고 직접 채점한 결과와 이자 계산기.',
+     'AI 직접 실험', _dib, [('적금 이자는 왜 금리보다 적게 나오나요?', '매달 넣은 돈마다 이자가 붙는 기간이 달라서예요. 12개월 적금이면 첫 달 돈만 12개월치 이자를 받고, 마지막 달 돈은 1개월치만 받아요.'), ('세후 이자는 어떻게 계산하나요?', '일반 예·적금은 세전 이자에서 15.4%(소득세 14% + 지방소득세 1.4%)를 떼요. 세전 이자에 0.846을 곱하면 돼요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+if '/test/deposit-interest-ai/<' not in _sm:
+    open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/test/deposit-interest-ai/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
+
+
 # ===== /test/nutrition-label-ai/ 직접 실험 글 14 (12/10) =====
 _NL = [('100g당 나트륨 400mg, 총 내용량 250g을 다 먹으면', '1,000mg', '400 × 250 ÷ 100'),
        ('그 1,000mg은 나트륨 1일 기준치의 몇 %', '50%', '1,000 ÷ 2,000'),
@@ -2199,7 +2243,8 @@ if '/test/seoul-trip-chatgpt/<' not in _sm:
 
 
 # ===== /test/ 직접 실험 모음 (12/9) =====
-_TL = [('/test/nutrition-label-ai/', '영양성분표, AI한테 계산시켜 봤더니 — 나트륨·열량 10문제', '직접 계산으로 채점, 한 봉지 계산기'),
+_TL = [('/test/deposit-interest-ai/', '예금·적금 이자, AI한테 계산시켜 봤더니 — 세후 이자 10문제', '직접 계산으로 채점, 이자 계산기'),
+       ('/test/nutrition-label-ai/', '영양성분표, AI한테 계산시켜 봤더니 — 나트륨·열량 10문제', '직접 계산으로 채점, 한 봉지 계산기'),
        ('/test/store-discount-ai/', '편의점 1+1·2+1, AI한테 따져 보라고 했더니 — 할인 10문제', '직접 계산으로 채점, 1개당 가격 비교법'),
        ('/test/electric-bill-ai/', '전기요금 누진제, AI가 정확히 계산할까? — 겨울·여름 10문제', '한전 요금표로 직접 계산해 채점'),
        ('/test/parttime-wage-ai/', '알바 월급, AI한테 계산시켜도 될까? — 주휴·야간·수습 10문제', '2026년 최저시급 기준, 직접 계산으로 채점'),
@@ -3370,6 +3415,7 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/test/parttime-wage-ai/', '🧪 알바 월급 AI 계산 — 주휴·야간·수습 10문제', '2026 최저시급 기준, 10개 정답'),
            ('/test/electric-bill-ai/', '🧪 전기요금 누진제, AI 계산 10문제', '한전 요금표로 채점, 10개 정답'),
+           ('/test/deposit-interest-ai/', '🧪 예금·적금 세후 이자, AI 계산 10문제', '10개 정답, 이자 계산기'),
            ('/test/nutrition-label-ai/', '🧪 영양성분표 나트륨·열량, AI 계산 10문제', '10개 정답, 한 봉지 계산기'),
            ('/test/store-discount-ai/', '🧪 편의점 1+1·2+1 할인, AI 계산 10문제', '10개 정답, 1개당 가격 비교법'),
            ('/success/', '🎬 AI로 성공한 사람들 — 사례 모음', 'Base44 1,060억 매각, 피터 레벨스 등 확인된 숫자로 정리')])
