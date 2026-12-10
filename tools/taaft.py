@@ -1810,6 +1810,77 @@ if '/log/<' not in _sm:
     open('sitemap.xml', 'w').write(_sm.replace('</urlset>', '<url><loc>https://aimanleb.com/log/</loc><lastmod>%s</lastmod></url>\n</urlset>' % TODAY))
 
 
+# ===== /test/timezone-ai/ 직접 실험 글 16 (12/10) =====
+_TZ = [('서울 12/15 오전 10시 → 뉴욕', '12/14 오후 8시', '뉴욕 겨울 UTC−5, 14시간 느림'),
+       ('서울 12/15 오후 3시 → 런던', '12/15 오전 6시', '런던 겨울 UTC+0, 9시간 느림'),
+       ('서울 12/15 오전 9시 → 로스앤젤레스', '12/14 오후 4시', 'LA 겨울 UTC−8, 17시간 느림'),
+       ('서울 12/15 정오 → 시드니', '12/15 오후 2시', '시드니 12월은 서머타임 UTC+11, 2시간 빠름'),
+       ('서울 12/15 오후 6시 → 파리', '12/15 오전 10시', '파리 겨울 UTC+1, 8시간 느림'),
+       ('뉴욕 12/15 오전 9시 회의 → 서울', '12/15 오후 11시', '+14시간'),
+       ('인천 12/15 오전 10시 출발, 14시간 비행 → 뉴욕 도착', '12/15 오전 10시(현지)', '서울 12/16 0시 = 뉴욕 12/15 오전 10시'),
+       ('서울 2027/7/1 오전 10시 → 뉴욕', '6/30 오후 9시', '여름 서머타임 UTC−4, 13시간 느림'),
+       ('서울 2027/7/1 오전 10시 → 런던', '7/1 오전 2시', '여름 서머타임 UTC+1, 8시간 느림'),
+       ('서울 12/15 오전 8시 → 하노이', '12/15 오전 6시', '베트남 UTC+7, 서머타임 없음')]
+def _tzrow(r): return '<tr><td>%s</td><td>%s</td><td>%s</td><td style="text-align:center;font-size:18px">◎</td><td>%s</td></tr>' % (E(r[0]), E(r[1]), E(r[1]), E(r[2]))
+_TZC = [('Asia/Seoul', '서울'), ('America/New_York', '뉴욕'), ('America/Los_Angeles', '로스앤젤레스'), ('Europe/London', '런던'), ('Europe/Paris', '파리'), ('Australia/Sydney', '시드니'), ('Asia/Tokyo', '도쿄'), ('Asia/Shanghai', '베이징·상하이'), ('Asia/Ho_Chi_Minh', '하노이·호찌민'), ('Asia/Bangkok', '방콕'), ('Asia/Singapore', '싱가포르'), ('Pacific/Guam', '괌'), ('Pacific/Honolulu', '하와이'), ('Europe/Berlin', '베를린'), ('Asia/Dubai', '두바이')]
+_tzb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>해외 시차, AI한테 계산시켜 봤더니 — 서머타임 포함 10문제 직접 채점 (2026년 12월)</h1>'
+  + '<p>해외 출장·여행·직구 고객센터 통화처럼 「거기는 지금 몇 시지?」를 따질 일이 많아요. 헷갈리는 건 <b>서머타임</b>이에요. 같은 뉴욕이라도 겨울엔 서울보다 14시간, 여름엔 13시간 느려요. 그래서 AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 시차 계산 10문제를 내고, 각 나라의 표준시·서머타임 규칙으로 직접 계산한 값과 맞춰 봤어요.</p>'
+  + '<h2>결과: 10문제 모두 정답</h2><p>날짜가 하루 바뀌는 문제(서울 아침 = 미국 전날 밤), 남반구라서 12월에 서머타임인 시드니, 7월 서머타임 기간의 뉴욕·런던, 비행시간을 더한 도착 시각까지 모두 맞혔어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문제</th><th>AI 답</th><th>직접 계산</th><th>점수</th><th>근거</th></tr>' + ''.join(_tzrow(r) for r in _TZ) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/timezone-ai-1.webp" width="700" height="435" loading="lazy" alt="챗GPT 임시 채팅에 해외 시차 계산 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문제를 한 번에 넣었을 때의 답이에요(위쪽은 질문 일부, 아래는 답).</figcaption></figure>'
+  + '<section class="amc" id="tzcalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">🕐 서울 시각 → 세계 시각 바로 보기</h2><p class="small">서울 날짜·시각을 넣으면 주요 도시 현지 시각이 나와요. 서머타임은 이 기기(브라우저)에 들어 있는 세계 시간대 자료로 자동 반영돼요. 계산은 이 화면 안에서만 해요.</p>'
+  + '<label for="tz-d" style="display:block;margin:8px 0 2px;font-weight:700">서울 날짜·시각</label><input id="tz-d" type="datetime-local" style="font-size:17px;padding:8px 10px;border-radius:10px;max-width:280px;width:100%">'
+  + '<ul id="tz-o" aria-live="polite" style="margin-top:12px;font-size:16.5px;line-height:1.7;padding-left:18px"></ul></section>'
+  + '<script>(function(){var C=' + json.dumps(_TZC, ensure_ascii=False) + ';var d=document.getElementById("tz-d"),o=document.getElementById("tz-o");var n=new Date(Date.now()+9*3600000);d.value=n.toISOString().slice(0,16);function go(){var v=d.value;if(!v){o.textContent="";return}var p=v.split(/[-T:]/).map(Number);var t=Date.UTC(p[0],p[1]-1,p[2],p[3]-9,p[4]);var h="";C.forEach(function(c){try{h+="<li><b>"+c[1]+"</b> "+new Intl.DateTimeFormat("ko-KR",{timeZone:c[0],month:"long",day:"numeric",weekday:"short",hour:"numeric",minute:"2-digit"}).format(t)+"</li>"}catch(e){}});o.innerHTML=h}d.addEventListener("input",go);go()})();</script>'
+  + '<h2>시차 계산, 이것만 알면 돼요</h2><ul>'
+  + '<li><b>서울은 UTC+9, 서머타임이 없어요.</b> 그래서 계산은 늘 「상대 도시가 지금 UTC 몇 시간인가」만 보면 돼요.</li>'
+  + '<li><b>미국·캐나다 대부분은 3월 둘째 일요일부터 11월 첫째 일요일까지 서머타임</b>이에요. 이 기간 뉴욕은 서울보다 13시간, 그 밖에는 14시간 느려요.</li>'
+  + '<li><b>유럽(영국·프랑스·독일 등)은 3월 마지막 일요일부터 10월 마지막 일요일까지</b> 서머타임이에요. 런던은 여름 8시간, 겨울 9시간 느려요.</li>'
+  + '<li><b>남반구는 반대예요.</b> 시드니는 10월 첫째 일요일부터 4월 첫째 일요일까지 서머타임이라, 12월엔 서울보다 2시간 빠르고 6월엔 1시간 빨라요.</li>'
+  + '<li><b>일본·중국·베트남·태국·싱가포르는 서머타임이 없어요.</b> 도쿄는 서울과 같고, 베이징·싱가포르는 1시간, 하노이·방콕은 2시간 느려요.</li></ul>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>규칙이 정해진 시차 계산은 정확했어요.</b> 날짜가 바뀌는 문제와 서머타임 문제까지 10개 모두 맞았어요.</li>'
+  + '<li><b>「몇 월 며칠」을 꼭 적으세요.</b> 날짜를 빼고 「뉴욕은 몇 시간 느려?」라고만 물으면 서머타임 여부를 몰라 13시간·14시간 중 하나만 말할 수 있어요.</li>'
+  + '<li><b>항공편 도착 시각은 항공권에 적힌 현지 시각이 기준이에요.</b> 실제 비행시간은 바람·경로에 따라 달라져서, AI 계산은 대략적인 확인용으로만 쓰세요.</li></ul>'
+  + '<h2>따라 해 보기: 시차 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「서울 ○○○○년 ○월 ○일 ○시는 ○○(도시) 현지 몇 월 며칠 몇 시야? 그 날짜에 서머타임이 적용되는지도 같이 알려 줘.」</p>'
+  + '<h2>더 보기</h2><p>여행 계획은 <a href="/test/seoul-trip-chatgpt/">서울 여행 일정 실험</a>, 공휴일은 <a href="/test/holiday-2027-chatgpt/">2027년 공휴일 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법과 출처</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 10문제를 한 번에 넣고 「번호별로 답만」 요청 · 채점: 각 도시 표준시(UTC 기준)와 서머타임 시작·종료 규칙(미국 3월 둘째 일요일~11월 첫째 일요일, 유럽연합·영국 3월 마지막 일요일~10월 마지막 일요일, 호주 뉴사우스웨일스 10월 첫째 일요일~4월 첫째 일요일)으로 운영자가 직접 계산 · 위 계산기는 브라우저의 IANA 시간대 자료를 써요.</p>')
+page('/test/timezone-ai/', '해외 시차 AI 계산 실험 — 서머타임 포함 10문제 결과와 세계 시각 계산기 | AI만렙',
+     '서울 기준 뉴욕·런던·LA·시드니·파리·하노이 시차와 서머타임을 챗GPT에 계산시키고 직접 채점한 결과, 세계 시각 바로 보기.',
+     'AI 직접 실험', _tzb, [('뉴욕은 서울보다 몇 시간 느린가요?', '겨울(11월 첫째 일요일~3월 둘째 일요일)에는 14시간, 서머타임 기간에는 13시간 느려요.'), ('12월에 시드니는 서울보다 빠른가요?', '네. 12월은 시드니 서머타임 기간이라 서울보다 2시간 빨라요.')], 'AI 직접 실험')
+
+# ===== /test/char-count-ai/ 직접 실험 글 17 (12/10) =====
+_CCS = [('오늘 점심은 김치찌개로 할까요?', 17, 14), ('AI만렙에서 무료 AI를 찾아보세요.', 20, 17), ('내일 오전 10시에 회의가 있습니다.', 20, 16), ('대한민국 서울특별시 종로구 세종대로', 19, 16), ('가나다라마바사아자차카타파하', 14, 14),
+        ('하늘 땅 바다 산 강', 11, 7), ('2026년 12월 10일 목요일', 17, 14), ('빨리빨리 문화는 장점일까 단점일까', 18, 15), ('사과 배 감 귤 포도 수박 참외', 17, 11), ('안녕하세요 반갑습니다 잘 부탁드립니다', 20, 17)]
+def _ccrow(r): return '<tr><td>「%s」</td><td>%d / %d</td><td>%d / %d</td><td style="text-align:center;font-size:18px">◎</td></tr>' % (E(r[0]), r[1], r[2], r[1], r[2])
+_ccb = (CSS + '<span class="meta" style="color:var(--brand);font-weight:700">🧪 AI만렙 직접 실험</span><h1>글자 수 세기, AI한테 시켜 봤더니 — 공백 포함·제외 20개 직접 채점 (2026년 12월)</h1>'
+  + '<p>자기소개서·지원서·블로그 제목처럼 「공백 포함 ○자 이내」를 맞춰야 할 때가 많아요. AI는 글을 글자 단위가 아니라 조각(토큰) 단위로 읽기 때문에 글자 수 세기에 약하다는 말이 많아서, AI만렙 운영자가 <b>2026년 12월 10일</b> 챗GPT(웹, 개인 계정, 임시 채팅, 기본 설정)에 직접 시켜 봤어요. 문장 10개마다 공백 포함·공백 제외 글자 수를 물었고, 「도구나 코드 없이 바로 답만」 달라고 했어요. 정답은 운영자가 프로그램으로 센 값이에요.</p>'
+  + '<h2>결과: 20개 모두 정답</h2><p>짧은 문장(11~20자)에서는 공백 포함·제외 모두 정확했어요. 숫자·영문·문장부호가 섞인 문장(2번, 3번, 7번)도 맞혔어요.</p>'
+  + '<div style="overflow-x:auto"><table class="ct"><tr><th>문장</th><th>AI 답(포함 / 제외)</th><th>직접 센 값</th><th>점수</th></tr>' + ''.join(_ccrow(r) for r in _CCS) + '</table></div>'
+  + '<figure style="margin:16px 0"><img src="/img/test/char-count-ai-1.webp" width="700" height="410" loading="lazy" alt="챗GPT 임시 채팅에 글자 수 세기 10문제를 넣고 받은 답 화면" style="max-width:100%;height:auto;border:1px solid #ccd;border-radius:10px"><figcaption class="small">실제 화면: 2026-12-10 낮, 챗GPT 임시 채팅에 위 10문장을 넣었을 때의 답이에요(위쪽은 문장 일부, 아래는 「공백 포함/공백 제외」 답).</figcaption></figure>'
+  + '<h2>그래도 자기소개서 글자 수는 AI 말만 믿지 마세요</h2><p>이번 실험은 20자 안팎의 짧은 문장이었어요. 자기소개서 한 문항(500~1,000자)처럼 긴 글은 문장이 길어질수록 한 글자만 어긋나도 제출 기준을 넘을 수 있어요. 그래서 운영자는 이렇게 나눠 쓰기를 권해요.</p><ul>'
+  + '<li><b>AI에게 맡길 일:</b> 「700자 안으로 줄여 줘」, 「이 문단을 두 문장으로 줄여 줘」처럼 분량을 줄이는 글다듬기.</li>'
+  + '<li><b>직접 확인할 일:</b> 마지막 글자 수 확인. 아래 글자 수 세기나 지원 사이트 입력창의 글자 수 표시로 확인하세요.</li>'
+  + '<li><b>사이트마다 세는 방법이 달라요.</b> 줄바꿈을 1자로 세는 곳, 2자로 세는 곳, 바이트로 세는 곳이 있어요. 제출하는 곳의 안내를 먼저 보세요.</li></ul>'
+  + '<section class="amc" id="cccalc" style="border:2px solid var(--brand,#f60);border-radius:14px;padding:14px 16px;margin:18px 0"><h2 style="margin:0 0 8px">🔢 글자 수 세기</h2><p class="small">글을 붙여 넣으면 바로 세요. 입력한 글은 서버로 보내지 않고 이 화면 안에서만 계산해요.</p>'
+  + '<label for="cc-t" style="display:block;margin:8px 0 2px;font-weight:700">글 붙여 넣기</label><textarea id="cc-t" rows="6" style="width:100%;font-size:16px;padding:10px;border-radius:10px;box-sizing:border-box">오늘 점심은 김치찌개로 할까요?</textarea>'
+  + '<div id="cc-o" aria-live="polite" style="margin-top:10px;font-size:17px;line-height:1.7"></div></section>'
+  + '<script>(function(){var t=document.getElementById("cc-t"),o=document.getElementById("cc-o");function L(s){return Array.from(s).length}function go(){var s=t.value,a=L(s),b=L(s.replace(/\\s/g,"")),n=s?s.split(/\\r?\\n/).length-1:0,u=new TextEncoder().encode(s).length;o.innerHTML="공백 포함 <b>"+a.toLocaleString("ko-KR")+"자</b> · 공백 제외 <b>"+b.toLocaleString("ko-KR")+"자</b> · 줄바꿈 "+n+"개 · UTF-8 "+u.toLocaleString("ko-KR")+"바이트"}t.addEventListener("input",go);go()})();</script>'
+  + '<h2>써 보고 느낀 점</h2><ul><li><b>짧은 문장 글자 수는 정확했어요.</b> 20개 모두 맞았어요.</li>'
+  + '<li><b>세는 기준을 질문에 적으세요.</b> 「공백 포함인지 제외인지」, 「숫자·영문·문장부호도 한 글자인지」를 안 적으면 AI가 다른 기준으로 셀 수 있어요.</li>'
+  + '<li><b>긴 글은 「코드로 세어 줘」라고 하면 더 믿을 만해요.</b> 챗GPT 유료·무료 일부에서는 코드를 돌려 셀 수 있는데, 이번 실험은 일부러 그 기능 없이 물었어요.</li></ul>'
+  + '<h2>따라 해 보기: 글자 수 줄이기 질문 틀</h2><p style="background:var(--card,#f5f7fb);padding:12px;border-radius:10px">「아래 글을 공백 포함 ○○○자 이내로 줄여 줘. 핵심 경험과 숫자는 남기고, 줄인 뒤 공백 포함 글자 수도 알려 줘.」</p>'
+  + '<h2>더 보기</h2><p>맞춤법은 <a href="/test/spelling-chatgpt/">맞춤법 실험</a>, 지어낸 질문에 속는지는 <a href="/test/fake-question-chatgpt/">가짜 질문 실험</a>에 있어요. 다른 실험은 <a href="/test/">AI 직접 실험실</a>에서 볼 수 있어요.</p>'
+  + '<h2>실험 방법</h2><p class="small">일시: 2026-12-10 · 대상: chatgpt.com 웹(개인 계정, 임시 채팅, 기본 설정) · 방법: 문장 10개를 한 번에 넣고 「도구나 코드 없이 바로 답만」 요청 · 채점: 운영자가 프로그램(파이썬 len)으로 센 공백 포함·제외 글자 수와 비교 · 숫자·영문·문장부호는 한 글자로 셈.</p>')
+page('/test/char-count-ai/', '글자 수 세기 AI 실험 — 공백 포함·제외 20개 결과와 글자 수 세기 도구 | AI만렙',
+     '챗GPT에 문장 10개의 공백 포함·제외 글자 수를 세게 하고 직접 채점한 결과, 자기소개서 글자 수 확인 팁과 글자 수 세기 도구.',
+     'AI 직접 실험', _ccb, [('챗GPT가 글자 수를 정확히 세나요?', '이번 실험의 짧은 문장 20개는 모두 맞았어요. 다만 긴 글은 마지막에 글자 수 세기 도구나 제출 사이트 표시로 직접 확인하세요.'), ('공백 제외 글자 수는 무엇을 빼나요?', '띄어쓰기·줄바꿈 같은 빈칸을 뺀 글자 수예요. 숫자·영문·문장부호는 보통 한 글자로 세요.')], 'AI 직접 실험')
+_sm = open('sitemap.xml').read()
+for _u in ('/test/timezone-ai/', '/test/char-count-ai/'):
+    if _u + '<' not in _sm:
+        _sm = _sm.replace('</urlset>', '<url><loc>https://aimanleb.com%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (_u, TODAY))
+open('sitemap.xml', 'w').write(_sm)
+
+
 # ===== /test/deposit-interest-ai/ 직접 실험 글 15 (12/10) =====
 _DI = [('1,000만 원, 연 3% 1년 정기예금 세전 이자', '300,000원', '10,000,000 × 3%'),
        ('1번의 세후 이자(15.4% 뗀 뒤)', '253,800원', '300,000 × (1 − 0.154)'),
@@ -2249,7 +2320,9 @@ if '/test/seoul-trip-chatgpt/<' not in _sm:
 
 
 # ===== /test/ 직접 실험 모음 (12/9) =====
-_TL = [('/test/deposit-interest-ai/', '예금·적금 이자, AI한테 계산시켜 봤더니 — 세후 이자 10문제', '직접 계산으로 채점, 이자 계산기'),
+_TL = [('/test/char-count-ai/', '글자 수 세기, AI한테 시켜 봤더니 — 공백 포함·제외 20개', '직접 센 값으로 채점, 글자 수 세기 도구'),
+       ('/test/timezone-ai/', '해외 시차, AI한테 계산시켜 봤더니 — 서머타임 포함 10문제', '직접 계산으로 채점, 세계 시각 계산기'),
+       ('/test/deposit-interest-ai/', '예금·적금 이자, AI한테 계산시켜 봤더니 — 세후 이자 10문제', '직접 계산으로 채점, 이자 계산기'),
        ('/test/nutrition-label-ai/', '영양성분표, AI한테 계산시켜 봤더니 — 나트륨·열량 10문제', '직접 계산으로 채점, 한 봉지 계산기'),
        ('/test/store-discount-ai/', '편의점 1+1·2+1, AI한테 따져 보라고 했더니 — 할인 10문제', '직접 계산으로 채점, 1개당 가격 비교법'),
        ('/test/electric-bill-ai/', '전기요금 누진제, AI가 정확히 계산할까? — 겨울·여름 10문제', '한전 요금표로 직접 계산해 채점'),
@@ -3421,6 +3494,8 @@ OWN = ('<section class="hfeed" id="own"><h2>🔎 AI만렙이 직접 조사·실�
            ('/test/holiday-2027-chatgpt/', '🧪 2027년 공휴일·대체공휴일 7번, AI한테 물어봤다', '월력요항으로 채점, 10개 정답'),
            ('/test/parttime-wage-ai/', '🧪 알바 월급 AI 계산 — 주휴·야간·수습 10문제', '2026 최저시급 기준, 10개 정답'),
            ('/test/electric-bill-ai/', '🧪 전기요금 누진제, AI 계산 10문제', '한전 요금표로 채점, 10개 정답'),
+           ('/test/char-count-ai/', '🧪 글자 수 세기, AI 20개', '20개 정답, 글자 수 세기 도구'),
+           ('/test/timezone-ai/', '🧪 해외 시차·서머타임, AI 계산 10문제', '10개 정답, 세계 시각 계산기'),
            ('/test/deposit-interest-ai/', '🧪 예금·적금 세후 이자, AI 계산 10문제', '10개 정답, 이자 계산기'),
            ('/test/nutrition-label-ai/', '🧪 영양성분표 나트륨·열량, AI 계산 10문제', '10개 정답, 한 봉지 계산기'),
            ('/test/store-discount-ai/', '🧪 편의점 1+1·2+1 할인, AI 계산 10문제', '10개 정답, 1개당 가격 비교법'),
