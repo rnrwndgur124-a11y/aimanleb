@@ -290,6 +290,12 @@ ALIAS = {'chatgpt-dots': 'dot dots 닷츠 챗gpt닷 챗지피티닷 개인비서
          'vrew': '브루 vrew', 'papago': '파파고', 'deepl': '딥엘 deepl', 'gamma': '감마 gamma', 'notion-ai': '노션', 'clovanote': '클로바노트 클로바 노트 녹음', 'wrtn': '뤼튼 wrtn', 'notebooklm': '노트북lm 노트북엘엠 제미나이 노트북 gemini notebook', 'le-chat': '르샤 르 샤 미스트랄 바이브 vibe', 'windsurf': '윈드서프 데빈 데스크톱 devin', 'lilys': '릴리스 릴리스ai 리드레이 readray', 'podcastle': '팟캐슬 어싱크 async', 'lmarena': 'lm아레나 엘엠아레나 아레나', 'zoom-ai': '줌 ai 컴패니언 줌메이트 zoommate', 'remove-bg': '리무브비지 리무브bg 누끼', 'triple': '트리플 놀 nol 야놀자', 'veo': '비오 veo 옴니 omni 제미나이 옴니', 'google-flow-music': '프로듀서ai 프로듀서 리퓨전 riffusion producer 플로우 뮤직'}
 
 
+def _relx(u, t):
+    """12/10 비슷한 AI는 주된 일이 겹칠 때만(한 가지 곁가지만 겹치는 엉뚱한 추천 빼기)"""
+    ov = set(u['tasks']) & set(t['tasks'])
+    return bool(ov) and u['s'] != t['s'] and bool(t['tasks']) and bool(u['tasks']) and u['tasks'][0] == t['tasks'][0]
+
+
 def extra(t):
     if t['st'].startswith('서비스 종료'):
         return ''
@@ -301,7 +307,7 @@ def extra(t):
     else:
         h += '<p>%s. 정확한 금액은 <a href="%s" target="_blank" rel="nofollow noopener">공식 사이트 요금 안내</a>에서 확인하세요. AI만렙은 확인된 금액만 적어요.</p>' % (E({'Y': '무료로 시작할 수 있고, 더 많이 쓰려면 유료 요금제', 'L': '무료 맛보기(횟수·크레딧 제한) 뒤 유료 요금제', 'N': '유료 요금제로만 쓸 수 있어요'}[t['fr']]), t['url'])
     keys = [t['n'].lower()] + [w for w in ALIAS.get(t['s'], '').split() if len(w) >= 3 and w not in ('gpt', '빙')]
-    rel = [x for x in NEWS if any(k in (x.get('title', '') + x.get('body', '')).lower() for k in keys)][:5]
+    rel = [x for x in NEWS if any(k in x.get('title', '').lower() for k in keys)][:5]  # 12/10 제목에 이 AI가 나온 소식만(본문만 스친 다른 AI 소식 제외)
     if rel:
         h += '<h2>📰 최근 소식</h2><ul class="nrel">' + ''.join('<li><span class="small" style="color:#888">%s</span> <a href="%s" target="_blank" rel="nofollow noopener">%s</a><div class="small" style="color:#555">%s</div></li>' % (E(x['date']), E(x['url']), E(x['title']), E(x['body'][:90]) + '…') for x in rel) + '</ul>'
     same = [u for u in T if u['co'] == t['co'] and u['s'] != t['s'] and not u['st'].startswith('서비스 종료')]
@@ -493,7 +499,7 @@ VS = set(os.listdir('vs')) if os.path.isdir('vs') else set()
 def checks(t):
     """AI만렙 확인 6가지: 공식 자료·우리 데이터로만 판단 (✓ 충족 · △ 일부 · ✗ 아님 · － 아직 확인 전)"""
     pr = PRICE.get(t['s']) or []
-    krw = any('원' in str(p[1]) for p in pr)
+    krw = any('원' in str(p[1]) and str(p[1]).strip() != '0원' and '달러' not in str(p[1]) for p in pr)  # 12/10 무료 「0원」 줄 때문에 원화 요금으로 잘못 표시되던 것 수정
     cu = CU.get(t['s'])
     L = [('무료로 시작', {'Y': ('ok', '가입하면 무료로 시작'), 'L': ('ok', '무료 맛보기(횟수·크레딧 제한)'), 'N': ('no', '무료로는 못 써요')}[t['fr']]),
          ('한국어', {3: ('ok', '한국어 기본(국산) — 3단계 중 3단계'), 2: ('ok', '한국어로 묻고 답하기 잘 됨 — 3단계 중 2단계'), 1: ('half', '화면이나 결과 일부만 한국어 — 3단계 중 1단계')}.get(ko_lv(t), ('no', '한국어 거의 안 됨'))),
@@ -645,8 +651,8 @@ for t in T:
             + guide(t)
             + extra(t)
             + (lambda ms: ('<h2>📚 이 AI가 들어간 모음집</h2><p>' + ''.join('<a class="bg t" href="/lists/%s/">%s</a>' % (x[0], E(x[1])) for x in ms) + '</p>') if ms else '')([l for l in LISTS if not t['st'].startswith('서비스 종료') and l[3](t)])
-            + (lambda fs: ('<div class="box" style="margin:10px 0"><b>🆓 무료로 시작할 수 있는 비슷한 AI</b><p class="small" style="color:#666;margin:4px 0 8px">%s은(는) 유료로만 써요. 먼저 무료로 해 보고 싶다면:</p><p>' % E(t['n'].split(' (')[0]) + ''.join('<a class="bg t" href="/tool/%s/">%s</a>' % (u['s'], E(u['n'])) for u in fs) + '</p></div>') if fs and t['fr'] == 'N' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['fr'] == 'Y' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
-            + (lambda ks: ('<h2>🇰🇷 비슷한 국산 AI</h2><p class="small" style="color:#666;margin:-4px 0 8px">한국 회사가 만들어 한국어 고객센터·원화 결제가 편한 AI예요.</p><p>' + ''.join('<a class="bg t" href="/tool/%s/">🇰🇷 %s</a>' % (u['s'], E(u['n'])) for u in ks) + '</p>') if ks and t['nat'] != '한국' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['nat'] == '한국' and not u['st'] and set(u['tasks']) & set(t['tasks'])], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
+            + (lambda fs: ('<div class="box" style="margin:10px 0"><b>🆓 무료로 시작할 수 있는 비슷한 AI</b><p class="small" style="color:#666;margin:4px 0 8px">%s은(는) 유료로만 써요. 먼저 무료로 해 보고 싶다면:</p><p>' % E(t['n'].split(' (')[0]) + ''.join('<a class="bg t" href="/tool/%s/">%s</a>' % (u['s'], E(u['n'])) for u in fs) + '</p></div>') if fs and t['fr'] == 'N' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['fr'] == 'Y' and not u['st'] and _relx(u, t)], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
+            + (lambda ks: ('<h2>🇰🇷 비슷한 국산 AI</h2><p class="small" style="color:#666;margin:-4px 0 8px">한국 회사가 만들어 한국어 고객센터·원화 결제가 편한 AI예요.</p><p>' + ''.join('<a class="bg t" href="/tool/%s/">🇰🇷 %s</a>' % (u['s'], E(u['n'])) for u in ks) + '</p>') if ks and t['nat'] != '한국' and not t['st'].startswith('서비스 종료') else '')(sorted([u for u in T if u['nat'] == '한국' and not u['st'] and _relx(u, t)], key=lambda u: -len(set(u['tasks']) & set(t['tasks'])))[:5])
             + _ytbox(t)
             + '<h2>이런 일에 써요</h2><p>' + ''.join('<a class="bg t" style="font-size:14px;padding:5px 11px" href="/task/%s/">%s %s</a>' % (k, TASKS[k][2], E(TASKS[k][0])) for k in tasks_of(t)) + '</p>'
             + (('<h2>AI만렙에서 더 보기</h2><p>' + ('<a class="bg t" href="%s">📘 %s 자세히</a>' % (t['ours'], E(t['n'])) if t['ours'] else '') + ''.join('<a class="bg t" href="%s">🛠 %s 활용법</a>' % (h, E(hown[h])) for h in hows) + ''.join(vsl[:6]) + '</p>') if (t['ours'] or hows or vsl) else '')
@@ -3859,6 +3865,12 @@ for _d in os.listdir('test'):
         _h = open(_f, encoding='utf-8').read()
         if 'class="small amby"' not in _h and '</h1>' in _h:
             open(_f, 'w', encoding='utf-8').write(_h.replace('</h1>', '</h1>' + _BYL, 1)); _nby += 1
+for _d in os.listdir('tool'):
+    _f = os.path.join('tool', _d, 'index.html')
+    if os.path.exists(_f):
+        _h = open(_f, encoding='utf-8').read()
+        if 'class="small amby"' not in _h and '</h1>' in _h and 'noindex' not in _h[:6000]:
+            open(_f, 'w', encoding='utf-8').write(_h.replace('</h1>', '</h1>' + _BYL.replace('✍️ 글·실험:', '✍️ 정리·검수:'), 1)); _nby += 1
 print('byline', _nby)
 
 # 12/10 회장님 「블랙 골드 테마, 글씨 잘 보이게, 전반적으로 검사」: 모든 페이지 색을 훑어 어두운 테마 덮어쓰기 규칙을 다시 만든다
