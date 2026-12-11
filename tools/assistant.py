@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""AI만렙 AI 비서(/assistant/): 말하거나 입력하면 알아듣고, 해당 서비스 화면까지 열어 준다.
+회장님 결정(2026-12-11): 「열어주기까지만」 — 예약·결제·주문은 이용자가 직접. 로그인 정보는 받지 않는다.
+python3 tools/assistant.py  (저장소 루트에 assistant/index.html, 메뉴 링크, sitemap 추가)"""
+import os, re, html, json, datetime, glob
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(R)
+T = open('tools/_tpl.html', encoding='utf-8').read()
+HEAD = T[:T.find('<main>')]; FOOT = T[T.find('</main>'):]
+E = lambda s: html.escape(s, quote=True)
+TODAY = datetime.date.today().isoformat()
+URL = 'https://aimanleb.com/assistant/'
+TITLE = 'AI 비서 — 말하면 찾아서 화면까지 열어 드려요 (최저가·맛집·길찾기·일정) | AI만렙'
+DESC = '“김치 제일 싼 거”, “강남역 파스타 맛집”, “내일 3시 치과 일정”처럼 말하거나 입력하면 AI만렙 비서가 알아듣고 쇼핑·지도·캘린더 화면을 바로 열어 줘요. 주문·예약은 내가 직접.'
+
+h = HEAD
+h = re.sub(r'<title>.*?</title>', '<title>' + E(TITLE) + '</title>', h, count=1)
+h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(DESC) + '">', h, 1)
+h = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="' + URL + '">', h, 1)
+h = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + E(TITLE) + '">', h, 1)
+h = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + E(DESC) + '">', h, 1)
+h = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="' + URL + '">', h, 1)
+h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps({
+    '@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'AI만렙 AI 비서', 'url': URL, 'applicationCategory': 'UtilitiesApplication',
+    'operatingSystem': 'Web', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'KRW'}, 'description': DESC}, ensure_ascii=False) + '</script>', h, 1, flags=re.S)
+
+CSSX = r'''<style>
+.asst{max-width:760px;margin:0 auto}
+.asst h1{font-size:28px;margin:8px 0 6px}
+.asst .lead{color:var(--sub);margin:0 0 14px;line-height:1.6}
+.asst .bar{display:flex;gap:8px;align-items:stretch;position:sticky;top:8px;z-index:5}
+.asst .bar input{flex:1;font-size:18px;padding:14px 16px;border-radius:16px;border:2px solid var(--brand);background:var(--card);color:var(--tx);min-width:0}
+.asst .bar button{border:0;border-radius:16px;padding:0 16px;font-size:18px;font-weight:800;cursor:pointer}
+.asst #mic{background:var(--bg2);color:var(--tx);border:2px solid var(--ln);font-size:22px}
+.asst #mic.on{background:#e5484d;color:#fff;border-color:#e5484d;animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.6}}
+.asst #go{background:var(--brand);color:#fff}
+.asst .ex{margin:12px 0 4px}
+.asst .ex button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 12px;margin:4px 4px 0 0;font-size:14px;cursor:pointer}
+.asst .log{margin:16px 0}
+.asst .me{margin:18px 0 8px;text-align:right}
+.asst .me span{display:inline-block;background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;max-width:85%;text-align:left}
+.asst .bot{background:var(--card);border:1px solid var(--ln);border-radius:16px 16px 16px 4px;padding:14px;line-height:1.6}
+.asst .bot .say{margin:0 0 10px;font-weight:700}
+.asst .acts{display:grid;gap:8px}
+.asst .act{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tx);background:var(--bg2);cursor:pointer;font:inherit;text-align:left;width:100%}
+.asst .act:hover{border-color:var(--brand)}
+.asst .act i{font-style:normal;font-size:24px;width:32px;text-align:center}
+.asst .act b{display:block}
+.asst .act small{color:var(--sub)}
+.asst .act em{margin-left:auto;font-style:normal;color:var(--brand);font-weight:800;white-space:nowrap}
+.asst .note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.asst .ans{white-space:pre-wrap;background:var(--bg2);border-radius:12px;padding:12px;margin:8px 0}
+.asst .sm{font-size:13px;color:var(--sub)}
+.asst .can{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.asst .can div{border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:14px;background:var(--card)}
+.asst .can b{display:block;margin-bottom:2px}
+.asst .rule{border-left:4px solid var(--brand);padding:8px 12px;margin:16px 0;background:var(--bg2);border-radius:0 12px 12px 0;font-size:14px}
+</style>'''
+
+BODY = r'''<section class="asst">
+<h1>🤖 AI 비서 <span class="sm">베타</span></h1>
+<p class="lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
+<form class="bar" id="f" autocomplete="off"><input id="q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="go" type="submit">보내기</button></form>
+<div class="ex" id="ex"></div>
+<div class="log" id="log" aria-live="polite"></div>
+<h2>이런 걸 할 수 있어요</h2>
+<div class="can">
+<div><b>🛒 최저가 찾기</b>“김치 제일 싼 거” → 쿠팡·네이버쇼핑·다나와 검색 화면</div>
+<div><b>🍝 맛집·가게</b>“강남역 파스타 맛집” → 네이버지도·카카오맵</div>
+<div><b>🧭 길찾기</b>“서울역 가는 길” → 지도에서 목적지 열기</div>
+<div><b>📅 일정 등록</b>“내일 오후 3시 치과” → 구글 캘린더·폰 캘린더에 넣기</div>
+<div><b>🚄 기차</b>“KTX 예매” → 코레일·SRT 예매 화면</div>
+<div><b>☀️ 날씨</b>“부산 날씨” → 오늘 날씨 바로 보기</div>
+<div><b>▶️ 영상</b>“김치찌개 레시피 영상” → 유튜브 검색</div>
+<div><b>✍️ 글쓰기</b>“일정 미루는 메일 써 줘” → AI가 바로 써 줘요</div>
+</div>
+<div class="rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 입력한 말은 이 기기에만 저장돼요(최근 요청). AI 글쓰기를 쓸 때만 AI 회사로 보내져요.</div>
+<h2>자주 묻는 질문</h2>
+<details><summary>앱을 깔아야 하나요?</summary><p>아니요. 이 페이지에서 바로 써요. 폰 브라우저 메뉴에서 “홈 화면에 추가”를 누르면 앱처럼 아이콘으로 열 수 있어요.</p></details>
+<details><summary>말로 하기가 안 돼요.</summary><p>처음 한 번 마이크 사용을 허용해야 해요. 안드로이드 크롬에서 가장 잘 되고, 일부 브라우저는 말로 하기를 지원하지 않아 글로 입력해야 해요.</p></details>
+<details><summary>정말 제일 싼 걸 골라 주나요?</summary><p>지금은 쇼핑몰 검색 화면을 열어 드리는 단계예요. 네이버쇼핑은 낮은 가격순으로 열려요. 배송비·옵션까지 따져 정확한 최저가를 골라 주는 기능은 준비 중이에요.</p></details>
+<details><summary>돈이 드나요?</summary><p>무료예요. 글쓰기처럼 AI가 직접 답을 만드는 기능은 처음 쓸 때 무료 Puter 계정 로그인이 한 번 필요해요.</p></details>
+</section>
+<script src="https://js.puter.com/v2/" defer></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), log=$('#log'), q=$('#q');
+const enc=encodeURIComponent;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EX=['김치 제일 싼 거 찾아줘','강남역 파스타 맛집','내일 오후 3시 치과 일정 등록','서울역 가는 길','부산 날씨','KTX 예매','거래처에 회의 미루자는 메일 써 줘','에어팟 최저가'];
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function chips(){const rec=(store('am_asst_hist')||[]).slice(0,4);const all=rec.concat(EX.filter(x=>!rec.includes(x))).slice(0,8);
+ $('#ex').innerHTML=all.map(x=>'<button type="button">'+esc(x)+'</button>').join('')}
+chips();
+$('#ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;run(b.textContent)};
+$('#f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t)run(t)};
+
+/* ---------- 말 다듬기 ---------- */
+const FILL=/(좀|좀만|제발|부탁해|부탁|해\s?줘|해\s?주세요|해\s?줄래|줘|주세요|알려\s?줘|알려\s?주세요|찾아\s?줘|찾아\s?주세요|찾아\s?봐|보여\s?줘|열어\s?줘|검색해\s?줘|검색|할래|하고\s?싶어|싶어)/g;
+const clean=s=>s.replace(FILL,' ').replace(/[?？!.]+/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- 날짜·시간 ---------- */
+const WD='일월화수목금토';
+function parseWhen(s){
+ const now=new Date();let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());let dayHit=false,m;
+ if(/모레/.test(s)){d.setDate(d.getDate()+2);dayHit=true}
+ else if(/글피/.test(s)){d.setDate(d.getDate()+3);dayHit=true}
+ else if(/내일/.test(s)){d.setDate(d.getDate()+1);dayHit=true}
+ else if(/오늘/.test(s)){dayHit=true}
+ if((m=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/))){d=new Date(now.getFullYear(),+m[1]-1,+m[2]);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setFullYear(d.getFullYear()+1);dayHit=true}
+ else if((m=s.match(/(?:^|\s)(\d{1,2})\s*일(?!정|요)/))){d=new Date(now.getFullYear(),now.getMonth(),+m[1]);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setMonth(d.getMonth()+1);dayHit=true}
+ if((m=s.match(/(다음\s?주|담주|이번\s?주)?\s*([일월화수목금토])요일/))){const want=WD.indexOf(m[2]);let add=(want-now.getDay()+7)%7;if(m[1]&&/다음|담/.test(m[1]))add=add+7;else if(add===0)add=7;
+   d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+add);dayHit=true}
+ let hh=null,mm=0;
+ if((m=s.match(/(오전|오후|아침|낮|저녁|밤|새벽)?\s*(\d{1,2})\s*시\s*(반|(\d{1,2})\s*분)?/))){hh=+m[2];mm=m[3]==='반'?30:(m[4]?+m[4]:0);
+   const ap=m[1]||'';if(/오후|저녁|밤/.test(ap)&&hh<12)hh+=12;else if(/낮/.test(ap)&&hh<7)hh+=12;else if(!ap&&hh>=1&&hh<=7)hh+=12;if(/오전|새벽|아침/.test(ap)&&hh===12)hh=0}
+ else if((m=s.match(/(\d{1,2}):(\d{2})/))){hh=+m[1];mm=+m[2]}
+ return {d,hh,mm,hit:dayHit||hh!==null}
+}
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+function calTitle(s){let t=s.replace(/(오늘|내일|모레|글피|다음\s?주|담주|이번\s?주|[일월화수목금토]요일|\d{1,2}\s*월|\d{1,2}\s*일(?!정)|(오전|오후|아침|낮|저녁|밤|새벽)|\d{1,2}\s*시(\s*반|\s*\d{1,2}\s*분)?|\d{1,2}:\d{2}|에\b)/g,' ');
+ t=clean(t).replace(/(일정|약속|스케줄|캘린더|달력)(에|으로)?/g,' ').replace(/(등록|추가|잡아|넣어|기록|저장|예약|메모)(해)?/g,' ').replace(/\s+/g,' ').trim();return t||'일정'}
+
+/* ---------- 의도 나누기 ---------- */
+function intent(raw){
+ const s=raw.trim(), c=clean(s);
+ if(/(메일|이메일|문자|카톡|답장|편지|글|보고서|요약|번역|자기소개서|자소서|소개글|문구|사과문|축사|인사말|기획서)/.test(s)&&/(써|작성|만들어|다듬|고쳐|요약|번역|정리)/.test(s))return{t:'write'};
+ if(/(일정|약속|스케줄|캘린더|달력|미팅|회의|예약)/.test(s)&&/(등록|추가|잡아|넣어|기록|저장)/.test(s)){const w=parseWhen(s);if(w.hit)return{t:'cal',w,title:calTitle(s)}}
+ if(/(오늘|내일|모레|\d{1,2}\s*일|[일월화수목금토]요일)/.test(s)&&/\d{1,2}\s*시/.test(s)&&!/(날씨|가는|맛집)/.test(s)){const w=parseWhen(s);return{t:'cal',w,title:calTitle(s)}}
+ if(/(날씨|기온|비\s?와|비\s?오|눈\s?와|눈\s?오|미세먼지|우산)/.test(s)){const place=c.replace(/(오늘|내일|모레|이번\s?주|주말)?\s*(날씨|기온|미세먼지|비\s?와\??|비\s?오나|눈\s?와|눈\s?오나|우산\s?챙겨야\s?해|어때|어떄|알려|챙겨야|돼|해)/g,' ').replace(/\s+/g,' ').trim();return{t:'weather',place,when:/내일/.test(s)?'내일':(/모레/.test(s)?'모레':'')}}
+ if(/(ktx|KTX|srt|SRT|기차|열차|코레일|무궁화|새마을|itx|ITX)/.test(s))return{t:'train'};
+ if(/(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가|까지\s?가|가려면|가고\s?싶어)/.test(s)){let to=s.replace(/(까지)?\s*(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가(요|나|지)?|가려면|가고\s?싶어)[\s\S]*$/,'').replace(/(여기서|지금|집에서)\s*/g,'');to=clean(to);return{t:'route',to:to||c}}
+ if(/(맛집|식당|카페|술집|음식점|레스토랑|빵집|베이커리|병원|약국|미용실|헤어샵|네일|헬스장|pc방|PC방|노래방|주차장|편의점|마트|세탁소|동물병원|치과|안과|한의원|근처|주변|가볼\s?만한)/.test(s))return{t:'place',q:c.replace(/(예약|추천|어디)/g,' ').replace(/\s+/g,' ').trim()};
+ if(/(유튜브|영상|동영상|노래|음악|뮤비|브이로그|강의)/.test(s))return{t:'video',q:c.replace(/(유튜브에서|유튜브|틀어|들려)/g,' ').replace(/\s+/g,' ').trim()};
+ if(/(싼|싸게|저렴|최저가|가격|얼마|사고\s?싶|살래|살까|사야|구매|주문|쇼핑|할인|핫딜|쿠팡|네이버쇼핑)/.test(s)){
+   const k=c.replace(/(제일|가장|젤|제일로|진짜|싼\s?거|싼\s?것|싼|싸게|저렴한\s?거|저렴한|저렴하게|최저가|가격\s?비교|가격|얼마야|얼마|사고\s?싶어|사고\s?싶은|살래|살까|사야\s?돼|사야|구매|주문|쇼핑|할인|핫딜|쿠팡에서|쿠팡|네이버쇼핑|어디서|파는\s?곳|거|것|비교)/g,' ').replace(/\s+/g,' ').trim();return{t:'shop',q:k||c}}
+ return{t:'ai'}
+}
+
+/* ---------- 카드 ---------- */
+function act(icon,title,sub,href,btn){return '<a class="act" href="'+esc(href)+'" target="_blank" rel="noopener nofollow"><i>'+icon+'</i><span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span><em>'+(btn||'열기 ›')+'</em></a>'}
+function bot(say,inner,note){return '<div class="bot"><p class="say">'+say+'</p>'+(inner?'<div class="acts">'+inner+'</div>':'')+(note?'<p class="note">'+note+'</p>':'')+'</div>'}
+const DECIDE='주문·예약·결제는 열린 화면에서 직접 눌러 주세요.';
+function render(raw,it){
+ switch(it.t){
+ case'shop':{const k=it.q;return bot('“'+esc(k)+'” 가격을 비교할 수 있는 곳을 열어 드릴게요.',
+   act('🟢','네이버쇼핑 — 낮은 가격순','여러 쇼핑몰 가격을 한 번에','https://search.shopping.naver.com/search/all?query='+enc(k)+'&sort=price_asc')+
+   act('🚀','쿠팡에서 찾기','로켓배송 상품 위주로 보기','https://www.coupang.com/np/search?q='+enc(k))+
+   act('📊','다나와 가격 비교','전자제품·가전 최저가 비교에 강해요','https://search.danawa.com/dsearch.php?query='+enc(k)),
+   '같은 상품이라도 옵션(용량·색상)과 배송비에 따라 실제 가격이 달라요. '+DECIDE)}
+ case'place':{const k=it.q;return bot('“'+esc(k)+'”, 지도에서 찾아 드릴게요.',
+   act('🗺️','네이버지도에서 보기','리뷰·영업시간·예약 버튼까지','https://map.naver.com/p/search/'+enc(k))+
+   act('📍','카카오맵에서 보기','길찾기·주변 장소','https://map.kakao.com/?q='+enc(k)),DECIDE)}
+ case'route':{const k=it.to;return bot('“'+esc(k)+'” 가는 길을 지도에서 열어 드릴게요.',
+   act('🧭','네이버지도에서 목적지 열기','열린 뒤 “도착”을 누르면 길찾기','https://map.naver.com/p/search/'+enc(k))+
+   act('📍','카카오맵에서 목적지 열기','대중교통·자동차·도보','https://map.kakao.com/link/search/'+enc(k)),'출발지는 지도 앱에서 현재 위치로 잡혀요.')}
+ case'weather':{const k=((it.place||'')+' '+(it.when||'')+' 날씨').trim();return bot('“'+esc(k)+'”를 바로 보여 드릴게요.',
+   act('☀️','네이버 날씨','시간별 날씨·미세먼지','https://search.naver.com/search.naver?query='+enc(k))+
+   act('🌧️','기상청 날씨누리','공식 예보','https://www.weather.go.kr/w/index.do'))}
+ case'train':return bot('기차 예매 화면을 열어 드릴게요.',
+   act('🚄','코레일 (KTX·ITX·무궁화)','승차권 예매','https://www.korail.com/')+
+   act('🚅','SRT','수서·동탄 출발','https://etk.srail.kr/'),'출발역·날짜는 열린 화면에서 고르고, 결제는 직접 해 주세요.');
+ case'video':{const k=it.q;return bot('유튜브에서 “'+esc(k)+'”를 찾아 드릴게요.',act('▶️','유튜브 검색 결과','관련 영상 보기','https://www.youtube.com/results?search_query='+enc(k)))}
+ case'cal':{const w=it.w,d=w.d;let gdates,label;
+   if(w.hh!==null){const st=new Date(d.getFullYear(),d.getMonth(),d.getDate(),w.hh,w.mm),en=new Date(st.getTime()+3600e3);
+     const f=x=>ymd(x)+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';gdates=f(st)+'/'+f(en);label=(d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+') '+(w.hh<12?'오전 ':'오후 ')+((w.hh%12)||12)+'시'+(w.mm?' '+w.mm+'분':'');it.ics=[f(st),f(en)]}
+   else{const n=new Date(d.getTime()+864e5);gdates=ymd(d)+'/'+ymd(n);label=(d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+') 하루 종일';it.ics=[ymd(d),ymd(n),1]}
+   const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc(it.title)+'&dates='+gdates+'&ctz=Asia/Seoul';
+   window.__ics=it;
+   return bot('📅 '+esc(label)+' “'+esc(it.title)+'” 일정을 넣을게요.',
+   act('📆','구글 캘린더에 넣기','열린 화면에서 “저장”만 누르세요',g)+
+   '<button type="button" class="act" data-ics="1"><i>📱</i><span><b>폰 캘린더에 넣기</b><small>파일을 열면 삼성·아이폰 캘린더에 추가돼요</small></span><em>받기 ›</em></button>',
+   '날짜·시간이 틀렸으면 “12월 20일 오후 2시 치과 일정 등록”처럼 다시 말해 주세요.')}
+ }
+ return ''
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ics]');if(!b||!window.__ics)return;const it=window.__ics;
+ const allday=it.ics[2];const st=allday?'DTSTART;VALUE=DATE:'+it.ics[0]:'DTSTART:'+it.ics[0];const en=allday?'DTEND;VALUE=DATE:'+it.ics[1]:'DTEND:'+it.ics[1];
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AImanleb//KO','BEGIN:VEVENT','UID:'+Date.now()+'@aimanleb.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',st,en,'SUMMARY:'+it.title.replace(/[,;\\]/g,' '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='일정.ics';document.body.appendChild(a);a.click();a.remove()});
+
+/* ---------- AI (Puter, 쓸 때만 로그인) ---------- */
+const P=()=>window.puter;
+async function askAI(msgs){const p=P();if(!p)throw new Error('AI를 불러오지 못했어요. 잠시 뒤 다시 해 주세요.');
+ let on=false;try{on=p.auth.isSignedIn()}catch(e){}if(!on)await p.auth.signIn();
+ const r=await p.ai.chat(msgs);return typeof r==='string'?r:(r&&r.message&&(typeof r.message.content==='string'?r.message.content:(Array.isArray(r.message.content)?r.message.content.map(x=>x.text||'').join(''):'')))||String(r||'')}
+const SYS_ROUTE='너는 한국어 생활 비서의 분류기다. 사용자의 말을 보고 JSON 한 줄만 출력한다. 형식: {"t":"shop|place|route|weather|train|video|cal|write|chat","q":"검색어(짧게)"}. 상품을 사거나 가격을 묻으면 shop, 장소·가게는 place, 가는 길은 route, 일정 등록은 cal, 글을 써 달라면 write, 그 밖의 질문은 chat.';
+const SYS_WRITE='너는 한국 직장인과 사장님을 돕는 글쓰기 비서다. 바로 보낼 수 있는 완성본만 쓴다. 설명·머리말 없이 본문만. 존댓말, 짧고 자연스럽게. 이름·날짜처럼 모르는 부분은 [이름]처럼 빈칸으로 둔다.';
+const SYS_CHAT='너는 친절한 한국어 생활 비서다. 핵심만 5줄 이내로 쉽게 답한다. 확실하지 않은 사실은 모른다고 말한다.';
+function aiBox(raw,mode){const id='a'+Date.now();
+ return '<div class="bot" id="'+id+'"><p class="say">'+(mode==='write'?'✍️ 바로 쓸 수 있게 써 드릴게요.':'🤖 AI에게 물어볼게요.')+'</p><p class="sm">처음 한 번은 무료 Puter 계정 로그인 창이 떠요. AI 글쓰기에 쓴 말은 AI 회사로 보내져요.</p><button type="button" class="act" data-ai="'+mode+'" data-q="'+esc(raw)+'" data-id="'+id+'"><i>🤖</i><span><b>AI로 이어서 하기</b><small>'+(mode==='write'?'완성된 글을 바로 받아요':'답을 바로 받아요')+'</small></span><em>시작 ›</em></button></div>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ai]');if(!b)return;const box=document.getElementById(b.dataset.id),raw=b.dataset.q,mode=b.dataset.ai;
+ b.disabled=true;b.querySelector('em').textContent='생각 중…';
+ try{
+  if(mode==='route'){const out=await askAI([{role:'system',content:SYS_ROUTE},{role:'user',content:raw}]);let j=null;try{j=JSON.parse((out.match(/\{[\s\S]*\}/)||['{}'])[0])}catch(x){}
+    if(j&&j.t&&!/^(chat|write)$/.test(j.t)){const it=j.t==='cal'?intent(raw+' 일정 등록'):Object.assign({t:j.t,q:j.q||raw,to:j.q||raw,place:j.q||''},{});const html=render(raw,it.t==='ai'?{t:'shop',q:j.q||raw}:it);if(html){box.outerHTML=html;return}}
+    const ans=await askAI([{role:'system',content:j&&j.t==='write'?SYS_WRITE:SYS_CHAT},{role:'user',content:raw}]);box.innerHTML='<div class="ans">'+esc(ans)+'</div><button type="button" class="act" data-copy="1"><i>📋</i><span><b>복사하기</b></span></button>';return}
+  const ans=await askAI([{role:'system',content:mode==='write'?SYS_WRITE:SYS_CHAT},{role:'user',content:raw}]);
+  box.innerHTML='<p class="say">'+(mode==='write'?'✍️ 완성본이에요. 고칠 곳만 고쳐서 보내세요.':'🤖 답이에요.')+'</p><div class="ans">'+esc(ans)+'</div><button type="button" class="act" data-copy="1"><i>📋</i><span><b>복사하기</b><small>메일·카톡에 붙여 넣으세요</small></span><em>복사 ›</em></button>';
+ }catch(err){b.disabled=false;b.querySelector('em').textContent='다시 ›';const m=document.createElement('p');m.className='note';m.textContent='잘 안 됐어요: '+(err&&err.message?err.message:'로그인 창이 닫혔거나 팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.');box.appendChild(m)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.parentNode.querySelector('.ans');if(!t)return;try{navigator.clipboard.writeText(t.innerText);b.querySelector('b').textContent='복사됨 ✓'}catch(x){}});
+
+/* ---------- 실행 ---------- */
+function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
+ const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
+ const it=intent(raw);let out=render(raw,it);
+ if(!out)out=it.t==='write'?aiBox(raw,'write'):aiBox(raw,'route');
+ log.insertAdjacentHTML('beforeend','<div class="me"><span>'+esc(raw)+'</span></div>'+out);
+ log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+}
+try{const u=new URLSearchParams(location.search).get('q');if(u)run(u)}catch(e){}
+
+/* ---------- 말로 하기 ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#mic');
+if(!SR){mic.title='이 브라우저는 말로 하기를 지원하지 않아요';mic.onclick=()=>{q.placeholder='이 브라우저는 말로 하기를 지원하지 않아요. 글로 입력해 주세요.';q.focus()}}
+else{let rec=null,heard='';mic.onclick=()=>{if(rec){rec.stop();return}
+ rec=new SR();rec.lang='ko-KR';rec.interimResults=true;rec.maxAlternatives=1;heard='';
+ rec.onresult=ev=>{heard=Array.from(ev.results).map(r=>r[0].transcript).join('');q.value=heard};
+ rec.onerror=ev=>{q.placeholder=ev.error==='not-allowed'?'마이크 사용을 허용해 주세요':'잘 못 들었어요. 다시 눌러 말해 주세요'};
+ rec.onend=()=>{mic.classList.remove('on');rec=null;if(heard.trim())run(heard)};
+ mic.classList.add('on');q.value='';q.placeholder='듣고 있어요… 말씀하세요';try{rec.start()}catch(e){mic.classList.remove('on');rec=null}}}
+})();
+</script>'''
+
+out = h + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › AI 비서</p>' + CSSX + BODY + '</div>' + FOOT
+os.makedirs('assistant', exist_ok=True)
+open('assistant/index.html', 'w', encoding='utf-8').write(out)
+
+# 메뉴: 🔍 다음에 🤖 AI 비서 (모든 html + 템플릿)
+LINK = '<a href="/assistant/">🤖 AI 비서</a>'
+SRCH = '<a href="/search/" aria-label="전체 검색" title="전체 검색">🔍</a>'
+n = 0
+for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
+    if f.startswith(('node_modules', '.git')):
+        continue
+    try:
+        s = open(f, encoding='utf-8').read()
+    except Exception:
+        continue
+    if SRCH in s and LINK not in s:
+        open(f, 'w', encoding='utf-8').write(s.replace(SRCH, SRCH + LINK, 1)); n += 1
+print('assistant menu', n)
+
+sm = open('sitemap.xml', encoding='utf-8').read()
+if URL not in sm:
+    open('sitemap.xml', 'w', encoding='utf-8').write(sm.replace('</urlset>', '<url><loc>%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (URL, TODAY)))
+print('assistant ok')

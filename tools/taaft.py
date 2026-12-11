@@ -4316,7 +4316,14 @@ if _hx is not None:
     # 방문·접속자 기록 스크립트가 찾는 채팅 칸은 숨겨서 남겨 둔다(화면에는 안 보임)
     _hx.append(_BS('<div hidden aria-hidden="true"><form id="cf"><input id="cin"><button id="cbtn" type="button"></button></form><div id="clog"></div></div>', 'html.parser'))
     # 12/9 회장님 「홈을 흰 바탕으로」: 다른 페이지와 같은 밝은 화면(누를 때 하얗게 바뀌어 보이지 않게)
-    # 12/10 회장님 「블랙 골드 테마, 어플처럼」: 첫 화면도 앱과 같은 남색 검정 + 금색
+    # 12/11 회장님 「피클이 하는 거 웹사이트에 당장」: /assistant/ AI 비서(열어 주기까지)
+try:
+    import runpy as _rp0
+    _rp0.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assistant.py'), run_name='__main__')
+except Exception as _e:
+    print('assistant error', _e)
+
+# 12/10 회장님 「블랙 골드 테마, 어플처럼」: 첫 화면도 앱과 같은 남색 검정 + 금색
     _lt = _b.new_tag('style', id='homedark')
     _lt.string = ('html.amdk .herox{background:radial-gradient(900px 380px at 15% -20%,rgba(255,181,71,.16),transparent 60%),radial-gradient(700px 360px at 95% 0,rgba(255,138,43,.10),transparent 60%),#10131b!important;color:#eef0f4!important}'
                   'html.amdk .herox h1{color:#f6f3ea!important}html.amdk .herox .hsub{color:#a7aebc!important}'
