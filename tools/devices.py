@@ -88,3 +88,20 @@ DEVICES = [
          note='퀘스트 3S 256GB는 71만 5천원이에요. 배터리는 2시간 남짓이라 오래 쓰려면 배터리 스트랩이 필요해요.',
          t='', src=[('메타 공식몰 (퀘스트 비교)', 'https://www.meta.com/kr/quest/compare/')]),
 ]
+
+# 쿠팡 파트너스 간편 링크(쿠팡 검색 결과) — 2026-12-11 생성. 수수료 안내 문구를 같은 페이지에 꼭 둔다.
+CP = {
+    'airpods-pro-3': 'https://link.coupang.com/a/joE4GfeOYu',
+    'rayban-meta': 'https://link.coupang.com/a/joE537KsSG',
+    'galaxy-watch9': 'https://link.coupang.com/a/joE6c9M2vY',
+    'apple-watch-12': 'https://link.coupang.com/a/joE77Z0jme',
+    'galaxy-ring': 'https://link.coupang.com/a/joE8g91UdM',
+    'galaxy-buds4': 'https://link.coupang.com/a/joE8qcINEq',
+    'plaud-note-pro': 'https://link.coupang.com/a/joE8y8X1yK',
+    'oakley-meta': 'https://link.coupang.com/a/joE8HGoaJw',
+    'xreal-1s': 'https://link.coupang.com/a/joE8Qq7dqS',
+    'plaud-notepin-s': 'https://link.coupang.com/a/joE8ZhweJw',
+    'timekettle-w4-pro': 'https://link.coupang.com/a/joE871b0rQ',
+    'meta-quest-3': 'https://link.coupang.com/a/joE9gy3YK4',
+}
+CP_NOTE = '이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
