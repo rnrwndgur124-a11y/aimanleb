@@ -400,7 +400,7 @@ PBODY = '''<style>.plus{max-width:760px;margin:0 auto}.plus h1{font-size:28px;ma
 <h2>자주 묻는 질문</h2><details><summary>무료 10번은 언제 다시 생겨요?</summary><p>매일 밤 12시(한국 시간)에 다시 10번이 생겨요.</p></details>
 <details><summary>매달 자동으로 결제되나요?</summary><p>아니요. 한 번 결제하면 30일 동안 쓰고 끝나요. 더 쓰고 싶으면 그때 다시 결제하면 돼요.</p></details>
 <details><summary>환불되나요?</summary><p>결제하고 7일 안에 플러스 기능을 쓰지 않았다면 전액 환불해 드려요. 자세한 내용은 <a href="/refund/">환불 규정</a>을 봐 주세요.</p></details>
-<div style="margin-top:22px;font-size:13px;color:var(--sub);line-height:1.8;border-top:1px solid var(--ln);padding-top:12px"><b>판매자 정보</b><br>상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호<br>전화 010-6296-3783 · 이메일 rnrwndgur124@naver.com</div></section>'''
+<div style="margin-top:22px;font-size:13px;color:var(--sub);line-height:1.8;border-top:1px solid var(--ln);padding-top:12px"><b>판매자 정보</b><br>상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호<br>전화 070-4579-4427 · 이메일 rnrwndgur124@naver.com</div></section>'''
 open('plus/index.html' if os.path.isdir('plus') else (os.makedirs('plus', exist_ok=True) or 'plus/index.html'), 'w', encoding='utf-8').write(
     ph + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 만렙 플러스</p>' + PBODY + '</div>' + FOOT)
 print('plus ok')
@@ -437,7 +437,7 @@ RBODY = '''<section style="max-width:760px;margin:0 auto;line-height:1.8"><h1>�
 <h2>4. 환불이 어려운 경우</h2><ul><li>이용 기간 30일이 모두 지난 경우</li><li>이용 약관을 어겨 이용이 제한된 경우(이 경우에도 법이 정한 범위의 환불은 해 드려요)</li></ul>
 <h2>5. 회사 사정으로 서비스를 못 쓴 경우</h2><ul><li>서비스 장애 등 회사 사정으로 24시간 넘게 쓰지 못했다면, 그 기간만큼 이용 기간을 늘려 드리거나 환불해 드려요.</li></ul>
 <h2>6. 신청 방법</h2><ul><li>이메일 <a href="mailto:rnrwndgur124@naver.com">rnrwndgur124@naver.com</a>으로 결제한 이메일·결제 날짜·환불 사유를 보내 주세요.</li><li>확인 후 영업일 3일 안에 처리하고, 카드 결제는 카드사 사정에 따라 취소가 반영되기까지 3~7일이 걸릴 수 있어요.</li></ul>
-<h2>7. 판매자 정보</h2><ul><li>상호: 영상떡상레이더 · 대표자: 국중혁 · 사업자등록번호: 348-26-02083</li><li>주소: 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호</li><li>전화: 010-6296-3783 · 이메일: rnrwndgur124@naver.com</li></ul>
+<h2>7. 판매자 정보</h2><ul><li>상호: 영상떡상레이더 · 대표자: 국중혁 · 사업자등록번호: 348-26-02083</li><li>주소: 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호</li><li>전화: 070-4579-4427 · 이메일: rnrwndgur124@naver.com</li></ul>
 <p class="small" style="color:#888">시행일: 2026년 12월 11일. 이 규정에 없는 내용은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관련 법을 따라요.</p></section>'''
 os.makedirs('refund', exist_ok=True)
 open('refund/index.html', 'w', encoding='utf-8').write(rh + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 환불 규정</p>' + RBODY + '</div>' + FOOT)
@@ -445,7 +445,7 @@ print('refund ok')
 
 # ===== 12/12 사업자정보 하단 + 만렙 플러스 구매 흐름(장바구니 → 주문서 → 토스 테스트 결제창) =====
 BIZ = ('<!--BIZ--><p class="bizinfo" style="font-size:10px;line-height:1.5;opacity:.55;margin:4px 0">상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>'
-       '주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호 · 전화 010-6296-3783 · 이메일 rnrwndgur124@naver.com · '
+       '주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호 · 전화 070-4579-4427 · 이메일 rnrwndgur124@naver.com · '
        '<a href="/refund/">환불 규정</a> · <a href="/terms/">이용약관</a></p><!--/BIZ-->')
 # 12/12 회장님: 주소·전화는 법상 꼭 필요한 곳(첫 화면·결제·환불·약관)에만. 나머지 페이지는 짧게.
 BIZS = ('<!--BIZ--><p class="bizinfo" style="font-size:10px;line-height:1.5;opacity:.55;margin:4px 0">상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083 · 이메일 rnrwndgur124@naver.com · '
