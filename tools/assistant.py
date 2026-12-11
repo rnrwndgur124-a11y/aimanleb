@@ -504,7 +504,7 @@ _page('plus/order/', '주문서 — 만렙 플러스', SHOPCSS + '<section class
       '<div class="sbox"><b>구매자 정보</b><label for="em">이메일 (영수증·이용 안내 받을 곳)</label><input id="em" type="email" placeholder="example@naver.com" autocomplete="email"></div>'
       '<div class="sbox"><div class="srow"><span>상품 금액</span><span>5,900원</span></div><div class="srow"><span>할인</span><span>0원</span></div><div class="srow"><span>최종 결제 금액</span><span class="stot">5,900원</span></div></div>'
       '<div class="sbox" style="padding:6px"><div id="payment-method"></div><div id="agreement"></div></div>'
-      '<button type="button" id="pay" class="sbtn y" disabled>결제창 불러오는 중…</button><p id="pmsg" style="color:#ff8a8a;font-size:14px;margin:8px 0 0"></p>'
+      '<button type="button" id="pay" class="sbtn y" style="background:#f5b301;color:#111;opacity:1" disabled>결제창 불러오는 중…</button><p id="pmsg" style="color:#ff8a8a;font-size:14px;margin:8px 0 0"></p>'
       '<p style="font-size:13px;color:var(--sub)">결제는 토스페이먼츠가 처리해요. 30일 이용권이며 자동으로 다시 결제되지 않아요. <a href="/refund/">환불 규정</a></p></section>' + ORDER_JS,
       '<script src="https://js.tosspayments.com/v2/standard"></script>')
 _page('plus/success/', '결제 완료', SHOPCSS + '<section class="shop"><div class="steps">① 장바구니 › ② 주문서 › <b>③ 결제</b></div><h1>✅ 결제 요청이 끝났어요</h1>' + TESTNOTE +
