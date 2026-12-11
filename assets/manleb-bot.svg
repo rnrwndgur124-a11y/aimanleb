@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="AI 비서 만렙이">
+  <defs>
+    <radialGradient id="mbh" cx="40%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#FFE9A3"/>
+      <stop offset="1" stop-color="#F5B301"/>
+    </radialGradient>
+  </defs>
+  <!-- 안테나 -->
+  <line x1="60" y1="22" x2="60" y2="10" stroke="#E09A00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 2 l3.2 6.5 7.1 1 -5.2 5 1.3 7 -6.4-3.4 -6.4 3.4 1.3-7 -5.2-5 7.1-1z" fill="#FF7AA8"/>
+  <!-- 귀 -->
+  <rect x="8" y="50" width="12" height="26" rx="6" fill="#E09A00"/>
+  <rect x="100" y="50" width="12" height="26" rx="6" fill="#E09A00"/>
+  <!-- 머리 -->
+  <rect x="16" y="20" width="88" height="84" rx="34" fill="url(#mbh)"/>
+  <!-- 얼굴 화면 -->
+  <rect x="28" y="38" width="64" height="46" rx="20" fill="#2B2140"/>
+  <!-- 눈 -->
+  <ellipse cx="46" cy="58" rx="8" ry="10" fill="#fff"/>
+  <ellipse cx="74" cy="58" rx="8" ry="10" fill="#fff"/>
+  <circle cx="47" cy="60" r="4.6" fill="#2B2140"/>
+  <circle cx="75" cy="60" r="4.6" fill="#2B2140"/>
+  <circle cx="44.5" cy="55" r="2.4" fill="#fff"/>
+  <circle cx="72.5" cy="55" r="2.4" fill="#fff"/>
+  <!-- 볼 -->
+  <ellipse cx="36" cy="73" rx="5" ry="3" fill="#FF7AA8" opacity=".85"/>
+  <ellipse cx="84" cy="73" rx="5" ry="3" fill="#FF7AA8" opacity=".85"/>
+  <!-- 입 -->
+  <path d="M53 72 q7 7 14 0" stroke="#FFD34D" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <!-- 이마 반짝 -->
+  <ellipse cx="44" cy="29" rx="10" ry="4" fill="#fff" opacity=".5"/>
+</svg>

@@ -55,6 +55,16 @@ CSSX = r'''<style>
 .asst .as-can{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
 .asst .as-can div{border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:14px;background:var(--card)}
 .asst .as-can b{display:block;margin-bottom:2px}
+.asst .as-me+.as-bot{position:relative;padding-left:64px;min-height:56px}
+.asst .as-me+.as-bot::before{content:'';position:absolute;left:12px;top:12px;width:42px;height:42px;background:url(/assets/manleb-bot.svg) center/contain no-repeat}
+.asst .as-think::before{animation:mbj .8s ease-in-out infinite}
+@keyframes mbj{50%{transform:translateY(-5px)}}
+.asst .as-hero{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.asst .as-hero img{width:76px;height:76px;flex:none;animation:mbj 2.4s ease-in-out infinite}
+.asst .as-bub{position:relative;background:var(--card);border:2px solid #f5b301;border-radius:18px;padding:10px 14px;font-weight:700;line-height:1.5}
+.asst .as-bub::before{content:'';position:absolute;left:-9px;top:22px;border:8px solid transparent;border-right-color:#f5b301;border-left:0}
+.asst .as-bub small{display:block;font-weight:500;color:var(--sub);font-size:13px}
+@media (prefers-reduced-motion:reduce){.asst .as-hero img,.asst .as-think::before{animation:none}}
 .asst .as-rule{border-left:4px solid var(--brand);padding:8px 12px;margin:16px 0;background:var(--bg2);border-radius:0 12px 12px 0;font-size:14px}
 </style>'''
 
@@ -200,11 +210,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 
 /* ---------- AI 바로 답 (AI만렙 서버) ---------- */
 const AIURL='https://aimanleb-ai.rnrwndgur124.workers.dev/';
-function aiSlot(id){return '<div class="as-bot" id="'+id+'"><p class="as-say">🤖 답을 쓰는 중…</p></div>'}
+function aiSlot(id){return '<div class="as-bot as-think" id="'+id+'"><p class="as-say">만렙이가 답을 쓰는 중이에요…</p></div>'}
 const FREE=10;
 function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
 function isPlus(){return !!store('am_plus')}
-async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;
+async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
  if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(월 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
  try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
@@ -226,6 +236,7 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
  if(!out){ask=raw;out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
  const aid=ask?'ai'+Date.now():null;
  if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
+ log.innerHTML='';
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
  if(aid)fillAI(aid,ask,srch);
  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -250,7 +261,7 @@ else{let rec=null,heard='';mic.onclick=()=>{if(rec){rec.stop();return}
 '''
 VER = __import__('hashlib').md5(JS.encode()).hexdigest()[:8]
 BODY = r'''<section class="asst">
-<h1>🤖 AI 비서 <span class="as-sm">베타</span></h1>
+<h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub">안녕하세요, 만렙이에요! 무엇이든 말씀해 주세요.<small>최저가·맛집·일정·번역·글쓰기, 치거나 🎤로 말하면 바로 해 드려요</small></div></div>
 <p class="as-lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
 <form class="as-bar" id="as-f" autocomplete="off"><input id="as-q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>
 <div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
@@ -279,8 +290,8 @@ BODY = BODY.replace('%%VER%%', VER)
 open('assets/asst.js', 'w', encoding='utf-8').write(JS)
 
 # 첫 화면 검색창 바로 밑: 홈에서 바로 쓰는 AI 비서 (회장님 12/11 「홈에 사람이 쓰게」)
-HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" style="max-width:720px;margin:4px auto 16px">'
-  '<p style="margin:0 0 6px;font-weight:800;font-size:16px">🤖 AI 비서에게 말하기 <span style="font-weight:500;font-size:13px;color:var(--sub)">— 찾아서 화면까지 열어 드려요. 주문·예약은 내가 직접</span></p>'
+HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" style="max-width:720px;margin:4px auto 18px;border:2px solid #f5b301;border-radius:22px;padding:14px 14px 10px;box-shadow:0 0 0 4px rgba(245,179,1,.12)">'
+  '<div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub">AI 비서 만렙이에게 물어보세요! <span style="color:#f5b301">무료</span><small>최저가 찾기 · 맛집 · 일정 등록 · 번역 · 메일 쓰기 — 치거나 🎤로 말하면 바로 해 드려요</small></div></div>'
   '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="예: 김치 제일 싼 거 · 내일 3시 치과 일정 · 서울역 가는 길" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
   '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
   '<div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
@@ -344,3 +355,19 @@ PBODY = '''<style>.plus{max-width:760px;margin:0 auto}.plus h1{font-size:28px;ma
 open('plus/index.html' if os.path.isdir('plus') else (os.makedirs('plus', exist_ok=True) or 'plus/index.html'), 'w', encoding='utf-8').write(
     ph + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 만렙 플러스</p>' + PBODY + '</div>' + FOOT)
 print('plus ok')
+
+FAB = ('<!--FAB--><a href="/assistant/" class="am-fab" aria-label="AI 비서 만렙이에게 물어보기" style="position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px;'
+       'background:#f5b301;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px">'
+       '<img src="/assets/manleb-bot.svg" alt="" width="36" height="36" style="width:36px;height:36px">AI 비서</a><!--/FAB-->')
+nf = 0
+for f in glob.glob('**/*.html', recursive=True):
+    if f.startswith(('.git', 'node_modules')) or f in ('index.html', 'assistant/index.html'):
+        continue
+    try:
+        x = open(f, encoding='utf-8').read()
+    except Exception:
+        continue
+    if '<!--FAB-->' in x or '</body>' not in x or 'noindex' in x[:3000] and '/plus/' not in f and 'refresh' in x[:600]:
+        continue
+    open(f, 'w', encoding='utf-8').write(x.replace('</body>', FAB + '</body>', 1)); nf += 1
+print('assistant fab', nf)
