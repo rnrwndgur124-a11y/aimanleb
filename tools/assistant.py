@@ -31,10 +31,10 @@ CSSX = r'''<style>
 .asst .as-bar{display:flex;gap:8px;align-items:stretch;position:sticky;top:8px;z-index:5}
 .asst .as-bar input{flex:1;font-size:18px;padding:14px 16px;border-radius:16px;border:2px solid var(--brand);background:var(--card);color:var(--tx);min-width:0}
 .asst .as-bar button{border:0;border-radius:16px;padding:0 16px;font-size:18px;font-weight:800;cursor:pointer}
-.asst #mic{background:var(--bg2);color:var(--tx);border:2px solid var(--ln);font-size:22px}
-.asst #mic.on{background:#e5484d;color:#fff;border-color:#e5484d;animation:pl 1s infinite}
+.asst #as-mic{background:var(--bg2);color:var(--tx);border:2px solid var(--ln);font-size:22px}
+.asst #as-mic.on{background:#e5484d;color:#fff;border-color:#e5484d;animation:pl 1s infinite}
 @keyframes pl{50%{opacity:.6}}
-.asst #go{background:var(--brand);color:#fff}
+.asst #as-go{background:var(--brand);color:#fff}
 .asst .as-ex{margin:12px 0 4px}
 .asst .as-ex button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 12px;margin:4px 4px 0 0;font-size:14px;cursor:pointer}
 .asst .as-log{margin:16px 0}
@@ -58,43 +58,17 @@ CSSX = r'''<style>
 .asst .as-rule{border-left:4px solid var(--brand);padding:8px 12px;margin:16px 0;background:var(--bg2);border-radius:0 12px 12px 0;font-size:14px}
 </style>'''
 
-BODY = r'''<section class="asst">
-<h1>🤖 AI 비서 <span class="as-sm">베타</span></h1>
-<p class="as-lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
-<form class="as-bar" id="f" autocomplete="off"><input id="q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="go" type="submit">보내기</button></form>
-<div class="as-ex" id="ex"></div><p style="margin:8px 0 0"><button type="button" id="inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
-<div class="as-log" id="log" aria-live="polite"></div>
-<h2>이런 걸 할 수 있어요</h2>
-<div class="as-can">
-<div><b>🛒 최저가 찾기</b>“김치 제일 싼 거” → 쿠팡·네이버쇼핑·다나와 검색 화면</div>
-<div><b>🍝 맛집·가게</b>“강남역 파스타 맛집” → 네이버지도·카카오맵</div>
-<div><b>🧭 길찾기</b>“서울역 가는 길” → 지도에서 목적지 열기</div>
-<div><b>📅 일정 등록</b>“내일 오후 3시 치과” → 구글 캘린더·폰 캘린더에 넣기</div>
-<div><b>🚄 기차</b>“KTX 예매” → 코레일·SRT 예매 화면</div>
-<div><b>☀️ 날씨</b>“부산 날씨” → 오늘 날씨 바로 보기</div>
-<div><b>▶️ 영상</b>“김치찌개 레시피 영상” → 유튜브 검색</div>
-<div><b>🔤 번역</b>“감사합니다 영어로” → 파파고</div><div><b>📦 택배 조회</b>“택배 6012345678901” → 배송 상황</div><div><b>🏛️ 지원금 찾기</b>“받을 수 있는 지원금” → 보조금24·복지로</div><div><b>📈 시세</b>“달러 환율”, “코스피” → 지금 시세</div><div><b>🔮 운세</b>“오늘 운세”, “궁합” → AI 놀이터</div><div><b>🧮 계산</b>“35000*12” → 바로 답</div><div><b>✍️ 글쓰기</b>“일정 미루는 메일 써 줘” → AI가 바로 써 줘요</div>
-</div>
-<div class="as-rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 입력한 말은 이 기기에만 저장돼요(최근 요청). AI 글쓰기를 쓸 때만 AI 회사로 보내져요.</div>
-<h2>자주 묻는 질문</h2>
-<details><summary>앱을 깔아야 하나요?</summary><p>아니요. 이 페이지에서 바로 써요. 폰 브라우저 메뉴에서 “홈 화면에 추가”를 누르면 앱처럼 아이콘으로 열 수 있어요.</p></details>
-<details><summary>말로 하기가 안 돼요.</summary><p>처음 한 번 마이크 사용을 허용해야 해요. 안드로이드 크롬에서 가장 잘 되고, 일부 브라우저는 말로 하기를 지원하지 않아 글로 입력해야 해요.</p></details>
-<details><summary>정말 제일 싼 걸 골라 주나요?</summary><p>지금은 쇼핑몰 검색 화면을 열어 드리는 단계예요. 네이버쇼핑은 낮은 가격순으로 열려요. 배송비·옵션까지 따져 정확한 최저가를 골라 주는 기능은 준비 중이에요.</p></details>
-<details><summary>돈이 드나요?</summary><p>무료예요. 글쓰기처럼 AI가 직접 답을 만드는 기능은 처음 쓸 때 무료 Puter 계정 로그인이 한 번 필요해요.</p></details>
-</section>
-<script src="https://js.puter.com/v2/" defer></script>
-<script>
-(function(){
-const $=s=>document.querySelector(s), log=$('#log'), q=$('#q');
+JS = r'''(function(){
+const $=s=>document.querySelector(s), log=$('#as-log'), q=$('#as-q');
 const enc=encodeURIComponent;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EX=['김치 제일 싼 거 찾아줘','감사합니다 영어로','받을 수 있는 지원금','강남역 파스타 맛집','내일 오후 3시 치과 일정 등록','서울역 가는 길','부산 날씨','KTX 예매','거래처에 회의 미루자는 메일 써 줘','에어팟 최저가'];
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function chips(){const rec=(store('am_asst_hist')||[]).slice(0,4);const all=rec.concat(EX.filter(x=>!rec.includes(x))).slice(0,8);
- $('#ex').innerHTML=all.map(x=>'<button type="button">'+esc(x)+'</button>').join('')}
+ $('#as-ex').innerHTML=all.map(x=>'<button type="button">'+esc(x)+'</button>').join('')}
 chips();
-$('#ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;run(b.textContent)};
-$('#f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t)run(t)};
+$('#as-ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;run(b.textContent)};
+$('#as-f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t)run(t)};
 
 /* ---------- 말 다듬기 ---------- */
 const FILL=/(좀|좀만|제발|부탁해|부탁|해\s?줘|해\s?주세요|해\s?줄래|줘|주세요|알려\s?줘|알려\s?주세요|찾아\s?줘|찾아\s?주세요|찾아\s?봐|보여\s?줘|열어\s?줘|검색해\s?줘|검색|할래|하고\s?싶어|싶어)/g;
@@ -204,7 +178,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ics]');if(
 
 /* ---------- AI (Puter, 쓸 때만 로그인) ---------- */
 const P=()=>window.puter;
-async function askAI(msgs){const p=P();if(!p)throw new Error('AI를 불러오지 못했어요. 잠시 뒤 다시 해 주세요.');
+function loadP(){return window.puter?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://js.puter.com/v2/';t.onload=()=>ok();t.onerror=()=>no(new Error('AI를 불러오지 못했어요'));document.head.appendChild(t)})}
+async function askAI(msgs){await loadP();const p=P();if(!p)throw new Error('AI를 불러오지 못했어요. 잠시 뒤 다시 해 주세요.');
  let on=false;try{on=p.auth.isSignedIn()}catch(e){}if(!on)await p.auth.signIn();
  const r=await p.ai.chat(msgs);return typeof r==='string'?r:(r&&r.message&&(typeof r.message.content==='string'?r.message.content:(Array.isArray(r.message.content)?r.message.content.map(x=>x.text||'').join(''):'')))||String(r||'')}
 const SYS_ROUTE='너는 한국어 생활 비서의 분류기다. 사용자의 말을 보고 JSON 한 줄만 출력한다. 형식: {"t":"shop|place|route|weather|train|video|cal|write|chat","q":"검색어(짧게)"}. 상품을 사거나 가격을 묻으면 shop, 장소·가게는 place, 가는 길은 route, 일정 등록은 cal, 글을 써 달라면 write, 그 밖의 질문은 chat.';
@@ -232,14 +207,14 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
 
 }
-try{const u=new URLSearchParams(location.search).get('q');if(u)run(u)}catch(e){}
+try{if(/^\/assistant\//.test(location.pathname)){const u=new URLSearchParams(location.search).get('q');if(u)run(u)}}catch(e){}
 
 /* ---------- 홈 화면 설치 ---------- */
 let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
-$('#inst').onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
+$('#as-inst').onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);log.insertAdjacentHTML('beforeend',bot(ios?'아이폰: 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>를 누르세요.':'브라우저 메뉴(⋮) → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.',''));log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'})};
 /* ---------- 말로 하기 ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#mic');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#as-mic');
 if(!SR){mic.title='이 브라우저는 말로 하기를 지원하지 않아요';mic.onclick=()=>{q.placeholder='이 브라우저는 말로 하기를 지원하지 않아요. 글로 입력해 주세요.';q.focus()}}
 else{let rec=null,heard='';mic.onclick=()=>{if(rec){rec.stop();return}
  rec=new SR();rec.lang='ko-KR';rec.interimResults=true;rec.maxAlternatives=1;heard='';
@@ -248,7 +223,56 @@ else{let rec=null,heard='';mic.onclick=()=>{if(rec){rec.stop();return}
  rec.onend=()=>{mic.classList.remove('on');rec=null;if(heard.trim())run(heard)};
  mic.classList.add('on');q.value='';q.placeholder='듣고 있어요… 말씀하세요';try{rec.start()}catch(e){mic.classList.remove('on');rec=null}}}
 })();
-</script>'''
+'''
+VER = __import__('hashlib').md5(JS.encode()).hexdigest()[:8]
+BODY = r'''<section class="asst">
+<h1>🤖 AI 비서 <span class="as-sm">베타</span></h1>
+<p class="as-lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
+<form class="as-bar" id="as-f" autocomplete="off"><input id="as-q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>
+<div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
+<div class="as-log" id="as-log" aria-live="polite"></div>
+<h2>이런 걸 할 수 있어요</h2>
+<div class="as-can">
+<div><b>🛒 최저가 찾기</b>“김치 제일 싼 거” → 쿠팡·네이버쇼핑·다나와 검색 화면</div>
+<div><b>🍝 맛집·가게</b>“강남역 파스타 맛집” → 네이버지도·카카오맵</div>
+<div><b>🧭 길찾기</b>“서울역 가는 길” → 지도에서 목적지 열기</div>
+<div><b>📅 일정 등록</b>“내일 오후 3시 치과” → 구글 캘린더·폰 캘린더에 넣기</div>
+<div><b>🚄 기차</b>“KTX 예매” → 코레일·SRT 예매 화면</div>
+<div><b>☀️ 날씨</b>“부산 날씨” → 오늘 날씨 바로 보기</div>
+<div><b>▶️ 영상</b>“김치찌개 레시피 영상” → 유튜브 검색</div>
+<div><b>🔤 번역</b>“감사합니다 영어로” → 파파고</div><div><b>📦 택배 조회</b>“택배 6012345678901” → 배송 상황</div><div><b>🏛️ 지원금 찾기</b>“받을 수 있는 지원금” → 보조금24·복지로</div><div><b>📈 시세</b>“달러 환율”, “코스피” → 지금 시세</div><div><b>🔮 운세</b>“오늘 운세”, “궁합” → AI 놀이터</div><div><b>🧮 계산</b>“35000*12” → 바로 답</div><div><b>✍️ 글쓰기</b>“일정 미루는 메일 써 줘” → AI가 바로 써 줘요</div>
+</div>
+<div class="as-rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 입력한 말은 이 기기에만 저장돼요(최근 요청). AI 글쓰기를 쓸 때만 AI 회사로 보내져요.</div>
+<h2>자주 묻는 질문</h2>
+<details><summary>앱을 깔아야 하나요?</summary><p>아니요. 이 페이지에서 바로 써요. 폰 브라우저 메뉴에서 “홈 화면에 추가”를 누르면 앱처럼 아이콘으로 열 수 있어요.</p></details>
+<details><summary>말로 하기가 안 돼요.</summary><p>처음 한 번 마이크 사용을 허용해야 해요. 안드로이드 크롬에서 가장 잘 되고, 일부 브라우저는 말로 하기를 지원하지 않아 글로 입력해야 해요.</p></details>
+<details><summary>정말 제일 싼 걸 골라 주나요?</summary><p>지금은 쇼핑몰 검색 화면을 열어 드리는 단계예요. 네이버쇼핑은 낮은 가격순으로 열려요. 배송비·옵션까지 따져 정확한 최저가를 골라 주는 기능은 준비 중이에요.</p></details>
+<details><summary>돈이 드나요?</summary><p>무료예요. 글쓰기처럼 AI가 직접 답을 만드는 기능은 처음 쓸 때 무료 Puter 계정 로그인이 한 번 필요해요.</p></details>
+</section>
+<script src="/assets/asst.js?v=%%VER%%" defer></script>'''
+BODY = BODY.replace('%%VER%%', VER)
+
+open('assets/asst.js', 'w', encoding='utf-8').write(JS)
+
+# 첫 화면 검색창 바로 밑: 홈에서 바로 쓰는 AI 비서 (회장님 12/11 「홈에 사람이 쓰게」)
+HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" style="max-width:720px;margin:4px auto 16px">'
+  '<p style="margin:0 0 6px;font-weight:800;font-size:16px">🤖 AI 비서에게 말하기 <span style="font-weight:500;font-size:13px;color:var(--sub)">— 찾아서 화면까지 열어 드려요. 주문·예약은 내가 직접</span></p>'
+  '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="예: 김치 제일 싼 거 · 내일 3시 치과 일정 · 서울역 가는 길" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
+  '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
+  '<div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
+  '<p style="margin:6px 0 0;font-size:13px"><a href="/assistant/">AI 비서로 할 수 있는 일 전체 보기 ›</a></p>'
+  '<script src="/assets/asst.js?v=' + VER + '" defer></script></section><!--/ASST-->')
+_hp = 'index.html'
+_hs = open(_hp, encoding='utf-8').read()
+_hs = re.sub(r'<!--ASST-->.*?<!--/ASST-->', '', _hs, flags=re.S)
+_i = _hs.find('<form action="/search/"')
+if _i >= 0:
+    _j = _hs.find('</form>', _i) + len('</form>')
+    _hs = _hs[:_j] + HOMEBOX + _hs[_j:]
+    open(_hp, 'w', encoding='utf-8').write(_hs)
+    print('assistant home box ok')
+else:
+    print('assistant home box: search form not found')
 
 out = h + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › AI 비서</p>' + CSSX + BODY + '</div>' + FOOT
 os.makedirs('assistant', exist_ok=True)
