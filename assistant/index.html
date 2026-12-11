@@ -44,7 +44,7 @@
 <h1>🤖 AI 비서 <span class="as-sm">베타</span></h1>
 <p class="as-lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
 <form class="as-bar" id="f" autocomplete="off"><input id="q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="go" type="submit">보내기</button></form>
-<div class="as-ex" id="ex"></div>
+<div class="as-ex" id="ex"></div><p style="margin:8px 0 0"><button type="button" id="inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
 <div class="as-log" id="log" aria-live="polite"></div>
 <h2>이런 걸 할 수 있어요</h2>
 <div class="as-can">
@@ -55,7 +55,7 @@
 <div><b>🚄 기차</b>“KTX 예매” → 코레일·SRT 예매 화면</div>
 <div><b>☀️ 날씨</b>“부산 날씨” → 오늘 날씨 바로 보기</div>
 <div><b>▶️ 영상</b>“김치찌개 레시피 영상” → 유튜브 검색</div>
-<div><b>✍️ 글쓰기</b>“일정 미루는 메일 써 줘” → AI가 바로 써 줘요</div>
+<div><b>🔤 번역</b>“감사합니다 영어로” → 파파고</div><div><b>📦 택배 조회</b>“택배 6012345678901” → 배송 상황</div><div><b>🏛️ 지원금 찾기</b>“받을 수 있는 지원금” → 보조금24·복지로</div><div><b>📈 시세</b>“달러 환율”, “코스피” → 지금 시세</div><div><b>🔮 운세</b>“오늘 운세”, “궁합” → AI 놀이터</div><div><b>🧮 계산</b>“35000*12” → 바로 답</div><div><b>✍️ 글쓰기</b>“일정 미루는 메일 써 줘” → AI가 바로 써 줘요</div>
 </div>
 <div class="as-rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 입력한 말은 이 기기에만 저장돼요(최근 요청). AI 글쓰기를 쓸 때만 AI 회사로 보내져요.</div>
 <h2>자주 묻는 질문</h2>
@@ -70,7 +70,7 @@
 const $=s=>document.querySelector(s), log=$('#log'), q=$('#q');
 const enc=encodeURIComponent;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const EX=['김치 제일 싼 거 찾아줘','강남역 파스타 맛집','내일 오후 3시 치과 일정 등록','서울역 가는 길','부산 날씨','KTX 예매','거래처에 회의 미루자는 메일 써 줘','에어팟 최저가'];
+const EX=['김치 제일 싼 거 찾아줘','감사합니다 영어로','받을 수 있는 지원금','강남역 파스타 맛집','내일 오후 3시 치과 일정 등록','서울역 가는 길','부산 날씨','KTX 예매','거래처에 회의 미루자는 메일 써 줘','에어팟 최저가'];
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function chips(){const rec=(store('am_asst_hist')||[]).slice(0,4);const all=rec.concat(EX.filter(x=>!rec.includes(x))).slice(0,8);
  $('#ex').innerHTML=all.map(x=>'<button type="button">'+esc(x)+'</button>').join('')}
@@ -108,6 +108,13 @@ function calTitle(s){let t=s.replace(/(오늘|내일|모레|글피|다음\s?주|
 /* ---------- 의도 나누기 ---------- */
 function intent(raw){
  const s=raw.trim(), c=clean(s);
+ if(/^[\d\s+\-*/×÷().,%]+=?\??$/.test(s)&&/\d\s*[+\-*/×÷]\s*\d/.test(s))return{t:'calc'};
+ if(/(번역|영어로|일본어로|중국어로|한국어로|영어로\s?뭐|뭐라고\s?(해|하)|뜻이\s?뭐)/.test(s)&&!/(메일|보고서|문서|자기소개서)/.test(s)){let tk='en';if(/일본어/.test(s))tk='ja';else if(/중국어/.test(s))tk='zh-CN';else if(/한국어|뜻/.test(s))tk='ko';
+   const tx=s.replace(/(을|를)?\s*(영어|일본어|중국어|한국어)로\s*(번역|바꿔|뭐라고)?[\s\S]*$/,'').replace(/(번역해\s?줘|번역|해\s?줘|뜻이\s?뭐야?|뭐라고\s?해\??)/g,'').replace(/["“”']/g,'').trim();let tx2=tx;if(!tx2||/^(이거|이건|이\s?말|이\s?문장|이거는)$/.test(tx2)){const m=s.match(/(?:로|어로)\s*(?:번역해?\s?줘|뭐라고\s?해?|바꿔\s?줘)?\s*[:：]?\s*(.+)$/);tx2=m?m[1].replace(/["“”']/g,'').trim():s}return{t:'trans',tk,tx:tx2}}
+ if(/(택배|송장|운송장|배송\s?조회|배송\s?어디)/.test(s)){const n=(s.match(/\d[\d-]{8,15}\d/)||[''])[0].replace(/-/g,'');return{t:'parcel',n}}
+ if(/(지원금|보조금|정부\s?지원|복지|수당|바우처|받을\s?수\s?있는\s?(돈|혜택)|청년\s?혜택|에너지\s?바우처)/.test(s))return{t:'benefit',q:c};
+ if(/(운세|사주|궁합|타로|띠\s?운세|별자리|꿈\s?해몽|해몽|mbti|MBTI)/.test(s))return{t:'fortune',s};
+ if(/(환율|달러|엔화|유로|주가|코스피|코스닥|비트코인|금\s?시세|금값|유가|기름값)/.test(s)&&!/(싼|최저가|사고)/.test(s))return{t:'quote',q:c};
  if(/(메일|이메일|문자|카톡|답장|편지|글|보고서|요약|번역|자기소개서|자소서|소개글|문구|사과문|축사|인사말|기획서)/.test(s)&&/(써|작성|만들어|다듬|고쳐|요약|번역|정리)/.test(s))return{t:'write'};
  if(/(일정|약속|스케줄|캘린더|달력|미팅|회의|예약)/.test(s)&&/(등록|추가|잡아|넣어|기록|저장)/.test(s)){const w=parseWhen(s);if(w.hit)return{t:'cal',w,title:calTitle(s)}}
  if(/(오늘|내일|모레|\d{1,2}\s*일|[일월화수목금토]요일)/.test(s)&&/\d{1,2}\s*시/.test(s)&&!/(날씨|가는|맛집)/.test(s)){const w=parseWhen(s);return{t:'cal',w,title:calTitle(s)}}
@@ -144,6 +151,20 @@ function render(raw,it){
  case'train':return bot('기차 예매 화면을 열어 드릴게요.',
    act('🚄','코레일 (KTX·ITX·무궁화)','승차권 예매','https://www.korail.com/')+
    act('🚅','SRT','수서·동탄 출발','https://etk.srail.kr/'),'출발역·날짜는 열린 화면에서 고르고, 결제는 직접 해 주세요.');
+ case'calc':{let v=null;try{const ex=raw.replace(/[×]/g,'*').replace(/[÷]/g,'/').replace(/,/g,'').replace(/[=?\s]/g,'');if(/^[\d+\-*/().%]+$/.test(ex))v=Function('return ('+ex.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)')+')')()}catch(e){}
+   return v===null||!isFinite(v)?'':bot('🧮 '+esc(raw.replace(/[=?]/g,''))+' = <b>'+esc((Math.round(v*1e6)/1e6).toLocaleString('ko-KR'))+'</b>','')}
+ case'trans':{const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];return bot('“'+esc(it.tx)+'”를 '+L+'로 번역해 드릴게요.',
+   act('🔤','파파고에서 번역 보기','발음 듣기·다른 표현까지','https://papago.naver.com/?sk=auto&tk='+it.tk+'&st='+enc(it.tx))+
+   act('🌐','구글 번역','다른 번역과 비교','https://translate.google.com/?sl=auto&tl='+it.tk+'&text='+enc(it.tx)+'&op=translate'))}
+ case'parcel':return bot(it.n?'송장 번호 '+esc(it.n)+' 배송 상황을 찾아 드릴게요.':'택배 조회 화면을 열어 드릴게요. 송장 번호를 같이 말하면 바로 찾아요.',
+   act('📦','네이버에서 배송 조회',it.n?'택배사를 몰라도 번호로 찾아요':'택배사 고르고 번호 넣기','https://search.naver.com/search.naver?query='+enc((it.n?it.n+' ':'')+'택배 조회')));
+ case'benefit':return bot('받을 수 있는 지원금·혜택을 찾는 곳을 열어 드릴게요.',
+   act('🏛️','보조금24 (정부24)','본인 인증하면 내가 받을 수 있는 혜택을 한 번에','https://www.gov.kr/portal/rcvfvrSvc/main')+
+   act('🤝','복지로','복지 서비스 모의 계산·신청','https://www.bokjiro.go.kr/')+
+   act('🔍','네이버에서 찾아보기','“'+it.q+'” 최신 소식','https://search.naver.com/search.naver?query='+enc(it.q)),'본인 인증·신청은 열린 화면에서 직접 해 주세요.');
+ case'fortune':{const s=it.s;let h='/playground/',n='AI 놀이터';if(/사주/.test(s)){h='/ai/saju/';n='AI 사주'}else if(/궁합/.test(s)){h='/ai/gunghap/';n='AI 궁합'}else if(/해몽|꿈/.test(s)){h='/ai/dream/';n='AI 꿈해몽'}else if(/mbti|MBTI/.test(s)){h='/ai/mbti/';n='AI MBTI'}
+   return bot('🔮 재미로 보는 '+esc(n)+'로 안내해 드릴게요.','<a class="as-act" href="'+h+'"><i>🔮</i><span><b>'+esc(n)+'</b><small>AI만렙에서 바로 보기</small></span><em>열기 ›</em></a>','재미로만 봐 주세요.')}
+ case'quote':return bot('“'+esc(it.q)+'” 지금 시세를 보여 드릴게요.',act('📈','네이버에서 지금 시세 보기','실시간에 가까운 시세·그래프','https://search.naver.com/search.naver?query='+enc(it.q)));
  case'video':{const k=it.q;return bot('유튜브에서 “'+esc(k)+'”를 찾아 드릴게요.',act('▶️','유튜브 검색 결과','관련 영상 보기','https://www.youtube.com/results?search_query='+enc(k)))}
  case'cal':{const w=it.w,d=w.d;let gdates,label;
    if(w.hh!==null){const st=new Date(d.getFullYear(),d.getMonth(),d.getDate(),w.hh,w.mm),en=new Date(st.getTime()+3600e3);
@@ -188,13 +209,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
  const it=intent(raw);let out=render(raw,it);
- if(!out)out=it.t==='write'?aiBox(raw,'write'):aiBox(raw,'route');
+ if(!out)out=it.t==='write'?aiBox(raw,'write'):(bot('바로 찾아볼 수 있는 곳이에요.',act('🔍','네이버에서 찾기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw)))+aiBox(raw,'route'));
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
 
 }
 try{const u=new URLSearchParams(location.search).get('q');if(u)run(u)}catch(e){}
 
+/* ---------- 홈 화면 설치 ---------- */
+let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+$('#inst').onclick=async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);log.insertAdjacentHTML('beforeend',bot(ios?'아이폰: 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>를 누르세요.':'브라우저 메뉴(⋮) → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.',''));log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'})};
 /* ---------- 말로 하기 ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#mic');
 if(!SR){mic.title='이 브라우저는 말로 하기를 지원하지 않아요';mic.onclick=()=>{q.placeholder='이 브라우저는 말로 하기를 지원하지 않아요. 글로 입력해 주세요.';q.focus()}}
