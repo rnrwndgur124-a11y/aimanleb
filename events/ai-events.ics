@@ -37,6 +37,21 @@ DESCRIPTION:전 세계 AI 연구자가 모이는 학회. 새 연구 발
 URL:https://neurips.cc/Conferences/2026/Dates
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-07-eb9eadecb2b4ec9db820eab0@aimanleb.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261222
+SUMMARY:[국내] 랭체인 개인 에이전트 해커톤 2026
+LOCATION:온라인·서울(한국 시간 기준)
+DESCRIPTION:랭체인코리아가 여는 해커톤으로 나만의 AI 에
+ 이전트를 만들어 12월 21일 밤 8시까지 내면 돼요. 참가 
+ 자격 제한이 없고\, AIFactory와 루마 두 곳에 모두 신청해
+ 야 해요. 비용: 참가비 안내 없음(상금은 추후 공지). 출
+ 처: 더팀스 행사 안내 https://www.theteams.kr/activities/page/3691
+ 71/lc · 전체 일정 https://aimanleb.com/events/
+URL:https://www.theteams.kr/activities/page/369171/lc
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-12-09-3230323620ecbd94eba6acec@aimanleb.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261209
@@ -107,6 +122,22 @@ DESCRIPTION:애니싱이 AI 앱 만들기 서비스를 접어요. 12월 1
  정 https://aimanleb.com/events/
 URL:https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-
  down-its-ai-app-builder-a-year-after-reaching-100m-valuation/
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-414920ec97b0eab5aceb8f99@aimanleb.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20270108
+SUMMARY:[국내] AI 연구동료 경진대회 「ASK 2027」 참가팀 
+ 모집
+LOCATION:온라인 접수
+DESCRIPTION:AI로 과학 문제를 풀거나 분야별 연구용 AI 에
+ 이전트를 만드는 정부 대회예요. 16팀을 뽑아 상금 총 3\
+ ,200만 원을 주고\, 본선 팀은 슈퍼컴퓨터와 국내 AI 모델
+ 을 써 볼 수 있어요. 비용: 참가비 안내 없음(공식 안내 
+ 확인). 출처: AI타임스 https://www.aitimes.com/news/articleView.htm
+ l?idxno=218306 · 전체 일정 https://aimanleb.com/events/
+URL:https://www.aitimes.com/news/articleView.html?idxno=218306
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-12-4d4f4455434f4e2032303236@aimanleb.com
@@ -330,6 +361,21 @@ URL:https://blog.google/innovation-and-ai/technology/developers-tools/kag
  gle-ai-evaluation-intensive-course-january-2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-02-3230323720414920eb8db0ec@aimanleb.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:[국내] 2027 AI 데이터센터 핵심 인프라 대전망
+LOCATION:서울 여의도 FKI타워 컨퍼런스센터 2층 토파즈홀
+DESCRIPTION:AI 데이터센터에 들어가는 전력·냉각 같은 핵
+ 심 설비의 내년 흐름을 하루 동안 다루는 세미나예요(09
+ :30~17:00). 2월 1일 밤까지 신청할 수 있어요. 비용: 유료(
+ 가격은 신청 페이지 확인). 출처: 이벤터스(세미나허브 
+ 신청 페이지) https://event-us.kr/seminarhub/event/140235 · 전체 
+ 일정 https://aimanleb.com/events/
+URL:https://event-us.kr/seminarhub/event/140235
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-03-414920262042696720446174@aimanleb.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270203
@@ -354,6 +400,22 @@ DESCRIPTION:개발자 대상 AI 컨퍼런스·전시. 사흘 동안 열
  orld 공식 https://aidevworld.com/register/ · 전체 일정 https://aim
  anleb.com/events/
 URL:https://aidevworld.com/register/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-10-576f726c642041492043616e@aimanleb.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270212
+SUMMARY:[해외] World AI Cannes Festival 2027 (WAICF)
+LOCATION:프랑스 칸 팔레 데 페스티벌
+DESCRIPTION:유럽에서 손꼽히는 기업용 AI 축제예요. 영화
+ 제가 열리는 칸의 같은 건물에서 이틀 동안 발표와 전
+ 시가 이어지고\, 지금 등록을 받고 있어요. 비용: 유료(
+ 가격은 공식 페이지 확인). 출처: 솔루시옹 뉘메리크 htt
+ ps://www.solutions-numeriques.com/world-ai-cannes-festival-2027-les-inscr
+ iptions-sont-ouvertes/ · 전체 일정 https://aimanleb.com/events/
+URL:https://www.solutions-numeriques.com/world-ai-cannes-festival-2027-le
+ s-inscriptions-sont-ouvertes/
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-16-414141492d32372028414141@aimanleb.com
@@ -437,6 +499,22 @@ DESCRIPTION:엔비디아 연례 AI 컨퍼런스. 등록은 아직 열리
   https://www.nvidia.com/en-us/gtc/ · 전체 일정 https://aimanleb.com/
  events/
 URL:https://www.nvidia.com/en-us/gtc/
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-13-476f6f676c6520436c6f7564@aimanleb.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270416
+SUMMARY:[해외] Google Cloud Next ’27
+LOCATION:미국 라스베이거스 만달레이 베이 컨벤션센터
+DESCRIPTION:구글 클라우드의 연례 행사로 제미나이·AI 에
+ 이전트 관련 새 소식이 많이 나와요. 1월 28일 전에 등록
+ 하면 할인가로 살 수 있어요. 비용: 유료(1\,099달러\, 1/28
+  전 등록 기준). 출처: 구글 클라우드 블로그 https://cloud.
+ google.com/blog/topics/google-cloud-next/google-cloud-next-27-registratio
+ n-is-open · 전체 일정 https://aimanleb.com/events/
+URL:https://cloud.google.com/blog/topics/google-cloud-next/google-cloud-n
+ ext-27-registration-is-open
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-14-4149204558504f204b4f5245@aimanleb.com

@@ -1232,6 +1232,21 @@ TOOLS = [
 ('midscene', '미드신 (Midscene.js)', 'web-infra-dev (바이트댄스)', '중국', 'Y', 'L', 'https://midscenejs.com', '화면을 보고 말로 웹·안드로이드 앱을 조작·테스트하게 해 주는 오픈소스 UI 자동화 도구예요. 바이트댄스의 웹 인프라 팀이 공개했고, 크롬 확장 프로그램으로도 써 볼 수 있어요.', '버튼 위치가 자주 바뀌는 화면을 자동 테스트할 때', ['phone-agent', 'web-agent', 'automation', 'open-source', 'coding'], '2026-12-08', '', ''),
 ('molmoweb', '몰모웹 2 (MolmoWeb 2)', 'Ai2 (앨런 AI 연구소)', '미국', 'Y', 'L', 'https://allenai.org/blog/molmoweb', '화면 캡처만 보고 웹사이트를 대신 돌아다니는 공개 웹 에이전트 모델이에요. 4B·9B·27B 크기와 학습 데이터·방법까지 모두 공개했어요.', '웹 작업 에이전트를 직접 연구·개발할 때', ['web-agent', 'open-source', 'agent'], '2026-12-08', '', ''),
 ('amazon-ergo', '아마존 에르고 (Amazon Ergo)', 'Amazon', '미국', 'Y', 'L', 'https://www.aboutamazon.com/amazon-ergo', '아마존이 처음 내놓은 공개 가중치(오픈 웨이트) AI 모델이에요. 1.1조 파라미터(한 번에 약 550억 사용) 규모로 코딩과 여러 단계 에이전트 일에 맞췄고, 아마존 베드록에서 바로 쓸 수도 있어요. 라이선스는 아마존 전용이에요.', '회사 서버에 직접 올릴 수 있는 큰 코딩 모델이 필요할 때', ['coding', 'open-source', 'ai-api'], '2026-12-08', '', ''),
+    ('ebs-ai-esop', 'EBS AI이솦 (EBS AI Esop)', 'EBS (한국교육방송공사)', '한국', 'Y', 'Y', 'https://www.ebsai.co.kr/', 'EBS가 2026년 11월 26일 정식으로 연 전 국민 무료 AI 학습 사이트예요. 유아·초등·중고생·학부모·교육자·시니어로 나눈 단계별 강의에, 코딩 실습 안에서 챗GPT·제미나이·클로드·엑사원·솔라 5종을 무료로 써 볼 수 있어요.', '아이와 함께, 또는 혼자서 AI 기초부터 차근차근 배우고 싶을 때', ['smart-learning', 'learn-code', 'study', 'teacher'], '2026-12-11', '', ''),
+    ('harini', '하리니 (영끌 장보기 AI)', '팀리미티드', '한국', 'Y', 'Y', 'https://play.google.com/store/apps/details?id=com.FhTArrLMPEaw.natively', '영수증 앱 「영끌」 안에 들어 있는 장보기 AI 비서로, 2026년 11월 11일에 나왔어요. 내가 산 영수증을 바탕으로 메뉴·레시피를 추천하고, 온·오프라인 가격 비교와 장바구니 담기, 가계부 정리, 다시 살 때 알림까지 해 줘요.', '이번 주 장보기 목록과 어디가 더 싼지 한 번에 알고 싶을 때', ['shopping-ai', 'recipe', 'bookkeeping-ai', 'money-ai'], '2026-12-11', '', ''),
+    ('aigo', '에이아이고 2.0 (AI:GO 2.0)', '래블업 (Lablup)', '한국', 'Y', 'L', 'https://go.backend.ai', '내 컴퓨터 안에서 AI 모델을 돌리는 데스크톱 앱으로, 래블업이 2026년 11월 27일 2.0을 내놨어요. 회원가입 없이 무료로 받아 채팅·이미지 만들기·음성 받아쓰기·문서 번역을 하고, 「Cowork」에게 허락한 폴더의 파일 작업을 맡길 수 있어요.', '회사 문서를 밖으로 보내지 않고 내 PC에서 AI를 쓰고 싶을 때', ['local', 'chat', 'agent', 'transcribe', 'doc-translate'], '2026-12-11', '', ''),
+    ('meta-muse', '메타 뮤즈 (Meta Muse)', 'Meta', '미국', 'L', 'L', 'https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/', '메타 AI 챗봇과 따로 나온 개인 AI 에이전트 앱으로, 2026년 12월 10일 한국에 정식 출시됐어요. 클라우드 가상 컴퓨터에서 쇼핑·여행 예약·메일 보내기를 대신 하고 앱을 닫아도 일을 이어 가며, 결제·메일 발송 전에는 꼭 허락을 받아요.', '최저가 비교나 여행 예약처럼 여러 사이트를 오가는 일을 맡기고 싶을 때', ['agent', 'web-agent', 'shopping-ai', 'travel'], '2026-12-11', '', '무료 요금제가 있고, 국내 유료는 파워 월 2만9000원·맥시멈 월 14만9000원(국민일보 12/10 보도). 11번가·무신사·요기요·쏘카 등 국내 서비스와 연동돼요.'),
+    ('claude-duet', '클로드 듀엣 (Claude Duet)', 'Anthropic', '미국', 'N', 'L', 'https://claude.com/blog/claude-duet', '앤트로픽이 클로드와 따로 낸 업무용 AI 에이전트 앱으로, 2026년 12월 10일 시범(리서치 프리뷰) 딱지를 떼고 한국 등 150여 개 나라에 열렸어요. 연결한 메일·캘린더를 먼저 살펴 아침 브리핑을 보내고, 자기 가상 컴퓨터와 브라우저로 일을 대신 처리해요.', '매일 아침 메일·일정을 정리해 줄 업무 비서가 필요할 때', ['agent', 'email', 'schedule', 'inbox'], '2026-12-11', '', 'Pro·Max·Ultra·Team 유료 요금제에서 써요(무료 요금제 없음). 사용량은 기존 클로드 한도를 같이 써요.'),
+    ('testsprite', '테스트스프라이트 (TestSprite)', 'TestSprite', '미국', 'L', '', 'https://www.testsprite.com', 'AI가 실제 사용자처럼 내 앱을 돌아다니며 테스트를 만들고 돌려 주는 자동 테스트 도구예요. MCP 서버로 클로드 코드·커서 같은 AI 코딩 도구에 붙여 한 줄 명령으로 테스트를 시작할 수 있어요.', 'AI로 만든 앱이 제대로 돌아가는지 자동으로 점검하고 싶을 때', ['coding', 'code-review', 'agent'], '2026-12-11', '', '무료 요금제는 매달 150크레딧(카드 등록 없음). 유료는 Starter 월 19달러부터.'),
+    ('hermes-agent', '헤르메스 에이전트 (Hermes Agent)', 'Nous Research', '미국', 'Y', 'L', 'https://hermes-agent.nousresearch.com', '노스 리서치가 만든 오픈소스(MIT) AI 에이전트로, 쓰면 쓸수록 스스로 스킬을 만들고 고치며 나를 기억해요. 터미널·데스크톱 앱(맥·윈도우·리눅스)·웹으로 쓸 수 있고, 내가 연결한 AI 모델로 돌아가요.', '오래 같이 일하며 내 방식을 배워 가는 개인 에이전트를 직접 두고 싶을 때', ['agent', 'open-source', 'automation', 'coding'], '2026-12-11', '', '프로그램은 무료. 24시간 돌아가는 Hermes Cloud는 유료예요. 연결한 모델의 API 요금은 따로 들어요.'),
+    ('magicpath', '매직패스 (MagicPath)', 'MagicPath', '미국', 'L', '', 'https://www.magicpath.ai', '사람과 AI 에이전트가 한 캔버스에서 같이 화면을 디자인하는 AI 디자인 도구예요. 만든 화면은 리액트 컴포넌트로 코드에 바로 넣을 수 있고, 피그마 파일도 가져올 수 있어요.', '앱·웹 화면 시안을 말로 빠르게 여러 개 뽑아 보고 싶을 때', ['ui-design', 'design', 'web-app'], '2026-12-11', '', '무료는 하루 20크레딧(월 최대 120). 유료 Builder 월 10달러(연간 결제 시 7달러)부터.'),
+    ('whalesync', '웨일싱크 (Whalesync)', 'Whalesync', '해외', 'L', '', 'https://www.whalesync.com', '에어테이블·노션·웹플로우·수파베이스 같은 앱의 데이터를 실시간 양방향으로 맞춰 주는 동기화 도구예요. 클로드·챗GPT 같은 AI 에이전트가 짠 자동화(Workflows)를 웨일싱크가 대신 돌려 줘요.', '노션과 웹사이트 데이터를 손으로 옮기지 않고 늘 똑같이 맞추고 싶을 때', ['automation', 'excel', 'agent-builder'], '2026-12-11', '', 'Workflows는 무료(월 1,000크레딧·워크플로 2개). Sync·Live Export는 7일 무료 체험 뒤 월 20달러부터.'),
+    ('gemini-3-5-transcribe', '제미나이 3.5 트랜스크라이브 (Gemini 3.5 Transcribe)', 'Google DeepMind', '미국', 'L', 'L', 'https://blog.google/intl/ko-kr/company-news/technology/gemini-3-5-transcribe-kr/', '구글이 만든 음성→글자 받아쓰기 전용 AI 모델로, 85개 넘는 언어를 알아서 알아듣고 한국어(ko-KR)도 지원해요. "음·어" 같은 군말을 빼고 문장을 다듬어 주며, 화자 구분과 단어별 시간 표시, 실시간 받아쓰기도 돼요.', '회의·인터뷰 녹음을 깔끔한 글로 바꾸는 기능을 내 서비스에 넣고 싶을 때', ['transcribe', 'ai-api', 'meeting'], '2026-12-11', '', 'Gemini API 무료 등급에서 써 볼 수 있고, 유료는 분당 요금이에요. 일반 사용자용은 맥 제미나이 앱(영어)부터 들어갔어요.'),
+    ('yogurt', '요거트 (Yogurt)', 'Frigade', '미국', 'Y', '', 'https://github.com/FrigadeHQ/yogurt', '회의 봇을 부르지 않고 내 컴퓨터에서 회의 내용을 기록해 주는 오픈소스(MIT) AI 회의록 앱이에요. 맥·윈도우·리눅스에서 무료로 쓸 수 있어요.', '회의에 봇을 들이기 싫은데 회의록은 남기고 싶을 때', ['meeting', 'ai-recorder', 'open-source', 'notes'], '2026-12-11', '', ''),
+    ('canva-cora', '캔바 코라 (Canva Cora)', 'Canva', '호주', 'L', 'L', 'https://www.canva.com', '캔바가 2026년 12월 8일 내놓은 새 AI 디자인 에이전트로, 기존 캔바 AI 도우미를 대신해요. 대충 말한 아이디어로 포스터·웹사이트·발표 자료·표·차트를 만들고 고쳐 주며, 무료·유료 사용자 모두에게 차례로 열리고 있어요.', '발표 자료나 포스터를 말 몇 마디로 통째로 맡기고 싶을 때', ['design', 'ppt', 'image', 'agent'], '2026-12-11', '', ''),
+    ('hyperframes', '하이퍼프레임즈 (HyperFrames)', 'HeyGen', '미국', 'Y', '', 'https://github.com/heygen-com/hyperframes', '헤이젠이 공개한 오픈소스(Apache 2.0) AI 영상 편집 도구로, 영상을 웹페이지(HTML)처럼 써서 MP4로 뽑아 줘요. 클로드 코드·코덱스에 스킬로 붙이거나 무료 Studio 앱으로 영상을 만들고 고칠 수 있어요.', 'AI 코딩 도구에게 말로 시켜서 홍보 영상·자막 영상을 만들고 싶을 때', ['video', 'video-edit', 'open-source', 'coding'], '2026-12-11', '', 'Node.js 22.19 이상과 FFmpeg가 필요해요.'),
+    ('lenz', '렌즈 (Lenz)', 'Lenz', '해외', 'L', '', 'https://lenz.io', '챗GPT·클로드로 쓴 글 속 숫자·날짜·인용을 따로 찾아 사실인지 확인해 주는 AI 팩트체크 도구예요. 문장마다 맞는지와 확신 정도, 이유를 보여 주고, 공개된 근거가 없으면 지어내지 않고 「공개 기록 없음」이라고 알려 줘요.', 'AI가 써 준 보고서·블로그 글의 숫자와 출처가 맞는지 확인하고 싶을 때', ['research', 'writing', 'browser-ext'], '2026-12-11', '', '챗GPT·클로드·구글 문서·크롬에서 쓰고 API·MCP도 있어요. 2026년 12월 31일까지 lenz.io/ph로 가입하면 Lenz Plus 첫 달 무료(제품 헌트 출시 안내).'),
+    ('earshot', '이어샷 (Earshot Live Transcription)', 'Brian Kemler', '해외', 'Y', '', 'https://apps.apple.com/app/id6768166317', '아이폰에서 말소리를 실시간 글자로 바꿔 주는 무료 받아쓰기 앱이에요. 모든 처리가 기기 안에서 돼서 처음 음성 모델(약 244MB)만 받으면 되고, 가입·광고가 없어요.', '강의나 대화를 인터넷 없이 바로 글자로 보고 싶을 때', ['transcribe', 'live-translate'], '2026-12-11', '', ''),
 ]
 
 # 할 일: slug -> (이름, 묶음, 아이콘, 사람들이 치는 말, 우리 활용법 주소)
@@ -1389,11 +1404,12 @@ TASKS = {
     'phone-agent': ('휴대폰을 대신 조작하는 AI 에이전트', '업무', '🤳', '폰 자동화 AI 앱 대신 눌러주는 AI 안드로이드 자동화 아이폰 자동화 모바일 에이전트 앱 테스트 자동화', ''),
     'agent-eval': ('AI 에이전트 테스트·추적 도구', '코딩', '🧪', 'AI 에이전트 테스트 LLM 관측 에이전트 로그 추적 평가 도구 AI 모니터링', ''),
     'web-agent': ('웹사이트를 대신 눌러 주는 AI 에이전트', '업무', '🧭', '웹 에이전트 브라우저 자동화 AI 웹 자동 조작 클릭 대신 해주는 AI 오픈소스 웹 에이전트', ''),
+    'personal-agent': ('일 대신 해 주는 AI 비서 앱', '업무', '🤵', 'AI 비서 앱 일 대신 해주는 AI 개인 AI 에이전트 예약 대신 AI 쇼핑 대신 AI 메일 정리 비서', ''),
+    'ai-course': ('AI 무료로 배우는 곳', '공부·검색', '🏫', 'AI 무료 강의 AI 교육 사이트 AI 배우기 코딩 무료 강의 AI 기초 공부', ''),
+    'app-test': ('앱·웹 자동 테스트 AI', '코딩', '🐞', '앱 테스트 자동화 AI QA 자동 테스트 웹 테스트 AI 버그 찾는 AI E2E 테스트', ''),
     'gpu-cloud': ('AI 모델 돌리는 GPU 클라우드', '코딩', '🔥', 'GPU 클라우드 GPU 빌리기 GPU 임대 AI 서버 렌탈 모델 서빙 서버리스 GPU', ''),
 }
-# 12/9 회장님 「멈추고 통과하게끔해」: 애드센스 심사 중에는 새 AI를 사이트에 내보내지 않는다(이 날짜 뒤 추가분은 빌드에서 제외). 승인되면 이 두 줄을 지운다.
-ADSENSE_FREEZE = '2026-12-09'
-TOOLS = [t for t in TOOLS if not (len(t) > 10 and isinstance(t[10], str) and t[10] > ADSENSE_FREEZE)]
+# 12/11 회장님: 애드센스 신청 취소 → 새 AI 추가 다시 허용(12/9 추가 멈춤 해제).
 
 GROUPS = ['글쓰기·대화', '공부·검색', '이미지·디자인', '영상', '목소리·음악', '업무', '코딩', '한국 AI']
 
@@ -1502,6 +1518,12 @@ for _k, _sl in EXTRA_TASKS.items():
             _ix[_s][9].append(_k)
 
 EXTRA_TASKS.update({'fashion-ai': ['acloset', 'fior', 'stylemeter', 'fashion-ai-feedback', 'musinsa-ai', 'ably-ai', 'zigzag-ai'], 'card-scan': ['remember', 'camcard', 'visty', 'meishibox'], 'journal-ai': ['dapda', 'curlog', 'mello', 'remind-cookie', 'ai-journal-empathy', 'journalcircle'], 'pet-ai': ['intopet', 'dodaccare', 'ttcare', 'yopet', 'petnuri', 'ai-petdoctor', 'petify-ai'], 'plant-ai': ['plantai-glority', 'plantin-ai', 'plant-app-origins', 'plantgo', 'plant-groot']})
+for _k, _sl in EXTRA_TASKS.items():
+    for _s in _sl:
+        if _s in _ix and _k not in _ix[_s][9]:
+            _ix[_s][9].append(_k)
+
+EXTRA_TASKS.update({'personal-agent': ['meta-muse', 'claude-duet', 'pickle', 'chatgpt-dots', 'manus', 'hermes-agent', 'lindy', 'kanana-space'], 'ai-course': ['ebs-ai-esop', 'elice', 'codeit', 'inflearn-agent', 'coursera', 'codecademy'], 'app-test': ['testsprite', 'midscene', 'qodo', 'testmu-rook', 'mobilerun']})
 for _k, _sl in EXTRA_TASKS.items():
     for _s in _sl:
         if _s in _ix and _k not in _ix[_s][9]:
