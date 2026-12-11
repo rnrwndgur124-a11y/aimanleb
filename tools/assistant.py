@@ -235,7 +235,7 @@ async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)r
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
   used(1);quota();const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
   const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
-  box.innerHTML='<div class="as-ans">'+esc(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
+  box.innerHTML='<div class="as-ans">'+esc(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+'<p class="as-note">📬 <a href="https://maily.so/aimanleb" target="_blank" rel="noopener">매주 AI 소식 3줄, 무료로 메일 받기</a> · <a href="/plus/">하루 100번 쓰기</a></p>'+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
  box.scrollIntoView({behavior:'smooth',block:'nearest'})}
 /* ---------- 실행 ---------- */
@@ -286,7 +286,8 @@ function runCard(c,txt){
  if(aid)fillAI(aid,c.p+(txt?' '+txt:''),c.s);
  try{const k='am_card_use';const o=store(k)||{};o[c.t]=(o[c.t]||0)+1;store(k,o)}catch(e){}
  log.scrollIntoView({behavior:'smooth',block:'start'})}
-function startCard(c){
+function ev(e){try{fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ev:e}),keepalive:true}).catch(()=>{})}catch(x){}}
+function startCard(c){ev('card:'+CARDS.indexOf(c));
  if(!c.ex){runCard(c,'');return}
  pend=c;q.dataset.ph=q.dataset.ph||q.placeholder;q.placeholder='예: '+c.ex;q.value='';
  log.innerHTML='<div class="as-bot" style="position:relative;padding-left:64px;min-height:56px"><span style="position:absolute;left:12px;top:12px;width:42px;height:42px;background:url(/assets/manleb-bot.svg) center/contain no-repeat"></span><p class="as-say">'+esc(c.i+' '+c.t)+'</p><p class="as-note">위 입력창에 알려 주세요. 예: <b>'+esc(c.ex)+'</b> <button type="button" class="as-ex1" style="border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:3px 10px;cursor:pointer">예시로 해 보기</button></p></div>';
@@ -540,3 +541,50 @@ _hh = re.sub(r'<!--OWN-->.*?<!--/OWN-->', '<!--OWN-->' + _RCSS + _ROLE + _VID + 
 _hh = _hh.replace('<!--ASST-->', '<!--ASST--><style>#as-f input#as-q{font-size:20px!important;padding:18px 18px!important;border-width:3px!important;min-height:64px}#as-f #as-go,#as-f #as-mic{min-height:64px;font-size:19px!important}.asst .as-bub{font-size:19px}@media(max-width:560px){#as-f input#as-q{font-size:18px!important}}</style>', 1)
 open('index.html', 'w', encoding='utf-8').write(_hh)
 print('home roles+videos', len(_roles), len(_svm.VIDEOS))
+
+# ===== 12/12 측정: 클라우드플레어 웹 분석(쿠키 없음) 전 페이지 + 결제 단계 이용 수 =====
+CFWA = "<!--CFWA--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"9de4320bcaa4492886ebc192f36cdadf\"}'></script><!--/CFWA-->"
+EVJS = "<script>try{fetch('https://aimanleb-ai.rnrwndgur124.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ev:'%s'}),keepalive:true}).catch(function(){})}catch(e){}</script>"
+for _pth, _e in [('plus/index.html', 'plus'), ('plus/cart/index.html', 'cart'), ('plus/order/index.html', 'order')]:
+    _x = open(_pth, encoding='utf-8').read()
+    _x = re.sub(r'<!--EV-->.*?</script>', '', _x, flags=re.S)
+    if True:
+        _x = _x.replace('</body>', '<!--EV-->' + EVJS % _e + '</body>', 1); open(_pth, 'w', encoding='utf-8').write(_x)
+
+# ===== /start/ 유튜브에서 온 사람 첫 화면 =====
+_sh = ('<style>.st{max-width:820px;margin:0 auto}.st h1{font-size:30px;line-height:1.35;margin:12px 0 6px}.st .lead{font-size:17px;color:var(--sub);line-height:1.7}'
+       '.st .step{border:1px solid var(--ln);background:var(--card);border-radius:18px;padding:18px;margin:14px 0}.st .step h2{margin:0 0 6px;font-size:21px}.st .num{display:inline-block;background:#f5b301;color:#111;border-radius:99px;width:30px;height:30px;text-align:center;line-height:30px;font-weight:900;margin-right:8px}'
+       '.st .go{display:inline-block;background:#f5b301!important;color:#111!important;font-weight:800;border-radius:14px;padding:12px 18px;text-decoration:none;margin-top:6px}.st .chips a{display:inline-block;border:1px solid var(--ln);border-radius:99px;padding:8px 13px;margin:4px 4px 0 0;text-decoration:none;color:var(--tx);font-weight:700;font-size:14px}</style>')
+_sb = (_sh + '<section class="st"><p class="crumb"><a href="/">홈</a> › 시작하기</p>'
+       '<h1>영상에서 본 것처럼,<br>나도 AI로 일을 줄여 보세요</h1>'
+       '<p class="lead">혼자서 AI로 성과를 낸 사람들의 공통점은 「매일 하는 일 하나를 AI에 맡긴 것」에서 시작했다는 점이에요. 아래 3단계를 5분이면 해 볼 수 있어요. 가입 없이 무료예요.</p>'
+       '<div class="step"><h2><span class="num">1</span>AI 비서에게 지금 한 가지 맡겨 보기</h2><p>말로 하거나 입력하면 바로 답해 줘요. 오늘 무료 10번.</p>'
+       + HOMEBOX + '</div>'
+       '<div class="step"><h2><span class="num">2</span>내 직업에 맞는 AI 고르기</h2><p>직업을 고르면 그 일에 많이 쓰는 AI를 할 일별로 보여 줘요.</p><div class="chips">'
+       + ''.join('<a href="%s">%s %s</a>' % r for r in _roles[:12]) + '</div><a class="go" href="/for/">직업 전체 보기 ›</a></div>'
+       '<div class="step"><h2><span class="num">3</span>성공한 사람들이 실제로 쓴 방법 보기</h2><p>영상 속 사례를 기사·본인 발표로 다시 확인해 글로 정리했어요.</p>'
+       '<div class="amvid">' + ''.join('<figure><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>%s</figcaption></figure>' % (v, E(t), E(t)) for v, t in _svm.VIDEOS[:2])
+       + '</div><a class="go" href="/success/">성공 사례 글 보기 ›</a></div>'
+       '<div class="step"><h2>📬 매주 AI 소식 3줄, 무료로 받기</h2><p>새로 나온 AI와 돈 되는 활용법만 골라 매주 한 번 보내 드려요.</p><a class="go" href="https://maily.so/aimanleb" target="_blank" rel="noopener">무료 구독하기 ›</a> <a class="go" href="/free/" style="background:var(--bg2)!important;color:var(--tx)!important">무료 AI 모음 ›</a></div>'
+       '</section>' + EVJS % 'start')
+_page('start/', '시작하기 — 영상 보고 왔다면 여기서부터', _RCSS + _sb)
+# /start/는 검색 노출 안 함(_page가 noindex). 전 페이지 측정 코드
+nw = 0
+for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
+    if f.startswith(('.git', 'node_modules')):
+        continue
+    try:
+        x = open(f, encoding='utf-8').read()
+    except Exception:
+        continue
+    y = re.sub(r'<!--CFWA-->.*?<!--/CFWA-->', '', x, flags=re.S)
+    if '</body>' in y:
+        y = y.replace('</body>', CFWA + '</body>', 1)
+    if y != x:
+        open(f, 'w', encoding='utf-8').write(y); nw += 1
+print('cf web analytics', nw)
+# 개인정보처리방침 3항에 한 줄
+_pv = open('privacy/index.html', encoding='utf-8').read()
+if 'cloudflareinsights' not in _pv.split('<h2>3. 방문 통계</h2>')[-1][:3000]:
+    _pv = _pv.replace('<h2>4. 공개 채팅</h2>', '<p>페이지별 방문 수와 유입 경로를 보기 위해 클라우드플레어 웹 분석(Cloudflare Web Analytics)을 써요. 쿠키를 쓰지 않고 개인을 구별하지 않아요. AI 비서의 할 일 카드·결제 단계를 누른 횟수는 날짜별 숫자로만 세요.</p><h2>4. 공개 채팅</h2>', 1)
+    open('privacy/index.html', 'w', encoding='utf-8').write(_pv)

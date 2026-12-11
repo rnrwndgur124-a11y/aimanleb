@@ -904,6 +904,8 @@ html.amdk .sr .kd{background:#1b1f2b!important;color:#ffb547!important}
 html.amdk .sr p{color:#eef0f4!important}
 html.amdk .sr mark{background:#1b1f2b!important}
 html.amdk .amc input,html.amdk .amc select{border-color:rgba(255,255,255,.12)!important}
+html.amdk .st .num{color:#eef0f4!important}
+html.amdk .st .go{color:#eef0f4!important}
 html.amdk .exg a{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important;color:#eef0f4!important}
 html.amdk .exg a:hover{border-color:rgba(255,181,71,.45)!important}
 html.amdk .qz2{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}
