@@ -444,9 +444,12 @@ open('refund/index.html', 'w', encoding='utf-8').write(rh + '<main><div class="w
 print('refund ok')
 
 # ===== 12/12 사업자정보 하단 + 만렙 플러스 구매 흐름(장바구니 → 주문서 → 토스 테스트 결제창) =====
-BIZ = ('<!--BIZ--><p class="bizinfo" style="font-size:12px;line-height:1.7;opacity:.85">상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>'
+BIZ = ('<!--BIZ--><p class="bizinfo" style="font-size:10px;line-height:1.5;opacity:.55;margin:4px 0">상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>'
        '주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호 · 전화 010-6296-3783 · 이메일 rnrwndgur124@naver.com · '
        '<a href="/refund/">환불 규정</a> · <a href="/terms/">이용약관</a></p><!--/BIZ-->')
+# 12/12 회장님: 주소·전화는 법상 꼭 필요한 곳(첫 화면·결제·환불·약관)에만. 나머지 페이지는 짧게.
+BIZS = ('<!--BIZ--><p class="bizinfo" style="font-size:10px;line-height:1.5;opacity:.55;margin:4px 0">상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083 · 이메일 rnrwndgur124@naver.com · '
+        '<a href="/refund/">환불 규정·판매자 정보</a> · <a href="/terms/">이용약관</a></p><!--/BIZ-->')
 nb = 0
 for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
     if f.startswith(('.git', 'node_modules')):
@@ -456,8 +459,9 @@ for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
     except Exception:
         continue
     y = re.sub(r'<!--BIZ-->.*?<!--/BIZ-->', '', x, flags=re.S)
+    _full = f in ('index.html',) or f.startswith(('plus/', 'refund/'))
     if '<p>© 2026 AI만렙. All rights reserved.</p>' in y:
-        y = y.replace('<p>© 2026 AI만렙. All rights reserved.</p>', BIZ + '<p>© 2026 AI만렙. All rights reserved.</p>', 1)
+        y = y.replace('<p>© 2026 AI만렙. All rights reserved.</p>', (BIZ if _full else BIZS) + '<p>© 2026 AI만렙. All rights reserved.</p>', 1)
     if y != x:
         open(f, 'w', encoding='utf-8').write(y); nb += 1
 print('bizinfo', nb)
@@ -471,7 +475,7 @@ def _page(path, title, body, extra_head=''):
     hh = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://aimanleb.com/' + path + '">', hh, count=1)
     hh = hh.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">', 1).replace('</head>', extra_head + '</head>', 1)
     os.makedirs(path, exist_ok=True)
-    open(path + 'index.html', 'w', encoding='utf-8').write(hh + '<main><div class="wrap">' + body + '</div>' + FOOT2)
+    open(path + 'index.html', 'w', encoding='utf-8').write(hh + '<main><div class="wrap">' + body + '</div>' + (FOOT2 if path.startswith('plus/') else re.sub(r'<!--BIZ-->.*?<!--/BIZ-->', BIZS, FOOT2, flags=re.S)))
 SHOPCSS = '''<style>.shop{max-width:720px;margin:0 auto}.shop h1{font-size:26px;margin:10px 0}.sbox{border:1px solid var(--ln);background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
 .sitem{display:flex;gap:14px;align-items:center}.sitem img{width:72px;height:72px;border-radius:14px;background:#2a2410;padding:6px;flex:none}.sitem b{font-size:17px;display:block}.sitem small{color:var(--sub)}
 .srow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln)}.srow:last-child{border:0}.stot{font-size:22px;font-weight:900}
