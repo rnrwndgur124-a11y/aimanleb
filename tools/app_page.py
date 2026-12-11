@@ -105,7 +105,7 @@ _db = ['<h1>AI 기기 총정리 — 안경 · 시계 · 반지 · 녹음기</h1>
        '<p><a class="btn" href="/app/#dev">📱 앱에서 보기 · 토론방에서 물어보기</a></p>',
        '<p class="small" style="color:#888;font-size:12px">' + E(_CPN) + '</p>',
        '<table><tr><th>기기</th><th>가격(발표 기준)</th></tr>' + ''.join('<tr><td><a href="#%s">%s</a><br><span class="small" style="color:#888">%s · %s</span></td><td>%s</td></tr>' % (d['k'], E(d['n']), E(d['c']), E(d['ai'].split(' (')[0]), E((d['p'] or '공식 사이트 확인').split(' (')[0])) for d in _DEV) + '</table>']
-for _c in ['AI 안경', 'AI 시계', 'AI 반지', 'AI 이어폰', 'AI 녹음기', 'XR 헤드셋']:
+for _c in list(dict.fromkeys(d['c'] for d in _DEV)):  # 12/11: 데이터에 있는 분류 전부(전엔 일부 분류가 빠져 6개 기기가 안 보였음)
     _L = [d for d in _DEV if d['c'] == _c]
     if not _L:
         continue
