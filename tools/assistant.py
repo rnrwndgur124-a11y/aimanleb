@@ -624,3 +624,48 @@ for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
     if LINK in x and PL not in x:
         open(f, 'w', encoding='utf-8').write(x.replace(LINK, LINK + PL, 1)); npl += 1
 print('plus bar + menu', npl)
+
+# ===== 12/12 회장님: AI 비서를 피클처럼 '그 창 안에서' 바로 쓰기 (페이지 이동 없이 전체 화면 창) =====
+ASPANEL = r'''<!--ASPANEL--><style>
+#am-asp{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#0f0f14;transform:translateY(100%);transition:transform .28s ease}
+#am-asp.on{display:flex}#am-asp.up{transform:none}
+#am-asp .asp-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a2a33;color:#fff;font-size:18px;font-weight:800}
+#am-asp .asp-h span{flex:1}
+#am-asp .asp-x{border:0;background:#2a2a33;color:#fff;font-size:20px;width:44px;height:44px;border-radius:14px;cursor:pointer}
+#am-asp iframe{flex:1;width:100%;border:0;background:#0f0f14}
+@media (prefers-reduced-motion:reduce){#am-asp{transition:none}}
+</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><span>🤖 만렙이 · AI 비서</span><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
+<script>(function(){var P=document.getElementById('am-asp');if(!P)return;var F=null,open=false;
+function show(q){if(!F){F=document.createElement('iframe');F.title='AI 비서';F.allow='microphone';P.appendChild(F);}
+var u='/assistant/?w=1'+(q?'&q='+encodeURIComponent(q):'');if(!F.src||q)F.src=u;
+P.classList.add('on');requestAnimationFrame(function(){P.classList.add('up')});document.documentElement.style.overflow='hidden';
+if(!open){open=true;try{history.pushState({asp:1},'')}catch(e){}}}
+function hide(back){P.classList.remove('up');setTimeout(function(){P.classList.remove('on')},280);document.documentElement.style.overflow='';
+if(open){open=false;if(back)try{history.back()}catch(e){}}}
+P.querySelector('.asp-x').addEventListener('click',function(){hide(true)});
+window.addEventListener('popstate',function(){if(open){open=false;hide(false)}});
+window.amAsk=show;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="/assistant/"],a[href="https://aimanleb.com/assistant/"]');
+if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();show();},true);})();</script><!--/ASPANEL-->'''
+EMBED = r'''<!--ASEMBED--><script>if(/[?&]w=1/.test(location.search))document.documentElement.classList.add('as-w');</script>
+<style>html.as-w header,html.as-w footer,html.as-w .crumb,html.as-w .am-fab,html.as-w .amplus,html.as-w #am-asp,html.as-w .amtop,html.as-w .amtab{display:none!important}
+html.as-w.amapp body{padding-top:0!important;padding-bottom:0!important}
+html.as-w body{padding-bottom:0}html.as-w main .wrap{padding-top:6px}html.as-w .asst h1{font-size:22px}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){var m=location.search.match(/[?&]q=([^&]+)/);if(!m)return;var q=document.getElementById('as-q');if(!q)return;q.value=decodeURIComponent(m[1]);var g=document.getElementById('as-go');if(g)setTimeout(function(){g.click()},150);});</script><!--/ASEMBED-->'''
+na = 0
+for f in glob.glob('**/*.html', recursive=True):
+    if f.startswith(('.git', 'node_modules')):
+        continue
+    try:
+        x = open(f, encoding='utf-8').read()
+    except Exception:
+        continue
+    y = re.sub(r'<!--ASPANEL-->.*?<!--/ASPANEL-->', '', x, flags=re.S)
+    y = re.sub(r'<!--ASEMBED-->.*?<!--/ASEMBED-->', '', y, flags=re.S)
+    if f == 'assistant/index.html':
+        y = y.replace('</head>', EMBED + '</head>', 1)
+    elif '</body>' in y and 'href="/assistant/"' in y:
+        y = y.replace('</body>', ASPANEL + '</body>', 1)
+    if y != x:
+        open(f, 'w', encoding='utf-8').write(y); na += 1
+print('ai panel', na)

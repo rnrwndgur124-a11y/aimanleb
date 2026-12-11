@@ -553,4 +553,24 @@ const [A,D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-da
 const me=D.ref(db,'online/'+uid);D.onDisconnect(me).remove();const w=()=>D.set(me,{t:D.serverTimestamp(),p:location.pathname}).catch(()=>{});w();setInterval(w,2e4);
 const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);D.set(D.ref(db,'visits/'+day+'/'+uid),true).catch(()=>{});D.set(D.ref(db,'uniq/'+uid),true).catch(()=>{});try{if(!sessionStorage.getItem('am_rf')){sessionStorage.setItem('am_rf','1');let h='';try{h=new URL(document.referrer).hostname}catch(e){}const us=new URLSearchParams(location.search).get('utm_source')||'';if(h!==location.hostname||us){const s=/^(youtube|yt)/i.test(us)?'youtube':!h?'direct':/naver\./.test(h)?'naver':/(^|\.)google\./.test(h)?'google':/(daum\.net|kakao)/.test(h)?'daum':/bing\.com$/.test(h)?'bing':/(youtube\.com|youtu\.be)$/.test(h)?'youtube':/(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google|copilot\.microsoft)/.test(h)?'ai':/(facebook|instagram|threads|x\.com|t\.co|twitter|dcinside|clien|gpters|tistory|blog)/.test(h)?'social':'other';D.set(D.ref(db,'refs/'+day+'/'+s+'/'+uid),true).catch(()=>{})}}}catch(e){}
 const sendV=d=>D.push(D.ref(db,'vsv'),{t:d.t,w:d.w,n:d.n,m:d.m,b:d.b,d:D.serverTimestamp()}).catch(()=>{});(window.__vsq||[]).forEach(sendV);window.__vsq=null;addEventListener('vsvote',e=>sendV(e.detail));}catch(e){}</script>
-<script src="/assets/am.js?v=32" defer></script><!--FAB--><a href="/assistant/" class="am-fab" aria-label="AI 비서 만렙이에게 물어보기" style="position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px;background:#f5b301!important;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px"><img src="/assets/manleb-bot.svg" alt="" width="36" height="36" style="width:36px;height:36px">AI 비서</a><!--/FAB--><!--CFWA--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9de4320bcaa4492886ebc192f36cdadf"}'></script><!--/CFWA--></body></html>
+<script src="/assets/am.js?v=32" defer></script><!--FAB--><a href="/assistant/" class="am-fab" aria-label="AI 비서 만렙이에게 물어보기" style="position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px;background:#f5b301!important;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px"><img src="/assets/manleb-bot.svg" alt="" width="36" height="36" style="width:36px;height:36px">AI 비서</a><!--/FAB--><!--CFWA--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9de4320bcaa4492886ebc192f36cdadf"}'></script><!--/CFWA--><!--ASPANEL--><style>
+#am-asp{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#0f0f14;transform:translateY(100%);transition:transform .28s ease}
+#am-asp.on{display:flex}#am-asp.up{transform:none}
+#am-asp .asp-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a2a33;color:#fff;font-size:18px;font-weight:800}
+#am-asp .asp-h span{flex:1}
+#am-asp .asp-x{border:0;background:#2a2a33;color:#fff;font-size:20px;width:44px;height:44px;border-radius:14px;cursor:pointer}
+#am-asp iframe{flex:1;width:100%;border:0;background:#0f0f14}
+@media (prefers-reduced-motion:reduce){#am-asp{transition:none}}
+</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><span>🤖 만렙이 · AI 비서</span><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
+<script>(function(){var P=document.getElementById('am-asp');if(!P)return;var F=null,open=false;
+function show(q){if(!F){F=document.createElement('iframe');F.title='AI 비서';F.allow='microphone';P.appendChild(F);}
+var u='/assistant/?w=1'+(q?'&q='+encodeURIComponent(q):'');if(!F.src||q)F.src=u;
+P.classList.add('on');requestAnimationFrame(function(){P.classList.add('up')});document.documentElement.style.overflow='hidden';
+if(!open){open=true;try{history.pushState({asp:1},'')}catch(e){}}}
+function hide(back){P.classList.remove('up');setTimeout(function(){P.classList.remove('on')},280);document.documentElement.style.overflow='';
+if(open){open=false;if(back)try{history.back()}catch(e){}}}
+P.querySelector('.asp-x').addEventListener('click',function(){hide(true)});
+window.addEventListener('popstate',function(){if(open){open=false;hide(false)}});
+window.amAsk=show;
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="/assistant/"],a[href="https://aimanleb.com/assistant/"]');
+if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();show();},true);})();</script><!--/ASPANEL--></body></html>
