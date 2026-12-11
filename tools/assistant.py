@@ -122,7 +122,7 @@ function intent(raw){
 
 /* ---------- 카드 ---------- */
 function act(icon,title,sub,href,btn){return '<a class="as-act" href="'+esc(href)+'" target="_blank" rel="noopener nofollow"><i>'+icon+'</i><span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span><em>'+(btn||'열기 ›')+'</em></a>'}
-function bot(say,inner,note){return '<div class="as-bot"><p class="as-say">'+say+'</p>'+(inner?'<div class="as-acts">'+inner+'</div>':'')+(note?'<p class="as-note">'+note+'</p>':'')+'</div>'}
+function bot(say,inner,note){return '<div class="as-bot">'+(say?'<p class="as-say">'+say+'</p>':'')+(inner?'<div class="as-acts">'+inner+'</div>':'')+(note?'<p class="as-note">'+note+'</p>':'')+'</div>'}
 const DECIDE='주문·예약·결제는 열린 화면에서 직접 눌러 주세요.';
 function render(raw,it){
  switch(it.t){
@@ -198,12 +198,26 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ai]'
  }catch(err){b.disabled=false;b.querySelector('em').textContent='다시 ›';const m=document.createElement('p');m.className='as-note';m.textContent='잘 안 됐어요: '+(err&&err.message?err.message:'로그인 창이 닫혔거나 팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.');box.appendChild(m)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.parentNode.querySelector('.as-ans');if(!t)return;try{navigator.clipboard.writeText(t.innerText);b.querySelector('b').textContent='복사됨 ✓'}catch(x){}});
 
+/* ---------- AI 바로 답 (AI만렙 서버) ---------- */
+const AIURL='https://aimanleb-ai.rnrwndgur124.workers.dev/';
+function aiSlot(id){return '<div class="as-bot" id="'+id+'"><p class="as-say">🤖 답을 쓰는 중…</p></div>'}
+async function fillAI(id,q){const box=document.getElementById(id);if(!box)return;
+ try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
+  box.innerHTML='<div class="as-ans">'+esc(d.text)+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>';
+ }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
+ box.scrollIntoView({behavior:'smooth',block:'nearest'})}
 /* ---------- 실행 ---------- */
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
  const it=intent(raw);let out=render(raw,it);
- if(!out)out=it.t==='write'?aiBox(raw,'write'):(bot('바로 찾아볼 수 있는 곳이에요.',act('🔍','네이버에서 찾기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw)))+aiBox(raw,'route'));
+ let ask=null;
+ if(it.t==='trans'){const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];ask='다음 말을 '+L+'로 자연스럽게 번역해 줘. 번역문만, 필요하면 한글 발음을 괄호로: '+it.tx}
+ if(!out){ask=raw;out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
+ const aid=ask?'ai'+Date.now():null;
+ if(aid)out=aiSlot(aid)+out;
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
+ if(aid)fillAI(aid,ask);
  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
 
 }
