@@ -11,43 +11,43 @@
 <main><div class="wrap"><p class="crumb"><a href="/">홈</a> › AI 비서</p><style>
 .asst{max-width:760px;margin:0 auto}
 .asst h1{font-size:28px;margin:8px 0 6px}
-.asst .lead{color:var(--sub);margin:0 0 14px;line-height:1.6}
-.asst .bar{display:flex;gap:8px;align-items:stretch;position:sticky;top:8px;z-index:5}
-.asst .bar input{flex:1;font-size:18px;padding:14px 16px;border-radius:16px;border:2px solid var(--brand);background:var(--card);color:var(--tx);min-width:0}
-.asst .bar button{border:0;border-radius:16px;padding:0 16px;font-size:18px;font-weight:800;cursor:pointer}
+.asst .as-lead{color:var(--sub);margin:0 0 14px;line-height:1.6}
+.asst .as-bar{display:flex;gap:8px;align-items:stretch;position:sticky;top:8px;z-index:5}
+.asst .as-bar input{flex:1;font-size:18px;padding:14px 16px;border-radius:16px;border:2px solid var(--brand);background:var(--card);color:var(--tx);min-width:0}
+.asst .as-bar button{border:0;border-radius:16px;padding:0 16px;font-size:18px;font-weight:800;cursor:pointer}
 .asst #mic{background:var(--bg2);color:var(--tx);border:2px solid var(--ln);font-size:22px}
 .asst #mic.on{background:#e5484d;color:#fff;border-color:#e5484d;animation:pl 1s infinite}
 @keyframes pl{50%{opacity:.6}}
 .asst #go{background:var(--brand);color:#fff}
-.asst .ex{margin:12px 0 4px}
-.asst .ex button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 12px;margin:4px 4px 0 0;font-size:14px;cursor:pointer}
-.asst .log{margin:16px 0}
-.asst .me{margin:18px 0 8px;text-align:right}
-.asst .me span{display:inline-block;background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;max-width:85%;text-align:left}
-.asst .bot{background:var(--card);border:1px solid var(--ln);border-radius:16px 16px 16px 4px;padding:14px;line-height:1.6}
-.asst .bot .say{margin:0 0 10px;font-weight:700}
-.asst .acts{display:grid;gap:8px}
-.asst .act{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tx);background:var(--bg2);cursor:pointer;font:inherit;text-align:left;width:100%}
-.asst .act:hover{border-color:var(--brand)}
-.asst .act i{font-style:normal;font-size:24px;width:32px;text-align:center}
-.asst .act b{display:block}
-.asst .act small{color:var(--sub)}
-.asst .act em{margin-left:auto;font-style:normal;color:var(--brand);font-weight:800;white-space:nowrap}
-.asst .note{font-size:13px;color:var(--mut);margin:10px 0 0}
-.asst .ans{white-space:pre-wrap;background:var(--bg2);border-radius:12px;padding:12px;margin:8px 0}
-.asst .sm{font-size:13px;color:var(--sub)}
-.asst .can{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
-.asst .can div{border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:14px;background:var(--card)}
-.asst .can b{display:block;margin-bottom:2px}
-.asst .rule{border-left:4px solid var(--brand);padding:8px 12px;margin:16px 0;background:var(--bg2);border-radius:0 12px 12px 0;font-size:14px}
+.asst .as-ex{margin:12px 0 4px}
+.asst .as-ex button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 12px;margin:4px 4px 0 0;font-size:14px;cursor:pointer}
+.asst .as-log{margin:16px 0}
+.asst .as-me{margin:18px 0 8px;text-align:right}
+.asst .as-me span{display:inline-block;background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px;padding:9px 14px;max-width:85%;text-align:left}
+.asst .as-bot{background:var(--card);border:1px solid var(--ln);border-radius:16px 16px 16px 4px;padding:14px;line-height:1.6}
+.asst .as-bot .as-say{margin:0 0 10px;font-weight:700}
+.asst .as-acts{display:grid;gap:8px}
+.asst .as-act{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--tx);background:var(--bg2);cursor:pointer;font:inherit;text-align:left;width:100%}
+.asst .as-act:hover{border-color:var(--brand)}
+.asst .as-act i{font-style:normal;font-size:24px;width:32px;text-align:center}
+.asst .as-act b{display:block}
+.asst .as-act small{color:var(--sub)}
+.asst .as-act em{margin-left:auto;font-style:normal;color:var(--brand);font-weight:800;white-space:nowrap}
+.asst .as-note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.asst .as-ans{white-space:pre-wrap;background:var(--bg2);border-radius:12px;padding:12px;margin:8px 0}
+.asst .as-sm{font-size:13px;color:var(--sub)}
+.asst .as-can{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.asst .as-can div{border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:14px;background:var(--card)}
+.asst .as-can b{display:block;margin-bottom:2px}
+.asst .as-rule{border-left:4px solid var(--brand);padding:8px 12px;margin:16px 0;background:var(--bg2);border-radius:0 12px 12px 0;font-size:14px}
 </style><section class="asst">
-<h1>🤖 AI 비서 <span class="sm">베타</span></h1>
-<p class="lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
-<form class="bar" id="f" autocomplete="off"><input id="q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="go" type="submit">보내기</button></form>
-<div class="ex" id="ex"></div>
-<div class="log" id="log" aria-live="polite"></div>
+<h1>🤖 AI 비서 <span class="as-sm">베타</span></h1>
+<p class="as-lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
+<form class="as-bar" id="f" autocomplete="off"><input id="q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="go" type="submit">보내기</button></form>
+<div class="as-ex" id="ex"></div>
+<div class="as-log" id="log" aria-live="polite"></div>
 <h2>이런 걸 할 수 있어요</h2>
-<div class="can">
+<div class="as-can">
 <div><b>🛒 최저가 찾기</b>“김치 제일 싼 거” → 쿠팡·네이버쇼핑·다나와 검색 화면</div>
 <div><b>🍝 맛집·가게</b>“강남역 파스타 맛집” → 네이버지도·카카오맵</div>
 <div><b>🧭 길찾기</b>“서울역 가는 길” → 지도에서 목적지 열기</div>
@@ -57,7 +57,7 @@
 <div><b>▶️ 영상</b>“김치찌개 레시피 영상” → 유튜브 검색</div>
 <div><b>✍️ 글쓰기</b>“일정 미루는 메일 써 줘” → AI가 바로 써 줘요</div>
 </div>
-<div class="rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 입력한 말은 이 기기에만 저장돼요(최근 요청). AI 글쓰기를 쓸 때만 AI 회사로 보내져요.</div>
+<div class="as-rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 입력한 말은 이 기기에만 저장돼요(최근 요청). AI 글쓰기를 쓸 때만 AI 회사로 보내져요.</div>
 <h2>자주 묻는 질문</h2>
 <details><summary>앱을 깔아야 하나요?</summary><p>아니요. 이 페이지에서 바로 써요. 폰 브라우저 메뉴에서 “홈 화면에 추가”를 누르면 앱처럼 아이콘으로 열 수 있어요.</p></details>
 <details><summary>말로 하기가 안 돼요.</summary><p>처음 한 번 마이크 사용을 허용해야 해요. 안드로이드 크롬에서 가장 잘 되고, 일부 브라우저는 말로 하기를 지원하지 않아 글로 입력해야 해요.</p></details>
@@ -122,8 +122,8 @@ function intent(raw){
 }
 
 /* ---------- 카드 ---------- */
-function act(icon,title,sub,href,btn){return '<a class="act" href="'+esc(href)+'" target="_blank" rel="noopener nofollow"><i>'+icon+'</i><span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span><em>'+(btn||'열기 ›')+'</em></a>'}
-function bot(say,inner,note){return '<div class="bot"><p class="say">'+say+'</p>'+(inner?'<div class="acts">'+inner+'</div>':'')+(note?'<p class="note">'+note+'</p>':'')+'</div>'}
+function act(icon,title,sub,href,btn){return '<a class="as-act" href="'+esc(href)+'" target="_blank" rel="noopener nofollow"><i>'+icon+'</i><span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span><em>'+(btn||'열기 ›')+'</em></a>'}
+function bot(say,inner,note){return '<div class="as-bot"><p class="as-say">'+say+'</p>'+(inner?'<div class="as-acts">'+inner+'</div>':'')+(note?'<p class="as-note">'+note+'</p>':'')+'</div>'}
 const DECIDE='주문·예약·결제는 열린 화면에서 직접 눌러 주세요.';
 function render(raw,it){
  switch(it.t){
@@ -153,7 +153,7 @@ function render(raw,it){
    window.__ics=it;
    return bot('📅 '+esc(label)+' “'+esc(it.title)+'” 일정을 넣을게요.',
    act('📆','구글 캘린더에 넣기','열린 화면에서 “저장”만 누르세요',g)+
-   '<button type="button" class="act" data-ics="1"><i>📱</i><span><b>폰 캘린더에 넣기</b><small>파일을 열면 삼성·아이폰 캘린더에 추가돼요</small></span><em>받기 ›</em></button>',
+   '<button type="button" class="as-act" data-ics="1"><i>📱</i><span><b>폰 캘린더에 넣기</b><small>파일을 열면 삼성·아이폰 캘린더에 추가돼요</small></span><em>받기 ›</em></button>',
    '날짜·시간이 틀렸으면 “12월 20일 오후 2시 치과 일정 등록”처럼 다시 말해 주세요.')}
  }
  return ''
@@ -172,24 +172,24 @@ const SYS_ROUTE='너는 한국어 생활 비서의 분류기다. 사용자의 �
 const SYS_WRITE='너는 한국 직장인과 사장님을 돕는 글쓰기 비서다. 바로 보낼 수 있는 완성본만 쓴다. 설명·머리말 없이 본문만. 존댓말, 짧고 자연스럽게. 이름·날짜처럼 모르는 부분은 [이름]처럼 빈칸으로 둔다.';
 const SYS_CHAT='너는 친절한 한국어 생활 비서다. 핵심만 5줄 이내로 쉽게 답한다. 확실하지 않은 사실은 모른다고 말한다.';
 function aiBox(raw,mode){const id='a'+Date.now();
- return '<div class="bot" id="'+id+'"><p class="say">'+(mode==='write'?'✍️ 바로 쓸 수 있게 써 드릴게요.':'🤖 AI에게 물어볼게요.')+'</p><p class="sm">처음 한 번은 무료 Puter 계정 로그인 창이 떠요. AI 글쓰기에 쓴 말은 AI 회사로 보내져요.</p><button type="button" class="act" data-ai="'+mode+'" data-q="'+esc(raw)+'" data-id="'+id+'"><i>🤖</i><span><b>AI로 이어서 하기</b><small>'+(mode==='write'?'완성된 글을 바로 받아요':'답을 바로 받아요')+'</small></span><em>시작 ›</em></button></div>'}
+ return '<div class="as-bot" id="'+id+'"><p class="as-say">'+(mode==='write'?'✍️ 바로 쓸 수 있게 써 드릴게요.':'🤖 AI에게 물어볼게요.')+'</p><p class="as-sm">처음 한 번은 무료 Puter 계정 로그인 창이 떠요. AI 글쓰기에 쓴 말은 AI 회사로 보내져요.</p><button type="button" class="as-act" data-ai="'+mode+'" data-q="'+esc(raw)+'" data-id="'+id+'"><i>🤖</i><span><b>AI로 이어서 하기</b><small>'+(mode==='write'?'완성된 글을 바로 받아요':'답을 바로 받아요')+'</small></span><em>시작 ›</em></button></div>'}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ai]');if(!b)return;const box=document.getElementById(b.dataset.id),raw=b.dataset.q,mode=b.dataset.ai;
  b.disabled=true;b.querySelector('em').textContent='생각 중…';
  try{
   if(mode==='route'){const out=await askAI([{role:'system',content:SYS_ROUTE},{role:'user',content:raw}]);let j=null;try{j=JSON.parse((out.match(/\{[\s\S]*\}/)||['{}'])[0])}catch(x){}
     if(j&&j.t&&!/^(chat|write)$/.test(j.t)){const it=j.t==='cal'?intent(raw+' 일정 등록'):Object.assign({t:j.t,q:j.q||raw,to:j.q||raw,place:j.q||''},{});const html=render(raw,it.t==='ai'?{t:'shop',q:j.q||raw}:it);if(html){box.outerHTML=html;return}}
-    const ans=await askAI([{role:'system',content:j&&j.t==='write'?SYS_WRITE:SYS_CHAT},{role:'user',content:raw}]);box.innerHTML='<div class="ans">'+esc(ans)+'</div><button type="button" class="act" data-copy="1"><i>📋</i><span><b>복사하기</b></span></button>';return}
+    const ans=await askAI([{role:'system',content:j&&j.t==='write'?SYS_WRITE:SYS_CHAT},{role:'user',content:raw}]);box.innerHTML='<div class="as-ans">'+esc(ans)+'</div><button type="button" class="as-act" data-copy="1"><i>📋</i><span><b>복사하기</b></span></button>';return}
   const ans=await askAI([{role:'system',content:mode==='write'?SYS_WRITE:SYS_CHAT},{role:'user',content:raw}]);
-  box.innerHTML='<p class="say">'+(mode==='write'?'✍️ 완성본이에요. 고칠 곳만 고쳐서 보내세요.':'🤖 답이에요.')+'</p><div class="ans">'+esc(ans)+'</div><button type="button" class="act" data-copy="1"><i>📋</i><span><b>복사하기</b><small>메일·카톡에 붙여 넣으세요</small></span><em>복사 ›</em></button>';
- }catch(err){b.disabled=false;b.querySelector('em').textContent='다시 ›';const m=document.createElement('p');m.className='note';m.textContent='잘 안 됐어요: '+(err&&err.message?err.message:'로그인 창이 닫혔거나 팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.');box.appendChild(m)}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.parentNode.querySelector('.ans');if(!t)return;try{navigator.clipboard.writeText(t.innerText);b.querySelector('b').textContent='복사됨 ✓'}catch(x){}});
+  box.innerHTML='<p class="as-say">'+(mode==='write'?'✍️ 완성본이에요. 고칠 곳만 고쳐서 보내세요.':'🤖 답이에요.')+'</p><div class="as-ans">'+esc(ans)+'</div><button type="button" class="as-act" data-copy="1"><i>📋</i><span><b>복사하기</b><small>메일·카톡에 붙여 넣으세요</small></span><em>복사 ›</em></button>';
+ }catch(err){b.disabled=false;b.querySelector('em').textContent='다시 ›';const m=document.createElement('p');m.className='as-note';m.textContent='잘 안 됐어요: '+(err&&err.message?err.message:'로그인 창이 닫혔거나 팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.');box.appendChild(m)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.parentNode.querySelector('.as-ans');if(!t)return;try{navigator.clipboard.writeText(t.innerText);b.querySelector('b').textContent='복사됨 ✓'}catch(x){}});
 
 /* ---------- 실행 ---------- */
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
  const it=intent(raw);let out=render(raw,it);
  if(!out)out=it.t==='write'?aiBox(raw,'write'):aiBox(raw,'route');
- log.insertAdjacentHTML('beforeend','<div class="me"><span>'+esc(raw)+'</span></div>'+out);
+ log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
 
 }
