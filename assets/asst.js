@@ -141,23 +141,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 /* ---------- AI 바로 답 (AI만렙 서버) ---------- */
 const AIURL='https://aimanleb-ai.rnrwndgur124.workers.dev/';
 function aiSlot(id){return '<div class="as-bot" id="'+id+'"><p class="as-say">🤖 답을 쓰는 중…</p></div>'}
-async function fillAI(id,q){const box=document.getElementById(id);if(!box)return;
- try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});const d=await r.json().catch(()=>({}));
+const FREE=10;
+function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
+function isPlus(){return !!store('am_plus')}
+async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;
+ if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(월 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
+ try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
-  box.innerHTML='<div class="as-ans">'+esc(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>';
+  used(1);const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
+  const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
+  box.innerHTML='<div class="as-ans">'+esc(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
  box.scrollIntoView({behavior:'smooth',block:'nearest'})}
 /* ---------- 실행 ---------- */
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
  const it=intent(raw);let out=render(raw,it);
- let ask=null;
+ let ask=null,srch=0;
+ if(it.t==='shop'){ask='한국 온라인 쇼핑몰에서 "'+it.q+'" 지금 가장 싼 곳 3곳을 판매처·가격(원)·용량이나 구성과 함께 알려 줘. 가능하면 100g당이나 개당 가격도 계산해 줘. 배송비가 따로면 표시해 줘.';srch=1}
+ else if(it.t==='place'){ask='"'+it.q+'" 추천 3곳을 이름·특징·대략 위치와 함께 짧게 알려 줘.';srch=1}
+ else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
+ else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
  if(it.t==='trans'){const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];ask='다음 말을 '+L+'로 자연스럽게 번역해 줘. 번역문만, 필요하면 한글 발음을 괄호로: '+it.tx}
  if(!out){ask=raw;out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
  const aid=ask?'ai'+Date.now():null;
- if(aid)out=aiSlot(aid)+out;
+ if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
- if(aid)fillAI(aid,ask);
+ if(aid)fillAI(aid,ask,srch);
  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
 
 }

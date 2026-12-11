@@ -201,23 +201,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 /* ---------- AI 바로 답 (AI만렙 서버) ---------- */
 const AIURL='https://aimanleb-ai.rnrwndgur124.workers.dev/';
 function aiSlot(id){return '<div class="as-bot" id="'+id+'"><p class="as-say">🤖 답을 쓰는 중…</p></div>'}
-async function fillAI(id,q){const box=document.getElementById(id);if(!box)return;
- try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});const d=await r.json().catch(()=>({}));
+const FREE=10;
+function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
+function isPlus(){return !!store('am_plus')}
+async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;
+ if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(월 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
+ try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
-  box.innerHTML='<div class="as-ans">'+esc(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>';
+  used(1);const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
+  const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
+  box.innerHTML='<div class="as-ans">'+esc(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
  box.scrollIntoView({behavior:'smooth',block:'nearest'})}
 /* ---------- 실행 ---------- */
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
  const it=intent(raw);let out=render(raw,it);
- let ask=null;
+ let ask=null,srch=0;
+ if(it.t==='shop'){ask='한국 온라인 쇼핑몰에서 "'+it.q+'" 지금 가장 싼 곳 3곳을 판매처·가격(원)·용량이나 구성과 함께 알려 줘. 가능하면 100g당이나 개당 가격도 계산해 줘. 배송비가 따로면 표시해 줘.';srch=1}
+ else if(it.t==='place'){ask='"'+it.q+'" 추천 3곳을 이름·특징·대략 위치와 함께 짧게 알려 줘.';srch=1}
+ else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
+ else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
  if(it.t==='trans'){const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];ask='다음 말을 '+L+'로 자연스럽게 번역해 줘. 번역문만, 필요하면 한글 발음을 괄호로: '+it.tx}
  if(!out){ask=raw;out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
  const aid=ask?'ai'+Date.now():null;
- if(aid)out=aiSlot(aid)+out;
+ if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
- if(aid)fillAI(aid,ask);
+ if(aid)fillAI(aid,ask,srch);
  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
 
 }
@@ -312,3 +322,25 @@ sm = open('sitemap.xml', encoding='utf-8').read()
 if URL not in sm:
     open('sitemap.xml', 'w', encoding='utf-8').write(sm.replace('</urlset>', '<url><loc>%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (URL, TODAY)))
 print('assistant ok')
+
+# /plus/ 만렙 플러스(월 5,900원) — 결제 대행(PG) 연결 전이라 결제 버튼은 '준비 중'으로 둔다(가짜 결제 금지)
+PT = '만렙 플러스 — 월 5,900원 · AI 비서 넉넉하게 · 광고 없음 | AI만렙'
+PD = 'AI만렙 AI 비서를 하루 무료 10번보다 넉넉하게, 광고 없이 쓰는 월 5,900원 플랜. 결제는 곧 열려요.'
+ph = HEAD
+ph = re.sub(r'<title>.*?</title>', '<title>' + E(PT) + '</title>', ph, count=1)
+ph = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(PD) + '">', ph, 1)
+ph = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://aimanleb.com/plus/">', ph, 1)
+ph = ph.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1)
+PBODY = '''<style>.plus{max-width:760px;margin:0 auto}.plus h1{font-size:28px;margin:8px 0}.plg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}@media(max-width:620px){.plg{grid-template-columns:1fr}}
+.plc{border:1px solid var(--ln);border-radius:18px;padding:18px;background:var(--card)}.plc.on{border:2px solid #f5b301}.plc h2{margin:0 0 4px;font-size:20px}.plc .pr{font-size:28px;font-weight:900;margin:6px 0}.plc ul{padding-left:18px;line-height:1.9;margin:8px 0}
+.plb{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;margin-top:10px;cursor:pointer}.plb.go{background:#f5b301!important;color:#111!important}.plb.off{background:var(--bg2);color:var(--sub);cursor:default}</style>
+<section class="plus"><h1>⭐ 만렙 플러스</h1><p>AI 비서를 매일 넉넉하게, 광고 없이 쓰는 플랜이에요.</p>
+<div class="plg"><div class="plc"><h2>무료</h2><div class="pr">0원</div><ul><li>AI 비서 하루 10번</li><li>최저가·맛집·일정·번역 등 기본 기능</li><li>광고 있음</li></ul><a class="plb off" href="/assistant/" style="text-align:center;text-decoration:none">지금 무료로 쓰기</a></div>
+<div class="plc on"><h2>만렙 플러스</h2><div class="pr">월 5,900원</div><ul><li><b>AI 비서 하루 넉넉하게</b> (무료의 10배)</li><li>실시간 검색 답: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>매일 아침 내 맞춤 AI 요약</li><li>언제든 해지</li></ul>
+<button type="button" class="plb off" disabled>결제 준비 중이에요</button><p class="small" style="font-size:13px;color:var(--sub);margin:8px 0 0">결제는 곧 이 페이지에서 바로 열려요. 열리면 첫 화면과 AI 비서에서 알려 드릴게요. 결제 전에는 요금이 청구되지 않아요.</p></div></div>
+<h2>자주 묻는 질문</h2><details><summary>무료 10번은 언제 다시 생겨요?</summary><p>매일 밤 12시(한국 시간)에 다시 10번이 생겨요.</p></details>
+<details><summary>해지는 어떻게 해요?</summary><p>결제가 열리면 이 페이지에서 언제든 해지할 수 있게 만들어요. 해지하면 다음 결제일부터 요금이 나가지 않아요.</p></details>
+</section>'''
+open('plus/index.html' if os.path.isdir('plus') else (os.makedirs('plus', exist_ok=True) or 'plus/index.html'), 'w', encoding='utf-8').write(
+    ph + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 만렙 플러스</p>' + PBODY + '</div>' + FOOT)
+print('plus ok')
