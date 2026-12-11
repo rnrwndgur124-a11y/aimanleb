@@ -600,8 +600,16 @@ PLUSBAR = ('<!--PLUSBAR--><a href="/plus/" class="amplus" style="display:flex;al
            '<span style="font-size:14px">AI 비서 하루 100번 · 실시간 최저가·검색 답 · 광고 없음 · 자동 결제 없음</span></span>'
            '<span style="background:#111;color:#f5b301;font-weight:800;border-radius:12px;padding:10px 14px;white-space:nowrap">지금 보기 ›</span></a><!--/PLUSBAR-->')
 _hh = open('index.html', encoding='utf-8').read()
+# 12/12 회장님: 쿠팡 최저가 비서 알림(실제로 되는 것만)
+SHOPBAR = ('<!--SHOPBAR--><div style="max-width:720px;margin:0 auto 14px;padding:16px 18px;border-radius:18px;border:2px solid #f5b301;background:#15120a;color:#fff;line-height:1.6">'
+  '<b style="font-size:19px;color:#f5b301">🛒 쿠팡에서 살 거, 말만 하세요</b><br>'
+  '<span style="font-size:16px">"생수 2L 제일 싼 거"처럼 물어보면 몇 초 만에 싼 상품부터 찾아 드려요.</span><br>'
+  '<span style="font-size:14px;color:#ccc">지금은 베타예요. 계속 업데이트해서 <b style="color:#fff">제일 싼 상품 화면까지 한 번에</b> 열어 드릴게요. 앱도 만들고 있어요. 자주 써 주세요!</span><br>'
+  '<a href="#as-q" onclick="var q=document.getElementById(\'as-q\');if(q){q.value=\'생수 2L 쿠팡 최저가\';q.focus();}return false;" style="display:inline-block;margin-top:10px;background:#f5b301;color:#111;font-weight:800;border-radius:12px;padding:10px 16px;text-decoration:none">지금 물어보기 ›</a>'
+  '</div><!--/SHOPBAR-->')
+_hh = re.sub(r'<!--SHOPBAR-->.*?<!--/SHOPBAR-->', '', _hh, flags=re.S)
 _hh = re.sub(r'<!--PLUSBAR-->.*?<!--/PLUSBAR-->', '', _hh, flags=re.S)
-_hh = _hh.replace('<!--/ASST-->', '<!--/ASST-->' + PLUSBAR, 1)
+_hh = _hh.replace('<!--/ASST-->', '<!--/ASST-->' + SHOPBAR + PLUSBAR, 1)
 open('index.html', 'w', encoding='utf-8').write(_hh)
 # 모든 페이지 상단 메뉴: 🤖 AI 비서 다음에 ⭐ 플러스
 PL = '<a href="/plus/" style="color:#f5b301;font-weight:800">⭐ 플러스</a>'
