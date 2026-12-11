@@ -588,3 +588,27 @@ _pv = open('privacy/index.html', encoding='utf-8').read()
 if 'cloudflareinsights' not in _pv.split('<h2>3. 방문 통계</h2>')[-1][:3000]:
     _pv = _pv.replace('<h2>4. 공개 채팅</h2>', '<p>페이지별 방문 수와 유입 경로를 보기 위해 클라우드플레어 웹 분석(Cloudflare Web Analytics)을 써요. 쿠키를 쓰지 않고 개인을 구별하지 않아요. AI 비서의 할 일 카드·결제 단계를 누른 횟수는 날짜별 숫자로만 세요.</p><h2>4. 공개 채팅</h2>', 1)
     open('privacy/index.html', 'w', encoding='utf-8').write(_pv)
+
+# ===== 12/12 회장님 「결제(만렙 플러스) 홈에 잘 보이게」 =====
+PLUSBAR = ('<!--PLUSBAR--><a href="/plus/" class="amplus" style="display:flex;align-items:center;gap:14px;max-width:720px;margin:0 auto 18px;padding:16px 18px;border-radius:18px;'
+           'background:linear-gradient(90deg,#f5b301,#ffd54a)!important;color:#111!important;text-decoration:none;box-shadow:0 6px 20px rgba(245,179,1,.25)">'
+           '<span style="font-size:34px;line-height:1">⭐</span><span style="flex:1;line-height:1.45"><b style="font-size:19px;display:block">만렙 플러스 — 30일 5,900원</b>'
+           '<span style="font-size:14px">AI 비서 하루 100번 · 실시간 최저가·검색 답 · 광고 없음 · 자동 결제 없음</span></span>'
+           '<span style="background:#111;color:#f5b301;font-weight:800;border-radius:12px;padding:10px 14px;white-space:nowrap">지금 보기 ›</span></a><!--/PLUSBAR-->')
+_hh = open('index.html', encoding='utf-8').read()
+_hh = re.sub(r'<!--PLUSBAR-->.*?<!--/PLUSBAR-->', '', _hh, flags=re.S)
+_hh = _hh.replace('<!--/ASST-->', '<!--/ASST-->' + PLUSBAR, 1)
+open('index.html', 'w', encoding='utf-8').write(_hh)
+# 모든 페이지 상단 메뉴: 🤖 AI 비서 다음에 ⭐ 플러스
+PL = '<a href="/plus/" style="color:#f5b301;font-weight:800">⭐ 플러스</a>'
+npl = 0
+for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
+    if f.startswith(('.git', 'node_modules')):
+        continue
+    try:
+        x = open(f, encoding='utf-8').read()
+    except Exception:
+        continue
+    if LINK in x and PL not in x:
+        open(f, 'w', encoding='utf-8').write(x.replace(LINK, LINK + PL, 1)); npl += 1
+print('plus bar + menu', npl)
