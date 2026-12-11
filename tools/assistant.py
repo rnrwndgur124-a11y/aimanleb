@@ -295,7 +295,7 @@ function startCard(c){
 (function(){const box=document.getElementById('as-cardbox');if(!box)return;const lim=+box.dataset.lim||0;
  const tabs=[['all','⭐ 전체']].concat(CATS);let cur='all';
  function draw(){const list=CARDS.filter(c=>cur==='all'||c.c===cur);const show=lim&&cur==='all'?list.slice(0,lim):list;
-  box.innerHTML='<div class="as-tabs">'+tabs.map(t=>'<button type="button" data-t="'+t[0]+'"'+(t[0]===cur?' class="on" style="background:#f5b301;color:#111"':'')+'>'+esc(t[1])+'</button>').join('')+'</div><div class="as-cards">'+show.map(c=>'<div class="as-card"><i>'+c.i+'</i><div><b>'+esc(c.t)+'</b><p>'+esc(c.d)+'</p><button type="button" data-k="'+CARDS.indexOf(c)+'">시작</button></div></div>').join('')+'</div>'+(lim&&cur==='all'&&list.length>lim?'<a class="as-more" href="/assistant/#cards">할 일 '+CARDS.length+'가지 전체 보기 ›</a>':'')}
+  box.innerHTML='<div class="as-tabs">'+tabs.map(t=>'<button type="button" data-t="'+t[0]+'"'+(t[0]===cur?' class="on" style="background:#f5b301;color:#111"':'')+'>'+esc(t[1])+'</button>').join('')+'</div><div class="as-cards">'+show.map(c=>'<div class="as-card"><i>'+c.i+'</i><div><b>'+esc(c.t)+'</b><p>'+esc(c.d)+'</p><button type="button" style="background:#f5b301 !important;color:#111 !important;border:0;border-radius:99px;padding:7px 18px;font-weight:800" data-k="'+CARDS.indexOf(c)+'">시작</button></div></div>').join('')+'</div>'+(lim&&cur==='all'&&list.length>lim?'<a class="as-more" href="/assistant/#cards">할 일 '+CARDS.length+'가지 전체 보기 ›</a>':'')}
  box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){cur=t.dataset.t;draw();return}const k=e.target.closest('[data-k]');if(k)startCard(CARDS[+k.dataset.k])});
  draw()})();
 """)
