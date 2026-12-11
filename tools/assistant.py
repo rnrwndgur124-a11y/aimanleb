@@ -348,7 +348,7 @@ PBODY = '''<style>.plus{max-width:760px;margin:0 auto}.plus h1{font-size:28px;ma
 <section class="plus"><h1>⭐ 만렙 플러스</h1><p>AI 비서를 매일 넉넉하게, 광고 없이 쓰는 플랜이에요.</p>
 <div class="plg"><div class="plc"><h2>무료</h2><div class="pr">0원</div><ul><li>AI 비서 하루 10번</li><li>최저가·맛집·일정·번역 등 기본 기능</li><li>광고 있음</li></ul><a class="plb off" href="/assistant/" style="text-align:center;text-decoration:none">지금 무료로 쓰기</a></div>
 <div class="plc on"><h2>만렙 플러스</h2><div class="pr">월 5,900원</div><ul><li><b>AI 비서 하루 넉넉하게</b> (무료의 10배)</li><li>실시간 검색 답: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>매일 아침 내 맞춤 AI 요약</li><li>언제든 해지</li></ul>
-<button type="button" class="plb off" disabled>결제 준비 중이에요</button><p class="small" style="font-size:13px;color:var(--sub);margin:8px 0 0">결제는 곧 이 페이지에서 바로 열려요. 열리면 첫 화면과 AI 비서에서 알려 드릴게요. 결제 전에는 요금이 청구되지 않아요.</p></div></div>
+<button type="button" class="plb off" disabled>결제 준비 중이에요</button><p class="small" style="font-size:13px;color:var(--sub);margin:8px 0 0">결제는 곧 이 페이지에서 바로 열려요. 열리면 첫 화면과 AI 비서에서 알려 드릴게요. 결제 전에는 요금이 청구되지 않아요. <a href="/refund/">환불 규정</a></p></div></div>
 <h2>자주 묻는 질문</h2><details><summary>무료 10번은 언제 다시 생겨요?</summary><p>매일 밤 12시(한국 시간)에 다시 10번이 생겨요.</p></details>
 <details><summary>해지는 어떻게 해요?</summary><p>결제가 열리면 이 페이지에서 언제든 해지할 수 있게 만들어요. 해지하면 다음 결제일부터 요금이 나가지 않아요.</p></details>
 </section>'''
@@ -371,3 +371,24 @@ for f in glob.glob('**/*.html', recursive=True):
         continue
     open(f, 'w', encoding='utf-8').write(x.replace('</body>', FAB + '</body>', 1)); nf += 1
 print('assistant fab', nf)
+
+# /refund/ 환불 규정 (토스페이먼츠 심사·전자상거래법 안내용)
+RT = '환불 규정 — 만렙 플러스 이용권 | AI만렙'
+rh = HEAD
+rh = re.sub(r'<title>.*?</title>', '<title>' + E(RT) + '</title>', rh, count=1)
+rh = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="AI만렙 만렙 플러스(30일 이용권 5,900원) 결제 취소·환불 규정.">', rh, 1)
+rh = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://aimanleb.com/refund/">', rh, 1)
+rh = rh.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1)
+RBODY = '''<section style="max-width:760px;margin:0 auto;line-height:1.8"><h1>환불 규정</h1>
+<p>AI만렙(이하 "회사")이 판매하는 <b>만렙 플러스 30일 이용권</b>(디지털 서비스, 5,900원)의 결제 취소와 환불 기준이에요.</p>
+<h2>1. 상품</h2><ul><li>상품: 만렙 플러스 30일 이용권 — AI 비서 이용 한도 확대, 광고 제거, 아침 맞춤 요약</li><li>가격: 5,900원(부가세 포함)</li><li>제공: 결제가 끝나는 즉시 이용할 수 있어요. 실물 배송은 없어요.</li><li>이용 기간: 결제한 때부터 30일. 기간이 끝나면 자동으로 다시 결제되지 않아요.</li></ul>
+<h2>2. 청약 철회(전액 환불)</h2><ul><li>결제한 날부터 <b>7일 이내</b>이고 만렙 플러스 기능(늘어난 AI 비서 한도)을 <b>한 번도 쓰지 않았다면</b> 전액 환불해 드려요.</li></ul>
+<h2>3. 이용을 시작한 뒤의 환불</h2><ul><li>만렙 플러스 기능을 쓰기 시작했다면, 남은 날수만큼 날짜 비율로 계산해 환불해 드려요. 계산: 5,900원 × (남은 날수 ÷ 30)</li><li>결제 대행 수수료 등 실제로 든 비용은 뺄 수 있어요.</li></ul>
+<h2>4. 환불이 어려운 경우</h2><ul><li>이용 기간 30일이 모두 지난 경우</li><li>이용 약관을 어겨 이용이 제한된 경우(이 경우에도 법이 정한 범위의 환불은 해 드려요)</li></ul>
+<h2>5. 회사 사정으로 서비스를 못 쓴 경우</h2><ul><li>서비스 장애 등 회사 사정으로 24시간 넘게 쓰지 못했다면, 그 기간만큼 이용 기간을 늘려 드리거나 환불해 드려요.</li></ul>
+<h2>6. 신청 방법</h2><ul><li>이메일 <a href="mailto:rnrwndgur124@naver.com">rnrwndgur124@naver.com</a>으로 결제한 이메일·결제 날짜·환불 사유를 보내 주세요.</li><li>확인 후 영업일 3일 안에 처리하고, 카드 결제는 카드사 사정에 따라 취소가 반영되기까지 3~7일이 걸릴 수 있어요.</li></ul>
+<h2>7. 판매자 정보</h2><ul><li>상호: 영상떡상레이더 · 대표자: 국중혁 · 사업자등록번호: 348-26-02083</li><li>이메일: rnrwndgur124@naver.com</li></ul>
+<p class="small" style="color:#888">시행일: 2026년 12월 11일. 이 규정에 없는 내용은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관련 법을 따라요.</p></section>'''
+os.makedirs('refund', exist_ok=True)
+open('refund/index.html', 'w', encoding='utf-8').write(rh + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 환불 규정</p>' + RBODY + '</div>' + FOOT)
+print('refund ok')
