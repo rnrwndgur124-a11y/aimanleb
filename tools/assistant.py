@@ -34,8 +34,11 @@ CSSX = r'''<style>
 .asst #as-mic{background:var(--bg2);color:var(--tx);border:2px solid var(--ln);font-size:22px}
 .asst #as-mic.on{background:#e5484d;color:#fff;border-color:#e5484d;animation:pl 1s infinite}
 @keyframes pl{50%{opacity:.6}}
-.asst #as-go{background:var(--brand);color:#fff}
+.asst #as-go{background:#f5b301!important;color:#111!important}
 .asst .as-ex{margin:12px 0 4px}
+@media(max-width:560px){.asst .as-bar{flex-wrap:wrap}.asst .as-bar input{flex:1 1 100%;font-size:17px}.asst #as-mic{flex:0 0 64px;height:48px}.asst #as-go{flex:1;height:48px}}
+.asst .as-quota{margin:8px 2px 0;font-size:14px;color:var(--sub)}.asst .as-quota b{color:#f5b301}.asst .as-quota a{color:#f5b301;font-weight:700}
+.asst .as-ans{font-size:16px;line-height:1.75;color:var(--tx)}
 .asst .as-ex button{border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 12px;margin:4px 4px 0 0;font-size:14px;cursor:pointer}
 .asst .as-log{margin:16px 0}
 .asst .as-me{margin:18px 0 8px;text-align:right}
@@ -214,11 +217,13 @@ function aiSlot(id){return '<div class="as-bot as-think" id="'+id+'"><p class="a
 const FREE=10;
 function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
 function isPlus(){return !!store('am_plus')}
+function quota(){const e=document.getElementById('as-quota');if(!e)return;e.innerHTML=isPlus()?'⭐ 만렙 플러스 이용 중':'오늘 무료 <b>'+Math.max(0,FREE-used())+'번</b> 남았어요 · 더 쓰려면 <a href="/plus/">만렙 플러스 5,900원 ›</a>'}
+quota();
 async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
- if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(월 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
+ if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(30일 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
  try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
-  used(1);const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
+  used(1);quota();const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
   const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
   box.innerHTML='<div class="as-ans">'+esc(d.text).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
@@ -264,7 +269,7 @@ BODY = r'''<section class="asst">
 <h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub">안녕하세요, 만렙이에요! 무엇이든 말씀해 주세요.<small>최저가·맛집·일정·번역·글쓰기, 치거나 🎤로 말하면 바로 해 드려요</small></div></div>
 <p class="as-lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
 <form class="as-bar" id="as-f" autocomplete="off"><input id="as-q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>
-<div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
+<p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
 <div class="as-log" id="as-log" aria-live="polite"></div>
 <h2>이런 걸 할 수 있어요</h2>
 <div class="as-can">
@@ -292,9 +297,9 @@ open('assets/asst.js', 'w', encoding='utf-8').write(JS)
 # 첫 화면 검색창 바로 밑: 홈에서 바로 쓰는 AI 비서 (회장님 12/11 「홈에 사람이 쓰게」)
 HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" style="max-width:720px;margin:4px auto 18px;border:2px solid #f5b301;border-radius:22px;padding:14px 14px 10px;box-shadow:0 0 0 4px rgba(245,179,1,.12)">'
   '<div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub">AI 비서 만렙이에게 물어보세요! <span style="color:#f5b301">무료</span><small>최저가 찾기 · 맛집 · 일정 등록 · 번역 · 메일 쓰기 — 치거나 🎤로 말하면 바로 해 드려요</small></div></div>'
-  '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="예: 김치 제일 싼 거 · 내일 3시 치과 일정 · 서울역 가는 길" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
+  '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="무엇이든 물어보세요 (예: 김치 최저가)" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
   '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
-  '<div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
+  '<p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
   '<p style="margin:6px 0 0;font-size:13px"><a href="/assistant/">AI 비서로 할 수 있는 일 전체 보기 ›</a></p>'
   '<script src="/assets/asst.js?v=' + VER + '" defer></script></section><!--/ASST-->')
 _hp = 'index.html'
@@ -335,29 +340,35 @@ if URL not in sm:
 print('assistant ok')
 
 # /plus/ 만렙 플러스(월 5,900원) — 결제 대행(PG) 연결 전이라 결제 버튼은 '준비 중'으로 둔다(가짜 결제 금지)
-PT = '만렙 플러스 — 월 5,900원 · AI 비서 넉넉하게 · 광고 없음 | AI만렙'
-PD = 'AI만렙 AI 비서를 하루 무료 10번보다 넉넉하게, 광고 없이 쓰는 월 5,900원 플랜. 결제는 곧 열려요.'
+PT = '만렙 플러스 — 30일 5,900원 · AI 비서 하루 100번 · 광고 없음 | AI만렙'
+PD = 'AI만렙 AI 비서를 하루 100번, 광고 없이 쓰는 30일 5,900원 이용권. 자동 결제 없음.'
 ph = HEAD
 ph = re.sub(r'<title>.*?</title>', '<title>' + E(PT) + '</title>', ph, count=1)
 ph = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(PD) + '">', ph, 1)
 ph = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://aimanleb.com/plus/">', ph, 1)
 ph = ph.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1)
 PBODY = '''<style>.plus{max-width:760px;margin:0 auto}.plus h1{font-size:28px;margin:8px 0}.plg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}@media(max-width:620px){.plg{grid-template-columns:1fr}}
-.plc{border:1px solid var(--ln);border-radius:18px;padding:18px;background:var(--card)}.plc.on{border:2px solid #f5b301}.plc h2{margin:0 0 4px;font-size:20px}.plc .pr{font-size:28px;font-weight:900;margin:6px 0}.plc ul{padding-left:18px;line-height:1.9;margin:8px 0}
-.plb{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;margin-top:10px;cursor:pointer}.plb.go{background:#f5b301!important;color:#111!important}.plb.off{background:var(--bg2);color:var(--sub);cursor:default}</style>
-<section class="plus"><h1>⭐ 만렙 플러스</h1><p>AI 비서를 매일 넉넉하게, 광고 없이 쓰는 플랜이에요.</p>
-<div class="plg"><div class="plc"><h2>무료</h2><div class="pr">0원</div><ul><li>AI 비서 하루 10번</li><li>최저가·맛집·일정·번역 등 기본 기능</li><li>광고 있음</li></ul><a class="plb off" href="/assistant/" style="text-align:center;text-decoration:none">지금 무료로 쓰기</a></div>
-<div class="plc on"><h2>만렙 플러스</h2><div class="pr">월 5,900원</div><ul><li><b>AI 비서 하루 넉넉하게</b> (무료의 10배)</li><li>실시간 검색 답: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>매일 아침 내 맞춤 AI 요약</li><li>언제든 해지</li></ul>
-<button type="button" class="plb off" disabled>결제 준비 중이에요</button><p class="small" style="font-size:13px;color:var(--sub);margin:8px 0 0">결제는 곧 이 페이지에서 바로 열려요. 열리면 첫 화면과 AI 비서에서 알려 드릴게요. 결제 전에는 요금이 청구되지 않아요. <a href="/refund/">환불 규정</a></p></div></div>
+.plc{border:1px solid var(--ln);border-radius:18px;padding:18px;background:var(--card)}.plc.on{border:2px solid #f5b301;box-shadow:0 0 0 4px rgba(245,179,1,.12)}.plc h2{margin:0 0 4px;font-size:20px}.plc .pr{font-size:30px;font-weight:900;margin:6px 0;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}.plc .pr small{font-size:15px;color:var(--sub);font-weight:600}.plc ul{padding-left:18px;line-height:1.9;margin:8px 0}
+.plb{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;margin-top:10px;cursor:pointer;text-align:center;text-decoration:none}.plb.go{background:#f5b301!important;color:#111!important}.plb.off{background:var(--bg2)!important;color:var(--sub)!important;cursor:default}.plb.free{background:var(--bg2)!important;color:var(--tx)!important;border:1px solid var(--ln)}
+.plbadge{display:inline-block;background:#f5b301;color:#111;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;vertical-align:middle;margin-left:6px}
+.plhero{display:flex;gap:12px;align-items:center;margin:8px 0 4px}.plhero img{width:64px;height:64px}
+.plt{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}.plt th,.plt td{border-bottom:1px solid var(--ln);padding:10px 6px;text-align:center}.plt th:first-child,.plt td:first-child{text-align:left}.plt td.y{color:#f5b301;font-weight:800}</style>
+<section class="plus"><div class="plhero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="64" height="64"><div><h1 style="margin:0">만렙 플러스</h1><p style="margin:4px 0 0;color:var(--sub)">AI 비서 만렙이를 매일 넉넉하게, 광고 없이</p></div></div>
+<div class="plg"><div class="plc"><h2>무료</h2><div class="pr">0원</div><ul><li>AI 비서 <b>하루 10번</b></li><li>최저가·맛집·일정·번역·글쓰기</li><li>광고 있음</li></ul><a class="plb free" href="/assistant/">지금 무료로 쓰기</a></div>
+<div class="plc on"><h2>만렙 플러스<span class="plbadge">추천</span></h2><div class="pr">5,900원 <small>/ 30일</small></div><ul><li>AI 비서 <b>하루 100번</b> (무료의 10배)</li><li><b>실시간 검색 답</b>: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>자동 결제 없음 — 30일 뒤 끝나요</li></ul>
+<button type="button" class="plb off" disabled>💳 카드 결제 곧 열려요</button><p style="font-size:13px;color:var(--sub);margin:8px 0 0;line-height:1.6">카드·간편결제 연결 심사를 받고 있어요. 열리면 이 버튼에서 바로 결제할 수 있어요. 그 전에는 돈이 나가지 않아요. <a href="/refund/">환불 규정</a></p></div></div>
+<h2>무료와 무엇이 다른가요?</h2>
+<table class="plt"><tr><th></th><th>무료</th><th>플러스</th></tr><tr><td>AI 비서 하루 이용</td><td>10번</td><td class="y">100번</td></tr><tr><td>최저가·맛집·일정·번역</td><td>✓</td><td class="y">✓</td></tr><tr><td>실시간 검색 답</td><td>일부</td><td class="y">✓</td></tr><tr><td>광고</td><td>있음</td><td class="y">없음</td></tr></table>
 <h2>자주 묻는 질문</h2><details><summary>무료 10번은 언제 다시 생겨요?</summary><p>매일 밤 12시(한국 시간)에 다시 10번이 생겨요.</p></details>
-<details><summary>해지는 어떻게 해요?</summary><p>결제가 열리면 이 페이지에서 언제든 해지할 수 있게 만들어요. 해지하면 다음 결제일부터 요금이 나가지 않아요.</p></details>
-</section>'''
+<details><summary>매달 자동으로 결제되나요?</summary><p>아니요. 한 번 결제하면 30일 동안 쓰고 끝나요. 더 쓰고 싶으면 그때 다시 결제하면 돼요.</p></details>
+<details><summary>환불되나요?</summary><p>결제하고 7일 안에 플러스 기능을 쓰지 않았다면 전액 환불해 드려요. 자세한 내용은 <a href="/refund/">환불 규정</a>을 봐 주세요.</p></details>
+<div style="margin-top:22px;font-size:13px;color:var(--sub);line-height:1.8;border-top:1px solid var(--ln);padding-top:12px"><b>판매자 정보</b><br>상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호<br>전화 010-6296-3783 · 이메일 rnrwndgur124@naver.com</div></section>'''
 open('plus/index.html' if os.path.isdir('plus') else (os.makedirs('plus', exist_ok=True) or 'plus/index.html'), 'w', encoding='utf-8').write(
     ph + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 만렙 플러스</p>' + PBODY + '</div>' + FOOT)
 print('plus ok')
 
 FAB = ('<!--FAB--><a href="/assistant/" class="am-fab" aria-label="AI 비서 만렙이에게 물어보기" style="position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px;'
-       'background:#f5b301;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px">'
+       'background:#f5b301!important;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px">'
        '<img src="/assets/manleb-bot.svg" alt="" width="36" height="36" style="width:36px;height:36px">AI 비서</a><!--/FAB-->')
 nf = 0
 for f in glob.glob('**/*.html', recursive=True):
@@ -367,7 +378,8 @@ for f in glob.glob('**/*.html', recursive=True):
         x = open(f, encoding='utf-8').read()
     except Exception:
         continue
-    if '<!--FAB-->' in x or '</body>' not in x or 'noindex' in x[:3000] and '/plus/' not in f and 'refresh' in x[:600]:
+    x = re.sub(r'<!--FAB-->.*?<!--/FAB-->', '', x, flags=re.S)
+    if '</body>' not in x or ('noindex' in x[:3000] and '/plus/' not in f and 'refresh' in x[:600]):
         continue
     open(f, 'w', encoding='utf-8').write(x.replace('</body>', FAB + '</body>', 1)); nf += 1
 print('assistant fab', nf)
@@ -387,7 +399,7 @@ RBODY = '''<section style="max-width:760px;margin:0 auto;line-height:1.8"><h1>�
 <h2>4. 환불이 어려운 경우</h2><ul><li>이용 기간 30일이 모두 지난 경우</li><li>이용 약관을 어겨 이용이 제한된 경우(이 경우에도 법이 정한 범위의 환불은 해 드려요)</li></ul>
 <h2>5. 회사 사정으로 서비스를 못 쓴 경우</h2><ul><li>서비스 장애 등 회사 사정으로 24시간 넘게 쓰지 못했다면, 그 기간만큼 이용 기간을 늘려 드리거나 환불해 드려요.</li></ul>
 <h2>6. 신청 방법</h2><ul><li>이메일 <a href="mailto:rnrwndgur124@naver.com">rnrwndgur124@naver.com</a>으로 결제한 이메일·결제 날짜·환불 사유를 보내 주세요.</li><li>확인 후 영업일 3일 안에 처리하고, 카드 결제는 카드사 사정에 따라 취소가 반영되기까지 3~7일이 걸릴 수 있어요.</li></ul>
-<h2>7. 판매자 정보</h2><ul><li>상호: 영상떡상레이더 · 대표자: 국중혁 · 사업자등록번호: 348-26-02083</li><li>이메일: rnrwndgur124@naver.com</li></ul>
+<h2>7. 판매자 정보</h2><ul><li>상호: 영상떡상레이더 · 대표자: 국중혁 · 사업자등록번호: 348-26-02083</li><li>주소: 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호</li><li>전화: 010-6296-3783 · 이메일: rnrwndgur124@naver.com</li></ul>
 <p class="small" style="color:#888">시행일: 2026년 12월 11일. 이 규정에 없는 내용은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관련 법을 따라요.</p></section>'''
 os.makedirs('refund', exist_ok=True)
 open('refund/index.html', 'w', encoding='utf-8').write(rh + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 환불 규정</p>' + RBODY + '</div>' + FOOT)
