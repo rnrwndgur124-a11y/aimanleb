@@ -333,7 +333,7 @@ open('assets/asst.js', 'w', encoding='utf-8').write(JS)
 
 # 첫 화면 검색창 바로 밑: 홈에서 바로 쓰는 AI 비서 (회장님 12/11 「홈에 사람이 쓰게」)
 HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" style="max-width:720px;margin:4px auto 18px;border:2px solid #f5b301;border-radius:22px;padding:14px 14px 10px;box-shadow:0 0 0 4px rgba(245,179,1,.12)">'
-  '<div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub">AI 비서 만렙이에게 물어보세요! <span style="color:#f5b301">무료</span><small>최저가 찾기 · 맛집 · 일정 등록 · 번역 · 메일 쓰기 — 치거나 🎤로 말하면 바로 해 드려요</small></div></div>'
+  '<div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub" style="font-size:22px">무엇이든 물어보세요! <span style="color:#f5b301">무료</span><small>최저가 찾기 · 맛집 · 일정 등록 · 번역 · 메일 쓰기 — 치거나 🎤로 말하면 바로 해 드려요</small></div></div>'
   '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="무엇이든 물어보세요 (예: 김치 최저가)" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
   '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
   '<p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
@@ -518,3 +518,25 @@ _pp = _pp.replace('<button type="button" class="plb off" disabled>💳 카드 �
 _pp = _pp.replace('카드·간편결제 연결 심사를 받고 있어요. 열리면 이 버튼에서 바로 결제할 수 있어요. 그 전에는 돈이 나가지 않아요.', '지금은 카드사 심사 중이라 테스트 결제창이 열려요(돈이 나가지 않아요). 심사가 끝나면 바로 실제 결제가 돼요.')
 open('plus/index.html', 'w', encoding='utf-8').write(_pp)
 print('shop flow ok')
+
+# ===== 12/12 회장님 「무엇이든 물어보세요 크게 · 한눈에 보기 빼고 직업별 AI 추천 · 그 밑에 내 유튜브 성공 사례 영상」 =====
+import importlib.util as _iu2
+_sv = _iu2.spec_from_file_location('success_videos', 'tools/success_videos.py'); _svm = _iu2.module_from_spec(_sv); _sv.loader.exec_module(_svm)
+_fh = open('for/index.html', encoding='utf-8').read()
+_roles = re.findall(r'<a class="rcard" href="(/for/[^"]+/)"><span>(.*?)</span><b>(.*?)</b>', _fh)
+_RCSS = ('<style>.amrole{max-width:980px;margin:22px auto}.amrole h2{font-size:22px;margin:0 0 4px}.amrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}'
+         '.amrg a{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--ln);border-radius:14px;background:var(--card);text-decoration:none;color:var(--tx);font-weight:700;font-size:15px}'
+         '.amrg a span{font-size:22px}.amrg a:hover{border-color:#f5b301}.amvid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}@media(max-width:700px){.amvid{grid-template-columns:1fr}}'
+         '.amvid figure{margin:0}.amvid .fr{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}.amvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}'
+         '.amvid figcaption{font-size:14px;font-weight:700;margin-top:6px;line-height:1.5}</style>')
+_ROLE = ('<section class="amrole" id="roles"><h2>👥 직업별 AI 추천</h2><p class="small" style="margin:0">내 직업을 누르면 그 일에 많이 쓰는 AI를 할 일별로 모아 보여 줘요.</p>'
+         '<div class="amrg">' + ''.join('<a href="%s"><span>%s</span>%s</a>' % r for r in _roles[:16]) + '</div><a href="/for/" style="font-weight:700">직업 ' + str(len(_roles)) + '개 전체 보기 ›</a></section>')
+_VID = ('<section class="amrole" id="success"><h2>🏆 AI로 성공한 사례</h2><p class="small" style="margin:0">AI만렙 운영자의 유튜브 채널 <a href="' + _svm.CHANNEL + '" target="_blank" rel="noopener">AI성공학</a>에서 혼자·작은 팀으로 AI를 써서 성공한 사례를 정리했어요.</p>'
+        '<div class="amvid">' + ''.join('<figure><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>%s</figcaption></figure>' % (v, E(t), E(t)) for v, t in _svm.VIDEOS[:4])
+        + '</div><a href="/success/" style="font-weight:700">성공 사례 글로 보기 ›</a> · <a href="' + _svm.CHANNEL + '" target="_blank" rel="noopener" style="font-weight:700">유튜브 채널 구독 ›</a></section>')
+_hh = open('index.html', encoding='utf-8').read()
+_hh = re.sub(r'<!--OWN-->.*?<!--/OWN-->', '<!--OWN-->' + _RCSS + _ROLE + _VID + '<!--/OWN-->', _hh, count=1, flags=re.S)
+# 홈 AI 비서 칸 크게
+_hh = _hh.replace('<!--ASST-->', '<!--ASST--><style>#as-f input#as-q{font-size:20px!important;padding:18px 18px!important;border-width:3px!important;min-height:64px}#as-f #as-go,#as-f #as-mic{min-height:64px;font-size:19px!important}.asst .as-bub{font-size:19px}@media(max-width:560px){#as-f input#as-q{font-size:18px!important}}</style>', 1)
+open('index.html', 'w', encoding='utf-8').write(_hh)
+print('home roles+videos', len(_roles), len(_svm.VIDEOS))
