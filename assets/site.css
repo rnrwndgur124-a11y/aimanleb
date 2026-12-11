@@ -775,6 +775,8 @@ html.amdk html:not(.amapp) .fdt small{color:#b4bac8!important}
 html.amdk html:not(.amapp) .fdm{color:#ffb547!important}
 html.amdk html:not(.amapp) .fdtabs button[aria-selected=true]{border-color:rgba(255,181,71,.45)!important}
 html.amdk .asst #as-go{color:#eef0f4!important}
+html.amdk .asst .as-tabs button.on{color:#eef0f4!important}
+html.amdk .asst .as-card button{color:#eef0f4!important}
 html.amdk .hfeed .fa{color:#b4bac8!important}
 html.amdk .tl2 li{border-top-color:rgba(255,255,255,.12)!important}
 html.amdk .tl2 .nm:hover{color:#ffb547!important}

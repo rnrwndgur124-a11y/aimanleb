@@ -69,6 +69,16 @@ CSSX = r'''<style>
 .asst .as-bub small{display:block;font-weight:500;color:var(--sub);font-size:13px}
 @media (prefers-reduced-motion:reduce){.asst .as-hero img,.asst .as-think::before{animation:none}}
 .asst .as-rule{border-left:4px solid var(--brand);padding:8px 12px;margin:16px 0;background:var(--bg2);border-radius:0 12px 12px 0;font-size:14px}
+.asst .as-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:18px 0 4px;scrollbar-width:none}
+.asst .as-tabs button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 13px;font-size:14px;font-weight:700;cursor:pointer}
+.asst .as-tabs button.on{background:#f5b301!important;color:#111!important;border-color:#f5b301}
+.asst .as-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.asst .as-cards{grid-template-columns:1fr}}
+.asst .as-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ln);background:var(--card);border-radius:16px;padding:14px}
+.asst .as-card>i{font-style:normal;font-size:30px;line-height:1;flex:none}
+.asst .as-card b{display:block;font-size:16px;line-height:1.4}
+.asst .as-card p{margin:4px 0 8px;color:var(--sub);font-size:14px;line-height:1.55}
+.asst .as-card button{border:0;border-radius:99px;padding:7px 16px;font-weight:800;font-size:14px;cursor:pointer;background:#f5b301!important;color:#111!important}
+.asst .as-more{display:block;text-align:center;margin:10px 0 0;font-weight:700}
 </style>'''
 
 JS = r'''(function(){
@@ -229,7 +239,7 @@ async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)r
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
  box.scrollIntoView({behavior:'smooth',block:'nearest'})}
 /* ---------- 실행 ---------- */
-function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';
+function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend){const c=pend;pend=null;q.placeholder=q.dataset.ph||q.placeholder;return runCard(c,raw)}
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
@@ -264,6 +274,32 @@ else{let rec=null,heard='';mic.onclick=()=>{if(rec){rec.stop();return}
  mic.classList.add('on');q.value='';q.placeholder='듣고 있어요… 말씀하세요';try{rec.start()}catch(e){mic.classList.remove('on');rec=null}}}
 })();
 '''
+
+import json as _json, importlib.util as _iu
+_sp=_iu.spec_from_file_location('asst_cards','tools/asst_cards.py');_m=_iu.module_from_spec(_sp);_sp.loader.exec_module(_m)
+_CARDJS = ("const CATS=" + _json.dumps(_m.CATS, ensure_ascii=False) + ",CARDS=" + _json.dumps(_m.CARDS, ensure_ascii=False) + ";" + r"""
+let pend=null;
+function cardLinks(c){return (c.u||[]).map(x=>act('🔗',x[0]+' 열기','공식 사이트 · 신청·로그인은 직접 해요',x[1])).join('')}
+function runCard(c,txt){
+ log.innerHTML='';const aid=c.p?'ai'+Date.now():null;
+ log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(c.i+' '+c.t+(txt?' — '+txt:''))+'</span></div>'+(aid?aiSlot(aid):'')+(c.u&&c.u.length?bot(aid?'<span style="font-size:13px;color:var(--sub)">공식 사이트</span>':'바로 열어 드릴게요',cardLinks(c),'만렙이는 열어 주기까지만 해요. 신청·결제·로그인은 열린 화면에서 직접 해 주세요.'):''));
+ if(aid)fillAI(aid,c.p+(txt?' '+txt:''),c.s);
+ try{const k='am_card_use';const o=store(k)||{};o[c.t]=(o[c.t]||0)+1;store(k,o)}catch(e){}
+ log.scrollIntoView({behavior:'smooth',block:'start'})}
+function startCard(c){
+ if(!c.ex){runCard(c,'');return}
+ pend=c;q.dataset.ph=q.dataset.ph||q.placeholder;q.placeholder='예: '+c.ex;q.value='';
+ log.innerHTML='<div class="as-bot" style="position:relative;padding-left:64px;min-height:56px"><span style="position:absolute;left:12px;top:12px;width:42px;height:42px;background:url(/assets/manleb-bot.svg) center/contain no-repeat"></span><p class="as-say">'+esc(c.i+' '+c.t)+'</p><p class="as-note">위 입력창에 알려 주세요. 예: <b>'+esc(c.ex)+'</b> <button type="button" class="as-ex1" style="border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:3px 10px;cursor:pointer">예시로 해 보기</button></p></div>';
+ log.querySelector('.as-ex1').onclick=()=>run(c.ex);
+ q.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q.focus(),300)}
+(function(){const box=document.getElementById('as-cardbox');if(!box)return;const lim=+box.dataset.lim||0;
+ const tabs=[['all','⭐ 전체']].concat(CATS);let cur='all';
+ function draw(){const list=CARDS.filter(c=>cur==='all'||c.c===cur);const show=lim&&cur==='all'?list.slice(0,lim):list;
+  box.innerHTML='<div class="as-tabs">'+tabs.map(t=>'<button type="button" data-t="'+t[0]+'"'+(t[0]===cur?' class="on" style="background:#f5b301;color:#111"':'')+'>'+esc(t[1])+'</button>').join('')+'</div><div class="as-cards">'+show.map(c=>'<div class="as-card"><i>'+c.i+'</i><div><b>'+esc(c.t)+'</b><p>'+esc(c.d)+'</p><button type="button" data-k="'+CARDS.indexOf(c)+'">시작</button></div></div>').join('')+'</div>'+(lim&&cur==='all'&&list.length>lim?'<a class="as-more" href="/assistant/#cards">할 일 '+CARDS.length+'가지 전체 보기 ›</a>':'')}
+ box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){cur=t.dataset.t;draw();return}const k=e.target.closest('[data-k]');if(k)startCard(CARDS[+k.dataset.k])});
+ draw()})();
+""")
+JS = JS.replace('/* ---------- 실행 ---------- */', _CARDJS + '/* ---------- 실행 ---------- */', 1)
 VER = __import__('hashlib').md5(JS.encode()).hexdigest()[:8]
 BODY = r'''<section class="asst">
 <h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub">안녕하세요, 만렙이에요! 무엇이든 말씀해 주세요.<small>최저가·맛집·일정·번역·글쓰기, 치거나 🎤로 말하면 바로 해 드려요</small></div></div>
@@ -271,7 +307,8 @@ BODY = r'''<section class="asst">
 <form class="as-bar" id="as-f" autocomplete="off"><input id="as-q" type="text" placeholder="예: 김치 제일 싼 거 찾아줘" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>
 <p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
 <div class="as-log" id="as-log" aria-live="polite"></div>
-<h2>이런 걸 할 수 있어요</h2>
+<h2 id="cards">만렙이에게 맡길 수 있는 일</h2><p style="color:var(--sub);margin:0">고르고 「시작」을 누르면 만렙이가 바로 정리·계산해 드리고, 공식 사이트를 열어 드려요.</p><div id="as-cardbox"></div>
+<h2>이렇게 말해도 돼요</h2>
 <div class="as-can">
 <div><b>🛒 최저가 찾기</b>“김치 제일 싼 거” → 쿠팡·네이버쇼핑·다나와 검색 화면</div>
 <div><b>🍝 맛집·가게</b>“강남역 파스타 맛집” → 네이버지도·카카오맵</div>
@@ -300,7 +337,7 @@ HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" 
   '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="무엇이든 물어보세요 (예: 김치 최저가)" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
   '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
   '<p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
-  '<p style="margin:6px 0 0;font-size:13px"><a href="/assistant/">AI 비서로 할 수 있는 일 전체 보기 ›</a></p>'
+  '<div id="as-cardbox" data-lim="6"></div>'
   '<script src="/assets/asst.js?v=' + VER + '" defer></script></section><!--/ASST-->')
 _hp = 'index.html'
 _hs = open(_hp, encoding='utf-8').read()
