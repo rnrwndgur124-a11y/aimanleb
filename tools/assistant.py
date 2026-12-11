@@ -441,3 +441,80 @@ RBODY = '''<section style="max-width:760px;margin:0 auto;line-height:1.8"><h1>�
 os.makedirs('refund', exist_ok=True)
 open('refund/index.html', 'w', encoding='utf-8').write(rh + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 환불 규정</p>' + RBODY + '</div>' + FOOT)
 print('refund ok')
+
+# ===== 12/12 사업자정보 하단 + 만렙 플러스 구매 흐름(장바구니 → 주문서 → 토스 테스트 결제창) =====
+BIZ = ('<!--BIZ--><p class="bizinfo" style="font-size:12px;line-height:1.7;opacity:.85">상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>'
+       '주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호 · 전화 010-6296-3783 · 이메일 rnrwndgur124@naver.com · '
+       '<a href="/refund/">환불 규정</a> · <a href="/terms/">이용약관</a></p><!--/BIZ-->')
+nb = 0
+for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
+    if f.startswith(('.git', 'node_modules')):
+        continue
+    try:
+        x = open(f, encoding='utf-8').read()
+    except Exception:
+        continue
+    y = re.sub(r'<!--BIZ-->.*?<!--/BIZ-->', '', x, flags=re.S)
+    if '<p>© 2026 AI만렙. All rights reserved.</p>' in y:
+        y = y.replace('<p>© 2026 AI만렙. All rights reserved.</p>', BIZ + '<p>© 2026 AI만렙. All rights reserved.</p>', 1)
+    if y != x:
+        open(f, 'w', encoding='utf-8').write(y); nb += 1
+print('bizinfo', nb)
+FOOT2 = re.sub(r'<!--BIZ-->.*?<!--/BIZ-->', '', FOOT, flags=re.S).replace('<p>© 2026 AI만렙. All rights reserved.</p>', BIZ + '<p>© 2026 AI만렙. All rights reserved.</p>', 1)
+
+TOSS_CK = 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm'  # 토스 결제위젯 '테스트' 클라이언트 키(공개용). 라이브 키로 바꿀 때 서버 승인(시크릿 키)도 같이 붙인다.
+PRICE = 5900
+def _page(path, title, body, extra_head=''):
+    hh = HEAD
+    hh = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | AI만렙</title>', hh, count=1)
+    hh = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://aimanleb.com/' + path + '">', hh, count=1)
+    hh = hh.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">', 1).replace('</head>', extra_head + '</head>', 1)
+    os.makedirs(path, exist_ok=True)
+    open(path + 'index.html', 'w', encoding='utf-8').write(hh + '<main><div class="wrap">' + body + '</div>' + FOOT2)
+SHOPCSS = '''<style>.shop{max-width:720px;margin:0 auto}.shop h1{font-size:26px;margin:10px 0}.sbox{border:1px solid var(--ln);background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.sitem{display:flex;gap:14px;align-items:center}.sitem img{width:72px;height:72px;border-radius:14px;background:#2a2410;padding:6px;flex:none}.sitem b{font-size:17px;display:block}.sitem small{color:var(--sub)}
+.srow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ln)}.srow:last-child{border:0}.stot{font-size:22px;font-weight:900}
+.sbtn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:800;margin-top:10px;cursor:pointer;text-decoration:none}
+.sbtn.y{background:#f5b301!important;color:#111!important}.sbtn.g{background:var(--bg2)!important;color:var(--tx)!important;border:1px solid var(--ln)}
+.steps{display:flex;gap:6px;font-size:13px;color:var(--sub);margin:6px 0 4px}.steps b{color:#f5b301}
+.testnote{background:#3a2f05;color:#ffe08a;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0}
+.shop label{display:block;font-weight:700;margin:10px 0 4px}.shop input[type=email]{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg2);color:var(--tx)}</style>'''
+ITEM = ('<div class="sitem"><img src="/assets/manleb-bot.svg" alt="만렙 플러스" width="72" height="72"><div><b>만렙 플러스 30일 이용권</b>'
+        '<small>AI 비서 하루 100번 · 실시간 검색 답 · 광고 없음 · 자동 결제 없음</small></div></div>')
+TESTNOTE = '<p class="testnote">지금은 카드사 심사 중이라 <b>테스트 결제창</b>이에요. 실제로 돈이 나가지 않고 이용권도 생기지 않아요. 심사가 끝나면 이 화면에서 바로 결제돼요.</p>'
+_page('plus/cart/', '장바구니 — 만렙 플러스', SHOPCSS + '<section class="shop"><p class="crumb"><a href="/">홈</a> › <a href="/plus/">만렙 플러스</a> › 장바구니</p>'
+      '<div class="steps"><b>① 장바구니</b> › ② 주문서 › ③ 결제</div><h1>🛒 장바구니</h1>'
+      '<div class="sbox">' + ITEM + '<div style="margin-top:12px"><div class="srow"><span>수량</span><span>1개 (30일)</span></div><div class="srow"><span>상품 금액</span><span>5,900원</span></div>'
+      '<div class="srow"><span>배송비</span><span>없음 (디지털 서비스)</span></div><div class="srow"><span>결제 예정 금액</span><span class="stot">5,900원</span></div></div></div>'
+      '<a class="sbtn y" href="/plus/order/">비회원으로 구매하기</a><a class="sbtn g" href="/plus/">다른 상품 보기</a>'
+      '<p style="font-size:13px;color:var(--sub);margin-top:10px">회원가입 없이 이메일만으로 구매할 수 있어요. 이용권은 결제한 기기·브라우저에 적용되고, 이메일로 영수증을 보내 드려요. <a href="/refund/">환불 규정</a></p></section>')
+ORDER_JS = '''<script>
+(async function(){const ck='%CK%',price=%P%,btn=document.getElementById('pay'),em=document.getElementById('em'),msg=document.getElementById('pmsg');
+ try{const tp=TossPayments(ck);const w=tp.widgets({customerKey:TossPayments.ANONYMOUS});
+  await w.setAmount({currency:'KRW',value:price});
+  await Promise.all([w.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),w.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})]);
+  btn.disabled=false;btn.textContent='5,900원 결제하기';
+  btn.onclick=async()=>{const e=em.value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(e)){msg.textContent='영수증 받을 이메일을 입력해 주세요.';em.focus();return}msg.textContent='';
+   try{await w.requestPayment({orderId:'AM'+Date.now()+Math.random().toString(36).slice(2,8),orderName:'만렙 플러스 30일 이용권',successUrl:location.origin+'/plus/success/',failUrl:location.origin+'/plus/fail/',customerEmail:e})}catch(x){msg.textContent=x.message||'결제창을 열지 못했어요.'}}
+ }catch(x){msg.textContent='결제창을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'}})();
+</script>'''.replace('%CK%', TOSS_CK).replace('%P%', str(PRICE))
+_page('plus/order/', '주문서 — 만렙 플러스', SHOPCSS + '<section class="shop"><p class="crumb"><a href="/">홈</a> › <a href="/plus/">만렙 플러스</a> › 주문서</p>'
+      '<div class="steps">① 장바구니 › <b>② 주문서</b> › ③ 결제</div><h1>📝 주문서</h1>' + TESTNOTE +
+      '<div class="sbox"><b style="display:block;margin-bottom:10px">주문 상품</b>' + ITEM + '</div>'
+      '<div class="sbox"><b>구매자 정보</b><label for="em">이메일 (영수증·이용 안내 받을 곳)</label><input id="em" type="email" placeholder="example@naver.com" autocomplete="email"></div>'
+      '<div class="sbox"><div class="srow"><span>상품 금액</span><span>5,900원</span></div><div class="srow"><span>할인</span><span>0원</span></div><div class="srow"><span>최종 결제 금액</span><span class="stot">5,900원</span></div></div>'
+      '<div class="sbox" style="padding:6px"><div id="payment-method"></div><div id="agreement"></div></div>'
+      '<button type="button" id="pay" class="sbtn y" disabled>결제창 불러오는 중…</button><p id="pmsg" style="color:#ff8a8a;font-size:14px;margin:8px 0 0"></p>'
+      '<p style="font-size:13px;color:var(--sub)">결제는 토스페이먼츠가 처리해요. 30일 이용권이며 자동으로 다시 결제되지 않아요. <a href="/refund/">환불 규정</a></p></section>' + ORDER_JS,
+      '<script src="https://js.tosspayments.com/v2/standard"></script>')
+_page('plus/success/', '결제 완료', SHOPCSS + '<section class="shop"><div class="steps">① 장바구니 › ② 주문서 › <b>③ 결제</b></div><h1>✅ 결제 요청이 끝났어요</h1>' + TESTNOTE +
+      '<div class="sbox"><div class="srow"><span>주문 번호</span><span id="oid">-</span></div><div class="srow"><span>금액</span><span id="amt">-</span></div></div>'
+      '<a class="sbtn y" href="/assistant/">AI 비서로 가기</a></section><script>const u=new URLSearchParams(location.search);document.getElementById("oid").textContent=u.get("orderId")||"-";document.getElementById("amt").textContent=(+u.get("amount")||0).toLocaleString()+"원";</script>')
+_page('plus/fail/', '결제 실패', SHOPCSS + '<section class="shop"><h1>결제가 끝나지 않았어요</h1><div class="sbox"><p id="fm">결제를 취소했거나 문제가 생겼어요. 돈은 나가지 않았어요.</p></div>'
+      '<a class="sbtn y" href="/plus/order/">다시 결제하기</a></section><script>const m=new URLSearchParams(location.search).get("message");if(m)document.getElementById("fm").textContent=m+" (돈은 나가지 않았어요)";</script>')
+# /plus/ 버튼 → 장바구니
+_pp = open('plus/index.html', encoding='utf-8').read()
+_pp = _pp.replace('<button type="button" class="plb off" disabled>💳 카드 결제 곧 열려요</button>', '<a class="plb go" href="/plus/cart/">🛒 장바구니에 담기 · 5,900원</a>')
+_pp = _pp.replace('카드·간편결제 연결 심사를 받고 있어요. 열리면 이 버튼에서 바로 결제할 수 있어요. 그 전에는 돈이 나가지 않아요.', '지금은 카드사 심사 중이라 테스트 결제창이 열려요(돈이 나가지 않아요). 심사가 끝나면 바로 실제 결제가 돼요.')
+open('plus/index.html', 'w', encoding='utf-8').write(_pp)
+print('shop flow ok')
