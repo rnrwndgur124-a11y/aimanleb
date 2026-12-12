@@ -671,7 +671,7 @@ for f in glob.glob('**/*.html', recursive=True):
 print('ai panel', na)
 
 # ===== 12/12 회장님: 글자가 단어 중간에서 끊겨 아래로 내려가는 문제 → 전 페이지 단어 단위 줄바꿈 =====
-KEEPALL = '<!--KEEPALL--><style>body,div,span,b,strong,a,button,label,small,em{word-break:keep-all;overflow-wrap:anywhere}pre,code,textarea,input{word-break:normal}.herox h1{background:transparent!important}</style><!--/KEEPALL-->'
+KEEPALL = '<!--KEEPALL--><style>body,div,span,b,strong,a,button,label,small,em{word-break:keep-all;overflow-wrap:anywhere}pre,code,textarea,input{word-break:normal}html.amdk .home4 h1,html .home4 .herox h1{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}</style><!--/KEEPALL-->'
 nk = 0
 for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
     if f.startswith(('.git', 'node_modules')):
