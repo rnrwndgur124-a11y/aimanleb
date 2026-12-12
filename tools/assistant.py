@@ -264,6 +264,7 @@ function followUp(raw){if(!/(예약|자리|웨이팅|가는|길|갈게|간다|�
   act('🗓️',(rv?'네이버 예약하기':'네이버 지도에서 보기'),nm+' · 리뷰·영업시간·예약','https://map.naver.com/p/search/'+enc(k))+act('🧭','길찾기','카카오맵으로 가는 길','https://map.kakao.com/?q='+enc(k))+act('📞','전화·영업시간 확인','네이버 검색','https://search.naver.com/search.naver?query='+enc(k+' 전화번호')),'')}
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend){const c=pend;pend=null;q.placeholder=q.dataset.ph||q.placeholder;return runCard(c,raw)}
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
+ try{fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lg:raw.slice(0,200),it:(pend?'card':'')}),keepalive:true}).catch(()=>{})}catch(_){}
  {const f=followUp(raw);if(f){log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+f);down();return}}
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
@@ -343,7 +344,7 @@ BODY = r'''<section class="asst">
 <div><b>▶️ 영상</b>“김치찌개 레시피 영상” → 유튜브 검색</div>
 <div><b>🔤 번역</b>“감사합니다 영어로” → 파파고</div><div><b>📦 택배 조회</b>“택배 6012345678901” → 배송 상황</div><div><b>🏛️ 지원금 찾기</b>“받을 수 있는 지원금” → 보조금24·복지로</div><div><b>📈 시세</b>“달러 환율”, “코스피” → 지금 시세</div><div><b>🔮 운세</b>“오늘 운세”, “궁합” → AI 놀이터</div><div><b>🧮 계산</b>“35000*12” → 바로 답</div><div><b>✍️ 글쓰기</b>“일정 미루는 메일 써 줘” → AI가 바로 써 줘요</div>
 </div>
-<div class="as-rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 입력한 말은 이 기기에만 저장돼요(최근 요청). AI 글쓰기를 쓸 때만 AI 회사로 보내져요.</div>
+<div class="as-rule"><b>약속 3가지</b><br>① 열어 주기까지만 해요. 주문·예약·결제 버튼은 내가 눌러요.<br>② 다른 서비스의 아이디·비밀번호를 받지 않아요.<br>③ 최근 요청은 이 기기에 저장돼요. AI 답이 필요할 때는 질문이 AI 회사(구글)로 보내지고, 서비스를 고치려고 질문 문장만 이름·주소·기기 정보 없이 30일 보관해요(긴 숫자는 가려요).</div>
 <h2>자주 묻는 질문</h2>
 <details><summary>앱을 깔아야 하나요?</summary><p>아니요. 이 페이지에서 바로 써요. 폰 브라우저 메뉴에서 “홈 화면에 추가”를 누르면 앱처럼 아이콘으로 열 수 있어요.</p></details>
 <details><summary>말로 하기가 안 돼요.</summary><p>처음 한 번 마이크 사용을 허용해야 해요. 안드로이드 크롬에서 가장 잘 되고, 일부 브라우저는 말로 하기를 지원하지 않아 글로 입력해야 해요.</p></details>
@@ -711,3 +712,9 @@ for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
     if y != x:
         open(f, 'w', encoding='utf-8').write(y); nk += 1
 print('keepall', nk)
+
+# 12/12 회장님: AI 비서 질문 익명 보관(30일) 알림
+_pv = open('privacy/index.html', encoding='utf-8').read()
+if 'AI 비서 질문 문장' not in _pv:
+    _pv = _pv.replace('<h2>4. 공개 채팅</h2>', '<p><b>AI 비서 질문 문장</b>: 서비스를 고치려고 AI 비서에 입력한 문장과 날짜만 30일 보관한 뒤 자동으로 지워요. 인터넷 주소(IP)·기기 정보·이름은 함께 저장하지 않고, 전화번호·카드번호처럼 긴 숫자와 이메일 주소는 저장 전에 가려요. AI 답이 필요한 질문은 답을 만들려고 구글(제미나이)로 보내져요.</p><h2>4. 공개 채팅</h2>', 1)
+    open('privacy/index.html', 'w', encoding='utf-8').write(_pv)

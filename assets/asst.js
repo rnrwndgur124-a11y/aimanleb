@@ -201,6 +201,7 @@ function followUp(raw){if(!/(예약|자리|웨이팅|가는|길|갈게|간다|�
   act('🗓️',(rv?'네이버 예약하기':'네이버 지도에서 보기'),nm+' · 리뷰·영업시간·예약','https://map.naver.com/p/search/'+enc(k))+act('🧭','길찾기','카카오맵으로 가는 길','https://map.kakao.com/?q='+enc(k))+act('📞','전화·영업시간 확인','네이버 검색','https://search.naver.com/search.naver?query='+enc(k+' 전화번호')),'')}
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend){const c=pend;pend=null;q.placeholder=q.dataset.ph||q.placeholder;return runCard(c,raw)}
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
+ try{fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lg:raw.slice(0,200),it:(pend?'card':'')}),keepalive:true}).catch(()=>{})}catch(_){}
  {const f=followUp(raw);if(f){log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+f);down();return}}
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
