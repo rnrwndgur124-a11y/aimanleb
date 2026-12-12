@@ -1,7 +1,8 @@
 (function(){
 const $=s=>document.querySelector(s), log=$('#as-log'), q=$('#as-q');
 const enc=encodeURIComponent;
-function down(){if(log)setTimeout(()=>{log.scrollTop=log.scrollHeight},30)}
+(function(){try{const L=$('#as-log'),F=$('#as-f'),H=$('#as-hot');if(!L||!F||L.parentNode.classList.contains('as-chat'))return;const W=document.createElement('div');W.className='as-chat';L.parentNode.insertBefore(W,L);W.appendChild(L);if(H)W.appendChild(H);W.appendChild(F);const g=$('#as-go');if(g){g.innerHTML='<span aria-hidden="true">↑</span>';g.setAttribute('aria-label','보내기')}}catch(e){}})();
+function down(){if(log)setTimeout(()=>{const m=log.querySelectorAll('.as-me');const last=m[m.length-1];log.scrollTop=last?Math.max(0,last.offsetTop-log.offsetTop-10):log.scrollHeight},30)}
 try{new MutationObserver(down).observe(log,{childList:true,subtree:true})}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EX=['김치 제일 싼 거 찾아줘','감사합니다 영어로','받을 수 있는 지원금','강남역 파스타 맛집','내일 오후 3시 치과 일정 등록','서울역 가는 길','부산 날씨','KTX 예매','거래처에 회의 미루자는 메일 써 줘','에어팟 최저가'];
@@ -143,7 +144,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 
 /* ---------- AI 바로 답 (AI만렙 서버) ---------- */
 const AIURL='https://aimanleb-ai.rnrwndgur124.workers.dev/';
-function aiSlot(id){return '<div class="as-bot as-think" id="'+id+'"><p class="as-say">만렙이가 답을 쓰는 중이에요…</p></div>'}
+function aiSlot(id){return '<div class="as-bot as-think" id="'+id+'"><span class="as-dots" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span></div>'}
 const FREE=10;
 function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
 function isPlus(){return !!store('am_plus')}
