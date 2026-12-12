@@ -53,9 +53,10 @@ function intent(raw){
  if(/(환율|달러|엔화|유로|주가|코스피|코스닥|비트코인|금\s?시세|금값|유가|기름값)/.test(s)&&!/(싼|최저가|사고)/.test(s))return{t:'quote',q:c};
  if(/(메일|이메일|문자|카톡|답장|편지|글|보고서|요약|번역|자기소개서|자소서|소개글|문구|사과문|축사|인사말|기획서)/.test(s)&&/(써|작성|만들어|다듬|고쳐|요약|번역|정리)/.test(s))return{t:'write'};
  if(/(일정|약속|스케줄|캘린더|달력|미팅|회의|예약)/.test(s)&&/(등록|추가|잡아|넣어|기록|저장)/.test(s)){const w=parseWhen(s);if(w.hit)return{t:'cal',w,title:calTitle(s)}}
- if(/(오늘|내일|모레|\d{1,2}\s*일|[일월화수목금토]요일)/.test(s)&&/\d{1,2}\s*시/.test(s)&&!/(날씨|가는|맛집)/.test(s)){const w=parseWhen(s);return{t:'cal',w,title:calTitle(s)}}
+ if(/(오늘|내일|모레|\d{1,2}\s*일|[일월화수목금토]요일)/.test(s)&&/\d{1,2}\s*시/.test(s)&&!/(날씨|가는|맛집|예약|웨이팅)/.test(s)){const w=parseWhen(s);return{t:'cal',w,title:calTitle(s)}}
  if(/(날씨|기온|비\s?와|비\s?오|눈\s?와|눈\s?오|미세먼지|우산)/.test(s)){const place=c.replace(/(오늘|내일|모레|이번\s?주|주말)?\s*(날씨|기온|미세먼지|비\s?와\??|비\s?오나|눈\s?와|눈\s?오나|우산\s?챙겨야\s?해|어때|어떄|알려|챙겨야|돼|해)/g,' ').replace(/\s+/g,' ').trim();return{t:'weather',place,when:/내일/.test(s)?'내일':(/모레/.test(s)?'모레':'')}}
  if(/(고속버스|시외버스|버스\s?(예매|예약|표|티켓|시간표)|버스터미널|터미널\s?(예매|예약))/.test(s))return{t:'bus'};
+ if(/(예약|자리\s?있|웨이팅)/.test(s)&&!/(기차|열차|ktx|KTX|srt|SRT|버스|비행기|항공)/.test(s)){const k=c.replace(/(예약|해\s?줘|해\s?주세요|가능|할래|하고\s?싶어|자리\s?있어|자리|웨이팅|오늘|내일|모레|이번\s?주|주말|(오전|오후|저녁|점심)\s?|\d{1,2}\s?시(\s?\d{1,2}\s?분)?|\d{1,2}\s?(명|인|분))/g,' ').replace(/\s+/g,' ').trim()||'근처 맛집';return{t:'place',q:k,rsv:1}}
  if(/(ktx|KTX|srt|SRT|기차|열차|코레일|무궁화|새마을|itx|ITX)/.test(s))return{t:'train'};
  if(/(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가|까지\s?가|가려면|가고\s?싶어)/.test(s)){let to=s.replace(/(까지)?\s*(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가(요|나|지)?|가려면|가고\s?싶어)[\s\S]*$/,'').replace(/(여기서|지금|집에서)\s*/g,'');to=clean(to);return{t:'route',to:to||c}}
  if(/(맛집|식당|카페|술집|음식점|레스토랑|빵집|베이커리|병원|약국|미용실|헤어샵|네일|헬스장|pc방|PC방|노래방|주차장|편의점|마트|세탁소|동물병원|치과|안과|한의원|근처|주변|가볼\s?만한)/.test(s))return{t:'place',q:c.replace(/(예약|추천|어디)/g,' ').replace(/\s+/g,' ').trim()};
@@ -76,7 +77,11 @@ function render(raw,it){
    act('🚀','쿠팡에서 찾기','로켓배송 상품 위주로 보기','https://www.coupang.com/np/search?q='+enc(k))+
    act('📊','다나와 가격 비교','전자제품·가전 최저가 비교에 강해요','https://search.danawa.com/dsearch.php?query='+enc(k)),
    '같은 상품이라도 옵션(용량·색상)과 배송비에 따라 실제 가격이 달라요. '+DECIDE)}
- case'place':{const k=it.q;return bot('“'+esc(k)+'”, 지도에서 찾아 드릴게요.',
+ case'place':{const k=it.q;if(it.rsv)return bot('“'+esc(k)+'” 예약할 곳 바로 찾아 드릴게요. 아래에서 고르면 그 가게 예약 화면으로 넘어가요.',
+   act('🗓️','네이버 예약으로 찾기','리뷰 보고 날짜·인원 고르면 끝','https://map.naver.com/p/search/'+enc(k+' 예약'))+
+   act('🍽️','캐치테이블에서 찾기','식당 예약·웨이팅','https://app.catchtable.co.kr/')+
+   act('📍','카카오맵에서 보기','위치·전화번호','https://map.kakao.com/?q='+enc(k)),'로그인돼 있으면 바로 예약돼요. 날짜·인원을 고르고 확정 버튼만 눌러 주세요.');
+   return bot('“'+esc(k)+'”, 지도에서 찾아 드릴게요.',
    act('🗺️','네이버지도에서 보기','리뷰·영업시간·예약 버튼까지','https://map.naver.com/p/search/'+enc(k))+
    act('📍','카카오맵에서 보기','길찾기·주변 장소','https://map.kakao.com/?q='+enc(k)),DECIDE)}
  case'route':{const k=it.to;return bot('“'+esc(k)+'” 가는 길을 지도에서 열어 드릴게요.',
@@ -196,7 +201,7 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend)
  else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
  else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
  if(it.t==='trans'){const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];ask='다음 말을 '+L+'로 자연스럽게 번역해 줘. 번역문만, 필요하면 한글 발음을 괄호로: '+it.tx}
- if(!out){ask=raw;out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
+ if(!out){ask=raw+'\n\n(답하는 방법: 너는 AI만렙 비서다. "할 수 없다", "직접 하세요" 같은 말은 하지 마. 바로 할 수 있는 방법과 들어갈 사이트를 짧게 알려 주고, 모르는 정보가 있으면 한 가지만 물어봐. [장소명] 같은 빈칸은 쓰지 마.)';out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
  const aid=ask?'ai'+Date.now():null;
  if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
