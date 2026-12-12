@@ -161,12 +161,14 @@ function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);
 function isPlus(){return !!store('am_plus')}
 function quota(){const e=document.getElementById('as-quota');if(!e)return;e.innerHTML=isPlus()?'⭐ 만렙 플러스 이용 중':'오늘 무료 <b>'+Math.max(0,FREE-used())+'번</b> 남았어요 · 더 쓰려면 <a href="/plus/">만렙 플러스 5,900원 ›</a>'}
 quota();
+let LAST=[],HIST=[],AREA='';
 async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
  if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(30일 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
- try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0})});const d=await r.json().catch(()=>({}));
+ try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0,h:HIST.slice(-6)})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
   used(1);quota();const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
   const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
+  try{const nm=[...d.text.matchAll(/\*\*([^*\n]{2,40}?)\*\*/g)].map(m=>m[1].replace(/[:：].*$/,'').replace(/\s*\(.*?\)\s*/g,' ').trim()).filter(x=>x&&!/(특징|위치|대표|가격|메뉴|주소)/.test(x));if(nm.length>=2)LAST=nm.slice(0,5);HIST.push({r:'u',t:q.slice(0,500)},{r:'a',t:d.text.slice(0,800)});HIST=HIST.slice(-6)}catch(_){}
   box.innerHTML='<div class="as-ans">'+esc(d.text.replace(/\s?\[\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*\]/g,'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+'<p class="as-note">📬 <a href="https://maily.so/aimanleb" target="_blank" rel="noopener">매주 AI 소식 3줄, 무료로 메일 받기</a> · <a href="/plus/">하루 100번 쓰기</a></p>'+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
  down()}
@@ -193,12 +195,17 @@ function startCard(c){ev('card:'+CARDS.indexOf(c));
  box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){cur=t.dataset.t;draw();return}const k=e.target.closest('[data-k]');if(k)startCard(CARDS[+k.dataset.k])});
  draw()})();
 /* ---------- 실행 ---------- */
+function pickLast(s){if(!LAST.length)return -1;let m=s.match(/(\d)\s*번/);if(m)return +m[1]-1;if(/첫\s?번|첫째|맨\s?위/.test(s))return 0;if(/두\s?번|둘째/.test(s))return 1;if(/세\s?번|셋째/.test(s))return 2;if(/(거기|그\s?집|그\s?곳|그\s?가게)/.test(s))return 0;return -1}
+function followUp(raw){const i=pickLast(raw);if(i<0||i>=LAST.length)return '';const nm=LAST[i],k=nm+(AREA&&nm.indexOf(AREA)<0?' '+AREA:''),rv=/(예약|자리|웨이팅)/.test(raw),go=/(가는|길|어떻게|가자|갈게|간다|가요)/.test(raw);
+ return bot('좋아요, <b>'+esc(nm)+'</b>'+(rv?' 예약 화면을 바로 열어 드릴게요. 날짜·인원 고르고 확정만 누르면 돼요.':(go?' 가는 길을 바로 열어 드릴게요.':' 바로 열어 드릴게요.')),
+  act('🗓️',(rv?'네이버 예약하기':'네이버 지도에서 보기'),nm+' · 리뷰·영업시간·예약','https://map.naver.com/p/search/'+enc(k))+act('🧭','길찾기','카카오맵으로 가는 길','https://map.kakao.com/?q='+enc(k))+act('📞','전화·영업시간 확인','네이버 검색','https://search.naver.com/search.naver?query='+enc(k+' 전화번호')),'')}
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend){const c=pend;pend=null;q.placeholder=q.dataset.ph||q.placeholder;return runCard(c,raw)}
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
+ {const f=followUp(raw);if(f){log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+f);down();return}}
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
  if(it.t==='shop'){ask='한국 온라인 쇼핑몰에서 "'+it.q+'" 지금 가장 싼 곳 3곳을 판매처·가격(원)·용량이나 구성과 함께 알려 줘. 가능하면 100g당이나 개당 가격도 계산해 줘. 배송비가 따로면 표시해 줘.';srch=1}
- else if(it.t==='place'){ask='"'+it.q+'" 실제 가게 3곳을 찾아서 가게 이름·특징 한 줄·위치(동)·대표 메뉴와 가격을 목록으로 알려 줘.';srch=1}
+ else if(it.t==='place'){AREA=(it.q.match(/^[가-힣]+(시|군|구|동|역)?/)||[''])[0];ask='"'+it.q+'" 실제 가게 3곳을 찾아서 가게 이름·특징 한 줄·위치(동)·대표 메뉴와 가격을 목록으로 알려 줘.';srch=1}
  else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
  else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
  if(it.t==='trans'){const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];ask='다음 말을 '+L+'로 자연스럽게 번역해 줘. 번역문만, 필요하면 한글 발음을 괄호로: '+it.tx}
