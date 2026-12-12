@@ -259,7 +259,7 @@ async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)r
  down()}
 /* ---------- 실행 ---------- */
 function pickLast(s){if(!LAST.length)return -1;let m=s.match(/(\d)\s*번/);if(m)return +m[1]-1;if(/첫\s?번|첫째|맨\s?위/.test(s))return 0;if(/두\s?번|둘째/.test(s))return 1;if(/세\s?번|셋째/.test(s))return 2;if(/(거기|그\s?집|그\s?곳|그\s?가게)/.test(s))return 0;return -1}
-function followUp(raw){const i=pickLast(raw);if(i<0||i>=LAST.length)return '';const nm=LAST[i],k=nm+(AREA&&nm.indexOf(AREA)<0?' '+AREA:''),rv=/(예약|자리|웨이팅)/.test(raw),go=/(가는|길|어떻게|가자|갈게|간다|가요)/.test(raw);
+function followUp(raw){if(!/(예약|자리|웨이팅|가는|길|갈게|간다|가자|가요|열어|여기로|거기로)/.test(raw))return '';const i=pickLast(raw);if(i<0||i>=LAST.length)return '';const nm=LAST[i],k=nm+(AREA&&nm.indexOf(AREA)<0?' '+AREA:''),rv=/(예약|자리|웨이팅)/.test(raw),go=/(가는|길|어떻게|가자|갈게|간다|가요)/.test(raw);
  return bot('좋아요, <b>'+esc(nm)+'</b>'+(rv?' 예약 화면을 바로 열어 드릴게요. 날짜·인원 고르고 확정만 누르면 돼요.':(go?' 가는 길을 바로 열어 드릴게요.':' 바로 열어 드릴게요.')),
   act('🗓️',(rv?'네이버 예약하기':'네이버 지도에서 보기'),nm+' · 리뷰·영업시간·예약','https://map.naver.com/p/search/'+enc(k))+act('🧭','길찾기','카카오맵으로 가는 길','https://map.kakao.com/?q='+enc(k))+act('📞','전화·영업시간 확인','네이버 검색','https://search.naver.com/search.naver?query='+enc(k+' 전화번호')),'')}
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend){const c=pend;pend=null;q.placeholder=q.dataset.ph||q.placeholder;return runCard(c,raw)}
