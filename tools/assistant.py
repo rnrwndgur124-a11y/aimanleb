@@ -36,6 +36,7 @@ CSSX = r'''<style>
 @keyframes pl{50%{opacity:.6}}
 .asst #as-go{background:#f5b301!important;color:#111!important}
 .asst .as-ex{margin:12px 0 4px}
+.as-hot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.as-hot-t{grid-column:1/-1;margin:0;font-size:18px;font-weight:800;color:#f5b301}.as-hot button{font-size:19px!important;font-weight:800;padding:16px 10px!important;border-radius:16px!important;border:2px solid #f5b301!important;background:#1d1a10!important;color:#fff!important;cursor:pointer;min-height:58px}.as-hot button:active{transform:scale(.97)}
 @media(max-width:560px){.asst .as-bar{flex-wrap:wrap}.asst .as-bar input{flex:1 1 100%;font-size:17px}.asst #as-mic{flex:0 0 64px;height:48px}.asst #as-go{flex:1;height:48px}}
 .asst .as-quota{margin:8px 2px 0;font-size:14px;color:var(--sub)}.asst .as-quota b{color:#f5b301}.asst .as-quota a{color:#f5b301;font-weight:700}
 .asst .as-ans{font-size:16px;line-height:1.75;color:var(--tx)}
@@ -90,6 +91,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
 function chips(){const rec=(store('am_asst_hist')||[]).slice(0,4);const all=rec.concat(EX.filter(x=>!rec.includes(x))).slice(0,8);
  $('#as-ex').innerHTML=all.map(x=>'<button type="button">'+esc(x)+'</button>').join('')}
 chips();
+if($('#as-hot'))$('#as-hot').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.dataset.q;try{ev('card:9'+[...b.parentNode.querySelectorAll('button')].indexOf(b))}catch(_){}run(b.dataset.q)};
 $('#as-ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;run(b.textContent)};
 $('#as-f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t)run(t)};
 
@@ -306,7 +308,7 @@ BODY = r'''<section class="asst">
 <h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub">안녕하세요, 만렙이에요! 무엇이든 말씀해 주세요.<small>최저가·맛집·일정·번역·글쓰기, 치거나 🎤로 말하면 바로 해 드려요</small></div></div>
 <p class="as-lead">말하거나 입력하면 알아듣고, 해당 서비스 화면까지 바로 열어 드려요.<br>주문·예약·결제는 열린 화면에서 <b>내가 직접</b> 눌러요.</p>
 <form class="as-bar" id="as-f" autocomplete="off"><input id="as-q" type="text" placeholder="예: 생수 2L 최저가" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>
-<p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
+<div class="as-hot" id="as-hot"><p class="as-hot-t">🛒 누르면 바로 쿠팡 최저가</p><button type="button" data-q="생수 2L 쿠팡 최저가">💧 생수 2L</button><button type="button" data-q="화장지 30롤 쿠팡 최저가">🧻 화장지 30롤</button><button type="button" data-q="기저귀 쿠팡 최저가">👶 기저귀</button><button type="button" data-q="에어팟 프로 쿠팡 최저가">🎧 에어팟 프로</button></div><p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
 <div class="as-log" id="as-log" aria-live="polite"></div>
 <h2 id="cards">만렙이에게 맡길 수 있는 일</h2><p style="color:var(--sub);margin:0">고르고 「시작」을 누르면 만렙이가 바로 정리·계산해 드리고, 공식 사이트를 열어 드려요.</p><div id="as-cardbox"></div>
 <h2>이렇게 말해도 돼요</h2>
@@ -337,7 +339,7 @@ HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" 
   '<div class="as-hero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="76" height="76"><div class="as-bub" style="font-size:22px">무엇이든 물어보세요! <span style="color:#f5b301">무료</span><small>최저가 찾기 · 맛집 · 일정 등록 · 번역 · 메일 쓰기 — 치거나 🎤로 말하면 바로 해 드려요</small></div></div>'
   '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="예: 생수 2L 최저가" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
   '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
-  '<p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
+  '<div class="as-hot" id="as-hot"><p class="as-hot-t">🛒 누르면 바로 쿠팡 최저가</p><button type="button" data-q="생수 2L 쿠팡 최저가">💧 생수 2L</button><button type="button" data-q="화장지 30롤 쿠팡 최저가">🧻 화장지 30롤</button><button type="button" data-q="기저귀 쿠팡 최저가">👶 기저귀</button><button type="button" data-q="에어팟 프로 쿠팡 최저가">🎧 에어팟 프로</button></div><p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
   '<div id="as-cardbox" data-lim="6"></div>'
   '<script src="/assets/asst.js?v=' + VER + '" defer></script></section><!--/ASST-->')
 _hp = 'index.html'

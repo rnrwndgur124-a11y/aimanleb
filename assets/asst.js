@@ -7,6 +7,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
 function chips(){const rec=(store('am_asst_hist')||[]).slice(0,4);const all=rec.concat(EX.filter(x=>!rec.includes(x))).slice(0,8);
  $('#as-ex').innerHTML=all.map(x=>'<button type="button">'+esc(x)+'</button>').join('')}
 chips();
+if($('#as-hot'))$('#as-hot').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.dataset.q;try{ev('card:9'+[...b.parentNode.querySelectorAll('button')].indexOf(b))}catch(_){}run(b.dataset.q)};
 $('#as-ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;run(b.textContent)};
 $('#as-f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t)run(t)};
 
