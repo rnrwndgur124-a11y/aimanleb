@@ -156,7 +156,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 /* ---------- AI 바로 답 (AI만렙 서버) ---------- */
 const AIURL='https://aimanleb-ai.rnrwndgur124.workers.dev/';
 function aiSlot(id){return '<div class="as-bot as-think" id="'+id+'"><span class="as-dots" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span></div>'}
-const FREE=10;
+const FREE=20;
 function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
 function isPlus(){return !!store('am_plus')}
 function quota(){const e=document.getElementById('as-quota');if(!e)return;e.innerHTML=isPlus()?'⭐ 만렙 플러스 이용 중':'오늘 무료 <b>'+Math.max(0,FREE-used())+'번</b> 남았어요 · 더 쓰려면 <a href="/plus/">만렙 플러스 5,900원 ›</a>'}

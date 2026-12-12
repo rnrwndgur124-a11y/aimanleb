@@ -241,7 +241,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 /* ---------- AI 바로 답 (AI만렙 서버) ---------- */
 const AIURL='https://aimanleb-ai.rnrwndgur124.workers.dev/';
 function aiSlot(id){return '<div class="as-bot as-think" id="'+id+'"><span class="as-dots" aria-label="답을 쓰는 중"><i></i><i></i><i></i></span></div>'}
-const FREE=10;
+const FREE=20;
 function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
 function isPlus(){return !!store('am_plus')}
 function quota(){const e=document.getElementById('as-quota');if(!e)return;e.innerHTML=isPlus()?'⭐ 만렙 플러스 이용 중':'오늘 무료 <b>'+Math.max(0,FREE-used())+'번</b> 남았어요 · 더 쓰려면 <a href="/plus/">만렙 플러스 5,900원 ›</a>'}
@@ -416,12 +416,12 @@ PBODY = '''<style>.plus{max-width:760px;margin:0 auto}.plus h1{font-size:28px;ma
 .plhero{display:flex;gap:12px;align-items:center;margin:8px 0 4px}.plhero img{width:64px;height:64px}
 .plt{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}.plt th,.plt td{border-bottom:1px solid var(--ln);padding:10px 6px;text-align:center}.plt th:first-child,.plt td:first-child{text-align:left}.plt td.y{color:#f5b301;font-weight:800}</style>
 <section class="plus"><div class="plhero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="64" height="64"><div><h1 style="margin:0">만렙 플러스</h1><p style="margin:4px 0 0;color:var(--sub)">AI 비서 만렙이를 매일 넉넉하게, 광고 없이</p></div></div>
-<div class="plg"><div class="plc"><h2>무료</h2><div class="pr">0원</div><ul><li>AI 비서 <b>하루 10번</b></li><li>최저가·맛집·일정·번역·글쓰기</li><li>광고 있음</li></ul><a class="plb free" href="/assistant/">지금 무료로 쓰기</a></div>
-<div class="plc on"><h2>만렙 플러스<span class="plbadge">추천</span></h2><div class="pr">5,900원 <small>/ 30일</small></div><ul><li>AI 비서 <b>하루 100번</b> (무료의 10배)</li><li><b>실시간 검색 답</b>: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>자동 결제 없음 — 30일 뒤 끝나요</li></ul>
+<div class="plg"><div class="plc"><h2>무료</h2><div class="pr">0원</div><ul><li>AI 비서 <b>하루 20번</b></li><li>최저가·맛집·일정·번역·글쓰기</li><li>광고 있음</li></ul><a class="plb free" href="/assistant/">지금 무료로 쓰기</a></div>
+<div class="plc on"><h2>만렙 플러스<span class="plbadge">추천</span></h2><div class="pr">5,900원 <small>/ 30일</small></div><ul><li>AI 비서 <b>하루 100번</b> (무료의 5배)</li><li><b>실시간 검색 답</b>: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>자동 결제 없음 — 30일 뒤 끝나요</li></ul>
 <button type="button" class="plb off" disabled>💳 카드 결제 곧 열려요</button><p style="font-size:13px;color:var(--sub);margin:8px 0 0;line-height:1.6">카드·간편결제 연결 심사를 받고 있어요. 열리면 이 버튼에서 바로 결제할 수 있어요. 그 전에는 돈이 나가지 않아요. <a href="/refund/">환불 규정</a></p></div></div>
 <h2>무료와 무엇이 다른가요?</h2>
-<table class="plt"><tr><th></th><th>무료</th><th>플러스</th></tr><tr><td>AI 비서 하루 이용</td><td>10번</td><td class="y">100번</td></tr><tr><td>최저가·맛집·일정·번역</td><td>✓</td><td class="y">✓</td></tr><tr><td>실시간 검색 답</td><td>일부</td><td class="y">✓</td></tr><tr><td>광고</td><td>있음</td><td class="y">없음</td></tr></table>
-<h2>자주 묻는 질문</h2><details><summary>무료 10번은 언제 다시 생겨요?</summary><p>매일 밤 12시(한국 시간)에 다시 10번이 생겨요.</p></details>
+<table class="plt"><tr><th></th><th>무료</th><th>플러스</th></tr><tr><td>AI 비서 하루 이용</td><td>20번</td><td class="y">100번</td></tr><tr><td>최저가·맛집·일정·번역</td><td>✓</td><td class="y">✓</td></tr><tr><td>실시간 검색 답</td><td>일부</td><td class="y">✓</td></tr><tr><td>광고</td><td>있음</td><td class="y">없음</td></tr></table>
+<h2>자주 묻는 질문</h2><details><summary>무료 20번은 언제 다시 생겨요?</summary><p>매일 밤 12시(한국 시간)에 다시 20번이 생겨요.</p></details>
 <details><summary>매달 자동으로 결제되나요?</summary><p>아니요. 한 번 결제하면 30일 동안 쓰고 끝나요. 더 쓰고 싶으면 그때 다시 결제하면 돼요.</p></details>
 <details><summary>환불되나요?</summary><p>결제하고 7일 안에 플러스 기능을 쓰지 않았다면 전액 환불해 드려요. 자세한 내용은 <a href="/refund/">환불 규정</a>을 봐 주세요.</p></details>
 <div style="margin-top:22px;font-size:13px;color:var(--sub);line-height:1.8;border-top:1px solid var(--ln);padding-top:12px"><b>판매자 정보</b><br>상호 영상떡상레이더 · 대표 국중혁 · 사업자등록번호 348-26-02083<br>주소 전북특별자치도 전주시 완산구 신촌2길 20, 3동 1506호<br>전화 070-4579-4427 · 이메일 rnrwndgur124@naver.com</div></section>'''
@@ -586,7 +586,7 @@ _sh = ('<style>.st{max-width:820px;margin:0 auto}.st h1{font-size:30px;line-heig
 _sb = (_sh + '<section class="st"><p class="crumb"><a href="/">홈</a> › 시작하기</p>'
        '<h1>영상에서 본 것처럼,<br>나도 AI로 일을 줄여 보세요</h1>'
        '<p class="lead">혼자서 AI로 성과를 낸 사람들의 공통점은 「매일 하는 일 하나를 AI에 맡긴 것」에서 시작했다는 점이에요. 아래 3단계를 5분이면 해 볼 수 있어요. 가입 없이 무료예요.</p>'
-       '<div class="step"><h2><span class="num">1</span>AI 비서에게 지금 한 가지 맡겨 보기</h2><p>말로 하거나 입력하면 바로 답해 줘요. 오늘 무료 10번.</p>'
+       '<div class="step"><h2><span class="num">1</span>AI 비서에게 지금 한 가지 맡겨 보기</h2><p>말로 하거나 입력하면 바로 답해 줘요. 오늘 무료 20번.</p>'
        + HOMEBOX + '</div>'
        '<div class="step"><h2><span class="num">2</span>내 직업에 맞는 AI 고르기</h2><p>직업을 고르면 그 일에 많이 쓰는 AI를 할 일별로 보여 줘요.</p><div class="chips">'
        + ''.join('<a href="%s">%s %s</a>' % r for r in _roles[:12]) + '</div><a class="go" href="/for/">직업 전체 보기 ›</a></div>'
