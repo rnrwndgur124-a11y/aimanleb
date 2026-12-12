@@ -774,17 +774,6 @@ html.amdk html:not(.amapp) .fdg em{background:#1b1f2b!important;color:#eef0f4!im
 html.amdk html:not(.amapp) .fdt small{color:#b4bac8!important}
 html.amdk html:not(.amapp) .fdm{color:#ffb547!important}
 html.amdk html:not(.amapp) .fdtabs button[aria-selected=true]{border-color:rgba(255,181,71,.45)!important}
-html.amdk .asst #as-go{color:#eef0f4!important}
-html.amdk .asst .as-chat .as-bot::before{color:#b4bac8!important}
-html.amdk .as-pk-t{color:#b4bac8!important}
-html.amdk .asst .as-me span{color:#eef0f4!important}
-html.amdk .asst .as-bot .as-note{color:#b4bac8!important}
-html.amdk html body .asst p.as-hd2{color:#b4bac8!important}
-html.amdk #as-f #as-go{color:#eef0f4!important}
-html.amdk .as-hd2{color:#b4bac8!important}
-html.amdk .as-hot-t{color:#b4bac8!important}
-html.amdk .asst .as-tabs button.on{color:#eef0f4!important}
-html.amdk .asst .as-card button{color:#eef0f4!important}
 html.amdk .hfeed .fa{color:#b4bac8!important}
 html.amdk .tl2 li{border-top-color:rgba(255,255,255,.12)!important}
 html.amdk .tl2 .nm:hover{color:#ffb547!important}
@@ -914,6 +903,17 @@ html.amdk .sr mark{background:#1b1f2b!important}
 html.amdk .amc input,html.amdk .amc select{border-color:rgba(255,255,255,.12)!important}
 html.amdk .st .num{color:#eef0f4!important}
 html.amdk .st .go{color:#eef0f4!important}
+html.amdk .asst #as-go{color:#eef0f4!important}
+html.amdk .asst .as-chat .as-bot::before{color:#b4bac8!important}
+html.amdk .as-pk-t{color:#b4bac8!important}
+html.amdk .asst .as-me span{color:#eef0f4!important}
+html.amdk .asst .as-bot .as-note{color:#b4bac8!important}
+html.amdk html body .asst p.as-hd2{color:#b4bac8!important}
+html.amdk #as-f #as-go{color:#eef0f4!important}
+html.amdk .as-hd2{color:#b4bac8!important}
+html.amdk .as-hot-t{color:#b4bac8!important}
+html.amdk .asst .as-tabs button.on{color:#eef0f4!important}
+html.amdk .asst .as-card button{color:#eef0f4!important}
 html.amdk .exg a{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important;color:#eef0f4!important}
 html.amdk .exg a:hover{border-color:rgba(255,181,71,.45)!important}
 html.amdk .qz2{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}

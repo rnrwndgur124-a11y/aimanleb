@@ -419,7 +419,7 @@ _hs = re.sub(r'<!--ASST-->.*?<!--/ASST-->', '', _hs, flags=re.S)
 _i = _hs.find('<form action="/search/"')
 if _i >= 0:
     _j = _hs.find('</form>', _i) + len('</form>')
-    _hs = _hs[:_j] + HOMEBOX + _hs[_j:]
+    _hs = _hs[:_j] + '<!--ASST--><a href="/assistant/" class="asmini" style="display:flex;align-items:center;gap:12px;max-width:720px;margin:10px auto 16px;padding:12px 16px;border:1px solid #2a2f3a;border-radius:14px;background:#111419;color:#eceef2;text-decoration:none"><img src="/assets/logo.svg" alt="" width="32" height="32" style="border-radius:9px;flex:none"><span style="flex:1;min-width:0;line-height:1.45"><b style="font-size:15px">AI만렙 비서</b><small style="display:block;font-size:13px;color:#9aa0ab">최저가·맛집·번역, 말로 물어보면 바로 찾아 줘요 · 무료</small></span><em style="font-style:normal;color:#f5b301;font-weight:800;flex:none">물어보기 ›</em></a><!--/ASST-->' + _hs[_j:]
     open(_hp, 'w', encoding='utf-8').write(_hs)
     print('assistant home box ok')
 else:
@@ -779,8 +779,8 @@ for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
         continue
     y = x.replace('/assets/og.jpg', '/assets/og3.jpg').replace('/assets/og2.jpg', '/assets/og3.jpg').replace('content="#5b4cf0"', 'content="#10131b"')
     if f == 'index.html':
-        y = re.sub(r'<meta content="[^"]*" property="og:title"/>', '<meta content="AI만렙 — 말만 하면 다 찾아 주는 AI 비서" property="og:title"/>', y, count=1)
-        y = re.sub(r'<meta content="[^"]*" property="og:description"/>', '<meta content="쿠팡 최저가부터 맛집·예약·길찾기·번역까지, 말만 하면 몇 초 만에 찾아 드려요. 무료로 써 보세요." property="og:description"/>', y, count=1)
+        y = re.sub(r'<meta content="[^"]*" property="og:title"/>', '<meta content="AI만렙 — 할 일로 찾는 AI · AI 순위 · AI 비교" property="og:title"/>', y, count=1)
+        y = re.sub(r'<meta content="[^"]*" property="og:description"/>', '<meta content="PPT·영상·그림·번역, 하고 싶은 일로 나한테 맞는 AI를 찾아 드려요. 한국어 지원·무료 여부·순위·비교까지 한곳에서." property="og:description"/>', y, count=1)
     if y != x:
         open(f, 'w', encoding='utf-8').write(y); no += 1
 _mf = open('manifest.webmanifest', encoding='utf-8').read()
