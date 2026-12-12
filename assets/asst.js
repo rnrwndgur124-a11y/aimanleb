@@ -11,6 +11,7 @@ function chips(){const rec=(store('am_asst_hist')||[]).slice(0,4);const all=rec.
  $('#as-ex').innerHTML=all.map(x=>'<button type="button">'+esc(x)+'</button>').join('')}
 chips();
 if($('#as-hot'))$('#as-hot').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.dataset.q;try{ev('card:9'+[...b.parentNode.querySelectorAll('button')].indexOf(b))}catch(_){}run(b.dataset.q)};
+log.addEventListener('click',e=>{const b=e.target.closest('.as-pick,.as-fu button');if(!b)return;try{ev('ask')}catch(_){}run(b.dataset.q)});
 $('#as-ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;run(b.textContent)};
 $('#as-f').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t)run(t)};
 
@@ -189,19 +190,21 @@ function buyBtns(txt,src){const out=[];const seen={};BUY=[];
   if(mall){href=mall[2](prod);where=mall[1]}else{href='https://search.shopping.naver.com/search/all?query='+enc(prod)+'&sort=price_asc';where='네이버쇼핑 ('+seller+')'}
   const key=where+prod;if(seen[key])continue;seen[key]=1;
   BUY.push({prod:prod,where:where,href:href,price:price,seller:seller,mall:mall?mall[1]:''});
-  out.push(act(['🥇','🥈','🥉'][out.length]||'🛒',price+'원 · '+where,prod+(ship?' · 배송 '+ship:''),href,'사러 가기 ›'));if(out.length>=3)break}
+  out.push(act(['🥇','🥈','🥉'][out.length]||'🛒',price+'원 · '+where,prod+(ship?' · '+(/배송/.test(ship)?ship:'배송비 '+ship):''),href,'사러 가기 ›'));if(out.length>=3)break}
  for(const x of src){if(out.length>=5)break;const u=x&&x.u||'';const t=(x.t||'')+' '+u;if(!/(coupang|smartstore|shopping\.naver|gmarket|11st|ssg\.com|lotteon|auction|danawa)/i.test(t))continue;
   out.push(act('🔗',(x.t||'상품 페이지')+' 바로 열기','검색에 나온 상품 페이지',u,'열기 ›'))}
  if(!out.length)return '';
  return '<p class="as-say">🛒 <b>가장 싼 상품 바로 사러 가기</b> — 누르면 그 상품이 낮은 가격순 맨 위에 떠요. 담고 결제만 하세요.</p><div class="as-acts">'+out.join('')+'</div>'}
-async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
+function fu(list){return '<div class="as-fu">'+list.map(x=>'<button type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'}
+function extra(k){if(k==='shop')return fu(['1번 사러 갈래','2번 사러 갈래']);if(k==='place')return fu(['1번 예약해 줘','2번 가는 길 알려 줘','1번 전화번호 알려 줘']);if(k==='trans')return fu(['더 공손하게','영어로도']);if(k==='card')return '';return fu(['더 짧게 줄여 줘','예시 하나 들어 줘'])}
+async function fillAI(id,q,srch,kind){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
  if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(30일 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
  try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0,h:HIST.slice(-6)})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
   used(1);quota();const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
   const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
   try{const nm=[...d.text.matchAll(/\*\*([^*\n]{2,40}?)\*\*/g)].map(m=>m[1].replace(/[:：].*$/,'').replace(/\s*\(.*?\)\s*/g,' ').trim()).filter(x=>x&&!/(특징|위치|대표|가격|메뉴|주소)/.test(x));if(nm.length>=2)LAST=nm.slice(0,5);HIST.push({r:'u',t:q.slice(0,500)},{r:'a',t:d.text.slice(0,800)});HIST=HIST.slice(-6)}catch(_){}
-  box.innerHTML='<div class="as-ans">'+esc(d.text.replace(/\s?\[\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*\]/g,'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+'<p class="as-note">📬 <a href="https://maily.so/aimanleb" target="_blank" rel="noopener">매주 AI 소식 3줄, 무료로 메일 받기</a> · <a href="/plus/">하루 100번 쓰기</a></p>'+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
+  box.innerHTML='<div class="as-ans">'+esc(d.text.replace(/\s?\[\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*\]/g,'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+'<p class="as-note">📬 <a href="https://maily.so/aimanleb" target="_blank" rel="noopener">매주 AI 소식 3줄, 무료로 메일 받기</a> · <a href="/plus/">하루 100번 쓰기</a></p>'+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left+extra(kind);
   if(srch===2){const bb=buyBtns(d.text,d.src||[]);if(bb)box.insertAdjacentHTML('afterbegin',bb)}
   {const ph=[...new Set((d.text.match(/(?:\b0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}\b|\b1[5-9]\d{2}[-\s.]?\d{4}\b)/g)||[]))].slice(0,3);
    if(ph.length)box.insertAdjacentHTML('beforeend','<div class="as-acts">'+ph.map(n=>'<a class="as-act" href="tel:'+n.replace(/[^\d]/g,'')+'"><i>📞</i><span><b>'+esc(n)+' 바로 전화</b><small>누르면 폰 전화 앱이 열려요</small></span><em>전화 ›</em></a>').join('')+'</div>')}
@@ -213,7 +216,7 @@ function cardLinks(c){return (c.u||[]).map(x=>act('🔗',x[0]+' 열기','공식 
 function runCard(c,txt){
  const aid=c.p?'ai'+Date.now():null;
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(c.i+' '+c.t+(txt?' — '+txt:''))+'</span></div>'+(aid?aiSlot(aid):'')+(c.u&&c.u.length?bot(aid?'<span style="font-size:13px;color:var(--sub)">공식 사이트</span>':'바로 열어 드릴게요',cardLinks(c),'만렙이는 열어 주기까지만 해요. 신청·결제·로그인은 열린 화면에서 직접 해 주세요.'):''));
- if(aid)fillAI(aid,c.p+(txt?' '+txt:''),c.s);
+ if(aid)fillAI(aid,c.p+(txt?' '+txt:''),c.s,'card');
  try{const k='am_card_use';const o=store(k)||{};o[c.t]=(o[c.t]||0)+1;store(k,o)}catch(e){}
  down()}
 function ev(e){try{fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ev:e}),keepalive:true}).catch(()=>{})}catch(x){}}
@@ -259,7 +262,7 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend)
  const aid=ask?'ai'+Date.now():null;
  if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
- if(aid)fillAI(aid,ask,srch);
+ if(aid)fillAI(aid,ask,srch,it.t);
  down();
 
 }

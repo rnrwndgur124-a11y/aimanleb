@@ -776,6 +776,7 @@ html.amdk html:not(.amapp) .fdm{color:#ffb547!important}
 html.amdk html:not(.amapp) .fdtabs button[aria-selected=true]{border-color:rgba(255,181,71,.45)!important}
 html.amdk .asst #as-go{color:#eef0f4!important}
 html.amdk .asst .as-chat .as-bot::before{color:#b4bac8!important}
+html.amdk .as-pk-t{color:#b4bac8!important}
 html.amdk .asst .as-me span{color:#eef0f4!important}
 html.amdk .asst .as-bot .as-note{color:#b4bac8!important}
 html.amdk html body .asst p.as-hd2{color:#b4bac8!important}
