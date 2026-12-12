@@ -144,6 +144,7 @@ function intent(raw){
  if(/(예약|자리\s?있|웨이팅)/.test(s)&&!/(기차|열차|ktx|KTX|srt|SRT|버스|비행기|항공)/.test(s)){const k=c.replace(/(예약|해\s?줘|해\s?주세요|가능|할래|하고\s?싶어|자리\s?있어|자리|웨이팅|오늘|내일|모레|이번\s?주|주말|(오전|오후|저녁|점심)\s?|\d{1,2}\s?시(\s?\d{1,2}\s?분)?|\d{1,2}\s?(명|인|분))/g,' ').replace(/\s+/g,' ').trim()||'근처 맛집';return{t:'place',q:k,rsv:1}}
  if(/(ktx|KTX|srt|SRT|기차|열차|코레일|무궁화|새마을|itx|ITX)/.test(s))return{t:'train'};
  if(/(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가|까지\s?가|가려면|가고\s?싶어)/.test(s)){let to=s.replace(/(까지)?\s*(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가(요|나|지)?|가려면|가고\s?싶어)[\s\S]*$/,'').replace(/(여기서|지금|집에서)\s*/g,'');to=clean(to);return{t:'route',to:to||c}}
+ if(/(장어|고기집|갈비|삼겹살|국밥|해장국|횟집|회집|초밥|스시|라멘|돈까스|짜장|짬뽕|중국집|치킨|피자|족발|보쌈|곱창|막창|닭갈비|순대|칼국수|냉면|분식|떡볶이|한정식|오마카세|브런치|디저트|[가-힣]{1,6}집(?!에서|으로))/.test(s)&&!/(집\s?(값|주소|청소|정리|에\s?가))/.test(s)&&!/(가는\s?길|길\s?찾기|길찾기|가려면)/.test(s))return{t:'place',q:c.replace(/(찾아|추천|알려|어디|있어|좀)/g,' ').replace(/\s+/g,' ').trim()};
  if(/(맛집|식당|카페|술집|음식점|레스토랑|빵집|베이커리|병원|약국|미용실|헤어샵|네일|헬스장|pc방|PC방|노래방|주차장|편의점|마트|세탁소|동물병원|치과|안과|한의원|근처|주변|가볼\s?만한)/.test(s))return{t:'place',q:c.replace(/(예약|추천|어디)/g,' ').replace(/\s+/g,' ').trim()};
  if(/(유튜브|영상|동영상|노래|음악|뮤비|브이로그|강의)/.test(s))return{t:'video',q:c.replace(/(유튜브에서|유튜브|틀어|들려)/g,' ').replace(/\s+/g,' ').trim()};
  if(/(싼|싸게|저렴|최저가|가격|얼마|사고\s?싶|살래|살까|사야|구매|주문|쇼핑|할인|핫딜|쿠팡|네이버쇼핑)/.test(s)){
@@ -260,11 +261,11 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend)
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
  if(it.t==='shop'){ask='한국 온라인 쇼핑몰에서 "'+it.q+'" 지금 가장 싼 곳 3곳을 판매처·가격(원)·용량이나 구성과 함께 알려 줘. 가능하면 100g당이나 개당 가격도 계산해 줘. 배송비가 따로면 표시해 줘.';srch=1}
- else if(it.t==='place'){ask='"'+it.q+'" 추천 3곳을 이름·특징·대략 위치와 함께 짧게 알려 줘.';srch=1}
+ else if(it.t==='place'){ask='"'+it.q+'" 실제 가게 3곳을 찾아서 가게 이름·특징 한 줄·위치(동)·대표 메뉴와 가격을 목록으로 알려 줘.';srch=1}
  else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
  else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
  if(it.t==='trans'){const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];ask='다음 말을 '+L+'로 자연스럽게 번역해 줘. 번역문만, 필요하면 한글 발음을 괄호로: '+it.tx}
- if(!out){ask=raw+'\n\n(답하는 방법: 너는 AI만렙 비서다. "할 수 없다", "직접 하세요" 같은 말은 하지 마. 바로 할 수 있는 방법과 들어갈 사이트를 짧게 알려 주고, 모르는 정보가 있으면 한 가지만 물어봐. [장소명] 같은 빈칸은 쓰지 마.)';out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
+ if(!out){srch=/(찾아|추천|어디|알려|맛집|가게|가격|얼마|최저|싼|후기|리뷰|영업|전화번호|주소|오늘|요즘|최신|뉴스)/.test(raw)?1:0;ask=raw+'\n\n(답하는 방법: 너는 AI만렙 비서다. "할 수 없다", "직접 하세요" 같은 말은 하지 마. 바로 할 수 있는 방법과 들어갈 사이트를 짧게 알려 주고, 모르는 정보가 있으면 한 가지만 물어봐. [장소명] 같은 빈칸은 쓰지 마.)';out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
  const aid=ask?'ai'+Date.now():null;
  if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
