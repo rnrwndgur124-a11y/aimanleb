@@ -55,6 +55,7 @@ function intent(raw){
  if(/(일정|약속|스케줄|캘린더|달력|미팅|회의|예약)/.test(s)&&/(등록|추가|잡아|넣어|기록|저장)/.test(s)){const w=parseWhen(s);if(w.hit)return{t:'cal',w,title:calTitle(s)}}
  if(/(오늘|내일|모레|\d{1,2}\s*일|[일월화수목금토]요일)/.test(s)&&/\d{1,2}\s*시/.test(s)&&!/(날씨|가는|맛집)/.test(s)){const w=parseWhen(s);return{t:'cal',w,title:calTitle(s)}}
  if(/(날씨|기온|비\s?와|비\s?오|눈\s?와|눈\s?오|미세먼지|우산)/.test(s)){const place=c.replace(/(오늘|내일|모레|이번\s?주|주말)?\s*(날씨|기온|미세먼지|비\s?와\??|비\s?오나|눈\s?와|눈\s?오나|우산\s?챙겨야\s?해|어때|어떄|알려|챙겨야|돼|해)/g,' ').replace(/\s+/g,' ').trim();return{t:'weather',place,when:/내일/.test(s)?'내일':(/모레/.test(s)?'모레':'')}}
+ if(/(고속버스|시외버스|버스\s?(예매|예약|표|티켓|시간표)|버스터미널|터미널\s?(예매|예약))/.test(s))return{t:'bus'};
  if(/(ktx|KTX|srt|SRT|기차|열차|코레일|무궁화|새마을|itx|ITX)/.test(s))return{t:'train'};
  if(/(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가|까지\s?가|가려면|가고\s?싶어)/.test(s)){let to=s.replace(/(까지)?\s*(가는\s?길|가는\s?법|길\s?찾기|길찾기|어떻게\s?가(요|나|지)?|가려면|가고\s?싶어)[\s\S]*$/,'').replace(/(여기서|지금|집에서)\s*/g,'');to=clean(to);return{t:'route',to:to||c}}
  if(/(맛집|식당|카페|술집|음식점|레스토랑|빵집|베이커리|병원|약국|미용실|헤어샵|네일|헬스장|pc방|PC방|노래방|주차장|편의점|마트|세탁소|동물병원|치과|안과|한의원|근처|주변|가볼\s?만한)/.test(s))return{t:'place',q:c.replace(/(예약|추천|어디)/g,' ').replace(/\s+/g,' ').trim()};
@@ -84,6 +85,10 @@ function render(raw,it){
  case'weather':{const k=((it.place||'')+' '+(it.when||'')+' 날씨').trim();return bot('“'+esc(k)+'”를 바로 보여 드릴게요.',
    act('☀️','네이버 날씨','시간별 날씨·미세먼지','https://search.naver.com/search.naver?query='+enc(k))+
    act('🌧️','기상청 날씨누리','공식 예보','https://www.weather.go.kr/w/index.do'))}
+ case'bus':return bot('버스 예매 화면을 열어 드릴게요. 고속버스와 시외버스는 예매처가 달라요.',
+   act('🚌','고속버스 예매 (코버스)','전국 고속버스 통합 예매','https://www.kobus.co.kr/')+
+   act('🚍','시외버스 예매 (티머니)','시외버스 통합 예매','https://txbus.t-money.co.kr/')+
+   act('🚏','시외버스 예매 (버스타고)','다른 시외버스 터미널','https://www.bustago.or.kr/'),'출발지·날짜·좌석은 열린 화면에서 고르고, 결제는 직접 해 주세요.');
  case'train':return bot('기차 예매 화면을 열어 드릴게요.',
    act('🚄','코레일 (KTX·ITX·무궁화)','승차권 예매','https://www.korail.com/')+
    act('🚅','SRT','수서·동탄 출발','https://etk.srail.kr/'),'출발역·날짜는 열린 화면에서 고르고, 결제는 직접 해 주세요.');
