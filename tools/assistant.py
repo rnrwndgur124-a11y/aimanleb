@@ -731,6 +731,7 @@ for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
     y = x.replace('/assets/og.jpg', '/assets/og2.jpg').replace('content="#5b4cf0"', 'content="#10131b"')
     if f == 'index.html':
         y = y.replace('content="AI만렙 - AI에 대한 모든 것" property="og:title"', 'content="AI만렙 — 당신의 AI 비서이자 삶의 동반자" property="og:title"')
+        y = re.sub(r'<meta content="[^"]*" property="og:description"/>', '<meta content="쿠팡 최저가부터 맛집·예약·길찾기·번역까지, 말만 하면 몇 초 만에 찾아 드려요. 무료로 써 보세요." property="og:description"/>', y, count=1)
     if y != x:
         open(f, 'w', encoding='utf-8').write(y); no += 1
 _mf = open('manifest.webmanifest', encoding='utf-8').read()
