@@ -889,7 +889,7 @@ try:
              '.amgo b{font-size:15.5px;line-height:1.35;margin-top:4px}.amgo small{font-size:12.5px;color:#a7aebc;line-height:1.4}'
              '.amch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:12px auto 0;padding-bottom:2px}.amch::-webkit-scrollbar{display:none}'
              '.amch a{flex:none;padding:6px 12px;border-radius:99px;border:1px solid #2a2f3a;color:#c9cfdb!important;text-decoration:none;font-size:13px}.amch a:hover{border-color:#f5b301}'
-             '.amfeed{max-width:760px;margin:18px auto;text-align:left}.amfeed .tb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #232733;padding-bottom:8px}.amfeed .tb::-webkit-scrollbar{display:none}'
+             '.amfeed{max-width:760px;margin:18px auto;text-align:left;padding:0!important}.herox .hstat{text-align:center}.amfeed .tb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #232733;padding-bottom:8px}.amfeed .tb::-webkit-scrollbar{display:none}'
              '.amfeed .tb button{flex:none;border:1px solid #2a2f3a!important;background:transparent!important;color:#c9cfdb!important;border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer}'
              '.amfeed .tb button[aria-selected=true]{background:#f5b301!important;border-color:#f5b301!important;color:#14110a!important}'
              '.amfeed ol{list-style:none;margin:6px 0 0;padding:0}.amfeed li+li{border-top:1px solid #1d212b}'
@@ -951,6 +951,24 @@ try:
             _plus.extract(); _cn.insert_after(_plus)
         for _f in _b3.select('.home4 > .wrap > section.hfeed'):
             _f.decompose()
+        # 넓은 화면(PC) 왼쪽에 늘 열려 있는 메뉴(1등 사이트처럼)
+        for _o in _b3.select('nav.amside, style#amsidecss'):
+            _o.decompose()
+        _SD = [('찾기', [('🎯', '나한테 맞는 AI', '/find/'), ('🛠️', '할 일로 찾기', '/tasks/'), ('🧭', '직업별 AI', '/for/'), ('🤖', '비서 AI', '/task/personal-agent/'), ('🔍', '전체 검색', '/search/')]),
+               ('보기', [('🔥', 'AI 순위', '/rank/'), ('🆕', '새로 나온 AI', '/new/'), ('🆓', '무료 AI', '/free/'), ('🇰🇷', '한국어 되는 AI', '/lists/korean-ok/'), ('⚖️', 'AI 비교', '/compare/')]),
+               ('배우기·소식', [('🧪', '직접 실험', '/test/'), ('📰', 'AI 뉴스', '/news/'), ('📅', 'AI 행사', '/events/'), ('🎁', 'AI 혜택', '/deals/'), ('💡', '활용법', '/guide/')])]
+        _SDH = ('<style id="amsidecss">.amside{display:none}@media(min-width:1180px){.amside{display:block;position:fixed;left:16px;top:84px;bottom:16px;width:196px;overflow-y:auto;z-index:30;padding:10px 8px;border-radius:16px;border:1px solid #232733;background:rgba(17,20,25,.96);scrollbar-width:thin}'
+                '.amside p{margin:12px 10px 4px;font-size:11.5px;font-weight:800;color:#7d8596;letter-spacing:.02em}.amside p:first-child{margin-top:2px}'
+                '.amside a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:#dfe3ea!important;text-decoration:none;font-size:14px;font-weight:600}'
+                '.amside a:hover,.amside a:focus-visible{background:#1d212b;color:#fff!important;outline:none}.amside a span{width:20px;text-align:center}'
+                '.amside a.ab{margin-top:12px;background:#f5b301!important;color:#14110a!important;font-weight:800;justify-content:center}'
+                '.home4{padding-left:212px}.home4 .herox{width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:24px!important;padding-right:24px!important;border-radius:20px}}</style>'
+                '<nav class="amside" aria-label="AI만렙 메뉴">'
+                + ''.join('<p>%s</p>' % _he(g) + ''.join('<a href="%s"><span aria-hidden="true">%s</span>%s</a>' % (_he(u), i, _he(t)) for i, t, u in it if os.path.isdir(u.strip('/')) or u == '/') for g, it in _SD)
+                + '<a class="ab" href="/assistant/" style="color:#14110a!important;-webkit-text-fill-color:#14110a">AI 비서에게 물어보기</a></nav>')
+        _h4 = _b3.select_one('.home4')
+        if _h4 is not None:
+            _h4.insert_before(_BS3(_SDH, 'html.parser'))
         open('index.html', 'w', encoding='utf-8').write(str(_b3))
         print('home taaft ok', [(x[0], len(x[2])) for x in _TABS])
 except Exception as _ex3:
