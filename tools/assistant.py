@@ -260,7 +260,7 @@ function aiSlot(id){return '<div class="as-bot as-think" id="'+id+'"><span class
 const FREE=20;
 function used(add){const k=new Date(Date.now()+324e5).toISOString().slice(0,10);let o=store('am_asst_use')||{};if(o.d!==k)o={d:k,n:0};if(add){o.n++;store('am_asst_use',o)}return o.n}
 function isPlus(){return !!store('am_plus')}
-function quota(){const e=document.getElementById('as-quota');if(!e)return;e.innerHTML=isPlus()?'⭐ 만렙 플러스 이용 중':'오늘 무료 <b>'+Math.max(0,FREE-used())+'번</b> 남았어요 · 더 쓰려면 <a href="/plus/">만렙 플러스 5,900원 ›</a>'}
+function quota(){const e=document.getElementById('as-quota');if(!e)return;e.innerHTML=isPlus()?'⭐ 만렙 플러스 이용 중':'오늘 무료 <b>'+Math.max(0,FREE-used())+'번</b> 남았어요 · 더 쓰려면 <a href="/plus/">만렙 플러스 1,200원 ›</a>'}
 quota();
 let LAST=[],HIST=[],AREA='';
 /* ---------- 최저가 상품 바로 사러 가기 ---------- */
@@ -283,7 +283,7 @@ function buyBtns(txt,src){const out=[];const seen={};BUY=[];
 function fu(list){return '<div class="as-fu">'+list.map(x=>'<button type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'}
 function extra(k,g){g=g||[];if(k==='shop')return fu(['1번 사러 갈래','2번 사러 갈래'].concat(g.slice(0,2)));if(k==='place')return fu(['1번 예약해 줘','2번 가는 길 알려 줘'].concat(g.slice(0,2)));if(k==='card')return g.length?fu(g):'';return fu(g.length?g:['더 자세히 알려 줘','예시 하나 들어 줘'])}
 async function fillAI(id,q,srch,kind){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
- if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(30일 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
+ if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(30일 1,200원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
  try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0,h:HIST.slice(-6)})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
   let SUG=[];{const m=d.text.match(/(?:^|\n)\s*\**추천\**\s*[:：]\s*(.+)\s*$/);if(m){SUG=m[1].split(/\s*[|｜]\s*/).map(x=>x.replace(/["“”*]/g,'').trim()).filter(x=>x&&x.length<=24).slice(0,3);d.text=d.text.slice(0,m.index).trim()}}
@@ -450,9 +450,9 @@ if URL not in sm:
     open('sitemap.xml', 'w', encoding='utf-8').write(sm.replace('</urlset>', '<url><loc>%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (URL, TODAY)))
 print('assistant ok')
 
-# /plus/ 만렙 플러스(월 5,900원) — 결제 대행(PG) 연결 전이라 결제 버튼은 '준비 중'으로 둔다(가짜 결제 금지)
-PT = '만렙 플러스 — 30일 5,900원 · AI 비서 하루 100번 · 광고 없음 | AI만렙'
-PD = 'AI만렙 AI 비서를 하루 100번, 광고 없이 쓰는 30일 5,900원 이용권. 자동 결제 없음.'
+# /plus/ 만렙 플러스(월 1,200원) — 결제 대행(PG) 연결 전이라 결제 버튼은 '준비 중'으로 둔다(가짜 결제 금지)
+PT = '만렙 플러스 — 30일 1,200원 · AI 비서 하루 100번 · 광고 없음 | AI만렙'
+PD = 'AI만렙 AI 비서를 하루 100번, 광고 없이 쓰는 30일 1,200원 이용권. 자동 결제 없음.'
 ph = HEAD
 ph = re.sub(r'<title>.*?</title>', '<title>' + E(PT) + '</title>', ph, count=1)
 ph = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + E(PD) + '">', ph, 1)
@@ -466,7 +466,7 @@ PBODY = '''<style>.plus{max-width:760px;margin:0 auto}.plus h1{font-size:28px;ma
 .plt{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}.plt th,.plt td{border-bottom:1px solid var(--ln);padding:10px 6px;text-align:center}.plt th:first-child,.plt td:first-child{text-align:left}.plt td.y{color:#f5b301;font-weight:800}</style>
 <section class="plus"><div class="plhero"><img src="/assets/manleb-bot.svg" alt="AI 비서 만렙이" width="64" height="64"><div><h1 style="margin:0">만렙 플러스</h1><p style="margin:4px 0 0;color:var(--sub)">AI 비서 만렙이를 매일 넉넉하게, 광고 없이</p></div></div>
 <div class="plg"><div class="plc"><h2>무료</h2><div class="pr">0원</div><ul><li>AI 비서 <b>하루 20번</b></li><li>최저가·맛집·일정·번역·글쓰기</li><li>광고 있음</li></ul><a class="plb free" href="/assistant/">지금 무료로 쓰기</a></div>
-<div class="plc on"><h2>만렙 플러스<span class="plbadge">추천</span></h2><div class="pr">5,900원 <small>/ 30일</small></div><ul><li>AI 비서 <b>하루 100번</b> (무료의 5배)</li><li><b>실시간 검색 답</b>: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>자동 결제 없음 — 30일 뒤 끝나요</li></ul>
+<div class="plc on"><h2>만렙 플러스<span class="plbadge">추천</span></h2><div class="pr">1,200원 <small>/ 30일</small></div><ul><li>AI 비서 <b>하루 100번</b> (무료의 5배)</li><li><b>실시간 검색 답</b>: 가격·맛집·날씨</li><li><b>광고 없음</b></li><li>자동 결제 없음 — 30일 뒤 끝나요</li></ul>
 <button type="button" class="plb off" disabled>💳 카드 결제 곧 열려요</button><p style="font-size:13px;color:var(--sub);margin:8px 0 0;line-height:1.6">카드·간편결제 연결 심사를 받고 있어요. 열리면 이 버튼에서 바로 결제할 수 있어요. 그 전에는 돈이 나가지 않아요. <a href="/refund/">환불 규정</a></p></div></div>
 <h2>무료와 무엇이 다른가요?</h2>
 <table class="plt"><tr><th></th><th>무료</th><th>플러스</th></tr><tr><td>AI 비서 하루 이용</td><td>20번</td><td class="y">100번</td></tr><tr><td>최저가·맛집·일정·번역</td><td>✓</td><td class="y">✓</td></tr><tr><td>실시간 검색 답</td><td>일부</td><td class="y">✓</td></tr><tr><td>광고</td><td>있음</td><td class="y">없음</td></tr></table>
@@ -499,14 +499,14 @@ print('assistant fab', nf)
 RT = '환불 규정 — 만렙 플러스 이용권 | AI만렙'
 rh = HEAD
 rh = re.sub(r'<title>.*?</title>', '<title>' + E(RT) + '</title>', rh, count=1)
-rh = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="AI만렙 만렙 플러스(30일 이용권 5,900원) 결제 취소·환불 규정.">', rh, 1)
+rh = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="AI만렙 만렙 플러스(30일 이용권 1,200원) 결제 취소·환불 규정.">', rh, 1)
 rh = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="https://aimanleb.com/refund/">', rh, 1)
 rh = rh.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1)
 RBODY = '''<section style="max-width:760px;margin:0 auto;line-height:1.8"><h1>환불 규정</h1>
-<p>AI만렙(이하 "회사")이 판매하는 <b>만렙 플러스 30일 이용권</b>(디지털 서비스, 5,900원)의 결제 취소와 환불 기준이에요.</p>
-<h2>1. 상품</h2><ul><li>상품: 만렙 플러스 30일 이용권 — AI 비서 이용 한도 확대, 광고 제거, 아침 맞춤 요약</li><li>가격: 5,900원(부가세 포함)</li><li>제공: 결제가 끝나는 즉시 이용할 수 있어요. 실물 배송은 없어요.</li><li>이용 기간: 결제한 때부터 30일. 기간이 끝나면 자동으로 다시 결제되지 않아요.</li></ul>
+<p>AI만렙(이하 "회사")이 판매하는 <b>만렙 플러스 30일 이용권</b>(디지털 서비스, 1,200원)의 결제 취소와 환불 기준이에요.</p>
+<h2>1. 상품</h2><ul><li>상품: 만렙 플러스 30일 이용권 — AI 비서 이용 한도 확대, 광고 제거, 아침 맞춤 요약</li><li>가격: 1,200원(부가세 포함)</li><li>제공: 결제가 끝나는 즉시 이용할 수 있어요. 실물 배송은 없어요.</li><li>이용 기간: 결제한 때부터 30일. 기간이 끝나면 자동으로 다시 결제되지 않아요.</li></ul>
 <h2>2. 청약 철회(전액 환불)</h2><ul><li>결제한 날부터 <b>7일 이내</b>이고 만렙 플러스 기능(늘어난 AI 비서 한도)을 <b>한 번도 쓰지 않았다면</b> 전액 환불해 드려요.</li></ul>
-<h2>3. 이용을 시작한 뒤의 환불</h2><ul><li>만렙 플러스 기능을 쓰기 시작했다면, 남은 날수만큼 날짜 비율로 계산해 환불해 드려요. 계산: 5,900원 × (남은 날수 ÷ 30)</li><li>결제 대행 수수료 등 실제로 든 비용은 뺄 수 있어요.</li></ul>
+<h2>3. 이용을 시작한 뒤의 환불</h2><ul><li>만렙 플러스 기능을 쓰기 시작했다면, 남은 날수만큼 날짜 비율로 계산해 환불해 드려요. 계산: 1,200원 × (남은 날수 ÷ 30)</li><li>결제 대행 수수료 등 실제로 든 비용은 뺄 수 있어요.</li></ul>
 <h2>4. 환불이 어려운 경우</h2><ul><li>이용 기간 30일이 모두 지난 경우</li><li>이용 약관을 어겨 이용이 제한된 경우(이 경우에도 법이 정한 범위의 환불은 해 드려요)</li></ul>
 <h2>5. 회사 사정으로 서비스를 못 쓴 경우</h2><ul><li>서비스 장애 등 회사 사정으로 24시간 넘게 쓰지 못했다면, 그 기간만큼 이용 기간을 늘려 드리거나 환불해 드려요.</li></ul>
 <h2>6. 신청 방법</h2><ul><li>이메일 <a href="mailto:rnrwndgur124@naver.com">rnrwndgur124@naver.com</a>으로 결제한 이메일·결제 날짜·환불 사유를 보내 주세요.</li><li>확인 후 영업일 3일 안에 처리하고, 카드 결제는 카드사 사정에 따라 취소가 반영되기까지 3~7일이 걸릴 수 있어요.</li></ul>
@@ -541,7 +541,7 @@ print('bizinfo', nb)
 FOOT2 = re.sub(r'<!--BIZ-->.*?<!--/BIZ-->', '', FOOT, flags=re.S).replace('<p>© 2026 AI만렙. All rights reserved.</p>', BIZ + '<p>© 2026 AI만렙. All rights reserved.</p>', 1)
 
 TOSS_CK = 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm'  # 토스 결제위젯 '테스트' 클라이언트 키(공개용). 라이브 키로 바꿀 때 서버 승인(시크릿 키)도 같이 붙인다.
-PRICE = 5900
+PRICE = 1200
 def _page(path, title, body, extra_head=''):
     hh = HEAD
     hh = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | AI만렙</title>', hh, count=1)
@@ -562,8 +562,8 @@ ITEM = ('<div class="sitem"><img src="/assets/manleb-bot.svg" alt="만렙 플러
 TESTNOTE = '<p class="testnote">지금은 카드사 심사 중이라 <b>테스트 결제창</b>이에요. 실제로 돈이 나가지 않고 이용권도 생기지 않아요. 심사가 끝나면 이 화면에서 바로 결제돼요.</p>'
 _page('plus/cart/', '장바구니 — 만렙 플러스', SHOPCSS + '<section class="shop"><p class="crumb"><a href="/">홈</a> › <a href="/plus/">만렙 플러스</a> › 장바구니</p>'
       '<div class="steps"><b>① 장바구니</b> › ② 주문서 › ③ 결제</div><h1>🛒 장바구니</h1>'
-      '<div class="sbox">' + ITEM + '<div style="margin-top:12px"><div class="srow"><span>수량</span><span>1개 (30일)</span></div><div class="srow"><span>상품 금액</span><span>5,900원</span></div>'
-      '<div class="srow"><span>배송비</span><span>없음 (디지털 서비스)</span></div><div class="srow"><span>결제 예정 금액</span><span class="stot">5,900원</span></div></div></div>'
+      '<div class="sbox">' + ITEM + '<div style="margin-top:12px"><div class="srow"><span>수량</span><span>1개 (30일)</span></div><div class="srow"><span>상품 금액</span><span>1,200원</span></div>'
+      '<div class="srow"><span>배송비</span><span>없음 (디지털 서비스)</span></div><div class="srow"><span>결제 예정 금액</span><span class="stot">1,200원</span></div></div></div>'
       '<a class="sbtn y" href="/plus/order/">비회원으로 구매하기</a><a class="sbtn g" href="/plus/">다른 상품 보기</a>'
       '<p style="font-size:13px;color:var(--sub);margin-top:10px">회원가입 없이 이메일만으로 구매할 수 있어요. 이용권은 결제한 기기·브라우저에 적용되고, 이메일로 영수증을 보내 드려요. <a href="/refund/">환불 규정</a></p></section>')
 ORDER_JS = '''<script>
@@ -571,7 +571,7 @@ ORDER_JS = '''<script>
  try{const tp=TossPayments(ck);const w=tp.widgets({customerKey:TossPayments.ANONYMOUS});
   await w.setAmount({currency:'KRW',value:price});
   await Promise.all([w.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),w.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})]);
-  btn.disabled=false;btn.textContent='5,900원 결제하기';
+  btn.disabled=false;btn.textContent='1,200원 결제하기';
   btn.onclick=async()=>{const e=em.value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(e)){msg.textContent='영수증 받을 이메일을 입력해 주세요.';em.focus();return}msg.textContent='';
    try{await w.requestPayment({orderId:'AM'+Date.now()+Math.random().toString(36).slice(2,8),orderName:'만렙 플러스 30일 이용권',successUrl:location.origin+'/plus/success/',failUrl:location.origin+'/plus/fail/',customerEmail:e})}catch(x){msg.textContent=x.message||'결제창을 열지 못했어요.'}}
  }catch(x){msg.textContent='결제창을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'}})();
@@ -580,7 +580,7 @@ _page('plus/order/', '주문서 — 만렙 플러스', SHOPCSS + '<section class
       '<div class="steps">① 장바구니 › <b>② 주문서</b> › ③ 결제</div><h1>📝 주문서</h1>' + TESTNOTE +
       '<div class="sbox"><b style="display:block;margin-bottom:10px">주문 상품</b>' + ITEM + '</div>'
       '<div class="sbox"><b>구매자 정보</b><label for="em">이메일 (영수증·이용 안내 받을 곳)</label><input id="em" type="email" placeholder="example@naver.com" autocomplete="email"></div>'
-      '<div class="sbox"><div class="srow"><span>상품 금액</span><span>5,900원</span></div><div class="srow"><span>할인</span><span>0원</span></div><div class="srow"><span>최종 결제 금액</span><span class="stot">5,900원</span></div></div>'
+      '<div class="sbox"><div class="srow"><span>상품 금액</span><span>1,200원</span></div><div class="srow"><span>할인</span><span>0원</span></div><div class="srow"><span>최종 결제 금액</span><span class="stot">1,200원</span></div></div>'
       '<div class="sbox" style="padding:6px"><div id="payment-method"></div><div id="agreement"></div></div>'
       '<button type="button" id="pay" class="sbtn y" style="background:#f5b301;color:#111;opacity:1" disabled>결제창 불러오는 중…</button><p id="pmsg" style="color:#ff8a8a;font-size:14px;margin:8px 0 0"></p>'
       '<p style="font-size:13px;color:var(--sub)">결제는 토스페이먼츠가 처리해요. 30일 이용권이며 자동으로 다시 결제되지 않아요. <a href="/refund/">환불 규정</a></p></section>' + ORDER_JS,
@@ -592,7 +592,7 @@ _page('plus/fail/', '결제 실패', SHOPCSS + '<section class="shop"><h1>결제
       '<a class="sbtn y" href="/plus/order/">다시 결제하기</a></section><script>const m=new URLSearchParams(location.search).get("message");if(m)document.getElementById("fm").textContent=m+" (돈은 나가지 않았어요)";</script>')
 # /plus/ 버튼 → 장바구니
 _pp = open('plus/index.html', encoding='utf-8').read()
-_pp = _pp.replace('<button type="button" class="plb off" disabled>💳 카드 결제 곧 열려요</button>', '<a class="plb go" href="/plus/cart/">🛒 장바구니에 담기 · 5,900원</a>')
+_pp = _pp.replace('<button type="button" class="plb off" disabled>💳 카드 결제 곧 열려요</button>', '<a class="plb go" href="/plus/cart/">🛒 장바구니에 담기 · 1,200원</a>')
 _pp = _pp.replace('카드·간편결제 연결 심사를 받고 있어요. 열리면 이 버튼에서 바로 결제할 수 있어요. 그 전에는 돈이 나가지 않아요.', '지금은 카드사 심사 중이라 테스트 결제창이 열려요(돈이 나가지 않아요). 심사가 끝나면 바로 실제 결제가 돼요.')
 open('plus/index.html', 'w', encoding='utf-8').write(_pp)
 print('shop flow ok')
@@ -627,6 +627,48 @@ for _pth, _e in [('plus/index.html', 'plus'), ('plus/cart/index.html', 'cart'), 
     _x = re.sub(r'<!--EV-->.*?</script>', '', _x, flags=re.S)
     if True:
         _x = _x.replace('</body>', '<!--EV-->' + EVJS % _e + '</body>', 1); open(_pth, 'w', encoding='utf-8').write(_x)
+
+# ===== 첫 화면 「오늘」 카드: 매일 바뀌는 것(AI 소식 3·새 AI 3·오늘의 AI 한 수) — 다시 오게 (12/12) =====
+try:
+    import importlib.util as _tu
+    _sa = _tu.spec_from_file_location('aidb_t', 'tools/aidb.py'); _ma = _tu.module_from_spec(_sa); _sa.loader.exec_module(_ma)
+    _sg = _tu.spec_from_file_location('aig_t', 'tools/aiguide.py'); _mg = _tu.module_from_spec(_sg); _sg.loader.exec_module(_mg)
+    _TN = {t[0]: t[1] for t in _ma.TOOLS}
+    _new = [t for t in sorted(_ma.TOOLS, key=lambda t: t[10], reverse=True) if os.path.isdir('tool/' + t[0])][:3]
+    def _nd(n):
+        m = re.search(r'(\d+)월\s*(\d+)일', n.get('date', ''))
+        return (int(m.group(1)) % 12 + (100 if int(m.group(1)) == 12 else 0), int(m.group(2))) if m else (0, 0)
+    _nw = sorted(json.load(open('news/items.json', encoding='utf-8'))[:15], key=_nd, reverse=True)[:3]
+    _fam = ['chatgpt','claude','gemini','perplexity','notebooklm','wrtn','gamma','vrew','canva','clova-note','lilys','deepl','papago','suno','midjourney','cursor','copilot','grok','napkin','gemini-gem','felo','genspark','liner','gamma-app','capcut','miricanvas','typecast','elevenlabs','heygen','kling','runway','ideogram','notion-ai','zapier','perplexity-pages','chatgpt-voice','google-ai-mode','naver-ai-briefing','adot','getgpt']
+    _tips = [[k, _TN[k], _mg.G[k]['q']] for k in _fam if k in _mg.G and k in _TN and os.path.isdir('tool/' + k) and _mg.G[k].get('q')]
+    def _e(x): return html.escape(str(x), quote=True)
+    _td = ('<!--TODAY--><section id="amtoday" style="max-width:720px;margin:0 auto 16px;border:1px solid #2a2f3a;border-radius:16px;background:#111419;padding:14px 16px;color:#eceef2">'
+        '<p style="margin:0 0 10px;font-size:13px;color:#f5b301;font-weight:700" id="amtd-d">오늘</p><style>#amtoday #amtd-d{color:#f5b301!important}</style>'
+        '<div style="display:grid;gap:12px">'
+        '<div><b style="font-size:15px">📰 오늘의 AI 소식</b><ul style="margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px">'
+        + ''.join('<li><a href="/news/" style="color:#eceef2;text-decoration:none;font-size:14px;line-height:1.5"><span style="color:#9aa0ab;font-size:12px">' + _e(n.get('date','')) + '</span> ' + _e(n.get('title','')) + '</a></li>' for n in _nw)
+        + '</ul></div>'
+        '<div><b style="font-size:15px">🆕 새로 들어온 AI</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'
+        + ''.join('<a href="/tool/' + _e(t[0]) + '/" style="border:1px solid #2a2f3a;border-radius:99px;padding:6px 11px;font-size:13px;color:#eceef2;text-decoration:none;background:#151820">' + _e(re.sub(r'\s*\(.*?\)\s*$', '', t[1])) + '</a>' for t in _new)
+        + '<a href="/new/" style="padding:6px 4px;font-size:13px;color:#f5b301;text-decoration:none">더 보기 ›</a></div></div>'
+        '<div id="amtd-tip"></div></div>'
+        '<script>(function(){try{var T=' + json.dumps(_tips, ensure_ascii=False).replace('</', '<\\/') + ';var n=new Date(Date.now()+324e5);'
+        'var d=document.getElementById("amtd-d");d.textContent="오늘 "+(n.getUTCMonth()+1)+"월 "+n.getUTCDate()+"일 · 매일 바뀌어요";'
+        'var k=Math.floor(n.getTime()/864e5)%T.length,t=T[k],e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]})};'
+        'document.getElementById("amtd-tip").innerHTML="<b style=\\"font-size:15px\\">💡 오늘의 AI 한 수 · "+e(t[1])+"</b><p style=\\"margin:6px 0 8px;font-size:14px;line-height:1.6;color:#c9ced8\\">이렇게 물어보세요: “"+e(t[2])+"”</p>'
+        '<button type=\\"button\\" id=\\"amtd-c\\" style=\\"border:0!important;border-radius:99px;padding:7px 13px;font-weight:700;background:#f5b301!important;color:#111!important;cursor:pointer\\">복사하기</button> <a href=\\"/tool/"+e(t[0])+"/\\" style=\\"font-size:13px;color:#f5b301;margin-left:6px\\">"+e(t[1])+" 쓰는 법 ›</a>";'
+        'document.getElementById("amtd-c").onclick=function(){try{navigator.clipboard.writeText(t[2]);this.textContent="복사됐어요"}catch(_){}}}catch(_){}})();</script>'
+        '</section><!--/TODAY-->')
+    _hs2 = open('index.html', encoding='utf-8').read()
+    _hs2 = re.sub(r'<!--TODAY-->.*?<!--/TODAY-->', '', _hs2, flags=re.S)
+    _k2 = _hs2.find('<!--/ASST-->')
+    if _k2 >= 0 and _tips:
+        _k2 += len('<!--/ASST-->')
+        _hs2 = _hs2[:_k2] + _td + _hs2[_k2:]
+        open('index.html', 'w', encoding='utf-8').write(_hs2)
+        print('today card ok', len(_tips), 'tips')
+except Exception as _ex:
+    print('today card skipped', _ex)
 
 # ===== /start/ 유튜브에서 온 사람 첫 화면 =====
 _sh = ('<style>.st{max-width:820px;margin:0 auto}.st h1{font-size:30px;line-height:1.35;margin:12px 0 6px}.st .lead{font-size:17px;color:var(--sub);line-height:1.7}'
@@ -669,7 +711,7 @@ if 'cloudflareinsights' not in _pv.split('<h2>3. 방문 통계</h2>')[-1][:3000]
 # ===== 12/12 회장님 「결제(만렙 플러스) 홈에 잘 보이게」 =====
 PLUSBAR = ('<!--PLUSBAR--><a href="/plus/" class="amplus" style="display:flex;align-items:center;gap:14px;max-width:720px;margin:0 auto 18px;padding:16px 18px;border-radius:18px;'
            'background:linear-gradient(90deg,#f5b301,#ffd54a)!important;color:#111!important;text-decoration:none;box-shadow:0 6px 20px rgba(245,179,1,.25)">'
-           '<span style="font-size:34px;line-height:1">⭐</span><span style="flex:1;line-height:1.45"><b style="font-size:19px;display:block">만렙 플러스 — 30일 5,900원</b>'
+           '<span style="font-size:34px;line-height:1">⭐</span><span style="flex:1;line-height:1.45"><b style="font-size:19px;display:block">만렙 플러스 — 30일 1,200원</b>'
            '<span style="font-size:14px">AI 비서 하루 100번 · 실시간 최저가·검색 답 · 광고 없음 · 자동 결제 없음</span></span>'
            '<span style="background:#111;color:#f5b301;font-weight:800;border-radius:12px;padding:10px 14px;white-space:nowrap">지금 보기 ›</span></a><!--/PLUSBAR-->')
 _hh = open('index.html', encoding='utf-8').read()
@@ -788,3 +830,22 @@ _mf2 = _mf.replace('"theme_color": "#5b4cf0"', '"theme_color": "#10131b"').repla
 if _mf2 != _mf:
     open('manifest.webmanifest', 'w', encoding='utf-8').write(_mf2)
 print('og/theme fixed', no)
+
+# ===== 방문 집계: 사람만 센다(12/12) — 우리 주소에서만, 로봇 제외, 화면 4초 이상 또는 손으로 만졌을 때 =====
+_K = '<script type="module">try{const C={databaseURL:"https://tuzaworld-f5ebf'
+_G = ('<script type="module">try{const __H=await new Promise(res=>{const ua=navigator.userAgent||"";'
+      'if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|scrap|yeti|daum|facebookexternalhit|bytespider|petal|gptbot|ccbot|semrush|ahrefs|mj12/i.test(ua)||!/^(www\\.)?aimanleb\\.com$/.test(location.hostname))return res(0);'
+      'let d=0;const ok=()=>{if(!d){d=1;res(1)}};["pointerdown","keydown","scroll","touchstart"].forEach(e=>addEventListener(e,ok,{once:true,passive:true}));'
+      'let v=0;const t=setInterval(()=>{if(document.visibilityState==="visible"&&++v>=4){clearInterval(t);ok()}},1000)});if(!__H)throw 0;'
+      'const C={databaseURL:"https://tuzaworld-f5ebf')
+_ng = 0
+for _f in glob.glob('**/*.html', recursive=True):
+    if _f.startswith(('app/', 'node_modules/')):
+        continue
+    try:
+        _x = open(_f, encoding='utf-8').read()
+    except Exception:
+        continue
+    if _K in _x and '__H=await' not in _x:
+        open(_f, 'w', encoding='utf-8').write(_x.replace(_K, _G)); _ng += 1
+print('human-only counter', _ng)
