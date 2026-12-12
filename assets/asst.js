@@ -169,7 +169,8 @@ quota();
 let LAST=[],HIST=[],AREA='';
 /* ---------- 최저가 상품 바로 사러 가기 ---------- */
 const MALL=[[/쿠팡|coupang/i,'쿠팡',k=>'https://www.coupang.com/np/search?q='+enc(k)+'&sorter=salePriceAsc'],[/g\s?마켓|gmarket/i,'G마켓',k=>'https://browse.gmarket.co.kr/search?keyword='+enc(k)+'&s=1'],[/11번가|11st/i,'11번가',k=>'https://search.11st.co.kr/Search.tmall?kwd='+enc(k)+'&sortCd=L'],[/ssg|쓱|이마트/i,'SSG닷컴',k=>'https://www.ssg.com/search.ssg?query='+enc(k)+'&sort=prc_asc'],[/롯데\s?on|lotteon|롯데온/i,'롯데ON',k=>'https://www.lotteon.com/search/search/search.ecn?render=search&platform=pc&q='+enc(k)],[/옥션|auction/i,'옥션',k=>'https://browse.auction.co.kr/search?keyword='+enc(k)+'&s=1'],[/다나와|danawa/i,'다나와',k=>'https://search.danawa.com/dsearch.php?query='+enc(k)+'&sort=priceASC']];
-function buyBtns(txt,src){const out=[];const seen={};
+let BUY=[];
+function buyBtns(txt,src){const out=[];const seen={};BUY=[];
  const lines=txt.replace(/\*\*/g,'').split(/\n/);
  for(const ln of lines){const m=ln.match(/^\s*(\d)[.)]\s*(.+?)\s*[—–-]\s*(.+?)\s*[—–-]\s*([\d,]{3,})\s*원(?:\s*[—–-]\s*(.+))?/);if(!m)continue;
   const seller=m[2].trim(),prod=m[3].trim().slice(0,60),price=m[4],ship=(m[5]||'').trim();
@@ -177,6 +178,7 @@ function buyBtns(txt,src){const out=[];const seen={};
   const hit=src.find(x=>x&&x.u&&((x.t||'')+' '+x.u).toLowerCase().indexOf(mall?mall[1].toLowerCase():seller.toLowerCase())>=0);
   if(mall){href=mall[2](prod);where=mall[1]}else{href='https://search.shopping.naver.com/search/all?query='+enc(prod)+'&sort=price_asc';where='네이버쇼핑 ('+seller+')'}
   const key=where+prod;if(seen[key])continue;seen[key]=1;
+  BUY.push({prod:prod,where:where,href:href,price:price,seller:seller,mall:mall?mall[1]:''});
   out.push(act(['🥇','🥈','🥉'][out.length]||'🛒',price+'원 · '+where,prod+(ship?' · 배송 '+ship:''),href,'사러 가기 ›'));if(out.length>=3)break}
  for(const x of src){if(out.length>=5)break;const u=x&&x.u||'';const t=(x.t||'')+' '+u;if(!/(coupang|smartstore|shopping\.naver|gmarket|11st|ssg\.com|lotteon|auction|danawa)/i.test(t))continue;
   out.push(act('🔗',(x.t||'상품 페이지')+' 바로 열기','검색에 나온 상품 페이지',u,'열기 ›'))}
@@ -216,6 +218,13 @@ function startCard(c){ev('card:'+CARDS.indexOf(c));
  box.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){cur=t.dataset.t;draw();return}const k=e.target.closest('[data-k]');if(k)startCard(CARDS[+k.dataset.k])});
  draw()})();
 /* ---------- 실행 ---------- */
+function buyFollow(raw){if(!BUY.length)return '';if(!/(사\s?줘|살래|살게|사고\s?싶|구매|결제|주문|담아|장바구니|사러|살\s?수|어떻게\s?사|그걸로|이걸로|옥션|g\s?마켓|쿠팡|11번가|ssg|롯데)/i.test(raw))return '';
+ let i=pickNum(raw);if(i<0){const m=MALL.find(x=>x[0].test(raw));if(m){const j=BUY.findIndex(b=>b.mall===m[1]);i=j}}
+ if(i<0||i>=BUY.length)i=0;const b=BUY[i];const k=b.prod;const alt=MALL.filter(x=>x[1]!==b.mall).slice(0,4).map(x=>act('🛒',x[1]+'에서 같은 상품',k+' · 낮은 가격순',x[2](k),'열기 ›')).join('');
+ return bot('<b>'+esc(b.prod)+'</b> ('+esc(b.price)+'원 · '+esc(b.where)+') 바로 열어 드릴게요. 맨 위 상품을 눌러 <b>구매하기</b>만 누르면 결제 화면이에요.',
+  act('🥇','지금 바로 사러 가기',b.where+' · '+b.price+'원',b.href,'사러 가기 ›')+alt,'결제는 쇼핑몰 화면에서 직접 눌러 주세요. 카드·네이버페이·카카오페이·스마일페이 등 평소 쓰는 간편결제가 그대로 떠요.')}
+function pickNum(s){let m=s.match(/(\d)\s*(번|위)/);if(m)return +m[1]-1;if(/첫\s?번|첫째|1등|제일\s?싼|맨\s?위/.test(s))return 0;if(/두\s?번|둘째|2등/.test(s))return 1;if(/세\s?번|셋째|3등/.test(s))return 2;return -1}
+
 function pickLast(s){if(!LAST.length)return -1;let m=s.match(/(\d)\s*번/);if(m)return +m[1]-1;if(/첫\s?번|첫째|맨\s?위/.test(s))return 0;if(/두\s?번|둘째/.test(s))return 1;if(/세\s?번|셋째/.test(s))return 2;if(/(거기|그\s?집|그\s?곳|그\s?가게)/.test(s))return 0;return -1}
 function followUp(raw){if(!/(예약|자리|웨이팅|가는|길|갈게|간다|가자|가요|열어|여기로|거기로)/.test(raw))return '';const i=pickLast(raw);if(i<0||i>=LAST.length)return '';const nm=LAST[i],k=nm+(AREA&&nm.indexOf(AREA)<0?' '+AREA:''),rv=/(예약|자리|웨이팅)/.test(raw),go=/(가는|길|어떻게|가자|갈게|간다|가요)/.test(raw);
  return bot('좋아요, <b>'+esc(nm)+'</b>'+(rv?' 예약 화면을 바로 열어 드릴게요. 날짜·인원 고르고 확정만 누르면 돼요.':(go?' 가는 길을 바로 열어 드릴게요.':' 바로 열어 드릴게요.')),
@@ -223,6 +232,7 @@ function followUp(raw){if(!/(예약|자리|웨이팅|가는|길|갈게|간다|�
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend){const c=pend;pend=null;q.placeholder=q.dataset.ph||q.placeholder;return runCard(c,raw)}
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
  try{fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lg:raw.slice(0,200),it:(pend?'card':'')}),keepalive:true}).catch(()=>{})}catch(_){}
+ {const g=buyFollow(raw);if(g){log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+g);down();return}}
  {const f=followUp(raw);if(f){log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+f);down();return}}
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
@@ -231,7 +241,7 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend)
  else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
  else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
  if(it.t==='trans'){const L={en:'영어',ja:'일본어','zh-CN':'중국어',ko:'한국어'}[it.tk];ask='다음 말을 '+L+'로 자연스럽게 번역해 줘. 번역문만, 필요하면 한글 발음을 괄호로: '+it.tx}
- if(!out){srch=/(찾아|추천|어디|알려|맛집|가게|가격|얼마|최저|싼|후기|리뷰|영업|전화번호|주소|오늘|요즘|최신|뉴스)/.test(raw)?1:0;ask=raw+'\n\n(답하는 방법: 너는 AI만렙 비서다. "할 수 없다", "직접 하세요" 같은 말은 하지 마. 바로 할 수 있는 방법과 들어갈 사이트를 짧게 알려 주고, 모르는 정보가 있으면 한 가지만 물어봐. [장소명] 같은 빈칸은 쓰지 마.)';out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
+ if(!out){srch=/(찾아|추천|어디|알려|맛집|가게|가격|얼마|최저|싼|후기|리뷰|영업|전화번호|주소|오늘|요즘|최신|뉴스)/.test(raw)?1:0;ask=raw+'\n\n(답하는 방법: 너는 AI만렙 비서다. "할 수 없다", "직접 하세요", "검색창에 입력해 보세요" 같은 말은 하지 마. 바로 할 수 있는 방법과 들어갈 사이트를 짧게 알려 주고, 모르는 정보가 있으면 한 가지만 물어봐. [장소명] 같은 빈칸은 쓰지 마.)';out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
  const aid=ask?'ai'+Date.now():null;
  if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
