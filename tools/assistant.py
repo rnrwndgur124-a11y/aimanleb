@@ -416,6 +416,7 @@ HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" 
 _hp = 'index.html'
 _hs = open(_hp, encoding='utf-8').read()
 _hs = re.sub(r'<!--ASST-->.*?<!--/ASST-->', '', _hs, flags=re.S)
+_hs = re.sub(r'<a [^>]*class="asmini"[^>]*>.*?</a>', '', _hs, flags=re.S)
 _i = _hs.find('<form action="/search/"')
 if _i >= 0:
     _j = _hs.find('</form>', _i) + len('</form>')
@@ -665,6 +666,7 @@ try:
         '</section><!--/TODAY-->')
     _hs2 = open('index.html', encoding='utf-8').read()
     _hs2 = re.sub(r'<!--TODAY-->.*?<!--/TODAY-->', '', _hs2, flags=re.S)
+    _hs2 = re.sub(r'<section id="amtoday".*?</section>', '', _hs2, flags=re.S)
     _k2 = _hs2.find('<!--/ASST-->')
     if _k2 >= 0 and _tips:
         _k2 += len('<!--/ASST-->')
@@ -728,6 +730,7 @@ SHOPBAR = ('<!--SHOPBAR--><div style="max-width:720px;margin:0 auto 14px;padding
   '</div><!--/SHOPBAR-->')
 _hh = re.sub(r'<!--SHOPBAR-->.*?<!--/SHOPBAR-->', '', _hh, flags=re.S)
 _hh = re.sub(r'<!--PLUSBAR-->.*?<!--/PLUSBAR-->', '', _hh, flags=re.S)
+_hh = re.sub(r'<a [^>]*class="amplus"[^>]*>.*?</a>', '', _hh, flags=re.S)
 _hh = _hh.replace('<!--/ASST-->', '<!--/ASST-->' + PLUSBAR, 1)
 open('index.html', 'w', encoding='utf-8').write(_hh)
 # 모든 페이지 상단 메뉴: 🤖 AI 비서 다음에 ⭐ 플러스
@@ -834,6 +837,125 @@ _mf2 = _mf.replace('"theme_color": "#5b4cf0"', '"theme_color": "#10131b"').repla
 if _mf2 != _mf:
     open('manifest.webmanifest', 'w', encoding='utf-8').write(_mf2)
 print('og/theme fixed', no)
+
+# ===== 첫 화면: 1등 사이트 구조(12/12 회장님 「1등 사이트처럼, AI 비서만 냅두고」) =====
+# 순서: 제목+숫자 → 빠른 버튼 → 검색 → 할 일 칩 → 탭(새로 나온·인기·무료·한국어) AI 카드 목록 → 오늘 카드 → 숫자 줄 → 나머지
+try:
+    from bs4 import BeautifulSoup as _BS3
+    import importlib.util as _hu
+    _ha = _hu.spec_from_file_location('aidb_h', 'tools/aidb.py'); _hm = _hu.module_from_spec(_ha); _ha.loader.exec_module(_hm)
+    _IDX = json.load(open('assets/ai-index.json', encoding='utf-8'))
+    _ALL = [t for t in _hm.TOOLS if os.path.isdir('tool/' + t[0]) and t[0] in _IDX and not t[12]]
+    _NT = len(_hm.TOOLS); _NK = len([d for d in os.listdir('task') if os.path.isdir('task/' + d)])
+    _NN = len(json.load(open('news/items.json', encoding='utf-8')))
+    def _he(x): return html.escape(str(x), quote=True)
+    _today = datetime.date.today()
+    def _ago(d):
+        try:
+            n = (_today - datetime.date.fromisoformat(d)).days
+        except Exception:
+            return ''
+        return '오늘' if n <= 0 else ('어제' if n == 1 else '%d일 전' % n)
+    def _card(t, show_age):
+        v = _IDX[t[0]]; nm = re.sub(r'\s*\(.*?\)\s*$', '', t[1]); col = v[6] if len(v) > 6 and v[6] else '#f5b301'
+        pr = {'Y': '무료', 'L': '부분 무료', 'N': '유료'}.get(t[4], '')
+        bd = ('<em class="%s">%s</em>' % ('fr' if t[4] == 'Y' else '', pr) if pr else '') + ('<em>한국어</em>' if t[5] == 'Y' else '')
+        ag = ('<span class="fag">%s 추가</span>' % _ago(t[10])) if show_age and t[10] else ''
+        return ('<li><a href="/tool/%s/"><span class="fic" style="background:%s" aria-hidden="true">%s</span><span class="ftx"><b>%s</b>'
+                '<small>%s</small><span class="fbd">%s%s</span></span><span class="fgo" aria-hidden="true">›</span></a></li>'
+                % (_he(t[0]), _he(col), _he(nm[:1]), _he(nm), _he(v[2]), bd, ag))
+    _new = sorted(_ALL, key=lambda t: t[10], reverse=True)[:10]
+    _pop = _ALL[:10]
+    _free = [t for t in _ALL if t[4] == 'Y'][:10]
+    _kor = [t for t in _ALL if t[3] == '한국'][:10]
+    _TABS = [('pop', '🔥 많이 쓰는', _pop, False, '/rank/', 'AI 순위 보기'), ('new', '🆕 새로 나온', _new, True, '/new/', '새로 나온 AI 전체'),
+             ('free', '🆓 무료', _free, False, '/free/', '무료 AI 전체'), ('kor', '🇰🇷 국산 AI', _kor, False, '/lists/korean-ok/', '한국어 되는 AI 전체')]
+    _TABS = [x for x in _TABS if x[2]]
+    _QB = [('🖼️', '그림 만들기', '/task/image/'), ('🎬', '영상 만들기', '/task/video/'), ('✍️', '글쓰기', '/task/writing/'), ('📊', 'PPT', '/task/ppt/'),
+           ('🌐', '번역', '/task/translate/'), ('🆓', '무료만 보기', '/free/')]
+    _QB = [q for q in _QB if os.path.isdir(q[2].strip('/'))]
+    _CH = [('자막', '/task/subtitle/'), ('요약', '/task/summary/'), ('회의록', '/task/meeting/'), ('엑셀', '/task/excel/'), ('공부·숙제', '/task/study/'),
+           ('자기소개서', '/task/resume/'), ('블로그', '/task/blog/'), ('노래', '/task/song/'), ('배경 지우기', '/task/bg-remove/'), ('사진 보정', '/task/photo-edit/'),
+           ('이메일', '/task/email/'), ('검색', '/task/search/')]
+    _CH = [c for c in _CH if os.path.isdir(c[1].strip('/'))]
+    _HCSS = ('<style id="amh3">'
+             '.herox .hstat{margin:6px 0 14px;font-size:14px;color:#f5b301;font-weight:700}'
+             '.amqb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 auto 14px;max-width:760px}'
+             '.amqb a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;background:#1b1f2b;border:1px solid #2a2f3a;color:#eceef2!important;text-decoration:none;font-weight:700;font-size:14px}'
+             '.amqb a:hover,.amqb a:focus-visible{border-color:#f5b301;outline:none}'
+             '.amgo{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:0 auto 14px;text-align:left}@media(min-width:760px){.amgo{grid-template-columns:repeat(4,1fr)}}'
+             '.amgo a{display:flex;flex-direction:column;gap:3px;padding:14px 12px;border-radius:16px;background:linear-gradient(160deg,#20242f,#151820);border:1px solid rgba(245,179,1,.35);color:#f6f3ea!important;text-decoration:none;min-height:104px}'
+             '.amgo a:hover,.amgo a:focus-visible{border-color:#f5b301;outline:none;transform:translateY(-1px)}.amgo i{font-style:normal;font-size:24px;line-height:1}'
+             '.amgo b{font-size:15.5px;line-height:1.35;margin-top:4px}.amgo small{font-size:12.5px;color:#a7aebc;line-height:1.4}'
+             '.amch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:12px auto 0;padding-bottom:2px}.amch::-webkit-scrollbar{display:none}'
+             '.amch a{flex:none;padding:6px 12px;border-radius:99px;border:1px solid #2a2f3a;color:#c9cfdb!important;text-decoration:none;font-size:13px}.amch a:hover{border-color:#f5b301}'
+             '.amfeed{max-width:760px;margin:18px auto;text-align:left}.amfeed .tb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #232733;padding-bottom:8px}.amfeed .tb::-webkit-scrollbar{display:none}'
+             '.amfeed .tb button{flex:none;border:1px solid #2a2f3a!important;background:transparent!important;color:#c9cfdb!important;border-radius:99px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer}'
+             '.amfeed .tb button[aria-selected=true]{background:#f5b301!important;border-color:#f5b301!important;color:#14110a!important}'
+             '.amfeed ol{list-style:none;margin:6px 0 0;padding:0}.amfeed li+li{border-top:1px solid #1d212b}'
+             '.amfeed li a{display:flex;align-items:center;gap:12px;padding:12px 4px;text-decoration:none;color:#eceef2!important}.amfeed li a:hover{background:#151820}'
+             '.amfeed .fic{flex:none;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px}'
+             '.amfeed .ftx{flex:1;min-width:0}.amfeed .ftx b{font-size:16px}.amfeed .ftx small{display:block;color:#9aa0ab;font-size:13px;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+             '.amfeed .fbd{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;display:flex;gap:5px;align-items:center;margin-top:4px;flex-wrap:wrap}.amfeed .fbd em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#232838;color:#c9cfdb}'
+             '.amfeed .fbd em.fr{color:#7ee2a8}.amfeed .fag{font-size:11.5px;color:#f5b301}.amfeed .fgo{color:#5b6272;font-size:20px}'
+             '.amfeed .mr{display:inline-block;margin-top:8px;color:#f5b301!important;font-weight:700;font-size:14px;text-decoration:none}'
+             '.amcnt2{max-width:760px;margin:16px auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.amcnt2 a{padding:6px 11px;border-radius:10px;background:#151820;border:1px solid #232733;color:#c9cfdb!important;text-decoration:none;font-size:13px}.amcnt2 b{color:#f6f3ea}'
+             '</style>')
+    _GO = [('🎯', '나한테 제일 잘 맞는 AI 찾기', '질문 몇 개로 30초 추천', '/find/'), ('🧭', '나에게 정말 필요한 AI 찾기', '내 직업을 고르면 꼭 필요한 것만', '/for/'),
+           ('🛠️', '내가 자주 하는 일 보조 AI', '하는 일을 고르면 도와줄 AI', '/tasks/'), ('🤖', '비서 AI 찾기', '일을 대신 해 주는 AI 비서 앱 비교', '/task/personal-agent/')]
+    _GO = [g for g in _GO if os.path.isdir(g[3].strip('/'))]
+    _GOH = ('<nav class="amgo" aria-label="나에게 맞는 AI 찾기">' + ''.join('<a href="%s"><i aria-hidden="true">%s</i><b>%s</b><small>%s</small></a>' % (_he(u), i, _he(t), _he(x)) for i, t, x, u in _GO) + '</nav>')
+    _QBH = '<nav class="amqb" aria-label="자주 하는 일">' + ''.join('<a href="%s"><span aria-hidden="true">%s</span>%s</a>' % (_he(u), i, _he(t)) for i, t, u in _QB) + '</nav>'
+    _CHH = '<nav class="amch" aria-label="할 일 더 보기">' + ''.join('<a href="%s">%s</a>' % (_he(u), _he(t)) for t, u in _CH) + '<a href="/tasks/">전체 %d가지 ›</a></nav>' % _NK
+    _FD = ('<section class="amfeed" aria-label="AI 목록"><div class="tb" role="tablist">'
+           + ''.join('<button type="button" role="tab" id="amt-%s" aria-controls="amp-%s" aria-selected="%s">%s</button>' % (k, k, 'true' if n == 0 else 'false', lb) for n, (k, lb, _l, _a, _u, _m) in enumerate(_TABS))
+           + '</div>'
+           + ''.join('<div role="tabpanel" id="amp-%s" aria-labelledby="amt-%s"%s><ol>%s</ol><a class="mr" href="%s">%s ›</a></div>' % (k, k, '' if n == 0 else ' hidden', ''.join(_card(t, a) for t in l), _he(u), _he(m)) for n, (k, lb, l, a, u, m) in enumerate(_TABS))
+           + '<script>(function(){var b=document.querySelectorAll(".amfeed .tb button");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){var on=y===x;y.setAttribute("aria-selected",on);var p=document.getElementById(y.getAttribute("aria-controls"));if(p)p.hidden=!on})})})})();</script></section>')
+    _CNT = ('<nav class="amcnt2" aria-label="AI만렙 한눈에">'
+            + ''.join('<a href="%s"><b>%s</b> %s</a>' % (u, n, t) for n, t, u in [(format(_NT, ','), 'AI', '/tools/'), (_NK, '할 일', '/tasks/'), (_NN, '최근 소식', '/news/'), ('119', '직업', '/for/')] )
+            + '<a href="/events/">📅 행사</a><a href="/deals/">🎁 혜택</a><a href="/compare/">⚖️ 비교</a><a href="/submit/">➕ AI 등록</a></nav>')
+    _H3 = open('index.html', encoding='utf-8').read()
+    _b3 = _BS3(_H3, 'html.parser')
+    _hx3 = _b3.select_one('.home4 > .wrap > .herox')
+    if _hx3 is not None:
+        for _old in _b3.select('section.amfeed, nav.amcnt2, nav.amqb, nav.amch, nav.amgo, p.hstat, style#amh3, style#amh2, section.amh2'):
+            _old.decompose()
+    if _hx3 is not None:
+        _h1 = _hx3.find('h1'); _sub = _hx3.select_one('p.hsub'); _frm = _hx3.find('form', recursive=False)
+        if _h1: _h1.string = '오늘 나온 AI부터 나한테 맞는 AI까지'
+        if _sub:
+            _sub.string = '하고 싶은 일로 찾고, 무료인지·한국어 되는지 바로 확인하세요.'
+            _sub.insert_after(_BS3('<p class="hstat">AI %s개 · 할 일 %d가지 · 매일 업데이트</p>' % (format(_NT, ','), _NK), 'html.parser'))
+        for _pp in _hx3.find_all('p', recursive=False):
+            if _pp.find('a', href=re.compile(r'^/task')):
+                _pp.decompose()
+        _hs3 = _hx3.select_one('p.hstat')
+        _hs3.insert_after(_BS3(_HCSS + _GOH + _QBH, 'html.parser'))
+        if _frm is not None:
+            _frm.insert_after(_BS3(_CHH, 'html.parser'))
+            _after = _hx3.select_one('nav.amch')
+        else:
+            _after = _hs3
+        _feed = _BS3(_FD + _CNT, 'html.parser')
+        # 검색 → 할 일 칩 → AI 비서 한 줄 → AI 목록 → 오늘 카드 → 숫자 줄 → 플러스 → 직업·사례
+        _mini = _hx3.select_one('a.asmini'); _td3 = _hx3.select_one('#amtoday'); _plus = _hx3.select_one('a.amplus')
+        _last = _after
+        if _mini is not None:
+            _mini.extract(); _last.insert_after(_mini); _last = _mini
+        _last.insert_after(_feed)
+        _fs = _hx3.select_one('section.amfeed'); _cn = _hx3.select_one('nav.amcnt2')
+        if _td3 is not None:
+            _td3.extract(); _fs.insert_after(_td3); _td3.insert_after(_cn.extract())
+        if _plus is not None:
+            _plus.extract(); _cn.insert_after(_plus)
+        for _f in _b3.select('.home4 > .wrap > section.hfeed'):
+            _f.decompose()
+        open('index.html', 'w', encoding='utf-8').write(str(_b3))
+        print('home taaft ok', [(x[0], len(x[2])) for x in _TABS])
+except Exception as _ex3:
+    import traceback as _tb3; _tb3.print_exc()
+    print('home redesign skipped', _ex3)
 
 # ===== 방문 집계: 사람만 센다(12/12) — 우리 주소에서만, 로봇 제외, 화면 4초 이상 또는 손으로 만졌을 때 =====
 _K = '<script type="module">try{const C={databaseURL:"https://tuzaworld-f5ebf'

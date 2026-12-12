@@ -775,6 +775,9 @@ html.amdk html:not(.amapp) .fdg em{background:#1b1f2b!important;color:#eef0f4!im
 html.amdk html:not(.amapp) .fdt small{color:#b4bac8!important}
 html.amdk html:not(.amapp) .fdm{color:#ffb547!important}
 html.amdk html:not(.amapp) .fdtabs button[aria-selected=true]{border-color:rgba(255,181,71,.45)!important}
+html.amdk .amfeed .tb button[aria-selected=true]{color:#c8b892!important}
+html.amdk .amfeed .ftx small{color:#b4bac8!important}
+html.amdk .amfeed .fgo{color:#b4bac8!important}
 html.amdk .hfeed .fa{color:#b4bac8!important}
 html.amdk .tl2 li{border-top-color:rgba(255,255,255,.12)!important}
 html.amdk .tl2 .nm:hover{color:#ffb547!important}
@@ -1148,6 +1151,7 @@ html.amdk [style*="color:#4f3fe0"]{color:#ffb547!important}
 html.amdk [style*="color:#4f46e5"]{color:#ffb547!important}
 html.amdk [style*="color:#555"]{color:#eef0f4!important}
 html.amdk [style*="color:#5b4cf0"]{color:#ffb547!important}
+html.amdk [style*="color:#5b6272"]{color:#b4bac8!important}
 html.amdk [style*="color:#5f6475"]{color:#b4bac8!important}
 html.amdk [style*="color:#666"]{color:#b4bac8!important}
 html.amdk [style*="color:#667"]{color:#b4bac8!important}
@@ -1346,6 +1350,7 @@ html.amdk [style*="color: rgb(79, 63, 224)"]{color:#ffb547!important}
 html.amdk [style*="color: rgb(79, 70, 229)"]{color:#ffb547!important}
 html.amdk [style*="color: rgb(85, 85, 85)"]{color:#eef0f4!important}
 html.amdk [style*="color: rgb(91, 76, 240)"]{color:#ffb547!important}
+html.amdk [style*="color: rgb(91, 98, 114)"]{color:#b4bac8!important}
 html.amdk [style*="color: rgb(95, 100, 117)"]{color:#b4bac8!important}
 html.amdk [style*="color: rgb(102, 102, 102)"]{color:#b4bac8!important}
 html.amdk [style*="color: rgb(102, 102, 119)"]{color:#b4bac8!important}
