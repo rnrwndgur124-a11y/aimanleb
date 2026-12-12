@@ -36,6 +36,7 @@ CSSX = r'''<style>
 @keyframes pl{50%{opacity:.6}}
 .asst #as-go{background:#f5b301!important;color:#111!important}
 .asst .as-ex{margin:12px 0 4px}
+.asst .as-log{background:#0b0d12;border:1px solid #232733;border-radius:16px;padding:14px 12px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:0 0 12px;overscroll-behavior:contain}.asst .as-log>*{flex:none}.asst .as-me{margin:0!important;text-align:right}.asst .as-me span{background:#f5b301!important;color:#111!important;border-radius:16px 16px 4px 16px!important;font-weight:600;max-width:82%}.asst .as-bot,.asst .as-me+.as-bot{align-self:flex-start;max-width:90%;background:#1c2029!important;border:0!important;border-radius:4px 16px 16px 16px!important;padding:10px 13px!important;min-height:0!important;color:#eceef2}.asst .as-me+.as-bot::before{display:none!important}.asst .as-bot .as-say{margin:0 0 6px;font-size:15px}.asst .as-bot .as-note{font-size:13px;color:#9aa0ab;margin:4px 0 0}@media(max-width:560px){.asst .as-log{height:340px;padding:12px 8px}.asst .as-bot,.asst .as-me+.as-bot{max-width:96%}}html.as-w .asst .as-log{height:calc(100vh - 300px);min-height:300px}
 .as-hd{margin:4px 0 14px}html body .asst p.as-hd1{color:#fff!important;-webkit-text-fill-color:#fff}html body .asst p.as-hd2{color:#9aa0ab!important}#as-f #as-go{background:#f5b301!important;color:#111!important;border:0!important}.as-hd1{margin:0;font-size:22px;font-weight:800;color:#fff!important;letter-spacing:-.02em;line-height:1.35}.as-hd2{margin:6px 0 0;font-size:14px;color:#9aa0ab!important;line-height:1.55}.as-hot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 8px}.as-hot-t{grid-column:1/-1;margin:0 0 2px;font-size:13px;font-weight:700;color:#9aa0ab;letter-spacing:.01em}.as-hot button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font-size:16px!important;font-weight:700;padding:12px 14px!important;border-radius:12px!important;border:1px solid #2a2f3a!important;background:#151820!important;color:#fff!important;cursor:pointer;transition:border-color .15s}.as-hot button em{font-style:normal;font-size:12px;font-weight:600;color:#f5b301}.as-hot button:hover,.as-hot button:focus-visible{border-color:#f5b301!important;outline:none}
 @media(max-width:560px){.asst .as-bar{flex-wrap:wrap}.asst .as-bar input{flex:1 1 100%;font-size:17px}.asst #as-mic{flex:0 0 64px;height:48px}.asst #as-go{flex:1;height:48px}}
 .asst .as-quota{margin:8px 2px 0;font-size:14px;color:var(--sub)}.asst .as-quota b{color:#f5b301}.asst .as-quota a{color:#f5b301;font-weight:700}
@@ -85,6 +86,8 @@ CSSX = r'''<style>
 JS = r'''(function(){
 const $=s=>document.querySelector(s), log=$('#as-log'), q=$('#as-q');
 const enc=encodeURIComponent;
+function down(){if(log)setTimeout(()=>{log.scrollTop=log.scrollHeight},30)}
+try{new MutationObserver(down).observe(log,{childList:true,subtree:true})}catch(e){}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EX=['김치 제일 싼 거 찾아줘','감사합니다 영어로','받을 수 있는 지원금','강남역 파스타 맛집','내일 오후 3시 치과 일정 등록','서울역 가는 길','부산 날씨','KTX 예매','거래처에 회의 미루자는 메일 써 줘','에어팟 최저가'];
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
@@ -239,7 +242,7 @@ async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)r
   const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
   box.innerHTML='<div class="as-ans">'+esc(d.text.replace(/\s?\[\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*\]/g,'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+'<p class="as-note">📬 <a href="https://maily.so/aimanleb" target="_blank" rel="noopener">매주 AI 소식 3줄, 무료로 메일 받기</a> · <a href="/plus/">하루 100번 쓰기</a></p>'+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
- box.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ down()}
 /* ---------- 실행 ---------- */
 function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend){const c=pend;pend=null;q.placeholder=q.dataset.ph||q.placeholder;return runCard(c,raw)}
  const h=store('am_asst_hist')||[];store('am_asst_hist',[raw].concat(h.filter(x=>x!==raw)).slice(0,10));chips();
@@ -253,10 +256,9 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend)
  if(!out){ask=raw;out=(it.t==='write'?'':bot('',act('🔍','네이버에서도 찾아보기','“'+raw+'”','https://search.naver.com/search.naver?query='+enc(raw))))}
  const aid=ask?'ai'+Date.now():null;
  if(aid)out=aiSlot(aid)+(out?out.replace('<div class="as-bot">','<div class="as-bot"><p class="as-say" style="font-size:13px;color:var(--sub)">더 보기</p>'):'');
- log.innerHTML='';
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+out);
  if(aid)fillAI(aid,ask,srch);
- log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
+ down();
 
 }
 try{if(/^\/assistant\//.test(location.pathname)){const u=new URLSearchParams(location.search).get('q');if(u)run(u)}}catch(e){}
@@ -283,18 +285,18 @@ _CARDJS = ("const CATS=" + _json.dumps(_m.CATS, ensure_ascii=False) + ",CARDS=" 
 let pend=null;
 function cardLinks(c){return (c.u||[]).map(x=>act('🔗',x[0]+' 열기','공식 사이트 · 신청·로그인은 직접 해요',x[1])).join('')}
 function runCard(c,txt){
- log.innerHTML='';const aid=c.p?'ai'+Date.now():null;
+ const aid=c.p?'ai'+Date.now():null;
  log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(c.i+' '+c.t+(txt?' — '+txt:''))+'</span></div>'+(aid?aiSlot(aid):'')+(c.u&&c.u.length?bot(aid?'<span style="font-size:13px;color:var(--sub)">공식 사이트</span>':'바로 열어 드릴게요',cardLinks(c),'만렙이는 열어 주기까지만 해요. 신청·결제·로그인은 열린 화면에서 직접 해 주세요.'):''));
  if(aid)fillAI(aid,c.p+(txt?' '+txt:''),c.s);
  try{const k='am_card_use';const o=store(k)||{};o[c.t]=(o[c.t]||0)+1;store(k,o)}catch(e){}
- log.scrollIntoView({behavior:'smooth',block:'start'})}
+ down()}
 function ev(e){try{fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ev:e}),keepalive:true}).catch(()=>{})}catch(x){}}
 function startCard(c){ev('card:'+CARDS.indexOf(c));
  if(!c.ex){runCard(c,'');return}
  pend=c;q.dataset.ph=q.dataset.ph||q.placeholder;q.placeholder='예: '+c.ex;q.value='';
- log.innerHTML='<div class="as-bot" style="position:relative;padding-left:64px;min-height:56px"><span style="position:absolute;left:12px;top:12px;width:42px;height:42px;background:url(/assets/manleb-bot.svg) center/contain no-repeat"></span><p class="as-say">'+esc(c.i+' '+c.t)+'</p><p class="as-note">위 입력창에 알려 주세요. 예: <b>'+esc(c.ex)+'</b> <button type="button" class="as-ex1" style="border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:3px 10px;cursor:pointer">예시로 해 보기</button></p></div>';
- log.querySelector('.as-ex1').onclick=()=>run(c.ex);
- q.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q.focus(),300)}
+ log.insertAdjacentHTML('beforeend','<div class="as-bot"><p class="as-say">'+esc(c.i+' '+c.t)+'</p><p class="as-note">위 입력창에 알려 주세요. 예: <b>'+esc(c.ex)+'</b> <button type="button" class="as-ex1" style="border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:99px;padding:3px 10px;cursor:pointer">예시로 해 보기</button></p></div>');
+ log.querySelector('.as-bot:last-child .as-ex1').onclick=()=>run(c.ex);down();
+ setTimeout(()=>q.focus({preventScroll:true}),200)}
 (function(){const box=document.getElementById('as-cardbox');if(!box)return;const lim=+box.dataset.lim||0;
  const tabs=[['all','⭐ 전체']].concat(CATS);let cur='all';
  function draw(){const list=CARDS.filter(c=>cur==='all'||c.c===cur);const show=lim&&cur==='all'?list.slice(0,lim):list;
@@ -305,11 +307,11 @@ function startCard(c){ev('card:'+CARDS.indexOf(c));
 JS = JS.replace('/* ---------- 실행 ---------- */', _CARDJS + '/* ---------- 실행 ---------- */', 1)
 VER = __import__('hashlib').md5(JS.encode()).hexdigest()[:8]
 BODY = r'''<section class="asst">
-<h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hd"><p class="as-hd1">사고 싶은 걸 말하면, 쿠팡에서 싼 순서로</p><p class="as-hd2">최저가 비교부터 맛집·일정·번역까지. 입력하거나 마이크로 말하세요.</p></div>
+<h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hd"><p class="as-hd1">사고 싶은 걸 말하면, 쿠팡에서 싼 순서로</p><p class="as-hd2">최저가 비교부터 맛집·일정·번역까지. 입력하거나 마이크로 말하세요.</p></div><div class="as-log" id="as-log" aria-live="polite"><div class="as-bot"><p class="as-say">안녕하세요. 사고 싶은 물건이나 궁금한 걸 보내 주세요.</p><p class="as-note">예: 생수 2L 최저가 · 강남역 파스타 맛집 · 감사합니다 영어로</p></div></div>
 
 <form class="as-bar" id="as-f" autocomplete="off"><input id="as-q" type="text" placeholder="예: 생수 2L 최저가" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>
 <div class="as-hot" id="as-hot"><p class="as-hot-t">많이 찾는 최저가</p><button type="button" data-q="생수 2L 쿠팡 최저가"><span>생수 2L</span><em>최저가 보기</em></button><button type="button" data-q="화장지 30롤 쿠팡 최저가"><span>화장지 30롤</span><em>최저가 보기</em></button><button type="button" data-q="기저귀 쿠팡 최저가"><span>기저귀</span><em>최저가 보기</em></button><button type="button" data-q="에어팟 프로 쿠팡 최저가"><span>에어팟 프로</span><em>최저가 보기</em></button></div><p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
-<div class="as-log" id="as-log" aria-live="polite"></div>
+
 <h2 id="cards">만렙이에게 맡길 수 있는 일</h2><p style="color:var(--sub);margin:0">고르고 「시작」을 누르면 만렙이가 바로 정리·계산해 드리고, 공식 사이트를 열어 드려요.</p><div id="as-cardbox"></div>
 <h2>이렇게 말해도 돼요</h2>
 <div class="as-can">
@@ -336,10 +338,10 @@ open('assets/asst.js', 'w', encoding='utf-8').write(JS)
 
 # 첫 화면 검색창 바로 밑: 홈에서 바로 쓰는 AI 비서 (회장님 12/11 「홈에 사람이 쓰게」)
 HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" style="max-width:720px;margin:4px auto 18px;border:1px solid #2a2f3a;border-radius:20px;padding:18px 16px 12px;background:#111419">'
-  '<div class="as-hd"><p class="as-hd1">사고 싶은 걸 말하면, 쿠팡에서 싼 순서로</p><p class="as-hd2">최저가 비교부터 맛집·일정·번역까지. 입력하거나 마이크로 말하세요.</p></div>'
+  '<div class="as-hd"><p class="as-hd1">사고 싶은 걸 말하면, 쿠팡에서 싼 순서로</p><p class="as-hd2">최저가 비교부터 맛집·일정·번역까지. 입력하거나 마이크로 말하세요.</p></div><div class="as-log" id="as-log" aria-live="polite"><div class="as-bot"><p class="as-say">안녕하세요. 사고 싶은 물건이나 궁금한 걸 보내 주세요.</p><p class="as-note">예: 생수 2L 최저가 · 강남역 파스타 맛집 · 감사합니다 영어로</p></div></div>'
   '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="예: 생수 2L 최저가" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
   '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
-  '<div class="as-hot" id="as-hot"><p class="as-hot-t">많이 찾는 최저가</p><button type="button" data-q="생수 2L 쿠팡 최저가"><span>생수 2L</span><em>최저가 보기</em></button><button type="button" data-q="화장지 30롤 쿠팡 최저가"><span>화장지 30롤</span><em>최저가 보기</em></button><button type="button" data-q="기저귀 쿠팡 최저가"><span>기저귀</span><em>최저가 보기</em></button><button type="button" data-q="에어팟 프로 쿠팡 최저가"><span>에어팟 프로</span><em>최저가 보기</em></button></div><p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button><div class="as-log" id="as-log" aria-live="polite"></div>'
+  '<div class="as-hot" id="as-hot"><p class="as-hot-t">많이 찾는 최저가</p><button type="button" data-q="생수 2L 쿠팡 최저가"><span>생수 2L</span><em>최저가 보기</em></button><button type="button" data-q="화장지 30롤 쿠팡 최저가"><span>화장지 30롤</span><em>최저가 보기</em></button><button type="button" data-q="기저귀 쿠팡 최저가"><span>기저귀</span><em>최저가 보기</em></button><button type="button" data-q="에어팟 프로 쿠팡 최저가"><span>에어팟 프로</span><em>최저가 보기</em></button></div><p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button>'
   '<div id="as-cardbox" data-lim="6"></div>'
   '<script src="/assets/asst.js?v=' + VER + '" defer></script></section><!--/ASST-->')
 _hp = 'index.html'
@@ -650,7 +652,7 @@ window.amAsk=show;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="/assistant/"],a[href="https://aimanleb.com/assistant/"]');
 if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();show();},true);})();</script><!--/ASPANEL-->'''
 EMBED = r'''<!--ASEMBED--><script>if(/[?&]w=1/.test(location.search))document.documentElement.classList.add('as-w');</script>
-<style>html.as-w header,html.as-w footer,html.as-w .crumb,html.as-w .am-fab,html.as-w .amplus,html.as-w #am-asp,html.as-w .amtop,html.as-w .amtab{display:none!important}
+<style>.am-fab{display:none!important}html.as-w header,html.as-w footer,html.as-w .crumb,html.as-w .am-fab,html.as-w .amplus,html.as-w #am-asp,html.as-w .amtop,html.as-w .amtab{display:none!important}
 html.as-w.amapp body{padding-top:0!important;padding-bottom:0!important}
 html.as-w body{padding-bottom:0}html.as-w main .wrap{padding-top:6px}html.as-w .asst h1{font-size:22px}</style>
 <script>document.addEventListener('DOMContentLoaded',function(){var m=location.search.match(/[?&]q=([^&]+)/);if(!m)return;var q=document.getElementById('as-q');if(!q)return;q.value=decodeURIComponent(m[1]);var g=document.getElementById('as-go');if(g)setTimeout(function(){g.click()},150);});</script><!--/ASEMBED-->'''
