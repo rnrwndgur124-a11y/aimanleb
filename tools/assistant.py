@@ -161,7 +161,12 @@ function render(raw,it){
  case'shop':{const k=it.q;return bot('“'+esc(k)+'” 가격을 비교할 수 있는 곳을 열어 드릴게요.',
    act('🟢','네이버쇼핑 — 낮은 가격순','여러 쇼핑몰 가격을 한 번에','https://search.shopping.naver.com/search/all?query='+enc(k)+'&sort=price_asc')+
    act('🚀','쿠팡에서 찾기','로켓배송 상품 위주로 보기','https://www.coupang.com/np/search?q='+enc(k))+
-   act('📊','다나와 가격 비교','전자제품·가전 최저가 비교에 강해요','https://search.danawa.com/dsearch.php?query='+enc(k)),
+   act('📊','다나와 가격 비교','전자제품·가전 최저가 비교에 강해요','https://search.danawa.com/dsearch.php?query='+enc(k))+
+   act('🟩','G마켓에서 찾기','스마일배송·쿠폰 할인','https://browse.gmarket.co.kr/search?keyword='+enc(k))+
+   act('🟥','11번가에서 찾기','쿠폰·카드 할인 많은 곳','https://search.11st.co.kr/Search.tmall?kwd='+enc(k))+
+   act('🛍️','SSG닷컴에서 찾기','이마트·신세계 상품, 쓱배송','https://www.ssg.com/search.ssg?query='+enc(k))+
+   act('🔴','롯데ON에서 찾기','롯데마트·백화점 상품','https://www.lotteon.com/search/search/search.ecn?render=search&platform=pc&q='+enc(k))+
+   act('🟨','옥션에서 찾기','중고·경매·특가','https://browse.auction.co.kr/search?keyword='+enc(k)),
    '같은 상품이라도 옵션(용량·색상)과 배송비에 따라 실제 가격이 달라요. '+DECIDE)}
  case'place':{const k=it.q;if(it.rsv)return bot('“'+esc(k)+'” 예약할 곳 바로 찾아 드릴게요. 아래에서 고르면 그 가게 예약 화면으로 넘어가요.',
    act('🗓️','네이버 예약으로 찾기','리뷰 보고 날짜·인원 고르면 끝','https://map.naver.com/p/search/'+enc(k+' 예약'))+
@@ -335,7 +340,7 @@ BODY = r'''<section class="asst">
 <h2 id="cards">만렙이에게 맡길 수 있는 일</h2><p style="color:var(--sub);margin:0">고르고 「시작」을 누르면 만렙이가 바로 정리·계산해 드리고, 공식 사이트를 열어 드려요.</p><div id="as-cardbox"></div>
 <h2>이렇게 말해도 돼요</h2>
 <div class="as-can">
-<div><b>🛒 최저가 찾기</b>“김치 제일 싼 거” → 쿠팡·네이버쇼핑·다나와 검색 화면</div>
+<div><b>🛒 최저가 찾기</b>“김치 제일 싼 거” → 네이버쇼핑·쿠팡·다나와·G마켓·11번가·SSG·롯데ON·옥션 검색 화면</div>
 <div><b>🍝 맛집·가게</b>“강남역 파스타 맛집” → 네이버지도·카카오맵</div>
 <div><b>🧭 길찾기</b>“서울역 가는 길” → 지도에서 목적지 열기</div>
 <div><b>📅 일정 등록</b>“내일 오후 3시 치과” → 구글 캘린더·폰 캘린더에 넣기</div>
