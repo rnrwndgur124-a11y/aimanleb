@@ -541,18 +541,20 @@ const [A,D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-da
 const me=D.ref(db,'online/'+uid);D.onDisconnect(me).remove();const w=()=>D.set(me,{t:D.serverTimestamp(),p:location.pathname}).catch(()=>{});w();setInterval(w,2e4);
 const day=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);D.set(D.ref(db,'visits/'+day+'/'+uid),true).catch(()=>{});D.set(D.ref(db,'uniq/'+uid),true).catch(()=>{});try{if(!sessionStorage.getItem('am_rf')){sessionStorage.setItem('am_rf','1');let h='';try{h=new URL(document.referrer).hostname}catch(e){}const us=new URLSearchParams(location.search).get('utm_source')||'';if(h!==location.hostname||us){const s=/^(youtube|yt)/i.test(us)?'youtube':!h?'direct':/naver\./.test(h)?'naver':/(^|\.)google\./.test(h)?'google':/(daum\.net|kakao)/.test(h)?'daum':/bing\.com$/.test(h)?'bing':/(youtube\.com|youtu\.be)$/.test(h)?'youtube':/(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google|copilot\.microsoft)/.test(h)?'ai':/(facebook|instagram|threads|x\.com|t\.co|twitter|dcinside|clien|gpters|tistory|blog)/.test(h)?'social':'other';D.set(D.ref(db,'refs/'+day+'/'+s+'/'+uid),true).catch(()=>{})}}}catch(e){}}catch(e){}</script>
 <script src="/assets/am.js?v=32" defer></script><!--FAB--><a href="/assistant/" class="am-fab" aria-label="AI 비서 만렙이에게 물어보기" style="position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px;background:#f5b301!important;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px"><img src="/assets/manleb-bot.svg" alt="" width="36" height="36" style="width:36px;height:36px">AI 비서</a><!--/FAB--><!--CFWA--><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9de4320bcaa4492886ebc192f36cdadf"}'></script><!--/CFWA--><!--ASPANEL--><style>
-#am-asp{position:fixed;inset:0;z-index:2147483000;display:none;flex-direction:column;background:#0f0f14;transform:translateY(100%);transition:transform .28s ease}
-#am-asp.on{display:flex}#am-asp.up{transform:none}
-#am-asp .asp-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a2a33;color:#fff;font-size:18px;font-weight:800}
-#am-asp .asp-h span{flex:1}
-#am-asp .asp-x{border:0;background:#2a2a33;color:#fff;font-size:20px;width:44px;height:44px;border-radius:14px;cursor:pointer}
-#am-asp iframe{flex:1;width:100%;border:0;background:#0f0f14}
+#am-asp{position:fixed;right:20px;bottom:20px;width:380px;height:min(640px,calc(100vh - 40px));z-index:2147483000;display:none;flex-direction:column;background:#0b0d12;border:1px solid #2a2f3a;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);transform:translateY(24px) scale(.98);opacity:0;transition:transform .22s ease,opacity .22s ease}
+#am-asp.on{display:flex}#am-asp.up{transform:none;opacity:1}
+@media(max-width:560px){#am-asp{left:8px;right:8px;bottom:8px;width:auto;height:min(78vh,640px)}}
+#am-asp .asp-h{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:#151820;border-bottom:1px solid #232733;color:#fff}
+#am-asp .asp-h img{width:36px;height:36px;border-radius:12px;background:#1c2029;padding:6px;box-sizing:border-box}
+#am-asp .asp-n{flex:1;line-height:1.25}#am-asp .asp-n b{display:block;font-size:16px}#am-asp .asp-n small{font-size:12px;color:#7ee2a8}
+#am-asp .asp-x{border:0;background:transparent;color:#cfd3da;font-size:22px;width:40px;height:40px;border-radius:12px;cursor:pointer}#am-asp .asp-x:hover{background:#232733}
+#am-asp iframe{flex:1;width:100%;border:0;background:#0b0d12}
 @media (prefers-reduced-motion:reduce){#am-asp{transition:none}}
-</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><span>🤖 만렙이 · AI 비서</span><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
+</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><img src="/assets/logo.svg" alt="AI만렙"><div class="asp-n"><b>AI만렙 비서</b><small>● 지금 답해요 · 몇 초면 돼요</small></div><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
 <script>(function(){var P=document.getElementById('am-asp');if(!P)return;var F=null,open=false;
 function show(q){if(!F){F=document.createElement('iframe');F.title='AI 비서';F.allow='microphone';P.appendChild(F);}
 var u='/assistant/?w=1'+(q?'&q='+encodeURIComponent(q):'');if(!F.src||q)F.src=u;
-P.classList.add('on');requestAnimationFrame(function(){P.classList.add('up')});document.documentElement.style.overflow='hidden';
+P.classList.add('on');requestAnimationFrame(function(){P.classList.add('up')});if(innerWidth<561)document.documentElement.style.overflow='hidden';
 if(!open){open=true;try{history.pushState({asp:1},'')}catch(e){}}}
 function hide(back){P.classList.remove('up');setTimeout(function(){P.classList.remove('on')},280);document.documentElement.style.overflow='';
 if(open){open=false;if(back)try{history.back()}catch(e){}}}
