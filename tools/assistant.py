@@ -910,7 +910,8 @@ try:
     _GO = [('🎯', '30초 맞춤 AI 찾기', '질문 몇 개로 나에게 맞는 AI', '/find/'), ('🛠️', '할 일로 AI 찾기', '%d가지 업무·생활' % _NK, '/tasks/'),
            ('🧭', '직업별 AI 찾기', '119가지 직업', '/for/'), ('🤖', 'AI 비서 찾기', '일을 대신 해 주는 비서 앱', '/task/personal-agent/')]
     _GO = [g for g in _GO if os.path.isdir(g[3].strip('/'))]
-    _GOH = ('<h2 class="amh">어떤 AI가 필요하세요?</h2><nav class="amgo" aria-label="나에게 맞는 AI 찾기">' + ''.join('<a href="%s"><i aria-hidden="true">%s</i><b>%s</b><small>%s</small></a>' % (_he(u), i, _he(t), _he(x)) for i, t, x, u in _GO) + '</nav>')
+    _GOH = ('<h2 class="amh">어떤 AI가 필요하세요?</h2><nav class="amgo" aria-label="나에게 맞는 AI 찾기">' + ''.join('<a href="%s"><i aria-hidden="true">%s</i><b>%s</b><small>%s</small></a>' % (_he(u), i, _he(t), _he(x)) for i, t, x, u in _GO) + '</nav>'
+            '<a class="ambs" href="/boss/" style="display:flex;gap:10px;align-items:center;max-width:1000px;margin:0 auto 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(245,179,1,.55);color:#f6f3ea!important;text-decoration:none;text-align:left;font-size:15px"><span style="font-size:22px" aria-hidden="true">🏪</span><span><b>가게 사장님이세요?</b> 리뷰 답글·홍보 글·공지·장부를 버튼 한 번에 — <b style="color:#f5b301">사장님 AI ›</b></span></a>')
     _QBH = '<nav class="amqb" aria-label="자주 하는 일">' + ''.join('<a href="%s"><span aria-hidden="true">%s</span>%s</a>' % (_he(u), i, _he(t)) for i, t, u in _QB) + '</nav>'
     _CHH = '<nav class="amch" aria-label="할 일 더 보기">' + ''.join('<a href="%s">%s</a>' % (_he(u), _he(t)) for t, u in _CH) + '<a href="/tasks/">전체 %d가지 ›</a></nav>' % _NK
     _tsrc = open('tools/taaft.py', encoding='utf-8').read()
@@ -935,7 +936,7 @@ try:
     _b3 = _BS3(_H3, 'html.parser')
     _hx3 = _b3.select_one('.home4 > .wrap > .herox')
     if _hx3 is not None:
-        for _old in _b3.select('section.amfeed, section.amexp, h2.amh, nav.amcnt2, nav.amqb, nav.amch, nav.amgo, p.hstat, style#amh3, style#amh2, section.amh2'):
+        for _old in _b3.select('a.ambs, section.amfeed, section.amexp, h2.amh, nav.amcnt2, nav.amqb, nav.amch, nav.amgo, p.hstat, style#amh3, style#amh2, section.amh2'):
             _old.decompose()
     if _hx3 is not None:
         _h1 = _hx3.find('h1'); _sub = _hx3.select_one('p.hsub'); _frm = _hx3.find('form', recursive=False)
@@ -970,7 +971,7 @@ try:
         # 넓은 화면(PC) 왼쪽에 늘 열려 있는 메뉴(1등 사이트처럼)
         for _o in _b3.select('nav.amside, style#amsidecss'):
             _o.decompose()
-        _SD = [('찾기', [('🎯', '나한테 맞는 AI', '/find/'), ('🛠️', '할 일로 찾기', '/tasks/'), ('🧭', '직업별 AI', '/for/'), ('🤖', '비서 AI', '/task/personal-agent/'), ('🔍', '전체 검색', '/search/')]),
+        _SD = [('찾기', [('🎯', '나한테 맞는 AI', '/find/'), ('🛠️', '할 일로 찾기', '/tasks/'), ('🧭', '직업별 AI', '/for/'), ('🤖', '비서 AI', '/task/personal-agent/'), ('🏪', '사장님 AI', '/boss/'), ('🔍', '전체 검색', '/search/')]),
                ('보기', [('🔥', 'AI 순위', '/rank/'), ('🆕', '새로 나온 AI', '/new/'), ('🆓', '무료 AI', '/free/'), ('🇰🇷', '한국어 되는 AI', '/lists/korean-ok/'), ('⚖️', 'AI 비교', '/compare/')]),
                ('배우기·소식', [('🧪', '직접 실험', '/test/'), ('📰', 'AI 뉴스', '/news/'), ('📅', 'AI 행사', '/events/'), ('🎁', 'AI 혜택', '/deals/'), ('💡', '활용법', '/guide/')])]
         _SDH = ('<style id="amsidecss">.amside{display:none}@media(min-width:1180px){.amside{display:block;position:fixed;left:16px;top:84px;bottom:16px;width:196px;overflow-y:auto;z-index:30;padding:10px 8px;border-radius:16px;border:1px solid #232733;background:rgba(17,20,25,.96);scrollbar-width:thin}'

@@ -4013,6 +4013,8 @@ open('tools/index.html', 'w').write(s)
 
 # 회사별·나라별 AI 등 (tools/parity.py)
 exec(open(os.path.join(HERE, 'parity.py'), encoding='utf-8').read())
+# 사장님 AI (tools/boss.py)
+exec(open(os.path.join(HERE, 'boss.py'), encoding='utf-8').read())
 
 # ===== /menu/ 전체 메뉴 (자바스크립트 없이 모든 곳으로) =====
 DIRN = {'chat': '채팅·글쓰기', 'search': '검색·공부', 'image': '이미지', 'video': '영상', 'voice': '목소리·음악', 'work': '문서·PPT·회의', 'code': '코딩·앱', 'kr': '한국 AI 서비스'}

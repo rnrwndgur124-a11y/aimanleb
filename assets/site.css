@@ -1017,6 +1017,19 @@ html.amdk #rq{border-color:rgba(255,255,255,.12)!important}
 html.amdk .hkf input{border-color:rgba(255,255,255,.12)!important}
 html.amdk .hkl li{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}
 html.amdk .hkl button{background:#1b1f2b!important;color:#ffb547!important}
+html.amdk .bs-form{border-color:rgba(255,255,255,.12)!important}
+html.amdk #bsApp input,html.amdk #bsApp select,html.amdk #bsApp textarea{border-color:rgba(255,255,255,.12)!important}
+html.amdk .bs-go{color:#c8b892!important}
+html.amdk .bs-tile{border-color:rgba(255,255,255,.12)!important}
+html.amdk .bs-work{border-color:rgba(255,255,255,.12)!important}
+html.amdk .bs-chip{border-color:rgba(255,255,255,.12)!important}
+html.amdk .bs-chip.on{color:#c8b892!important}
+html.amdk .bs-card{border-color:rgba(255,255,255,.12)!important}
+html.amdk .bs-card .n{color:#c8b892!important}
+html.amdk .bs-copy{color:#c8b892!important}
+html.amdk .bs-sum div{border-color:rgba(255,255,255,.12)!important}
+html.amdk .bs-tb th,html.amdk .bs-tb td{border-bottom-color:rgba(255,255,255,.12)!important}
+html.amdk #bsApp .bs-go,html.amdk #bsApp .bs-copy,html.amdk #bsApp .bs-chip.on,html.amdk #bsApp .bs-card .n{color:#c8b892!important}
 html.amdk .qk a{border-color:rgba(255,255,255,.12)!important;background:#1b1f2b!important}
 html.amdk .qk a small{color:#b4bac8!important}
 html.amdk .qk a:hover{border-color:rgba(255,181,71,.45)!important}
