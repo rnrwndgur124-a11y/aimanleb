@@ -478,12 +478,16 @@ open('plus/index.html' if os.path.isdir('plus') else (os.makedirs('plus', exist_
     ph + '<main><div class="wrap"><p class="crumb"><a href="/">홈</a> › 만렙 플러스</p>' + PBODY + '</div>' + FOOT)
 print('plus ok')
 
-FAB = ('<!--FAB--><a href="/assistant/" class="am-fab" aria-label="AI 비서 만렙이에게 물어보기" style="position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:6px;'
-       'background:#f5b301!important;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px">'
-       '<img src="/assets/manleb-bot.svg" alt="" width="36" height="36" style="width:36px;height:36px">AI 비서</a><!--/FAB-->')
+FAB = ('<!--FAB--><style>@keyframes amfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}'
+       '.am-fab{animation:amfloat 2.8s ease-in-out infinite}.am-fab:hover{animation-play-state:paused;filter:brightness(1.06)}'
+       '.am-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(prefers-reduced-motion:reduce){.am-fab{animation:none}}'
+       '@media(max-width:560px){.am-fab{right:12px!important;bottom:14px!important}}</style>'
+       '<a href="/assistant/" class="am-fab" aria-label="AI 비서에게 물어보기" style="position:fixed;right:18px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;'
+       'background:#f5b301!important;color:#111!important;font-weight:800;text-decoration:none;border-radius:99px;padding:6px 16px 6px 6px;box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.15) inset;font-size:15px;line-height:1">'
+       '<img src="/assets/logo.svg" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:50%">AI 비서에게 물어보기</a><!--/FAB-->')
 nf = 0
 for f in glob.glob('**/*.html', recursive=True):
-    if f.startswith(('.git', 'node_modules')) or f in ('index.html', 'assistant/index.html'):
+    if f.startswith(('.git', 'node_modules')) or f in ('assistant/index.html',):
         continue
     try:
         x = open(f, encoding='utf-8').read()

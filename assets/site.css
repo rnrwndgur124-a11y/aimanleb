@@ -726,6 +726,7 @@ html.amdk .home4 #tpH>div[style*="pre-wrap"]{border-color:rgba(255,255,255,.12)!
 html.amdk body:not(:has(.home4)){background:#1b1f2b!important}
 html.amdk .svbig{background:#1b1f2b!important;border-color:rgba(255,255,255,.12)!important;color:#eef0f4!important}
 html.amdk .tps>div,html.amdk .tps section{border-color:rgba(255,255,255,.12)!important}
+html.amdk .am-fab:focus-visible{outline-color:rgba(255,255,255,.12)!important}
 html.amdk .hs{background:#1b1f2b!important}
 html.amdk .hsn a{border-bottom-color:rgba(255,255,255,.12)!important}
 html.amdk .vs{background:#1b1f2b!important}
