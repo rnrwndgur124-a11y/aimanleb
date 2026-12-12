@@ -153,7 +153,7 @@
     var o = $('#bsOut');
     o.innerHTML = '<div class="bs-wait"><span></span><span></span><span></span> 만드는 중이에요…</div>';
     ev(kind);
-    fetch(AIURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, it: 'boss' }) })
+    fetch(AIURL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, it: 'boss', ok: (function () { try { return localStorage.getItem('am_okey') || undefined; } catch (e) {} })() }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
         if (!x.ok || !x.d.text) { o.innerHTML = '<p class="bs-err">' + E((x.d && x.d.error) || '지금은 답을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.') + '</p>'; return; }

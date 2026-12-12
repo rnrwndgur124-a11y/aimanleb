@@ -284,7 +284,7 @@ function fu(list){return '<div class="as-fu">'+list.map(x=>'<button type="button
 function extra(k,g){g=g||[];if(k==='shop')return fu(['1번 사러 갈래','2번 사러 갈래'].concat(g.slice(0,2)));if(k==='place')return fu(['1번 예약해 줘','2번 가는 길 알려 줘'].concat(g.slice(0,2)));if(k==='card')return g.length?fu(g):'';return fu(g.length?g:['더 자세히 알려 줘','예시 하나 들어 줘'])}
 async function fillAI(id,q,srch,kind){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
  if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(30일 1,200원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
- try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0,h:HIST.slice(-6)})});const d=await r.json().catch(()=>({}));
+ try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0,h:HIST.slice(-6),ok:(()=>{try{return localStorage.getItem('am_okey')||undefined}catch(e){}})()})});const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.text)throw new Error(d.error||'잠시 뒤 다시 해 주세요');
   let SUG=[];{const m=d.text.match(/(?:^|\n)\s*\**추천\**\s*[:：]\s*(.+)\s*$/);if(m){SUG=m[1].split(/\s*[|｜]\s*/).map(x=>x.replace(/["“”*]/g,'').trim()).filter(x=>x&&x.length<=24).slice(0,3);d.text=d.text.slice(0,m.index).trim()}}
   used(1);quota();const left=isPlus()?'':'<p class="as-note">오늘 무료 '+Math.max(0,FREE-used())+'번 남았어요 · <a href="/plus/">만렙 플러스</a></p>';
