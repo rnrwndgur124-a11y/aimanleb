@@ -718,3 +718,23 @@ _pv = open('privacy/index.html', encoding='utf-8').read()
 if 'AI 비서 질문 문장' not in _pv:
     _pv = _pv.replace('<h2>4. 공개 채팅</h2>', '<p><b>AI 비서 질문 문장</b>: 서비스를 고치려고 AI 비서에 입력한 문장과 날짜만 30일 보관한 뒤 자동으로 지워요. 인터넷 주소(IP)·기기 정보·이름은 함께 저장하지 않고, 전화번호·카드번호처럼 긴 숫자와 이메일 주소는 저장 전에 가려요. AI 답이 필요한 질문은 답을 만들려고 구글(제미나이)로 보내져요.</p><h2>4. 공개 채팅</h2>', 1)
     open('privacy/index.html', 'w', encoding='utf-8').write(_pv)
+
+# ===== 12/12 회장님: 카톡 공유 미리보기·폰 주소창이 보라색 → 검정·황금으로 =====
+no = 0
+for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
+    if f.startswith(('.git', 'node_modules')):
+        continue
+    try:
+        x = open(f, encoding='utf-8').read()
+    except Exception:
+        continue
+    y = x.replace('/assets/og.jpg', '/assets/og2.jpg').replace('content="#5b4cf0"', 'content="#10131b"')
+    if f == 'index.html':
+        y = y.replace('content="AI만렙 - AI에 대한 모든 것" property="og:title"', 'content="AI만렙 — 당신의 AI 비서이자 삶의 동반자" property="og:title"')
+    if y != x:
+        open(f, 'w', encoding='utf-8').write(y); no += 1
+_mf = open('manifest.webmanifest', encoding='utf-8').read()
+_mf2 = _mf.replace('"theme_color": "#5b4cf0"', '"theme_color": "#10131b"').replace('"background_color": "#0e1122"', '"background_color": "#0b0d12"')
+if _mf2 != _mf:
+    open('manifest.webmanifest', 'w', encoding='utf-8').write(_mf2)
+print('og/theme fixed', no)
