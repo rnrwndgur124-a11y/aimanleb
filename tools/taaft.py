@@ -4390,3 +4390,10 @@ try:
     _rp.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'darkgold.py'), run_name='__main__')
 except Exception as _e:
     print('darkgold error', _e)
+
+# 12/12 회장님 「애드핏만 해보자」: 검색에 열린 페이지에만 카카오 애드핏(하단 한 곳). 단위 ID는 tools/adfit_units.json
+try:
+    import runpy as _rp2
+    _rp2.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'adfit.py'), run_name='__main__')
+except Exception as _e:
+    print('adfit error', _e)
