@@ -252,6 +252,21 @@ function isPlus(){return !!store('am_plus')}
 function quota(){const e=document.getElementById('as-quota');if(!e)return;e.innerHTML=isPlus()?'⭐ 만렙 플러스 이용 중':'오늘 무료 <b>'+Math.max(0,FREE-used())+'번</b> 남았어요 · 더 쓰려면 <a href="/plus/">만렙 플러스 5,900원 ›</a>'}
 quota();
 let LAST=[],HIST=[],AREA='';
+/* ---------- 최저가 상품 바로 사러 가기 ---------- */
+const MALL=[[/쿠팡|coupang/i,'쿠팡',k=>'https://www.coupang.com/np/search?q='+enc(k)+'&sorter=salePriceAsc'],[/g\s?마켓|gmarket/i,'G마켓',k=>'https://browse.gmarket.co.kr/search?keyword='+enc(k)+'&s=1'],[/11번가|11st/i,'11번가',k=>'https://search.11st.co.kr/Search.tmall?kwd='+enc(k)+'&sortCd=L'],[/ssg|쓱|이마트/i,'SSG닷컴',k=>'https://www.ssg.com/search.ssg?query='+enc(k)+'&sort=prc_asc'],[/롯데\s?on|lotteon|롯데온/i,'롯데ON',k=>'https://www.lotteon.com/search/search/search.ecn?render=search&platform=pc&q='+enc(k)],[/옥션|auction/i,'옥션',k=>'https://browse.auction.co.kr/search?keyword='+enc(k)+'&s=1'],[/다나와|danawa/i,'다나와',k=>'https://search.danawa.com/dsearch.php?query='+enc(k)+'&sort=priceASC']];
+function buyBtns(txt,src){const out=[];const seen={};
+ const lines=txt.replace(/\*\*/g,'').split(/\n/);
+ for(const ln of lines){const m=ln.match(/^\s*(\d)[.)]\s*(.+?)\s*[—–-]\s*(.+?)\s*[—–-]\s*([\d,]{3,})\s*원(?:\s*[—–-]\s*(.+))?/);if(!m)continue;
+  const seller=m[2].trim(),prod=m[3].trim().slice(0,60),price=m[4],ship=(m[5]||'').trim();
+  let mall=MALL.find(x=>x[0].test(seller)),href,where;
+  const hit=src.find(x=>x&&x.u&&((x.t||'')+' '+x.u).toLowerCase().indexOf(mall?mall[1].toLowerCase():seller.toLowerCase())>=0);
+  if(mall){href=mall[2](prod);where=mall[1]}else{href='https://search.shopping.naver.com/search/all?query='+enc(prod)+'&sort=price_asc';where='네이버쇼핑 ('+seller+')'}
+  const key=where+prod;if(seen[key])continue;seen[key]=1;
+  out.push(act(['🥇','🥈','🥉'][out.length]||'🛒',price+'원 · '+where,prod+(ship?' · 배송 '+ship:''),href,'사러 가기 ›'));if(out.length>=3)break}
+ for(const x of src){if(out.length>=5)break;const u=x&&x.u||'';const t=(x.t||'')+' '+u;if(!/(coupang|smartstore|shopping\.naver|gmarket|11st|ssg\.com|lotteon|auction|danawa)/i.test(t))continue;
+  out.push(act('🔗',(x.t||'상품 페이지')+' 바로 열기','검색에 나온 상품 페이지',u,'열기 ›'))}
+ if(!out.length)return '';
+ return '<p class="as-say">🛒 <b>가장 싼 상품 바로 사러 가기</b> — 누르면 그 상품이 낮은 가격순 맨 위에 떠요. 담고 결제만 하세요.</p><div class="as-acts">'+out.join('')+'</div>'}
 async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)return;setTimeout(()=>box.classList.remove('as-think'),0);
  if(!isPlus()&&used()>=FREE){box.innerHTML='<p class="as-say">오늘 무료 '+FREE+'번을 다 썼어요.</p><p class="as-note">내일 다시 무료로 쓸 수 있어요. 지금 더 쓰려면 만렙 플러스(30일 5,900원)를 이용해 주세요.</p><a class="as-act" href="/plus/"><i>⭐</i><span><b>만렙 플러스 보기</b><small>하루 넉넉하게 · 광고 없음 · 아침 맞춤 요약</small></span><em>보기 ›</em></a>';return}
  try{const r=await fetch(AIURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,s:srch?1:0,h:HIST.slice(-6)})});const d=await r.json().catch(()=>({}));
@@ -260,6 +275,7 @@ async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)r
   const srcs=(d.src||[]).filter(x=>x.u).map(x=>'<a href="'+esc(x.u)+'" target="_blank" rel="noopener nofollow">'+esc(x.t||'출처')+'</a>').join(' · ');
   try{const nm=[...d.text.matchAll(/\*\*([^*\n]{2,40}?)\*\*/g)].map(m=>m[1].replace(/[:：].*$/,'').replace(/\s*\(.*?\)\s*/g,' ').trim()).filter(x=>x&&!/(특징|위치|대표|가격|메뉴|주소)/.test(x));if(nm.length>=2)LAST=nm.slice(0,5);HIST.push({r:'u',t:q.slice(0,500)},{r:'a',t:d.text.slice(0,800)});HIST=HIST.slice(-6)}catch(_){}
   box.innerHTML='<div class="as-ans">'+esc(d.text.replace(/\s?\[\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*\]/g,'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+'<p class="as-note">📬 <a href="https://maily.so/aimanleb" target="_blank" rel="noopener">매주 AI 소식 3줄, 무료로 메일 받기</a> · <a href="/plus/">하루 100번 쓰기</a></p>'+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
+  if(srch===2){const bb=buyBtns(d.text,d.src||[]);if(bb)box.insertAdjacentHTML('afterbegin',bb)}
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
  down()}
 /* ---------- 실행 ---------- */
@@ -273,7 +289,7 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend)
  {const f=followUp(raw);if(f){log.insertAdjacentHTML('beforeend','<div class="as-me"><span>'+esc(raw)+'</span></div>'+f);down();return}}
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
- if(it.t==='shop'){ask='한국 온라인 쇼핑몰에서 "'+it.q+'" 지금 가장 싼 곳 3곳을 판매처·가격(원)·용량이나 구성과 함께 알려 줘. 가능하면 100g당이나 개당 가격도 계산해 줘. 배송비가 따로면 표시해 줘.';srch=1}
+ if(it.t==='shop'){ask='한국 온라인 쇼핑몰에서 "'+it.q+'" 지금 가장 싼 상품 3개를 찾아 줘. 표(|)는 쓰지 말고 반드시 한 줄에 하나씩 이 모양으로만 써: 1. 판매처 — 정확한 상품명(용량·구성 포함) — 가격원 — 배송비. 판매처는 쿠팡·네이버 스마트스토어 가게 이름·G마켓·11번가·SSG닷컴·롯데ON·옥션·다나와 중 실제 파는 곳. 그 아래에 한 줄로 가장 싼 이유나 개당 가격을 짧게 덧붙여.';srch=2}
  else if(it.t==='place'){AREA=(it.q.match(/^[가-힣]+(시|군|구|동|역)?/)||[''])[0];ask='"'+it.q+'" 실제 가게 3곳을 찾아서 가게 이름·특징 한 줄·위치(동)·대표 메뉴와 가격을 목록으로 알려 줘.';srch=1}
  else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
  else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
