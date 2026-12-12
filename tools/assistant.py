@@ -327,7 +327,7 @@ function startCard(c){ev('card:'+CARDS.indexOf(c));
 JS = JS.replace('/* ---------- 실행 ---------- */', _CARDJS + '/* ---------- 실행 ---------- */', 1)
 VER = __import__('hashlib').md5(JS.encode()).hexdigest()[:8]
 BODY = r'''<section class="asst">
-<h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hd"><p class="as-hd1">무엇이든 말만 하세요. 뭐든지 찾아 드려요</p><p class="as-hd2">쿠팡 최저가부터 맛집, 길찾기, 번역, 일정까지. AI만렙 비서가 몇 초 만에 대신 찾아 드려요. 무료예요.</p></div><div class="as-log" id="as-log" aria-live="polite"><div class="as-bot"><p class="as-say">안녕하세요! 당신의 AI 비서이자 삶의 동반자, AI만렙 비서예요. 오늘 뭐 도와드릴까요?</p><p class="as-note">사고 싶은 물건을 말하면 쿠팡에서 싼 것부터 찾아 드려요. 맛집, 길찾기, 번역도 돼요.</p></div></div>
+<h1 style="font-size:24px">AI 비서 만렙이 <span class="as-sm">베타</span></h1><div class="as-hd"><p class="as-hd1">말만 하세요. 다 찾아 드릴게요</p><p class="as-hd2">쿠팡 최저가 · 맛집 예약 · 길찾기부터 나에게 맞는 AI까지, AI만렙 비서. 무료예요.</p></div><div class="as-log" id="as-log" aria-live="polite"><div class="as-bot"><p class="as-say">안녕하세요, AI만렙 비서예요. 사고 싶은 거, 가고 싶은 곳, 필요한 AI까지 말만 하세요. 바로 찾아 드릴게요.</p><p class="as-note">예: 생수 2L 최저가 · 덕진구 장어 맛집 · 서울 가는 고속버스</p></div></div>
 
 <form class="as-bar" id="as-f" autocomplete="off"><input id="as-q" type="text" placeholder="예: 생수 2L 최저가" enterkeyhint="send" aria-label="AI 비서에게 말하기"><button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>
 <div class="as-hot" id="as-hot"><p class="as-hot-t">많이 찾는 최저가</p><button type="button" data-q="생수 2L 쿠팡 최저가"><span>생수 2L</span><em>최저가 보기</em></button><button type="button" data-q="화장지 30롤 쿠팡 최저가"><span>화장지 30롤</span><em>최저가 보기</em></button><button type="button" data-q="기저귀 쿠팡 최저가"><span>기저귀</span><em>최저가 보기</em></button><button type="button" data-q="에어팟 프로 쿠팡 최저가"><span>에어팟 프로</span><em>최저가 보기</em></button></div><p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><p style="margin:8px 0 0"><button type="button" id="as-inst" class="as-act" style="width:auto;display:inline-flex"><i>📲</i><span><b>홈 화면에 설치</b><small>앱처럼 아이콘으로 열기</small></span></button></p>
@@ -358,7 +358,7 @@ open('assets/asst.js', 'w', encoding='utf-8').write(JS)
 
 # 첫 화면 검색창 바로 밑: 홈에서 바로 쓰는 AI 비서 (회장님 12/11 「홈에 사람이 쓰게」)
 HOMEBOX = ('<!--ASST-->' + CSSX + '<section class="asst" aria-label="AI 비서" style="max-width:720px;margin:4px auto 18px;border:1px solid #2a2f3a;border-radius:20px;padding:18px 16px 12px;background:#111419">'
-  '<div class="as-hd"><p class="as-hd1">무엇이든 말만 하세요. 뭐든지 찾아 드려요</p><p class="as-hd2">쿠팡 최저가부터 맛집, 길찾기, 번역, 일정까지. AI만렙 비서가 몇 초 만에 대신 찾아 드려요. 무료예요.</p></div><div class="as-log" id="as-log" aria-live="polite"><div class="as-bot"><p class="as-say">안녕하세요! 당신의 AI 비서이자 삶의 동반자, AI만렙 비서예요. 오늘 뭐 도와드릴까요?</p><p class="as-note">사고 싶은 물건을 말하면 쿠팡에서 싼 것부터 찾아 드려요. 맛집, 길찾기, 번역도 돼요.</p></div></div>'
+  '<div class="as-hd"><p class="as-hd1">말만 하세요. 다 찾아 드릴게요</p><p class="as-hd2">쿠팡 최저가 · 맛집 예약 · 길찾기부터 나에게 맞는 AI까지, AI만렙 비서. 무료예요.</p></div><div class="as-log" id="as-log" aria-live="polite"><div class="as-bot"><p class="as-say">안녕하세요, AI만렙 비서예요. 사고 싶은 거, 가고 싶은 곳, 필요한 AI까지 말만 하세요. 바로 찾아 드릴게요.</p><p class="as-note">예: 생수 2L 최저가 · 덕진구 장어 맛집 · 서울 가는 고속버스</p></div></div>'
   '<form class="as-bar" id="as-f" autocomplete="off" style="position:static"><input id="as-q" type="text" placeholder="예: 생수 2L 최저가" enterkeyhint="send" aria-label="AI 비서에게 말하기">'
   '<button type="button" id="as-mic" title="말로 하기" aria-label="말로 하기">🎤</button><button id="as-go" type="submit">보내기</button></form>'
   '<div class="as-hot" id="as-hot"><p class="as-hot-t">많이 찾는 최저가</p><button type="button" data-q="생수 2L 쿠팡 최저가"><span>생수 2L</span><em>최저가 보기</em></button><button type="button" data-q="화장지 30롤 쿠팡 최저가"><span>화장지 30롤</span><em>최저가 보기</em></button><button type="button" data-q="기저귀 쿠팡 최저가"><span>기저귀</span><em>최저가 보기</em></button><button type="button" data-q="에어팟 프로 쿠팡 최저가"><span>에어팟 프로</span><em>최저가 보기</em></button></div><p class="as-quota" id="as-quota"></p><div class="as-ex" id="as-ex"></div><button type="button" id="as-inst" hidden></button>'
@@ -660,7 +660,7 @@ ASPANEL = r'''<!--ASPANEL--><style>
 #am-asp .asp-x{border:0;background:transparent;color:#cfd3da;font-size:22px;width:40px;height:40px;border-radius:12px;cursor:pointer}#am-asp .asp-x:hover{background:#232733}
 #am-asp iframe{flex:1;width:100%;border:0;background:#0b0d12}
 @media (prefers-reduced-motion:reduce){#am-asp{transition:none}}
-</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><img src="/assets/logo.svg" alt="AI만렙"><div class="asp-n"><b>AI만렙 비서</b><small>당신의 AI 비서이자 삶의 동반자</small></div><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
+</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><img src="/assets/logo.svg" alt="AI만렙"><div class="asp-n"><b>AI만렙 비서</b><small>말만 하면 다 찾아 주는 AI 비서</small></div><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
 <script>(function(){var P=document.getElementById('am-asp');if(!P)return;var F=null,open=false;
 function show(q){if(!F){F=document.createElement('iframe');F.title='AI 비서';F.allow='microphone';P.appendChild(F);}
 var u='/assistant/?w=1'+(q?'&q='+encodeURIComponent(q):'');if(!F.src||q)F.src=u;
@@ -728,9 +728,9 @@ for f in ['tools/_tpl.html'] + glob.glob('**/*.html', recursive=True):
         x = open(f, encoding='utf-8').read()
     except Exception:
         continue
-    y = x.replace('/assets/og.jpg', '/assets/og2.jpg').replace('content="#5b4cf0"', 'content="#10131b"')
+    y = x.replace('/assets/og.jpg', '/assets/og3.jpg').replace('/assets/og2.jpg', '/assets/og3.jpg').replace('content="#5b4cf0"', 'content="#10131b"')
     if f == 'index.html':
-        y = y.replace('content="AI만렙 - AI에 대한 모든 것" property="og:title"', 'content="AI만렙 — 당신의 AI 비서이자 삶의 동반자" property="og:title"')
+        y = re.sub(r'<meta content="[^"]*" property="og:title"/>', '<meta content="AI만렙 — 말만 하면 다 찾아 주는 AI 비서" property="og:title"/>', y, count=1)
         y = re.sub(r'<meta content="[^"]*" property="og:description"/>', '<meta content="쿠팡 최저가부터 맛집·예약·길찾기·번역까지, 말만 하면 몇 초 만에 찾아 드려요. 무료로 써 보세요." property="og:description"/>', y, count=1)
     if y != x:
         open(f, 'w', encoding='utf-8').write(y); no += 1
