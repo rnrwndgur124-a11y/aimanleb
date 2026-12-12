@@ -42,12 +42,12 @@ const w=()=>D.set(me,{t:D.serverTimestamp(),p:decodeURIComponent(location.pathna
 #am-asp.on{display:flex}#am-asp.up{transform:none;opacity:1}
 @media(max-width:560px){#am-asp{left:8px;right:8px;bottom:8px;width:auto;height:min(78vh,640px)}}
 #am-asp .asp-h{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:#151820;border-bottom:1px solid #232733;color:#fff}
-#am-asp .asp-h img{width:36px;height:36px;border-radius:12px;background:#1c2029;padding:6px;box-sizing:border-box}
-#am-asp .asp-n{flex:1;line-height:1.25}#am-asp .asp-n b{display:block;font-size:16px}#am-asp .asp-n small{font-size:12px;color:#7ee2a8}
+#am-asp .asp-h img{width:42px;height:42px;border-radius:12px;display:block}
+#am-asp .asp-n{flex:1;line-height:1.25}#am-asp .asp-n b{display:block;font-size:16px}#am-asp .asp-n small{font-size:12px;color:#ffb547}
 #am-asp .asp-x{border:0;background:transparent;color:#cfd3da;font-size:22px;width:40px;height:40px;border-radius:12px;cursor:pointer}#am-asp .asp-x:hover{background:#232733}
 #am-asp iframe{flex:1;width:100%;border:0;background:#0b0d12}
 @media (prefers-reduced-motion:reduce){#am-asp{transition:none}}
-</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><img src="/assets/logo.svg" alt="AI만렙"><div class="asp-n"><b>AI만렙 비서</b><small>● 지금 답해요 · 몇 초면 돼요</small></div><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
+</style><div id="am-asp" role="dialog" aria-modal="true" aria-label="AI 비서"><div class="asp-h"><img src="/assets/logo.svg" alt="AI만렙"><div class="asp-n"><b>AI만렙 비서</b><small>당신의 AI 비서이자 삶의 동반자</small></div><button type="button" class="asp-x" aria-label="닫기">✕</button></div></div>
 <script>(function(){var P=document.getElementById('am-asp');if(!P)return;var F=null,open=false;
 function show(q){if(!F){F=document.createElement('iframe');F.title='AI 비서';F.allow='microphone';P.appendChild(F);}
 var u='/assistant/?w=1'+(q?'&q='+encodeURIComponent(q):'');if(!F.src||q)F.src=u;
