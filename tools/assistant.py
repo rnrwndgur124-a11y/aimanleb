@@ -874,9 +874,8 @@ try:
     _QB = [('🖼️', '그림 만들기', '/task/image/'), ('🎬', '영상 만들기', '/task/video/'), ('✍️', '글쓰기', '/task/writing/'), ('📊', 'PPT', '/task/ppt/'),
            ('🌐', '번역', '/task/translate/'), ('🆓', '무료만 보기', '/free/')]
     _QB = [q for q in _QB if os.path.isdir(q[2].strip('/'))]
-    _CH = [('자막', '/task/subtitle/'), ('요약', '/task/summary/'), ('회의록', '/task/meeting/'), ('엑셀', '/task/excel/'), ('공부·숙제', '/task/study/'),
-           ('자기소개서', '/task/resume/'), ('블로그', '/task/blog/'), ('노래', '/task/song/'), ('배경 지우기', '/task/bg-remove/'), ('사진 보정', '/task/photo-edit/'),
-           ('이메일', '/task/email/'), ('검색', '/task/search/')]
+    _CH = [('엑셀', '/task/excel/'), ('PPT', '/task/ppt/'), ('영상 만들기', '/task/video/'), ('영어 공부', '/task/english/'), ('자막', '/task/subtitle/'),
+           ('번역', '/task/translate/'), ('요약', '/task/summary/'), ('회의록', '/task/meeting/'), ('자기소개서', '/task/resume/'), ('블로그', '/task/blog/'), ('그림 만들기', '/task/image/')]
     _CH = [c for c in _CH if os.path.isdir(c[1].strip('/'))]
     _HCSS = ('<style id="amh3">'
              '.herox .hstat{margin:6px 0 14px;font-size:14px;color:#f5b301;font-weight:700}'
@@ -899,15 +898,32 @@ try:
              '.amfeed .fbd{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;display:flex;gap:5px;align-items:center;margin-top:4px;flex-wrap:wrap}.amfeed .fbd em{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:#232838;color:#c9cfdb}'
              '.amfeed .fbd em.fr{color:#7ee2a8}.amfeed .fag{font-size:11.5px;color:#f5b301}.amfeed .fgo{color:#5b6272;font-size:20px}'
              '.amfeed .mr{display:inline-block;margin-top:8px;color:#f5b301!important;font-weight:700;font-size:14px;text-decoration:none}'
+             '.amh{font-size:20px;margin:22px 0 10px;color:#f6f3ea;text-align:left}.amh small{font-size:12.5px;color:#9aa0ab;font-weight:600;margin-left:8px}'
+             '.amexp{max-width:1000px;margin:6px auto 0;text-align:left;padding:0!important}.amexp .eg{display:grid;gap:8px}@media(min-width:760px){.amexp .eg{grid-template-columns:repeat(3,1fr)}}'
+             '.amexp .eg a{display:block;padding:14px;border-radius:14px;background:#151820;border:1px solid #2a2f3a;color:#eceef2!important;text-decoration:none}.amexp .eg a:hover{border-color:#f5b301}'
+             '.amexp .k{font-size:11.5px;font-weight:800;color:#f5b301}.amexp b{display:block;font-size:15px;line-height:1.45;margin:5px 0}.amexp small{display:block;font-size:12.5px;color:#9aa0ab;line-height:1.45}'
+             '.amexp .mr,.amf3 .mr{display:inline-block;margin-top:8px;color:#f5b301!important;font-weight:700;font-size:14px;text-decoration:none}'
+             '.amf3{max-width:1000px!important;display:grid;gap:4px 22px}@media(min-width:900px){.amf3{grid-template-columns:repeat(3,1fr)}}.amf3>div{min-width:0}.amf3 ol{margin:0!important}'
+             '.amgo{max-width:1000px!important}.herox .amh{max-width:1000px;margin-left:auto;margin-right:auto}'
              '.amcnt2{max-width:760px;margin:16px auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.amcnt2 a{padding:6px 11px;border-radius:10px;background:#151820;border:1px solid #232733;color:#c9cfdb!important;text-decoration:none;font-size:13px}.amcnt2 b{color:#f6f3ea}'
              '</style>')
-    _GO = [('🎯', '나한테 제일 잘 맞는 AI 찾기', '질문 몇 개로 30초 추천', '/find/'), ('🧭', '나에게 정말 필요한 AI 찾기', '내 직업을 고르면 꼭 필요한 것만', '/for/'),
-           ('🛠️', '내가 자주 하는 일 보조 AI', '하는 일을 고르면 도와줄 AI', '/tasks/'), ('🤖', '비서 AI 찾기', '일을 대신 해 주는 AI 비서 앱 비교', '/task/personal-agent/')]
+    _GO = [('🎯', '30초 맞춤 AI 찾기', '질문 몇 개로 나에게 맞는 AI', '/find/'), ('🛠️', '할 일로 AI 찾기', '%d가지 업무·생활' % _NK, '/tasks/'),
+           ('🧭', '직업별 AI 찾기', '119가지 직업', '/for/'), ('🤖', 'AI 비서 찾기', '일을 대신 해 주는 비서 앱', '/task/personal-agent/')]
     _GO = [g for g in _GO if os.path.isdir(g[3].strip('/'))]
-    _GOH = ('<nav class="amgo" aria-label="나에게 맞는 AI 찾기">' + ''.join('<a href="%s"><i aria-hidden="true">%s</i><b>%s</b><small>%s</small></a>' % (_he(u), i, _he(t), _he(x)) for i, t, x, u in _GO) + '</nav>')
+    _GOH = ('<h2 class="amh">어떤 AI가 필요하세요?</h2><nav class="amgo" aria-label="나에게 맞는 AI 찾기">' + ''.join('<a href="%s"><i aria-hidden="true">%s</i><b>%s</b><small>%s</small></a>' % (_he(u), i, _he(t), _he(x)) for i, t, x, u in _GO) + '</nav>')
     _QBH = '<nav class="amqb" aria-label="자주 하는 일">' + ''.join('<a href="%s"><span aria-hidden="true">%s</span>%s</a>' % (_he(u), i, _he(t)) for i, t, u in _QB) + '</nav>'
     _CHH = '<nav class="amch" aria-label="할 일 더 보기">' + ''.join('<a href="%s">%s</a>' % (_he(u), _he(t)) for t, u in _CH) + '<a href="/tasks/">전체 %d가지 ›</a></nav>' % _NK
+    _tsrc = open('tools/taaft.py', encoding='utf-8').read()
+    _TLX = re.findall(r"\('(/test/[^']+)', '([^']+)', '([^']+)'\)", _tsrc[_tsrc.find('_TL = ['):_tsrc.find('_tlb =')])
+    _EXP = ('<section class="amexp" aria-labelledby="amexp-t"><h2 class="amh" id="amexp-t">🧪 직접 써 보고 비교했습니다<small>실험 %d편 · 매일 추가</small></h2><div class="eg">' % len(_TLX)
+            + ''.join('<a href="%s"><span class="k">직접 실험</span><b>%s</b><small>%s</small></a>' % (_he(u), _he(t), _he(d)) for u, t, d in _TLX[:3])
+            + '</div><a class="mr" href="/test/">실험 전체 보기 ›</a></section>')
+    _COLS = [('🔥 요즘 많이 찾는 AI', _pop[:5], False, '/rank/', 'AI 순위'), ('🆓 무료로 쓰는 AI', [t for t in _ALL if t[4] == 'Y' and t[0] not in {x[0] for x in _pop[:5]} and t[0] not in {x[0] for x in _new[:5]}][:5], False, '/free/', '무료 AI 전체'), ('🆕 새로 등장한 AI', _new[:5], True, '/new/', '새로 나온 AI 전체')]
+    _FD3 = ('<section class="amfeed amf3" aria-label="AI 목록">'
+            + ''.join('<div><h2 class="amh">%s</h2><ol>%s</ol><a class="mr" href="%s">%s ›</a></div>' % (_he(h), ''.join(_card(t, a) for t in l), _he(u), _he(m)) for h, l, a, u, m in _COLS)
+            + '</section>')
     _FD = ('<section class="amfeed" aria-label="AI 목록"><div class="tb" role="tablist">'
+
            + ''.join('<button type="button" role="tab" id="amt-%s" aria-controls="amp-%s" aria-selected="%s">%s</button>' % (k, k, 'true' if n == 0 else 'false', lb) for n, (k, lb, _l, _a, _u, _m) in enumerate(_TABS))
            + '</div>'
            + ''.join('<div role="tabpanel" id="amp-%s" aria-labelledby="amt-%s"%s><ol>%s</ol><a class="mr" href="%s">%s ›</a></div>' % (k, k, '' if n == 0 else ' hidden', ''.join(_card(t, a) for t in l), _he(u), _he(m)) for n, (k, lb, l, a, u, m) in enumerate(_TABS))
@@ -919,32 +935,32 @@ try:
     _b3 = _BS3(_H3, 'html.parser')
     _hx3 = _b3.select_one('.home4 > .wrap > .herox')
     if _hx3 is not None:
-        for _old in _b3.select('section.amfeed, nav.amcnt2, nav.amqb, nav.amch, nav.amgo, p.hstat, style#amh3, style#amh2, section.amh2'):
+        for _old in _b3.select('section.amfeed, section.amexp, h2.amh, nav.amcnt2, nav.amqb, nav.amch, nav.amgo, p.hstat, style#amh3, style#amh2, section.amh2'):
             _old.decompose()
     if _hx3 is not None:
         _h1 = _hx3.find('h1'); _sub = _hx3.select_one('p.hsub'); _frm = _hx3.find('form', recursive=False)
-        if _h1: _h1.string = '오늘 나온 AI부터 나한테 맞는 AI까지'
+        if _h1: _h1.string = '나에게 딱 맞는 AI 찾기'
         if _sub:
-            _sub.string = '하고 싶은 일로 찾고, 무료인지·한국어 되는지 바로 확인하세요.'
+            _sub.string = 'AI를 몰라도 괜찮아요. %s개 AI 중 필요한 AI를 찾아드려요.' % format(_NT, ',')
             _sub.insert_after(_BS3('<p class="hstat">AI %s개 · 할 일 %d가지 · 매일 업데이트</p>' % (format(_NT, ','), _NK), 'html.parser'))
         for _pp in _hx3.find_all('p', recursive=False):
             if _pp.find('a', href=re.compile(r'^/task')):
                 _pp.decompose()
         _hs3 = _hx3.select_one('p.hstat')
-        _hs3.insert_after(_BS3(_HCSS + _GOH + _QBH, 'html.parser'))
+        _hs3.insert_after(_BS3(_HCSS, 'html.parser'))
         if _frm is not None:
             _frm.insert_after(_BS3(_CHH, 'html.parser'))
             _after = _hx3.select_one('nav.amch')
         else:
             _after = _hs3
-        _feed = _BS3(_FD + _CNT, 'html.parser')
+        _feed = _BS3(_GOH + _EXP + _FD3 + _CNT, 'html.parser')
         # 검색 → 할 일 칩 → AI 비서 한 줄 → AI 목록 → 오늘 카드 → 숫자 줄 → 플러스 → 직업·사례
         _mini = _hx3.select_one('a.asmini'); _td3 = _hx3.select_one('#amtoday'); _plus = _hx3.select_one('a.amplus')
         _last = _after
         if _mini is not None:
-            _mini.extract(); _last.insert_after(_mini); _last = _mini
+            _mini.decompose()
         _last.insert_after(_feed)
-        _fs = _hx3.select_one('section.amfeed'); _cn = _hx3.select_one('nav.amcnt2')
+        _fs = _hx3.select_one('section.amf3'); _cn = _hx3.select_one('nav.amcnt2')
         if _td3 is not None:
             _td3.extract(); _fs.insert_after(_td3); _td3.insert_after(_cn.extract())
         if _plus is not None:
