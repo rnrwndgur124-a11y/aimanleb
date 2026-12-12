@@ -133,6 +133,8 @@ function intent(raw){
  if(/(번역|영어로|일본어로|중국어로|한국어로|영어로\s?뭐|뭐라고\s?(해|하)|뜻이\s?뭐)/.test(s)&&!/(메일|보고서|문서|자기소개서)/.test(s)){let tk='en';if(/일본어/.test(s))tk='ja';else if(/중국어/.test(s))tk='zh-CN';else if(/한국어|뜻/.test(s))tk='ko';
    const tx=s.replace(/(을|를)?\s*(영어|일본어|중국어|한국어)로\s*(번역|바꿔|뭐라고)?[\s\S]*$/,'').replace(/(번역해\s?줘|번역|해\s?줘|뜻이\s?뭐야?|뭐라고\s?해\??)/g,'').replace(/["“”']/g,'').trim();let tx2=tx;if(!tx2||/^(이거|이건|이\s?말|이\s?문장|이거는)$/.test(tx2)){const m=s.match(/(?:로|어로)\s*(?:번역해?\s?줘|뭐라고\s?해?|바꿔\s?줘)?\s*[:：]?\s*(.+)$/);tx2=m?m[1].replace(/["“”']/g,'').trim():s}return{t:'trans',tk,tx:tx2}}
  if(/(택배|송장|운송장|배송\s?조회|배송\s?어디)/.test(s)){const n=(s.match(/\d[\d-]{8,15}\d/)||[''])[0].replace(/-/g,'');return{t:'parcel',n}}
+ if(/(해지|구독\s?취소|구독\s?끊|멤버십\s?취소|자동\s?결제\s?(취소|해지|끊)|정기\s?결제\s?(취소|해지)|회원\s?탈퇴|탈퇴|계정\s?삭제)/.test(s))return{t:'cancel',q:c.replace(/(해지|구독\s?취소|구독|취소|끊기|끊어|끊고\s?싶어|멤버십|자동\s?결제|정기\s?결제|회원\s?탈퇴|탈퇴|계정\s?삭제|하고\s?싶어|해\s?줘|하는\s?법|방법|어떻게|해|줘)/g,' ').replace(/\s+/g,' ').trim()};
+ if(/(민원|고객센터|상담원|환불|교환|반품|항의|클레임|피해\s?구제|신고)/.test(s)&&!/(택배|송장)/.test(s))return{t:'cs',q:c};
  if(/(지원금|보조금|정부\s?지원|복지|수당|바우처|받을\s?수\s?있는\s?(돈|혜택)|청년\s?혜택|에너지\s?바우처)/.test(s))return{t:'benefit',q:c};
  if(/(운세|사주|궁합|타로|띠\s?운세|별자리|꿈\s?해몽|해몽|mbti|MBTI)/.test(s))return{t:'fortune',s};
  if(/(환율|달러|엔화|유로|주가|코스피|코스닥|비트코인|금\s?시세|금값|유가|기름값)/.test(s)&&!/(싼|최저가|사고)/.test(s))return{t:'quote',q:c};
@@ -158,6 +160,14 @@ function bot(say,inner,note){return '<div class="as-bot">'+(say?'<p class="as-sa
 const DECIDE='주문·예약·결제는 열린 화면에서 직접 눌러 주세요.';
 function render(raw,it){
  switch(it.t){
+ case'cancel':{const k=it.q||'';const L=[[/넷플릭스|netflix/i,'넷플릭스 멤버십 해지','https://www.netflix.com/cancelplan'],[/유튜브|youtube/i,'유튜브 프리미엄 해지','https://www.youtube.com/paid_memberships'],[/디즈니|disney/i,'디즈니+ 구독 관리','https://www.disneyplus.com/account/subscription'],[/스포티파이|spotify/i,'스포티파이 구독 관리','https://www.spotify.com/account/subscription/'],[/네이버\s?플러스|네이버\s?멤버십/i,'네이버플러스 멤버십 관리','https://nid.naver.com/membership/my'],[/구글\s?플레이|플레이\s?스토어|안드로이드/i,'구글 플레이 정기결제 관리','https://play.google.com/store/account/subscriptions'],[/애플|아이폰|앱스토어|icloud|아이클라우드/i,'애플 구독 관리','https://apps.apple.com/account/subscriptions']];
+   const hit=L.filter(x=>x[0].test(raw));let h=hit.map(x=>act('✂️',x[1],'해지 화면으로 바로 가요',x[2],'해지하러 ›')).join('');
+   h+=act('📱','앱에서 결제한 구독 한 번에 보기 (안드로이드)','구글 플레이 정기결제 목록','https://play.google.com/store/account/subscriptions')+act('🍎','앱에서 결제한 구독 한 번에 보기 (아이폰)','애플 구독 목록','https://apps.apple.com/account/subscriptions');
+   if(/탈퇴|계정\s?삭제/.test(raw))h+=act('🧹','내가 가입한 사이트 찾아 한 번에 탈퇴','e프라이버시 클린서비스 (정부·무료)','https://www.eprivacy.go.kr');
+   h+=act('🔍',(k||'이 서비스')+' 해지 화면 찾기','네이버 검색','https://search.naver.com/search.naver?query='+enc((k||raw)+' 해지 방법'));
+   return bot((k?'“'+esc(k)+'” ':'')+'해지·탈퇴 화면을 바로 열어 드릴게요.',h,'해지 버튼은 열린 화면에서 직접 눌러 주세요. 남은 기간·환불 여부도 그 화면에 나와요.')}
+ case'cs':{return bot('따질 건 제가 글로 써 드리고, 넣을 곳을 바로 열어 드릴게요.',
+   act('🧾','소비자상담센터 1372','환불·교환 분쟁 상담 (공정위)','https://www.1372.go.kr')+act('🏛️','국민신문고 민원 넣기','관공서·공공기관 민원','https://www.epeople.go.kr')+act('📞','이 회사 고객센터 번호 찾기','네이버 검색','https://search.naver.com/search.naver?query='+enc(it.q+' 고객센터 전화번호')),'')}
  case'shop':{const k=it.q;return bot('“'+esc(k)+'” 가격을 비교할 수 있는 곳을 열어 드릴게요.',
    act('🟢','네이버쇼핑 — 낮은 가격순','여러 쇼핑몰 가격을 한 번에','https://search.shopping.naver.com/search/all?query='+enc(k)+'&sort=price_asc')+
    act('🚀','쿠팡에서 찾기','로켓배송 상품 위주로 보기','https://www.coupang.com/np/search?q='+enc(k))+
@@ -278,6 +288,8 @@ async function fillAI(id,q,srch){const box=document.getElementById(id);if(!box)r
   try{const nm=[...d.text.matchAll(/\*\*([^*\n]{2,40}?)\*\*/g)].map(m=>m[1].replace(/[:：].*$/,'').replace(/\s*\(.*?\)\s*/g,' ').trim()).filter(x=>x&&!/(특징|위치|대표|가격|메뉴|주소)/.test(x));if(nm.length>=2)LAST=nm.slice(0,5);HIST.push({r:'u',t:q.slice(0,500)},{r:'a',t:d.text.slice(0,800)});HIST=HIST.slice(-6)}catch(_){}
   box.innerHTML='<div class="as-ans">'+esc(d.text.replace(/\s?\[\d+(?:\.\d+)*(?:\s*,\s*\d+(?:\.\d+)*)*\]/g,'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^\s*[*-]\s+/gm,'• ')+'</div><button type="button" class="as-act" data-copy="1" style="width:auto;display:inline-flex"><i>📋</i><span><b>복사하기</b></span></button>'+(srcs?'<p class="as-note">검색 출처: '+srcs+'</p>':'')+'<p class="as-note">📬 <a href="https://maily.so/aimanleb" target="_blank" rel="noopener">매주 AI 소식 3줄, 무료로 메일 받기</a> · <a href="/plus/">하루 100번 쓰기</a></p>'+(srch&&!d.searched?'<p class="as-note">지금은 실시간 검색 없이 답했어요. 가격·날씨는 아래 더 보기에서 확인해 주세요.</p>':'')+left;
   if(srch===2){const bb=buyBtns(d.text,d.src||[]);if(bb)box.insertAdjacentHTML('afterbegin',bb)}
+  {const ph=[...new Set((d.text.match(/(?:\b0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}\b|\b1[5-9]\d{2}[-\s.]?\d{4}\b)/g)||[]))].slice(0,3);
+   if(ph.length)box.insertAdjacentHTML('beforeend','<div class="as-acts">'+ph.map(n=>'<a class="as-act" href="tel:'+n.replace(/[^\d]/g,'')+'"><i>📞</i><span><b>'+esc(n)+' 바로 전화</b><small>누르면 폰 전화 앱이 열려요</small></span><em>전화 ›</em></a>').join('')+'</div>')}
  }catch(e){box.innerHTML='<p class="as-say">AI 답을 받지 못했어요.</p><p class="as-note">'+esc(e.message||'')+'</p>'+'<button type="button" class="as-act" data-ai="route" data-q="'+esc(q)+'" data-id="'+id+'"><i>🤖</i><span><b>다른 방법으로 다시 하기</b><small>무료 Puter 로그인으로 답 받기</small></span><em>시작 ›</em></button>'}
  down()}
 /* ---------- 실행 ---------- */
@@ -300,6 +312,8 @@ function run(raw){raw=raw.trim().slice(0,300);if(!raw)return;q.value='';if(pend)
  const it=intent(raw);let out=render(raw,it);
  let ask=null,srch=0;
  if(it.t==='shop'){ask='한국 온라인 쇼핑몰에서 "'+it.q+'" 지금 가장 싼 상품 3개를 찾아 줘. 표(|)는 쓰지 말고 반드시 한 줄에 하나씩 이 모양으로만 써: 1. 판매처 — 정확한 상품명(용량·구성 포함) — 가격원 — 배송비. 판매처는 쿠팡·네이버 스마트스토어 가게 이름·G마켓·11번가·SSG닷컴·롯데ON·옥션·다나와 중 실제 파는 곳. 그 아래에 한 줄로 가장 싼 이유나 개당 가격을 짧게 덧붙여.';srch=2}
+ else if(it.t==='cs'){ask='다음 상황으로 회사 고객센터나 민원창에 바로 붙여 넣을 글을 써 줘. 정중하지만 단호하게, 원하는 해결(환불·교환·사과 등)과 기한을 분명히. 그 아래에 이 회사 고객센터 전화번호를 찾으면 "고객센터: 번호" 한 줄로 적고, 전화할 때 읽을 30초 통화 대본도 짧게 붙여 줘. 상황: '+raw;srch=1}
+ else if(it.t==='cancel'){ask='"'+(it.q||raw)+'" 해지(또는 탈퇴)하는 방법을 앱과 웹 순서로 3~5단계로 짧게 알려 줘. 남은 기간 환불 여부도. 고객센터 번호를 알면 "고객센터: 번호" 한 줄로.';srch=1}
  else if(it.t==='place'){AREA=(it.q.match(/^[가-힣]+(시|군|구|동|역)?/)||[''])[0];ask='"'+it.q+'" 실제 가게 3곳을 찾아서 가게 이름·특징 한 줄·위치(동)·대표 메뉴와 가격을 목록으로 알려 줘.';srch=1}
  else if(it.t==='weather'){ask=((it.place||'서울')+' '+(it.when||'오늘'))+' 날씨를 기온·비나 눈·미세먼지 위주로 짧게 알려 줘.';srch=1}
  else if(it.t==='quote'){ask=it.q+' 지금 시세를 숫자로 짧게 알려 줘. 기준 시각도.';srch=1}
