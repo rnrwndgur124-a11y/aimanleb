@@ -36,37 +36,14 @@ def cta(big=True):
     if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a>'
     return f'<span class="state"><i></i>{STATUS}</span>'
 
-CSS = '''
-@import url("https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600&display=swap");
-:root{--navy:#1b2350;--sky:#0f86f0;--pale:#e4f3ff;--gold:#ffc93c;--red:#c4212b;--grass:#4f9d2b;--ink:#232a45;--mut:#56607f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.75 "IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-img{max-width:100%;height:auto;display:block}a{color:#0b62b8}h1,h2,h3,.btn,.logo,nav a,.state{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400}
-h1{font-size:clamp(32px,5.4vw,50px);line-height:1.2;margin:0 0 12px;color:var(--navy)}h2{font-size:clamp(25px,3.6vw,34px);line-height:1.28;margin:0 0 12px;color:var(--navy)}h3{font-size:21px;line-height:1.35;margin:0 0 6px;color:var(--navy)}
-p{margin:0 0 14px;max-width:44em}.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}.sec{padding-block:clamp(44px,7vw,76px)}
-header{background:var(--navy);position:sticky;top:0;z-index:9}header .wrap{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;padding-block:10px}.logo{color:var(--gold);font-size:22px;text-decoration:none;margin-right:auto}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:8px;white-space:nowrap;font-size:17px}nav a:hover,nav a[aria-current]{background:#2f3a78;color:var(--gold)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero{background:#7bc4ff}.hero img{width:100%;max-height:74vh;object-fit:cover;object-position:50% 40%}
-.ground{background:var(--grass);border-top:8px solid #7fce4d;color:#fff}.ground .wrap{display:flex;gap:16px 28px;align-items:center;flex-wrap:wrap;padding-block:22px}.ground p{margin:0;flex:1 1 380px;font-size:18px;line-height:1.65}
-.state{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:19px}.state i{width:11px;height:11px;border-radius:50%;background:var(--gold)}
-.btn{display:inline-block;text-decoration:none;font-size:19px;padding:11px 20px;border:3px solid var(--navy);border-radius:12px;color:var(--navy);background:#fff;box-shadow:0 4px 0 var(--navy)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}.gold{background:var(--gold)}
-.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}.two{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 44px;align-items:center}.two>img,.two .pic img{border:4px solid var(--navy);border-radius:14px}
-.pale{background:var(--pale)}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.who{display:flex;flex-direction:column}.who .st{height:200px;display:flex;align-items:flex-end;justify-content:center;border-bottom:8px solid #7fce4d;margin-bottom:14px}.who .st img{image-rendering:pixelated;max-height:190px;width:auto}
-.por img{width:100%;max-width:340px;aspect-ratio:1;object-fit:cover;border:4px solid var(--navy);border-radius:14px;margin-bottom:14px}.six{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;text-align:center}.six img{image-rendering:pixelated;height:112px;width:auto;margin:0 auto 6px}.six span{display:block;color:var(--mut);font-size:15px}
-.mapw{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:24px 40px;align-items:start}.map{position:relative;aspect-ratio:4/5;background:var(--pale);border:4px solid var(--navy);border-radius:14px}.map svg{position:absolute;inset:0;width:100%;height:100%}
-.map button{position:absolute;transform:translate(-50%,-50%);font:400 15px/1 Jua,sans-serif;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:9px;padding:8px 8px 6px;cursor:pointer;min-height:34px}.map button[aria-pressed=true]{background:var(--gold);z-index:2}
-.pv{display:none}.pv.on{display:block}.pv>img,.prov>img{width:100%;border-radius:12px;margin-bottom:14px}.towns{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0}.towns li{background:var(--pale);border-radius:8px;padding:4px 12px;font-size:16px}
-.pale .towns li{background:#fff}.provs{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 32px}.steps{padding:0;margin:0;list-style:none;counter-reset:s}.steps>li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 16px;padding-block:20px;border-bottom:2px solid var(--pale)}.steps>li:before{content:counter(s);font:400 24px/46px Jua;text-align:center;background:var(--red);color:#fff;height:44px;border-radius:12px}.steps p{margin-bottom:6px}
-.log{margin:0;padding:0;list-style:none}.log>li{display:grid;grid-template-columns:130px 1fr;gap:6px 24px;padding-block:22px;border-bottom:2px solid var(--pale)}.log time{font:400 20px/1.4 Jua;color:var(--red)}
-details{border-bottom:2px solid var(--pale);padding-block:14px}summary{cursor:pointer;font:400 20px/1.45 Jua;color:var(--navy)}details p{margin:10px 0 4px}.note{color:var(--mut);font-size:15px}
-footer{background:var(--navy);color:#c9d2f2;font-size:15px}footer .wrap{padding-block:30px}footer a{color:#fff;margin-right:16px;display:inline-block;padding-block:4px}footer p{margin:10px 0 0}
-.mobs{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end;border-bottom:8px solid #7fce4d;padding-bottom:0;margin-top:20px}.mobs img{image-rendering:pixelated}
-@media(max-width:820px){body{font-size:16.5px}.two,.mapw,.provs{grid-template-columns:1fr}.trio{grid-template-columns:1fr;gap:34px}.six{grid-template-columns:repeat(3,1fr)}.log>li{grid-template-columns:1fr}header .wrap{padding-block:9px 6px}nav{width:100%;margin-inline:-8px}nav a{padding:6px 9px;font-size:16px}.logo{font-size:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-'''
+CSS = open(os.path.join(HERE,'style.css'),encoding='utf-8').read(); JS = open(os.path.join(HERE,'battle.js'),encoding='utf-8').read()
 
 PAGES = {}
+BAN = {'/map/':'bg-gyeongbuk','/heroes/':'op_gate','/guide/':'bt1','/news/':'op_king','/story/':'op_yokai','/faq/':'bg-pyeongnam','/contact/':'bg-pyeongbuk','/privacy/':'bg-gangwon','/terms/':'bg-gangwon'}
 def page(path, title, desc, body, index=True, extra=''):
+    if path in BAN:
+        h = body.find('<h1>'); e = body.find('</h1>') + 5; h1 = body[h:e]
+        body = f'<div class="ban" style="background-image:url(/img/{BAN[path]}.jpg)"><div class="wrap">{h1 if path != "/heroes/" else "<h1>캐릭터</h1>"}</div></div>' + (body[:h] + body[e:] if '<h1>' in body else body)
     nav = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == path else '') + f'>{t}</a>' for u, t in NAV)
     ld = {"@context":"https://schema.org","@type":"VideoGame","name":"꼬마 검객 키우기 : 방치형 RPG","genre":"방치형 RPG","gamePlatform":"Android","inLanguage":"ko","url":BASE+'/',"image":BASE+'/img/hero.jpg',"author":{"@type":"Organization","name":"영상떡상레이더"}} if path == '/' else None
     beacon = f'''<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF}"}}'></script>''' if CF else ''
@@ -76,11 +53,11 @@ def page(path, title, desc, body, index=True, extra=''):
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=1223">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
+<link rel="stylesheet" href="/style.css?v=1223h">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
 </head><body><header><div class="wrap"><a class="logo" href="/">꼬마 검객 키우기</a><nav aria-label="주 메뉴">{nav}</nav></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><p>만든 곳: 영상떡상레이더 (대표 국중혁, 사업자등록번호 348-26-02083)<br>© 2026 영상떡상레이더. 게임 화면과 그림은 「꼬마 검객 키우기」에서 가져왔습니다.</p></div></footer>
-{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
+<script src="/game.js?v=1223h" defer></script><script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
     d = OUT + path if path.endswith('/') else None
     f = os.path.join(d, 'index.html') if d else OUT + path
     os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(doc)
@@ -90,33 +67,43 @@ def mapbox():
     pts = ' '.join(f'{p[2]},{p[3]}' for p in PD)
     b = ''.join(f'<button type="button" style="left:{p[2]}%;top:{p[3]}%" data-p="{i}" aria-pressed="{"true" if i==0 else "false"}">{p[1]}</button>' for i, p in enumerate(PD))
     v = ''.join(f'<div class="pv{" on" if i==0 else ""}" data-v="{i}">{im("bg-"+p[0]+".jpg","게임 속 "+p[1]+" 풍경")}<h3>{i+1}. {p[1]}</h3>{towns(p[4])}<p>{p[5]}</p></div>' for i, p in enumerate(PD))
-    return f'<div class="mapw"><div class="map" role="group" aria-label="도를 누르면 고을이 보입니다"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="{pts}" fill="none" stroke="#0f86f0" stroke-width="2.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg>{b}</div><div aria-live="polite">{v}</div></div>'
-MAPJS = '<script>document.querySelectorAll(".map button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".map button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.querySelectorAll(".pv").forEach(function(v){v.classList.toggle("on",v.dataset.v===b.dataset.p)})}})</script>'
+    return f'<div class="mapw"><div class="map fr" role="group" aria-label="도를 누르면 고을이 보입니다"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="{pts}" fill="none" stroke="#ffd04a" stroke-width="2.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg>{b}</div><div aria-live="polite">{v}</div></div>'
 
 # ───────── 첫 화면
-page('/', '꼬마 검객 키우기 공식 사이트 | 조선팔도 방치형 RPG', '조선팔도 112개 고을의 요괴를 물리치는 방치형 RPG 「꼬마 검객 키우기」 공식 사이트. 팔도 지도, 캐릭터, 키우는 법, 출시 소식.',
-f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture></div>
-<div class="ground"><div class="wrap"><p>요괴가 들끓는 조선팔도. 꼬마 검객 국이연이 한양에서 백두산까지 걸어갑니다. 싸움은 알아서 하니, 키우는 재미만 챙기세요.</p>{cta()}</div></div>
-<section class="sec"><div class="wrap two"><div class="pic">{im("play.jpg","한양 성문 앞에서 문다람, 진량화, 국이연이 요괴와 싸우는 실제 게임 화면")}</div><div><h1>켜 두면 셋이 알아서 싸웁니다</h1><p>국이연이 앞에서 베고, 진량화가 활을 쏘고, 문다람이 부적과 번개로 돕습니다. 걷고 싸우고 엽전과 장비를 줍는 일은 모두 자동입니다.</p><p>자리를 비운 사이에도 성장은 멈추지 않습니다. 돌아와서 강화하고, 새 장비를 끼우고, 스킬 여섯 칸을 채우면 됩니다.</p><div class="row"><a class="btn gold" href="/guide/">키우는 법 보기</a></div></div></div></section>
-<section class="sec pale"><div class="wrap"><h2>14개 도, 112개 고을</h2><p>한양에서 출발해 남쪽 바다와 제주를 돌아 백두산까지 갑니다. 도를 눌러 어떤 고을을 지나는지 보세요.</p>{mapbox()}<div class="row"><a class="btn" href="/map/">팔도 전체 보기</a></div></div></section>
-<section class="sec"><div class="wrap"><h2>함께 걷는 세 사람</h2><div class="trio">
-<div class="who"><div class="por">{im("gukp.jpg","칼을 든 국이연")}</div><h3>국이연</h3><p>붉은 머리의 꼬마 검객이자 주인공입니다. 맨 앞에서 요괴를 막아서며 칼로 벱니다.</p></div>
-<div class="who"><div class="por">{im("jin.jpg","활을 든 진량화")}</div><h3>진량화</h3><p>활을 쓰는 동료입니다. 뒤에서 화살을 날려 다가오는 요괴를 먼저 맞힙니다.</p></div>
-<div class="who"><div class="por">{im("mun.jpg","갓을 쓰고 지팡이를 든 문다람")}</div><h3>문다람</h3><p>갓을 쓴 법사입니다. 부적과 번개를 다룹니다.</p></div></div><div class="row"><a class="btn" href="/heroes/">캐릭터 모두 보기</a></div></div></section>
-<section class="sec pale"><div class="wrap two"><div><h2>출시 소식</h2><p>12월 21일 구글 플레이에 처음 앱을 올렸고, 그날 1.0.15판으로 정식 출시 심사를 넣었습니다. 12월 23일 현재 결과를 기다리고 있습니다. 통과하면 이 자리에 내려받기 단추가 생깁니다.</p><div class="row"><a class="btn" href="/news/">소식 보기</a><a class="btn" href="/story/">제작 일지 읽기</a></div></div><div class="pic">{im("ult.jpg","필살기를 쓰는 국이연")}</div></div></section>''', extra=MAPJS)
+import random; random.seed(7)
+PET = ''.join(f'<i class="pet" style="left:{random.randint(4,122)}%;animation-duration:{random.randint(9,17)}s;animation-delay:-{random.randint(0,16)}s"></i>' for _ in range(16))
+CH = [('guk','국이연','검객','gukp.jpg','맨 앞에서 칼로 길을 엽니다. 필살기를 쓰면 칼이 불길에 휩싸입니다.'),('jin','진량화','궁수','jin.jpg','뒤에서 화살을 쏩니다. 요괴가 닿기도 전에 먼저 맞힙니다.'),('mun','문다람','법사','mun.jpg','부적을 던지고 번개를 내립니다. 갓 아래 푸른 눈이 빛나면 피하세요.'),('gukf','국이연 (여)','검객','ult-gukf.jpg','같은 검객의 다른 모습입니다. 분홍 검기를 두릅니다.')]
+def select():
+    p = ''.join(f'<button type="button" data-h="{k}" aria-pressed="{"true" if i==0 else "false"}"><img src="/img/{im_}" alt="" width="58" height="58" loading="lazy">{n}</button>' for i,(k,n,j,im_,d) in enumerate(CH))
+    v = ''.join(f'<div class="hero-v{" on" if i==0 else ""}" data-h="{k}"><video src="/media/{k}.mp4" poster="/img/ult-{k}.jpg" muted loop playsinline preload="{"metadata" if i==0 else "none"}" aria-label="{n} 필살기 장면"></video><div><h3>{n}</h3><p>{j}. {d}</p></div></div>' for i,(k,n,j,im_,d) in enumerate(CH))
+    return f'<div class="select fr"><div class="pick" role="group" aria-label="캐릭터 고르기">{p}</div><div>{v}</div></div>'
+UB = ''.join(f'<button type="button" class="ub" data-u="{k}"><img src="/img/ult-{k}.jpg" alt="" width="56" height="56" loading="lazy"><span>{n}<small>필살기 쓰기</small></span></button>' for k,n in [('mun','문다람'),('jin','진량화'),('guk','국이연')])
+page('/', '꼬마 검객 키우기 공식 사이트 | 조선팔도 방치형 RPG', '조선팔도 112개 고을의 요괴를 물리치는 방치형 RPG 「꼬마 검객 키우기」 공식 사이트. 맛보기 전투, 캐릭터, 팔도 지도, 출시 소식.',
+f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture>{PET}<div class="in"><p>요괴가 들끓는 조선팔도, 꼬마 검객이 간다</p><div class="row">{cta()}<a class="btn gold" href="#battle">맛보기 전투</a><a class="btn" href="/heroes/">캐릭터 보기</a></div></div></div>
+<section class="sec"><div class="wrap"><h1>붉은 달이 뜬 밤</h1><div class="tale">
+<figure class="fr">{im("op_yokai.jpg","붉은 달 아래 구미호가 요괴 떼를 이끌고 마을을 덮치는 장면")}<figcaption><b>요괴가 내려왔다</b>붉은 달 아래 꼬리 아홉 달린 여우가 요괴 떼를 이끌고 마을을 덮칩니다.</figcaption></figure>
+<figure class="fr">{im("op_king.jpg","임금이 무릎 꿇은 국이연에게 칼을 내리는 장면")}<figcaption><b>임금이 칼을 내리다</b>모두가 물러설 때 나선 것은 작은 아이였습니다. 임금은 국이연에게 칼을 맡깁니다.</figcaption></figure>
+<figure class="fr">{im("op_gate.jpg","백성들의 배웅을 받으며 한양 성문 앞에서 칼을 든 국이연")}<figcaption><b>한양을 나서다</b>백성들의 배웅을 받으며 성문을 나섭니다. 끝은 백두산입니다.</figcaption></figure></div></div></section>
+<section class="sec bt-sec"><div class="wrap"><h2>맛보기 전투</h2><p>셋이 알아서 싸웁니다. 요괴를 누르면 번개가 치고, 아래 단추를 누르면 필살기가 터집니다.</p>
+<div class="bt fr" id="battle"><canvas role="img" aria-label="문다람, 진량화, 국이연이 요괴와 자동으로 싸우는 맛보기 전투"></canvas><div class="hud"><div><span class="place">경기 · 한양</span><div class="bar"><i></i></div></div><div class="coin">엽전 <b>0</b></div></div><div class="ubs">{UB}</div><div class="cut" aria-hidden="true"><video muted playsinline preload="none"></video><b></b></div></div>
+<p class="note" style="margin-top:22px">게임 그림으로 만든 맛보기입니다. 실제 게임의 수치와 규칙은 다릅니다.</p></div></section>
+<section class="sec"><div class="wrap"><h2>누구와 떠날까</h2>{select()}<div class="row" style="margin-top:28px"><a class="btn" href="/heroes/">동료와 요괴 더 보기</a></div></div></section>
+<section class="sec mapsec"><div class="wrap"><h2>팔도 원정, 1,120단계</h2><p>14개 도, 112개 고을. 도를 누르면 지나가는 고을이 보입니다.</p>{mapbox()}<div class="row"><a class="btn" href="/map/">원정길 전체 보기</a></div></div></section>
+<section class="sec end"><div class="wrap"><h2>곧 출정합니다</h2><p>1.0.15판이 구글 플레이 정식 출시 심사를 받고 있습니다. 통과하면 이 자리에 내려받기 단추가 생깁니다.</p>{cta()}<div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/story/">제작 일지</a></div></div></section>
+<button type="button" id="snd" aria-pressed="false">음악 켜기</button>''')
 
 # ───────── 지도
 provs = ''.join(f'<article class="prov" id="{p[0]}">{im("bg-"+p[0]+".jpg","게임 속 "+p[1]+" 풍경")}<h3>{i+1}. {p[1]}</h3>{towns(p[4])}<p>{p[5]}</p></article>' for i, p in enumerate(PD))
 page('/map/', '팔도 지도: 14개 도 112개 고을 순서 | 꼬마 검객 키우기', '꼬마 검객 키우기의 진행 순서. 경기도 한양에서 함경북도 백두산까지 14개 도와 112개 고을, 이지·하드가 열리는 방식.',
 f'''<section class="sec"><div class="wrap"><h1>팔도 지도</h1><p>한 도에 고을이 여덟 곳, 한 고을에 단계가 열 개 있습니다. 단계 끝마다 두령이 길을 막습니다. 열 단계를 넘으면 다음 고을로, 여덟 고을을 모두 지나면 그 도는 「퇴치 완료」입니다. 14개 도를 다 합치면 1,120단계입니다.</p>{mapbox()}</div></section>
 <section class="sec pale"><div class="wrap two"><div><h2>이지를 깨야 하드가 열립니다</h2><p>같은 지도를 이지와 하드로 나눠 두 번 갑니다. 경기도 이지를 끝내면 경기도 하드가 열리고, 하드까지 밀면 충청북도로 넘어가는 순서입니다. 그래서 앞쪽 도에서 충분히 강해진 뒤 다음 도로 가게 됩니다.</p><p>게임 안 지도에서 깬 곳은 초록, 지금 싸우는 곳은 노랑, 아직 못 간 곳은 회색으로 보입니다.</p></div><div class="pic">{im("bg-tower.jpg","푸른 등불이 켜진 한계탑 안쪽")}</div></div></section>
-<section class="sec"><div class="wrap"><h2>지나가는 순서대로 보기</h2><p class="note">고을 이름은 게임 안 순서와 같습니다. 경기도와 전라남도에 광주가, 전라남도와 평안남도에 순천이 한 번씩 나오는데 서로 다른 고을입니다.</p><div class="provs" style="margin-top:28px">{provs}</div></div></section>''', extra=MAPJS)
+<section class="sec"><div class="wrap"><h2>지나가는 순서대로 보기</h2><p class="note">고을 이름은 게임 안 순서와 같습니다. 경기도와 전라남도에 광주가, 전라남도와 평안남도에 순천이 한 번씩 나오는데 서로 다른 고을입니다.</p><div class="provs" style="margin-top:28px">{provs}</div></div></section>''')
 
 # ───────── 캐릭터
 H6 = [('c9','사냥꾼 범돌','활'),('c4','무희 연화','부채'),('c16','달토끼','절굿공이'),('c1','만신 할머니','방울 지팡이'),('c10','승병 무진','석장'),('c6','대장장이 쇠돌','망치')]
 six = ''.join(f'<div>{im(k+".webp",n)}<h3>{n}</h3><span>{w}</span></div>' for k, n, w in H6)
 page('/heroes/', '캐릭터: 국이연, 진량화, 문다람과 동료들 | 꼬마 검객 키우기', '꼬마 검객 키우기의 주인공 국이연과 동료 진량화, 문다람, 구미호 스킨, 제작 중인 영웅 동료 여섯 명.',
-f'''<section class="sec"><div class="wrap two"><div><h1>국이연</h1><p>이 게임의 주인공, 꼬마 검객입니다. 남자와 여자 모습이 있고 둘 다 앞으로 내려치는 칼질 두 동작을 번갈아 씁니다. 파티의 맨 앞에 서기 때문에 장비를 챙길 때도 먼저 챙기는 편이 좋습니다.</p><p>싸우다 보면 게이지가 찹니다. 가득 차면 국이연, 진량화, 문다람의 필살기가 이어서 터집니다.</p></div><div class="pic">{im("ult.jpg","불꽃 칼을 휘두르는 국이연 필살기 그림",lazy=False)}</div></div>
+f'''<section class="sec"><div class="wrap">{select()}</div></section><section class="sec pale"><div class="wrap two"><div><h2>국이연</h2><p>이 게임의 주인공, 꼬마 검객입니다. 남자와 여자 모습이 있고 둘 다 앞으로 내려치는 칼질 두 동작을 번갈아 씁니다. 파티의 맨 앞에 서기 때문에 장비를 챙길 때도 먼저 챙기는 편이 좋습니다.</p><p>싸우다 보면 게이지가 찹니다. 가득 차면 국이연, 진량화, 문다람의 필살기가 이어서 터집니다.</p></div><div class="pic">{im("ult.jpg","불꽃 칼을 휘두르는 국이연 필살기 그림")}</div></div>
 <div class="wrap" style="margin-top:40px"><div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div class="who"><div class="st">{im("guk.webp","국이연 남자")}</div><h3>국이연 (남)</h3></div><div class="who"><div class="st">{im("gukf.webp","국이연 여자")}</div><h3>국이연 (여)</h3></div><div class="who"><div class="st">{im("gumim.webp","구미호 스킨 남자")}</div><h3>구미호 스킨 (남)</h3></div><div class="who"><div class="st">{im("gumif.webp","구미호 스킨 여자")}</div><h3>구미호 스킨 (여)</h3></div></div><p class="note" style="margin-top:14px">구미호 스킨은 게임 안에서 미리 입어 볼 수 있습니다.</p></div></section>
 <section class="sec pale"><div class="wrap"><h2>함께 걷는 동료</h2><div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="who"><div class="por">{im("jin.jpg","진량화")}</div><h3>진량화, 궁수</h3><p>머리를 땋아 내린 활잡이입니다. 뒤에 서서 화살을 쏘기 때문에 요괴가 국이연에게 닿기 전에 체력을 깎아 줍니다.</p></div><div class="who"><div class="por">{im("mun.jpg","문다람")}</div><h3>문다람, 법사</h3><p>갓과 푸른 도포 차림입니다. 부적을 던지고 번개를 내립니다. 세 사람 가운데 가장 뒤에 섭니다.</p></div></div></div></section>
 <section class="sec"><div class="wrap"><h2>만들고 있는 영웅 동료</h2><p>여섯 명의 도트 그림과 고유 기술을 만들고 있습니다. 앱에 언제 들어가는지는 정해지면 <a href="/news/">소식</a>에 적겠습니다. 이름과 기술은 그때까지 바뀔 수 있습니다.</p><div class="six" style="margin-top:26px">{six}</div></div></section>
@@ -144,7 +131,7 @@ page('/guide/', '키우는 법: 처음 시작하는 분을 위한 순서 | 꼬�
 page('/news/', '소식: 출시 일정과 업데이트 | 꼬마 검객 키우기', '꼬마 검객 키우기의 구글 플레이 심사 상황과 업데이트 기록.',
 f'''<section class="sec"><div class="wrap"><h1>소식</h1><p>출시 상황과 바뀐 점을 날짜순으로 적습니다.</p><div style="margin:18px 0 10px">{cta()}</div>
 <ul class="log">
-<li><time datetime="2026-12-23">12월 23일</time><div><h3>공식 사이트를 열었습니다</h3><p>팔도 지도와 캐릭터, 키우는 법을 볼 수 있습니다. 1.0.15판은 아직 구글 플레이 심사 중입니다. 활잡이 진량화의 기술 화면을 더 크고 화려하게 바꾸는 일과, 새 영웅 동료 여섯 명을 만드는 일을 함께 하고 있습니다.</p></div></li>
+<li><time datetime="2026-12-23">12월 23일</time><div><h3>공식 사이트를 열었습니다</h3><p>맛보기 전투를 눌러 보고 팔도 지도와 캐릭터, 키우는 법을 볼 수 있습니다. 1.0.15판은 아직 구글 플레이 심사 중입니다. 활잡이 진량화의 기술 화면을 더 크고 화려하게 바꾸는 일과, 새 영웅 동료 여섯 명을 만드는 일을 함께 하고 있습니다.</p></div></li>
 <li><time datetime="2026-12-22">12월 22일</time><div><h3>칼질 동작을 새로 그렸습니다</h3><p>국이연이 칼을 앞으로 내려치는 두 동작을 새로 만들었습니다. 남녀 국이연과 구미호 스킨 모두에 들어갑니다. 이날부터 필살기 장면도 움직이는 그림으로 바꾸기 시작했습니다.</p></div></li>
 <li><time datetime="2026-12-21">12월 21일</time><div><h3>구글 플레이 정식 출시 심사를 넣었습니다</h3><p>앱을 처음 올린 날입니다. 하루 동안 고치고 다시 올리기를 여섯 번 한 끝에 1.0.15판으로 심사를 넣었습니다.</p></div></li>
 <li><time datetime="2026-12-20">12월 20일</time><div><h3>방치형 RPG로 다시 태어났습니다</h3><p>세로 화면 생존 게임이던 것을 옆으로 걸으며 싸우는 방치형으로 바꿨습니다. 14개 도 112개 고을의 팔도 지도와 이지·하드 모드가 이날 들어갔습니다.</p></div></li>
@@ -194,7 +181,7 @@ page('/terms/', '이용약관 | 꼬마 검객 키우기', '꼬마 검객 키우�
 page('/404.html', '길을 잃었습니다 | 꼬마 검객 키우기', '찾는 페이지가 없습니다.',
 f'''<section class="sec"><div class="wrap two"><div><h1>여긴 지도에 없는 고을입니다</h1><p>이 주소는 이제 게임 「꼬마 검객 키우기」 공식 사이트입니다. 예전 AI만렙에 있던 글은 내렸습니다.</p><div class="row"><a class="btn gold" href="/">첫 화면으로</a><a class="btn" href="/map/">팔도 지도 보기</a></div></div><div class="pic">{im("bg-hambuk.jpg","눈 덮인 국경의 망루")}</div></div></section>''', index=False)
 
-open(OUT + '/style.css', 'w').write(CSS.strip())
+open(OUT + '/style.css', 'w').write(CSS.strip()); open(OUT + '/game.js', 'w').write(JS)
 # 예전 AI만렙 앱(PWA)이 남긴 저장본을 지우고 스스로 사라지는 서비스 워커
 open(OUT + '/sw.js', 'w').write("self.addEventListener('install',function(){self.skipWaiting()});self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(function(){return self.registration.unregister()}).then(function(){return self.clients.matchAll({type:'window'})}).then(function(c){c.forEach(function(w){w.navigate(w.url)})}))});\n")
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
