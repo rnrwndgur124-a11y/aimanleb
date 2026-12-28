@@ -10,6 +10,8 @@ BASE = 'https://aimanleb.com'; NAME = '꼬마 검객 키우기'; TODAY = '2026-1
 STORE = 'https://play.google.com/store/apps/details?id=com.tteoksang.kkomageomgaek'
 # 오픈채팅 주소(https://open.kakao.com/o/...)를 넣으면 게시판에 입장 단추가 생긴다
 OPENTALK = 'https://open.kakao.com/o/gIbJHs3i'
+# 받는 곳: (이름, 상태, 주소). 주소가 생기면 넣는다. 넣으면 누르는 단추가 된다
+WHERE = [('구글 플레이','지금 받기',STORE),('웹','설치 없이 바로 하기','/play/'),('원스토어','원스토어 앱에서 「꼬마 검객 키우기」 찾기',''),('토스','곧 열립니다',''),('애플 앱스토어','준비 중입니다','')]
 STATUS = '구글 플레이에서 무료로 받을 수 있습니다'
 
 PD = [
@@ -38,6 +40,8 @@ def cta(big=True):
     if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a><a class="btn gold" href="/play/">웹에서 바로 하기</a>'
     return f'<span class="state"><i></i>{STATUS}</span>'
 
+def where(): return '<ul class="where">' + ''.join(f'<li>{"<a href=" + chr(34) + u + chr(34) + ">" if u else "<div>"}<b>{n}</b><span>{t}</span>{"</a>" if u else "</div>"}</li>' for n, t, u in WHERE) + '</ul>'
+
 CSS = open(os.path.join(HERE,'style.css'),encoding='utf-8').read(); JS = open(os.path.join(HERE,'battle.js'),encoding='utf-8').read()
 
 PAGES = {}
@@ -55,11 +59,11 @@ def page(path, title, desc, body, index=True, extra=''):
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">{'<link rel="manifest" href="/play.webmanifest"><link rel="apple-touch-icon" href="/img/app192.png">' if path == '/download/' else ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=1228a">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
+<link rel="stylesheet" href="/style.css?v=1228b">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
 </head><body><header><div class="wrap"><a class="logo" href="/">꼬마 검객 키우기</a><nav aria-label="주 메뉴">{nav}</nav></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><a href="{OPENTALK}" target="_blank" rel="noopener">카카오톡 오픈채팅</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><p>만든 곳: 영상떡상레이더 (대표 국중혁, 사업자등록번호 348-26-02083)<br>© 2026 영상떡상레이더. 게임 화면과 그림은 「꼬마 검객 키우기」에서 가져왔습니다.</p></div></footer>
-<script src="/game.js?v=1228a" defer></script>{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
+<script src="/game.js?v=1228b" defer></script>{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
     d = OUT + path if path.endswith('/') else None
     f = os.path.join(d, 'index.html') if d else OUT + path
     os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(doc)
@@ -91,7 +95,7 @@ f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/he
 <p class="note" style="margin-top:22px">게임 그림으로 만든 맛보기입니다. 실제 게임의 수치와 규칙은 다릅니다.</p></div></section>
 <section class="sec"><div class="wrap"><h2>누구와 떠날까</h2>{select()}<div class="row" style="margin-top:28px"><a class="btn" href="/heroes/">동료와 요괴 더 보기</a></div></div></section>
 <section class="sec mapsec"><div class="wrap"><h2>팔도 원정, 1,120단계</h2><p>14개 도, 112개 고을. 도를 누르면 지나가는 고을이 보입니다.</p>{mapbox()}<div class="row"><a class="btn" href="/map/">원정길 전체 보기</a></div></div></section>
-<section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이에서 무료로 받아 바로 시작하거나, 설치 없이 웹에서 할 수 있습니다. 회원 가입은 없습니다.</p><div class="row" style="justify-content:center">{cta()}</div><div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a><a class="btn" href="{OPENTALK}" target="_blank" rel="noopener">오픈톡 들어가기</a></div></div></section>
+<section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이에서 무료로 받아 바로 시작하거나, 설치 없이 웹에서 할 수 있습니다. 회원 가입은 없습니다.</p><div class="row" style="justify-content:center">{cta()}</div><p style="margin-top:20px">원스토어에도 나왔습니다. 토스는 곧 열리고, 애플은 준비 중입니다.</p><div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a><a class="btn" href="{OPENTALK}" target="_blank" rel="noopener">오픈톡 들어가기</a></div></div></section>
 <button type="button" id="snd" aria-pressed="false">음악 켜기</button>''')
 
 # ───────── 지도
@@ -164,15 +168,15 @@ f'''<section class="sec"><div class="wrap nar"><h1>주막 게시판</h1><p>원�
 page('/download/', '게임 하기: 웹에서 바로, 내려받기 | 꼬마 검객 키우기', '꼬마 검객 키우기를 설치 없이 웹에서 바로 하거나, 컴퓨터와 휴대폰에 내려받아 인터넷 없이 하는 방법.',
 f'''<section class="sec"><div class="wrap two"><div><h1>게임 하기</h1><p>컴퓨터와 휴대폰 브라우저에서 바로 열립니다. 가입도 설치도 필요 없습니다. 휴대폰은 가로로 돌려서 하세요.</p><div class="row"><a class="btn gold" href="/play/">바로 하기</a><button type="button" class="btn" id="dl">게임 내려받기</button><button type="button" class="btn gold" id="ins" hidden>앱으로 설치</button></div>
 <div hidden style="margin-top:22px;height:22px;border:3px solid var(--gold);border-radius:12px;overflow:hidden;background:#0c1030"><div id="dlb" style="height:100%;width:0;background:linear-gradient(#fff0a8,#ffc93a)"></div></div><p id="dlm" aria-live="polite" style="margin-top:12px"></p></div><div class="pic">{im("play.jpg","꼬마 검객 키우기 게임 화면",lazy=False)}</div></div></section>
-<section class="sec pale"><div class="wrap"><h2>내려받는 순서</h2><ol class="steps">
+<section class="sec pale"><div class="wrap"><h2>어디서 할 수 있나요</h2>{where()}</div></section><section class="sec"><div class="wrap"><h2>웹판 내려받는 순서</h2><ol class="steps">
 <li><div><h3>「게임 내려받기」를 누릅니다</h3><p>게임 그림과 소리가 이 브라우저에 저장됩니다. 약 100MB라 와이파이에서 받는 편이 좋습니다. 다 받으면 인터넷이 끊겨도 할 수 있습니다.</p></div></li>
 <li><div><h3>「앱으로 설치」를 누릅니다</h3><p>크롬과 엣지에서 이 단추가 뜹니다. 누르면 바탕화면이나 홈 화면에 아이콘이 생깁니다. 단추가 안 보이면 브라우저 메뉴의 「앱 설치」나 「홈 화면에 추가」를 고르세요.</p></div></li>
 <li><div><h3>아이콘을 눌러 시작합니다</h3><p>주소창 없이 게임만 크게 열립니다.</p></div></li></ol></div></section>
-<section class="sec"><div class="wrap"><h2>시작하기 전에 알아 두세요</h2><p>웹판 기록은 지금 쓰는 브라우저에만 저장됩니다. 방문 기록과 사이트 데이터를 지우면 게임 기록도 함께 사라지고, 다른 기기나 구글 플레이 앱으로 옮길 수 없습니다. 오래 키울 생각이라면 <a href="{STORE}" rel="noopener">구글 플레이 앱</a>을 권합니다.</p><p>웹판에서는 아직 돈을 내고 사는 상품을 살 수 없습니다.</p><p>막히는 곳이 있으면 <a href="{OPENTALK}" target="_blank" rel="noopener">카카오톡 오픈채팅방</a>에서 물어보세요.</p></div></section>''', extra='<script src="/play-dl.js?v=1" defer></script>')
+<section class="sec pale"><div class="wrap"><h2>시작하기 전에 알아 두세요</h2><p>웹판 기록은 지금 쓰는 브라우저에만 저장됩니다. 방문 기록과 사이트 데이터를 지우면 게임 기록도 함께 사라지고, 다른 기기나 구글 플레이 앱으로 옮길 수 없습니다. 오래 키울 생각이라면 <a href="{STORE}" rel="noopener">구글 플레이 앱</a>을 권합니다.</p><p>웹판에서는 아직 돈을 내고 사는 상품을 살 수 없습니다.</p><p>막히는 곳이 있으면 <a href="{OPENTALK}" target="_blank" rel="noopener">카카오톡 오픈채팅방</a>에서 물어보세요.</p></div></section>''', extra='<script src="/play-dl.js?v=1" defer></script>')
 
 # ───────── 자주 묻는 질문
-FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사이트의 「구글 플레이에서 받기」 단추를 누르거나, 구글 플레이에서 「꼬마 검객 키우기」를 찾아 받으면 됩니다. 컴퓨터에서 하거나 설치 없이 해 보고 싶다면 「게임 하기」에서 웹판을 여세요.'),
-('아이폰에서도 할 수 있나요?','아이폰 앱은 없고 정해진 일정도 없습니다. 사파리에서 웹판을 열어 볼 수는 있지만, 모든 아이폰에서 잘 되는지는 아직 확인하지 못했습니다.'),
+FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사이트의 「구글 플레이에서 받기」 단추를 누르거나, 구글 플레이에서 「꼬마 검객 키우기」를 찾아 받으면 됩니다. 컴퓨터에서 하거나 설치 없이 해 보고 싶다면 「게임 하기」에서 웹판을 여세요. 원스토어 앱에도 있고, 토스는 곧 열립니다.'),
+('아이폰에서도 할 수 있나요?','애플 앱스토어판을 준비하고 있습니다. 날짜는 정해지면 소식에 적겠습니다. 그 전에는 사파리에서 웹판을 열어 볼 수는 있지만, 모든 아이폰에서 잘 되는지는 아직 확인하지 못했습니다.'),
 ('무료인가요?','무료로 받아서 할 수 있습니다. 게임 안에는 광고 제거, 꾸러미, 곡옥, 스킨 같은 유료 상품이 있고 결제는 구글 플레이가 처리합니다.'),
 ('광고가 자꾸 뜨나요?','아닙니다. 「광고 보기」를 직접 눌렀을 때만 나오고, 보면 보상을 받습니다. 「광고 제거」 상품을 사면 광고 없이 보상을 받습니다.'),
 ('회원 가입을 해야 하나요?','필요 없습니다. 바로 시작할 수 있습니다.'),
