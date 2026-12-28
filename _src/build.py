@@ -5,12 +5,12 @@ from PIL import Image
 OUT = sys.argv[1]; CF = sys.argv[2] if len(sys.argv) > 2 else ''
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(OUT, 'img') if os.path.isdir(os.path.join(OUT, 'img')) else os.path.join(HERE, 'site', 'img')
-BASE = 'https://aimanleb.com'; NAME = '꼬마 검객 키우기'; TODAY = '2026-12-23'
+BASE = 'https://aimanleb.com'; NAME = '꼬마 검객 키우기'; TODAY = '2026-12-28'
 # 출시되면 STORE에 구글 플레이 주소를 넣고 다시 만들면 모든 단추가 바뀐다
-STORE = ''
+STORE = 'https://play.google.com/store/apps/details?id=com.tteoksang.kkomageomgaek'
 # 오픈채팅 주소(https://open.kakao.com/o/...)를 넣으면 게시판에 입장 단추가 생긴다
 OPENTALK = ''
-STATUS = '구글 플레이 정식 출시 심사 중'
+STATUS = '구글 플레이에서 무료로 받을 수 있습니다'
 
 PD = [
  ('gyeonggi','경기도',40,50,'한양 수원 개성 강화 광주 양주 여주 파주','여정의 첫 도입니다. 한양 성문 앞에서 출발해 수원·개성을 거쳐 파주까지 올라갑니다. 여기서 강화와 스킬에 손을 익히고, 궁수 진량화와 법사 문다람을 맞이합니다.'),
@@ -91,7 +91,7 @@ f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/he
 <p class="note" style="margin-top:22px">게임 그림으로 만든 맛보기입니다. 실제 게임의 수치와 규칙은 다릅니다.</p></div></section>
 <section class="sec"><div class="wrap"><h2>누구와 떠날까</h2>{select()}<div class="row" style="margin-top:28px"><a class="btn" href="/heroes/">동료와 요괴 더 보기</a></div></div></section>
 <section class="sec mapsec"><div class="wrap"><h2>팔도 원정, 1,120단계</h2><p>14개 도, 112개 고을. 도를 누르면 지나가는 고을이 보입니다.</p>{mapbox()}<div class="row"><a class="btn" href="/map/">원정길 전체 보기</a></div></div></section>
-<section class="sec end"><div class="wrap"><h2>곧 출정합니다</h2><p>1.0.15판이 구글 플레이 정식 출시 심사를 받고 있습니다. 통과하면 이 자리에 내려받기 단추가 생깁니다.</p>{cta()}<div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a></div></div></section>
+<section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이에서 무료로 받아 바로 시작할 수 있습니다. 회원 가입은 없습니다.</p>{cta()}<div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a></div></div></section>
 <button type="button" id="snd" aria-pressed="false">음악 켜기</button>''')
 
 # ───────── 지도
@@ -130,10 +130,11 @@ page('/guide/', '키우는 법: 처음 시작하는 분을 위한 순서 | 꼬�
 <p class="note" style="margin-top:20px">2026년 12월 23일 개발판을 보고 썼습니다. 출시판에서 수치나 순서가 달라지면 이 글도 고치겠습니다.</p></div></section>''')
 
 # ───────── 소식
-page('/news/', '소식: 출시 일정과 업데이트 | 꼬마 검객 키우기', '꼬마 검객 키우기의 구글 플레이 심사 상황과 업데이트 기록.',
+page('/news/', '소식: 출시 일정과 업데이트 | 꼬마 검객 키우기', '꼬마 검객 키우기의 구글 플레이 출시 소식과 업데이트 기록.',
 f'''<section class="sec"><div class="wrap"><h1>소식</h1><p>출시 상황과 바뀐 점을 날짜순으로 적습니다.</p><div style="margin:18px 0 10px">{cta()}</div>
 <ul class="log">
-<li><time datetime="2026-12-23">12월 23일</time><div><h3>공식 사이트를 열었습니다</h3><p>맛보기 전투를 눌러 보고 팔도 지도와 캐릭터, 키우는 법을 볼 수 있습니다. 가입 없이 글을 쓰는 주막 게시판도 열었습니다. 1.0.15판은 아직 구글 플레이 심사 중입니다. 활잡이 진량화의 기술 화면을 더 크고 화려하게 바꾸는 일과, 새 영웅 동료 여섯 명을 만드는 일을 함께 하고 있습니다.</p></div></li>
+<li><time datetime="2026-12-28">12월 28일</time><div><h3>구글 플레이에 나왔습니다</h3><p>심사를 통과해 누구나 무료로 받을 수 있습니다. 다음 판에는 영웅 동료 29명과 함께 오르는 한계의 탑 50층, 보스 토벌, 밤마다 몰려오는 요괴를 막는 백귀야행이 들어갑니다. 새 판이 구글 심사를 통과하면 이 자리에 알리겠습니다.</p></div></li>
+<li><time datetime="2026-12-23">12월 23일</time><div><h3>공식 사이트를 열었습니다</h3><p>맛보기 전투를 눌러 보고 팔도 지도와 캐릭터, 키우는 법을 볼 수 있습니다. 가입 없이 글을 쓰는 주막 게시판도 열었습니다. 활잡이 진량화의 기술 화면을 더 크고 화려하게 바꾸는 일과, 새 영웅 동료 여섯 명을 만드는 일을 함께 하고 있습니다.</p></div></li>
 <li><time datetime="2026-12-22">12월 22일</time><div><h3>칼질 동작을 새로 그렸습니다</h3><p>국이연이 칼을 앞으로 내려치는 두 동작을 새로 만들었습니다. 남녀 국이연과 구미호 스킨 모두에 들어갑니다. 이날부터 필살기 장면도 움직이는 그림으로 바꾸기 시작했습니다.</p></div></li>
 <li><time datetime="2026-12-21">12월 21일</time><div><h3>구글 플레이 정식 출시 심사를 넣었습니다</h3><p>앱을 처음 올린 날입니다. 하루 동안 고치고 다시 올리기를 여섯 번 한 끝에 1.0.15판으로 심사를 넣었습니다.</p></div></li>
 <li><time datetime="2026-12-20">12월 20일</time><div><h3>방치형 RPG로 다시 태어났습니다</h3><p>세로 화면 생존 게임이던 것을 옆으로 걸으며 싸우는 방치형으로 바꿨습니다. 14개 도 112개 고을의 팔도 지도와 이지·하드 모드가 이날 들어갔습니다.</p></div></li>
@@ -159,8 +160,8 @@ f'''<section class="sec"><div class="wrap nar"><h1>주막 게시판</h1><p>원�
 <section class="sec pale" id="rule"><div class="wrap nar"><h2>이용 규칙</h2><p>욕설, 비방, 음란한 글, 광고, 도배, 거래 글은 지웁니다. 전화번호, 메신저 아이디, 이름 같은 개인정보는 본인 것도 남의 것도 적지 마세요. 인터넷 주소와 전화번호는 자동으로 막힙니다.</p><p>문제가 있는 글은 「신고」를 눌러 주세요. 세 사람이 신고하면 자동으로 가려지고, 운영자가 확인해 지웁니다. 내 글을 지우고 싶으면 닉네임과 제목을 적어 <a href="/contact/">문의하기</a>로 보내 주세요.</p></div></section>''', extra='<script src="/board.js?v=1" defer></script>')
 
 # ───────── 자주 묻는 질문
-FAQ = [('언제 나오나요?','구글 플레이 정식 출시 심사 중입니다. 심사가 언제 끝날지는 구글이 정하기 때문에 날짜를 약속드릴 수 없습니다. 통과하면 이 사이트 첫 화면에 내려받기 단추를 달겠습니다.'),
-('아이폰에서도 할 수 있나요?','지금은 안드로이드용만 심사를 받고 있습니다. 아이폰용은 정해진 일정이 없습니다.'),
+FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사이트의 「구글 플레이에서 받기」 단추를 누르거나, 구글 플레이에서 「꼬마 검객 키우기」를 찾아 받으면 됩니다.'),
+('아이폰에서도 할 수 있나요?','지금은 안드로이드용만 있습니다. 아이폰용은 정해진 일정이 없습니다.'),
 ('무료인가요?','무료로 받아서 할 수 있습니다. 게임 안에는 광고 제거, 꾸러미, 곡옥, 스킨 같은 유료 상품이 있고 결제는 구글 플레이가 처리합니다.'),
 ('광고가 자꾸 뜨나요?','아닙니다. 「광고 보기」를 직접 눌렀을 때만 나오고, 보면 보상을 받습니다. 「광고 제거」 상품을 사면 광고 없이 보상을 받습니다.'),
 ('회원 가입을 해야 하나요?','필요 없습니다. 바로 시작할 수 있습니다.'),
