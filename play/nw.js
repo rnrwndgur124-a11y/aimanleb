@@ -4,7 +4,7 @@
 (() => { 'use strict'; const W = window, D = document; try { if (!W.MV || !SV || W.__nw) return; } catch (e) { return; }
   const X = W.__nw = { on: 1, err: '' }, H = 'html' + ':not(#_)'.repeat(18) + ' body #bagPop ', CL = ['sw', 'gu', 'mu'], cls = i => (CL.indexOf(i && i.c) < 0 ? 'sw' : i.c);
   const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = `
-html body #awayPop{z-index:70!important}
+html body #awayPop{z-index:96!important}
 ${H}.pdgr9 .cl{position:relative!important}
 ${H}.pdgr9 .cl.pdnwh{display:none!important}
 ${H}i.pdnwb{position:absolute!important;left:-1px!important;bottom:-1px!important;top:auto!important;right:auto!important;z-index:4;margin:0!important;padding:0 3px!important;height:13px!important;line-height:13px!important;border-radius:3px 6px 3px 6px!important;background:#e8261c!important;color:#fff!important;-webkit-text-fill-color:#fff;font:italic 800 9.5px/13px PTD,Pretendard,"Noto Sans KR",sans-serif!important;letter-spacing:.2px!important;text-shadow:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 8px rgba(255,60,40,.8)!important;pointer-events:none;width:auto!important}
