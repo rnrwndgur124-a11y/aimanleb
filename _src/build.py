@@ -52,8 +52,8 @@ def qr(text, label):
             else: x += 1
     return f'<svg class="qr" viewBox="-3 -3 {n+6} {n+6}" shape-rendering="crispEdges" role="img" aria-label="{label}"><path fill="#fff" d="M-3-3h{n+6}v{n+6}H-3z"/><path fill="#0c1030" d="{"".join(d)}"/></svg>'
 
-def cta(big=True):
-    if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a><a class="btn gold" href="/play/">웹에서 바로 하기</a>'
+def cta(big=True, one=True):
+    if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a>' + ('<a class="btn gold" href="/one/">원스토어에서 하기</a>' if one else '') + '<a class="btn gold" href="/play/">웹에서 바로 하기</a>'
     return f'<span class="state"><i></i>{STATUS}</span>'
 
 BUB = '<svg viewBox="0 0 64 60" aria-hidden="true"><path fill="#241a12" d="M32 4C15.400 4 2 14.600 2 27.700c0 8.500 5.700 15.900 14.200 20.100L13 58.500c-.3 1 .9 1.800 1.800 1.200L27.500 51c1.500.2 3 .3 4.500.3 16.600 0 30-10.600 30-23.600S48.600 4 32 4z"/></svg>'
@@ -69,7 +69,7 @@ def page(path, title, desc, body, index=True, extra=''):
         h = body.find('<h1>'); e = body.find('</h1>') + 5; h1 = body[h:e]
         body = f'<div class="ban" style="background-image:url(/img/{BAN[path]}.jpg)"><div class="wrap">{h1 if path != "/heroes/" else "<h1>캐릭터</h1>"}</div></div>' + (body[:h] + body[e:] if '<h1>' in body else body)
     nav = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == path else '') + f'>{t}</a>' for u, t in NAV)
-    ld = {"@context":"https://schema.org","@type":"VideoGame","name":"꼬마 검객 키우기 : 방치형 RPG","genre":"방치형 RPG","gamePlatform":"Android","inLanguage":"ko","url":BASE+'/',"image":BASE+'/img/hero.jpg',"author":{"@type":"Organization","name":"영상떡상레이더"}} if path == '/' else None
+    ld = {"@context":"https://schema.org","@type":"VideoGame","name":"꼬마 검객 키우기 : 방치형 RPG","genre":"방치형 RPG","gamePlatform":["Android","Web browser"],"inLanguage":"ko","url":BASE+'/',"image":BASE+'/img/hero.jpg',"author":{"@type":"Organization","name":"영상떡상레이더"}} if path == '/' else None
     beacon = f'''<script>if(self===top){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "{CF}"}}');document.body.appendChild(b)}}else document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.host===location.host&&/^http/.test(a.protocol))return;e.preventDefault();e.stopPropagation();var t=a.href.replace(/^mailto:|\\?.*$/g,""),d=document.createElement("div"),ok=function(y){{d.textContent=y?"주소를 복사했어요. 인터넷 창에 붙여 넣어 주세요":t;d.className="cpy";document.body.appendChild(d);setTimeout(function(){{d.remove()}},3200)}};try{{navigator.clipboard.writeText(t).then(function(){{ok(1)}},function(){{old()}})}}catch(x){{old()}}function old(){{var i=document.createElement("textarea");i.value=t;document.body.appendChild(i);i.select();var y=0;try{{y=document.execCommand("copy")}}catch(x){{}}i.remove();ok(y)}}}},true)</script>''' if CF else ''
     PAGES[path] = index
     doc = f'''<!DOCTYPE html>
@@ -77,7 +77,7 @@ def page(path, title, desc, body, index=True, extra=''):
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">{'<link rel="manifest" href="/play.webmanifest"><link rel="apple-touch-icon" href="/img/app192.png">' if path == '/download/' else ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<script>if(self!==top)document.documentElement.className="inapp"</script><link rel="stylesheet" href="/style.css?v=1228d">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
+<script>if(self!==top)document.documentElement.className="inapp"</script><link rel="stylesheet" href="/style.css?v=1228e">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
 </head><body><header><div class="wrap"><a class="logo" href="/">꼬마 검객 키우기</a><nav aria-label="주 메뉴">{nav}</nav></div></header>
 <main>{body}</main>
 {'<a class="tfab" href="'+OPENTALK+'" target="_blank" rel="noopener">'+BUB+'오픈톡</a>' if OPENTALK and path != '/community/' else ''}
@@ -94,6 +94,16 @@ def mapbox():
     v = ''.join(f'<div class="pv{" on" if i==0 else ""}" data-v="{i}">{im("bg-"+p[0]+".jpg","게임 속 "+p[1]+" 풍경")}<h3>{i+1}. {p[1]}</h3>{towns(p[4])}<p>{p[5]}</p></div>' for i, p in enumerate(PD))
     return f'<div class="mapw"><div class="map fr" role="group" aria-label="도를 누르면 고을이 보입니다"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="{pts}" fill="none" stroke="#ffd04a" stroke-width="2.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg>{b}</div><div aria-live="polite">{v}</div></div>'
 
+# 동료 카드 29명. 이름과 한 줄 설명은 게임의 동료 카드 화면(MV.CARDL) 그대로다. 게임이 바뀌면 같이 고친다
+GRADE = {'M':'신화','L':'레전드리','U':'유니크','H':'영웅'}
+ALLY = [["M", [["c18", "저승사자", "두령도 두려워하는 사자"], ["c19", "청룡", "푸른 용의 기운을 두른 장수"], ["c20", "백호", "흰 호랑이의 기운을 두른 무사"], ["c21", "주작", "붉은 봉황의 기운을 두른 여인"], ["c22", "현무", "거북과 뱀의 기운을 두른 노장"]]],
+  ["L", [["c12", "장군신", "붉은 갑옷의 수호신"], ["c14", "산신령", "백호와 함께 산을 지켜요"], ["c30", "바리공주", "저승에서 생명꽃을 가져온 공주"], ["c31", "처용", "춤으로 역귀를 쫓아요"], ["c32", "염라 판관", "명부에 적힌 급소를 짚어요"], ["c33", "치우천왕", "싸움에서 져 본 적 없는 전쟁의 신"], ["c34", "용왕", "바다를 다스리는 늙은 임금"], ["c35", "칠성 선녀", "북두칠성의 별빛을 내려요"]]],
+  ["U", [["c11", "여우 아씨", "아홉 꼬리의 홀림"], ["c13", "용왕 왕자", "여의주의 힘"], ["c17", "선녀", "하늘에서 내려온 선녀"], ["c23", "검객 무영", "삿갓 아래 그림자 같은 검"], ["c24", "도사 전우치", "부적 한 장으로 판을 뒤집어요"], ["c25", "화랑 설랑", "눈길을 달리는 꽃 같은 화랑"], ["c26", "인어 아씨", "진주 눈물이 상처를 씻어요"], ["c27", "삼족오 궁사", "해를 쏘아 떨어뜨리는 활"], ["c28", "도깨비 왕자", "방망이 한 방에 뚝딱"], ["c29", "달무녀 항아", "달빛으로 기운을 채워요"]]],
+  ["H", [["c1", "만신 할머니", "굿으로 기운을 북돋아요"], ["c4", "무희 연화", "부채춤처럼 날렵하게"], ["c6", "대장장이 쇠돌", "칼날을 더 날카롭게"], ["c9", "사냥꾼 범돌", "호랑이도 잡는 눈썰미"], ["c10", "승병 무진", "염주로 마음을 다잡아요"], ["c16", "달토끼", "절구 찧는 달의 토끼"]]]]
+def ally(r, L): return f'<h3 class="gr g{r}">{GRADE[r]} <small>{len(L)}명</small></h3><div class="cards">' + ''.join(f'<figure class="g{r}">{im("h-"+k+".webp", n)}<figcaption><b>{n}</b>{d}</figcaption></figure>' for k, n, d in L) + '</div>'
+NEW = [('n-tower.jpg','한계의 탑','한계의 탑에서 요괴 마왕과 싸우는 장면','50층까지 층마다 다른 보스가 기다립니다. 앞 층을 깨야 다음 층이 열리고, 하드 탑도 따로 있습니다.'),('n-raid.jpg','보스 토벌','머리 셋 달린 해태왕이 불덩이를 쏘는 장면','화염 뿔 마귀, 돌장승 거신, 삼두 해태왕. 60초 안에 쓰러뜨리고, 빨리 잡을수록 보상 등급이 오릅니다.'),('n-night.jpg','백귀야행','국이연이 사방에서 몰려오는 요괴를 베는 장면','신수 하나를 데리고 5분을 버팁니다. 직접 움직이며 기술을 고르고, 모두 50단계입니다.')]
+def newplay(): return '<div class="tale">' + ''.join(f'<figure class="fr">{im(g,a)}<figcaption><b>{t}</b>{d}</figcaption></figure>' for g, t, a, d in NEW) + '</div>'
+
 # ───────── 첫 화면
 import random; random.seed(7)
 PET = ''.join(f'<i class="pet" style="left:{random.randint(4,122)}%;animation-duration:{random.randint(9,17)}s;animation-delay:-{random.randint(0,16)}s"></i>' for _ in range(16))
@@ -103,7 +113,7 @@ def select():
     v = ''.join(f'<div class="hero-v{" on" if i==0 else ""}" data-h="{k}"><video src="/media/{k}.mp4" poster="/img/ult-{k}.jpg" muted loop playsinline preload="{"metadata" if i==0 else "none"}" aria-label="{n} 필살기 장면"></video><div><h3>{n}</h3><p>{j}. {d}</p></div></div>' for i,(k,n,j,im_,d) in enumerate(CH))
     return f'<div class="select fr"><div class="pick" role="group" aria-label="캐릭터 고르기">{p}</div><div>{v}</div></div>'
 UB = ''.join(f'<button type="button" class="ub" data-u="{k}"><img src="/img/ult-{k}.jpg" alt="" width="56" height="56" loading="lazy"><span>{n}<small>필살기 쓰기</small></span></button>' for k,n in [('mun','문다람'),('jin','진량화'),('guk','국이연')])
-page('/', '꼬마 검객 키우기 공식 사이트 | 조선팔도 방치형 RPG', '조선팔도 112개 고을의 요괴를 물리치는 방치형 RPG 「꼬마 검객 키우기」 공식 사이트. 맛보기 전투, 캐릭터, 팔도 지도, 출시 소식.',
+page('/', '꼬마 검객 키우기 공식 사이트 | 조선팔도 방치형 RPG', '조선팔도 112개 고을의 요괴를 물리치는 방치형 RPG 「꼬마 검객 키우기」 공식 사이트. 동료 29명, 한계의 탑, 보스 토벌, 백귀야행, 팔도 지도와 최신 소식.',
 f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture>{PET}<div class="in"><p>요괴가 들끓는 조선팔도, 꼬마 검객이 간다</p><div class="row">{cta()}<a class="btn" href="#battle">맛보기 전투</a></div></div><a class="hqr dl" href="{STORE}" rel="noopener">{qr(STORE,"구글 플레이로 가는 QR")}<b>폰으로 찍으면<br>바로 설치</b></a></div>
 <div class="wrap">{talk()}</div>
 <section class="sec"><div class="wrap"><h1>붉은 달이 뜬 밤</h1><div class="tale">
@@ -114,8 +124,10 @@ f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/he
 <div class="bt fr" id="battle"><canvas role="img" aria-label="문다람, 진량화, 국이연이 요괴와 자동으로 싸우는 맛보기 전투"></canvas><div class="hud"><div><span class="place">경기 · 한양</span><div class="bar"><i></i></div></div><div class="coin">엽전 <b>0</b></div></div><div class="ubs">{UB}</div><div class="cut" aria-hidden="true"><video muted playsinline preload="none"></video><b></b></div></div>
 <p class="note" style="margin-top:22px">게임 그림으로 만든 맛보기입니다. 실제 게임의 수치와 규칙은 다릅니다.</p></div></section>
 <section class="sec"><div class="wrap"><h2>누구와 떠날까</h2>{select()}<div class="row" style="margin-top:28px"><a class="btn" href="/heroes/">동료와 요괴 더 보기</a></div></div></section>
+<section class="sec pale"><div class="wrap"><h2>함께 싸울 동료 29명</h2><p>저승사자부터 달토끼까지, 우리 옛이야기 속 인물들이 동료로 나옵니다. 궁수 자리와 법사 자리에 마음에 드는 동료를 세우세요.</p><div class="strip">{"".join(im("h-"+k+".webp", n) for r, L in ALLY for k, n, d in L)}</div><div class="row"><a class="btn gold" href="/heroes/#ally">동료 29명 모두 보기</a></div></div></section>
+<section class="sec"><div class="wrap"><h2>팔도 여정 밖의 싸움 셋</h2>{newplay()}</div></section>
 <section class="sec mapsec"><div class="wrap"><h2>팔도 원정, 1,120단계</h2><p>14개 도, 112개 고을. 도를 누르면 지나가는 고을이 보입니다.</p>{mapbox()}<div class="row"><a class="btn" href="/map/">원정길 전체 보기</a></div></div></section>
-<section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이에서 무료로 받아 바로 시작하거나, 설치 없이 웹에서 할 수 있습니다. 회원 가입은 없습니다.</p><div class="row" style="justify-content:center">{cta()}</div><p style="margin-top:20px">원스토어에도 나왔습니다. 토스는 곧 열리고, 애플은 준비 중입니다.</p><div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a><a class="btn" href="{OPENTALK}" target="_blank" rel="noopener">오픈톡 들어가기</a></div></div></section>
+<section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이와 원스토어에 나와 있고, 설치 없이 웹에서도 할 수 있습니다. 회원 가입은 없습니다.</p><div class="row" style="justify-content:center">{cta()}</div><p style="margin-top:20px">쿠폰 「꼬마검객」을 넣으면 곡옥 300개를 받습니다. 게임 안 설정 → 기타에서 2027년 1월 22일까지 쓸 수 있습니다.</p><div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a><a class="btn" href="{OPENTALK}" target="_blank" rel="noopener">오픈톡 들어가기</a></div></div></section>
 <button type="button" id="snd" aria-pressed="false">음악 켜기</button>''')
 
 # ───────── 가게 간판 QR이 오는 쪽(주소를 바꾸지 말 것: 인쇄된 간판이 이 주소를 쓴다)
@@ -124,7 +136,7 @@ f'''<section class="sec go"><div class="wrap nar"><h1>원스토어에서 하기<
 <div id="ob"><p>단추를 누르면 원스토어 앱이 열리고 「꼬마 검객 키우기」가 나옵니다.</p><p><a class="btn gold big" id="og" href="{html.escape(ONE_INTENT)}">원스토어에서 열기</a></p>
 <p class="note">안 열리면 원스토어 앱을 켜고 「꼬마 검객 키우기」를 찾아 주세요.</p></div>
 <div id="ios" hidden><p>아이폰용 앱은 아직 준비 중입니다. 지금은 웹에서 해 볼 수 있습니다.</p><p><a class="btn gold big" href="/play/">웹에서 바로 하기</a></p></div>
-<div class="alt dl" id="alt"><h2>원스토어 앱이 없다면</h2><div class="row">{cta()}</div></div></div></section>''', index=False,
+<div class="alt dl" id="alt"><h2>원스토어 앱이 없다면</h2><div class="row">{cta(one=False)}</div></div></div></section>''', index=False,
 extra='''<script>(function(){var g=function(i){return document.getElementById(i)},u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)){g("ios").hidden=false;g("ob").hidden=true;g("alt").hidden=true}else if(/[?&]no/.test(location.search)){g("no").hidden=false;g("ob").hidden=true}})()</script>''')
 page('/toss/', '토스에서 하기 | 꼬마 검객 키우기', '토스 앱에서 「꼬마 검객 키우기」를 여는 쪽.',
 (f'''<section class="sec go"><div class="wrap nar"><h1>토스에서 하기</h1><p>단추를 누르면 토스 앱에서 게임이 열립니다.</p><p><a class="btn gold big" href="{html.escape(TOSS)}">토스에서 열기</a></p></div></section>''' if TOSS else
@@ -138,39 +150,49 @@ f'''<section class="sec"><div class="wrap"><h1>팔도 지도</h1><p>한 도에 �
 <section class="sec"><div class="wrap"><h2>지나가는 순서대로 보기</h2><p class="note">고을 이름은 게임 안 순서와 같습니다. 경기도와 전라남도에 광주가, 전라남도와 평안남도에 순천이 한 번씩 나오는데 서로 다른 고을입니다.</p><div class="provs" style="margin-top:28px">{provs}</div></div></section>''')
 
 # ───────── 캐릭터
-H6 = [('c9','사냥꾼 범돌','활'),('c4','무희 연화','부채'),('c16','달토끼','절굿공이'),('c1','만신 할머니','방울 지팡이'),('c10','승병 무진','석장'),('c6','대장장이 쇠돌','망치')]
-six = ''.join(f'<div>{im(k+".webp",n)}<h3>{n}</h3><span>{w}</span></div>' for k, n, w in H6)
-page('/heroes/', '캐릭터: 국이연, 진량화, 문다람과 동료들 | 꼬마 검객 키우기', '꼬마 검객 키우기의 주인공 국이연과 동료 진량화, 문다람, 구미호 스킨, 제작 중인 영웅 동료 여섯 명.',
+page('/heroes/', '캐릭터: 국이연, 진량화, 문다람과 동료들 | 꼬마 검객 키우기', '꼬마 검객 키우기의 주인공 국이연과 동료 진량화, 문다람, 구미호 스킨, 신화부터 영웅까지 동료 카드 29명의 그림과 소개.',
 f'''<section class="sec"><div class="wrap">{select()}</div></section><section class="sec pale"><div class="wrap two"><div><h2>국이연</h2><p>이 게임의 주인공, 꼬마 검객입니다. 남자와 여자 모습이 있고 둘 다 앞으로 내려치는 칼질 두 동작을 번갈아 씁니다. 파티의 맨 앞에 서기 때문에 장비를 챙길 때도 먼저 챙기는 편이 좋습니다.</p><p>싸우다 보면 게이지가 찹니다. 가득 차면 국이연, 진량화, 문다람의 필살기가 이어서 터집니다.</p></div><div class="pic">{im("ult.jpg","불꽃 칼을 휘두르는 국이연 필살기 그림")}</div></div>
 <div class="wrap" style="margin-top:40px"><div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div class="who"><div class="st">{im("guk.webp","국이연 남자")}</div><h3>국이연 (남)</h3></div><div class="who"><div class="st">{im("gukf.webp","국이연 여자")}</div><h3>국이연 (여)</h3></div><div class="who"><div class="st">{im("gumim.webp","구미호 스킨 남자")}</div><h3>구미호 스킨 (남)</h3></div><div class="who"><div class="st">{im("gumif.webp","구미호 스킨 여자")}</div><h3>구미호 스킨 (여)</h3></div></div><p class="note" style="margin-top:14px">구미호 스킨은 게임 안에서 미리 입어 볼 수 있습니다.</p></div></section>
 <section class="sec pale"><div class="wrap"><h2>함께 걷는 동료</h2><div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="who"><div class="por">{im("jin.jpg","진량화")}</div><h3>진량화, 궁수</h3><p>머리를 땋아 내린 활잡이입니다. 뒤에 서서 화살을 쏘기 때문에 요괴가 국이연에게 닿기 전에 체력을 깎아 줍니다.</p></div><div class="who"><div class="por">{im("mun.jpg","문다람")}</div><h3>문다람, 법사</h3><p>갓과 푸른 도포 차림입니다. 부적을 던지고 번개를 내립니다. 세 사람 가운데 가장 뒤에 섭니다.</p></div></div></div></section>
-<section class="sec"><div class="wrap"><h2>만들고 있는 영웅 동료</h2><p>여섯 명의 도트 그림과 고유 기술을 만들고 있습니다. 앱에 언제 들어가는지는 정해지면 <a href="/news/">소식</a>에 적겠습니다. 이름과 기술은 그때까지 바뀔 수 있습니다.</p><div class="six" style="margin-top:26px">{six}</div></div></section>
-<section class="sec pale"><div class="wrap"><h2>길에서 만나는 요괴들</h2><p>칼 든 쥐 도적, 낫을 든 허수아비, 얼굴 없는 귀신, 성벽 돌로 된 거인, 새총을 쏘는 너구리. 고을이 바뀌면 나오는 요괴도 달라집니다.</p><div class="mobs">{"".join(im(f"m{i}.webp",a) for i,a in [(1,"쥐 도적"),(2,"낫을 든 허수아비"),(3,"얼굴 없는 귀신"),(4,"돌 거인"),(5,"새총 너구리")])}</div></div></section>''')
+<section class="sec" id="ally"><div class="wrap"><h2>동료 카드 29명</h2><p>진량화가 서는 궁수 자리와 문다람이 서는 법사 자리에 다른 동료를 세울 수 있습니다. 세운 동료는 싸움터에 나와 자기 기술로 싸웁니다. 세우지 않은 카드도 모아 두면 공격력과 체력 같은 능력치가 더해지니 버릴 카드가 없습니다.</p><p>카드는 「동료 뽑기」에서 얻고, 하루 한 번은 무료입니다. 등급은 신화가 가장 높습니다.</p>{"".join(ally(r, L) for r, L in ALLY)}</div></section>
+<section class="sec pale"><div class="wrap two"><div><h2>필살기 한 방</h2><p>12월 28일에 필살기 화면을 새로 만들었습니다. 도트 조각이 모였다가 뻗어 나가고, 부딪히는 순간 산산이 흩어집니다. 국이연, 진량화, 문다람의 조각 모양과 색이 모두 다릅니다.</p><p>오른쪽 아래 「필살기 AUTO」를 켜 두면 게이지가 찰 때마다 알아서 씁니다. 두령 앞에서 아껴 두고 싶다면 끄세요.</p></div><div class="pic">{im("n-ult.jpg","진량화가 초록빛 큰 활을 펼치는 필살기 천궁 낙화")}</div></div></section>
+<section class="sec"><div class="wrap"><h2>길에서 만나는 요괴들</h2><p>칼 든 쥐 도적, 낫을 든 허수아비, 얼굴 없는 귀신, 성벽 돌로 된 거인, 새총을 쏘는 너구리. 고을이 바뀌면 나오는 요괴도 달라집니다.</p><div class="mobs">{"".join(im(f"m{i}.webp",a) for i,a in [(1,"쥐 도적"),(2,"낫을 든 허수아비"),(3,"얼굴 없는 귀신"),(4,"돌 거인"),(5,"새총 너구리")])}</div></div></section>''')
 
 # ───────── 키우는 법
-page('/guide/', '키우는 법: 처음 시작하는 분을 위한 순서 | 꼬마 검객 키우기', '꼬마 검객 키우기 초보 안내. 강화, 스킬, 장비 합성, 도전까지 무엇부터 하면 되는지 순서대로 설명합니다.',
-'''<section class="sec"><div class="wrap"><h1>키우는 법</h1><p>싸움이 자동이라 할 일은 「번 것을 어디에 쓰느냐」입니다. 처음 켰다면 아래 순서대로 해 보세요. 게임 왼쪽에 뜨는 안내를 따라가도 거의 같은 순서입니다.</p>
+page('/guide/', '키우는 법: 처음 시작하는 분을 위한 순서 | 꼬마 검객 키우기', '꼬마 검객 키우기 초보 안내. 강화, 스킬, 장비 합성, 동료 카드, 한계의 탑, 보스 토벌, 백귀야행까지 무엇부터 하면 되는지 순서대로 설명합니다.',
+f'''<section class="sec"><div class="wrap"><h1>키우는 법</h1><p>싸움이 자동이라 할 일은 「번 것을 어디에 쓰느냐」입니다. 처음 켰다면 아래 순서대로 해 보세요. 게임 왼쪽에 뜨는 안내를 따라가도 거의 같은 순서입니다.</p>
 <ol class="steps">
 <li><div><h3>엽전은 공격력부터</h3><p>화면 아래에 공격력, 방어력, 엽전 획득 강화가 나란히 있습니다. 요괴를 빨리 잡을수록 엽전과 경험치가 빨리 들어오니 처음에는 공격력을 먼저 올리세요. 국이연이 자주 쓰러지기 시작하면 그때 방어력을 섞습니다.</p></div></li>
 <li><div><h3>빈 스킬 칸을 남겨 두지 않기</h3><p>스킬 칸은 여섯 개입니다. 「배우기」가 뜬 칸은 바로 채우세요. 비어 있는 칸은 그만큼 손해입니다. 뒤쪽 두 칸은 레벨이 올라야 열립니다.</p></div></li>
 <li><div><h3>주운 장비는 끼우고, 남는 것은 합치기</h3><p>요괴를 잡으면 무기와 장신구가 떨어집니다. 단계가 올라갈수록 장비가 나올 확률도 조금씩 오릅니다. 가방에 같은 장비가 쌓이면 합성으로 더 좋은 등급을 만드세요.</p></div></li>
-<li><div><h3>막히면 도전으로</h3><p>단계가 잘 안 넘어가면 「도전」을 눌러 보세요. 동료와 함께 1분 안에 바위를 부수는 시험입니다. 깨면 곡옥을 얻고, 곡옥은 장비 뽑기에 씁니다. 시작 전에 예상 시간이 나오니 1분이 안 될 것 같으면 강화를 더 하고 오면 됩니다.</p></div></li>
-<li><div><h3>자리를 비울 때는 그대로 두기</h3><p>끄고 나가도 성장은 이어집니다. 다시 켰을 때 쌓인 보상부터 받고, 1번으로 돌아가 엽전을 쓰세요.</p></div></li>
+<li><div><h3>동료 자리 채우기</h3><p>「동료 뽑기」는 하루 한 번 무료입니다. 새 카드가 나오면 궁수 자리나 법사 자리에 세워 보세요. 자리에 안 세워도 카드가 능력치를 올려 줍니다. 누가 있는지는 <a href="/heroes/#ally">동료 29명</a>에서 볼 수 있습니다.</p></div></li>
+<li><div><h3>막히면 도전으로</h3><p>단계가 잘 안 넘어가면 「도전」을 눌러 보세요. 동료와 함께 1분 안에 바위를 부수는 시험입니다. 깨면 곡옥을 얻고, 곡옥은 뽑기에 씁니다. 시작 전에 예상 시간이 나오니 1분이 안 될 것 같으면 강화를 더 하고 오면 됩니다.</p></div></li>
+<li><div><h3>자리를 비울 때는 그대로 두기</h3><p>끄고 나가도 최대 24시간까지 보상이 쌓입니다. 하루에 한 번은 들어와 받아야 넘치지 않습니다. 다시 켰을 때 쌓인 보상부터 받고, 1번으로 돌아가 엽전을 쓰세요.</p></div></li>
 </ol></div></section>
-<section class="sec pale"><div class="wrap"><h2>단계가 안 넘어갈 때 살펴볼 것</h2><p>먼저 가방을 여세요. 끼운 것보다 좋은 장비가 들어 있거나 합칠 수 있는 장비가 쌓여 있는 경우가 많습니다. 그다음 스킬 칸이 비었는지, 새로 배울 수 있는 것이 있는지 봅니다. 둘 다 끝났다면 도전에서 곡옥을 모아 장비를 뽑을 차례입니다.</p><p>그래도 안 되면 잠시 두세요. 방치형이라 시간이 지나면 엽전이 쌓이고, 강화 몇 번이면 넘어갑니다.</p></div></section>
-<section class="sec"><div class="wrap"><h2>게임에 나오는 말</h2>
+<section class="sec pale"><div class="wrap"><h2>여정 밖의 싸움 셋</h2><p>「메뉴」의 레이드에 모여 있습니다. 세 곳 모두 들어가기 전에 권장 전투력과 내 전투력이 나란히 나오니, 먼저 비교하고 들어가세요.</p>{newplay()}
+<h3 style="margin-top:34px">한계의 탑, 막히면 거기까지가 지금 실력</h3><p>한 층의 제한 시간은 1분입니다. 층을 처음 깰 때 곡옥과 엽전을 받고, 이미 깬 층의 보상은 매주 월요일부터 한 번 더 받을 수 있습니다. 주마다 탑 안에서만 듣는 강화 효과가 달라지니, 지난주에 막힌 층도 이번 주에 다시 가 볼 만합니다.</p>
+<h3>보스 토벌, 표를 쓸 때는 등급을 보고</h3><p>보상 표는 하루 세 장입니다. 빨리 쓰러뜨릴수록 등급이 S에 가까워지고 보상도 커집니다. 보스마다 속성과 특기가 달라서, 바닥에 표시가 뜨면 무엇이 올지 미리 알 수 있습니다. 동료가 살아 있으면 공격력이 더해지니 방어력도 챙기세요.</p>
+<h3>백귀야행, 여기만은 손으로</h3><p>신수 하나를 고르면 그 신수가 곁에서 같이 싸웁니다. 왼쪽 아래 막대로 움직이고, 레벨이 오를 때마다 기술을 하나씩 고릅니다. 2분 30초와 4분에 두령이 나옵니다. 1단계 권장 전투력은 3천, 50단계는 5억입니다. 쓰러져도 버틴 시간만큼 엽전과 곡옥을 주니 한 단계 높은 곳에 도전해도 손해가 없습니다. 단계를 깨면 받는 신수 구슬로 신수를 진화시킵니다.</p></div></section>
+<section class="sec"><div class="wrap"><h2>단계가 안 넘어갈 때 살펴볼 것</h2><p>먼저 가방을 여세요. 끼운 것보다 좋은 장비가 들어 있거나 합칠 수 있는 장비가 쌓여 있는 경우가 많습니다. 그다음 스킬 칸이 비었는지, 새로 배울 수 있는 것이 있는지 봅니다. 둘 다 끝났다면 도전에서 곡옥을 모아 장비를 뽑을 차례입니다.</p><p>그래도 안 되면 잠시 두세요. 방치형이라 시간이 지나면 엽전이 쌓이고, 강화 몇 번이면 넘어갑니다.</p></div></section>
+<section class="sec pale"><div class="wrap"><h2>게임에 나오는 말</h2>
 <details open><summary>엽전</summary><p>요괴를 잡으면 나오는 기본 돈입니다. 공격력, 방어력, 엽전 획득을 강화할 때 씁니다.</p></details>
-<details><summary>곡옥</summary><p>장비를 뽑을 때 쓰는 귀한 재화입니다. 도전 같은 콘텐츠에서 얻습니다. 현금으로 바꿀 수는 없습니다.</p></details>
+<details><summary>곡옥</summary><p>장비와 동료를 뽑을 때 쓰는 귀한 재화입니다. 도전, 한계의 탑, 보스 토벌에서 얻습니다. 현금으로 바꿀 수는 없습니다.</p></details>
 <details><summary>두령</summary><p>단계 끝에서 길을 막는 강한 요괴입니다. 두령을 쓰러뜨려야 다음 단계로 갑니다.</p></details>
-<details><summary>한계탑과 보스 토벌</summary><p>팔도 여정과 따로 즐기는 전투입니다. 어느 정도 강해진 뒤에 도전하도록 만들었습니다.</p></details>
-<p class="note" style="margin-top:20px">2026년 12월 23일 개발판을 보고 썼습니다. 출시판에서 수치나 순서가 달라지면 이 글도 고치겠습니다.</p></div></section>''')
+<details><summary>신수 구슬</summary><p>백귀야행 단계를 깨면 나옵니다. 신수를 새끼에서 성수, 영수, 각성으로 키울 때 씁니다.</p></details>
+<details><summary>장비 강화</summary><p>희귀 등급부터 할 수 있습니다. 일반 등급 장비는 합치기로 등급부터 올리세요.</p></details>
+<details><summary>쿠폰</summary><p>게임 안 설정 → 기타에서 넣습니다. 「꼬마검객」을 넣으면 곡옥 300개를 받고, 2027년 1월 22일까지 쓸 수 있습니다.</p></details>
+<p class="note" style="margin-top:20px">2026년 12월 28일 최신판을 보고 썼습니다. 웹과 원스토어가 이 판입니다. 구글 플레이는 다음 업데이트에서 같은 내용이 됩니다.</p></div></section>''')
 
 # ───────── 소식
-page('/news/', '소식: 출시 일정과 업데이트 | 꼬마 검객 키우기', '꼬마 검객 키우기의 구글 플레이 출시 소식과 업데이트 기록.',
+page('/news/', '소식: 업데이트와 출시 기록 | 꼬마 검객 키우기', '꼬마 검객 키우기 업데이트 기록. 새 필살기 연출, 백귀야행 50단계, 새 보스 그림, 원스토어와 구글 플레이 출시.',
 f'''<section class="sec"><div class="wrap"><h1>소식</h1><p>출시 상황과 바뀐 점을 날짜순으로 적습니다.</p><div class="row" style="margin:18px 0 10px">{cta()}</div>
 <ul class="log">
+<li><time datetime="2026-12-28">12월 28일</time><div><h3>필살기 화면을 새로 만들었습니다</h3><p>도트 조각이 모이고, 뻗어 나가고, 부딪혀 흩어지는 연출로 바꿨습니다. 피해량과 다시 쓰는 시간은 그대로입니다. 게임을 켤 때 나던 여러 소리도 배경음만 남겼습니다.</p>{im("n-ult.jpg","진량화의 새 필살기 화면","np")}</div></li>
+<li><time datetime="2026-12-28">12월 28일</time><div><h3>백귀야행이 50단계가 되었습니다</h3><p>권장 전투력 3천부터 5억까지 촘촘하게 나눴습니다. 예전 기록은 같은 전투력 자리로 옮겼습니다. 이제 쓰러져도 버틴 시간만큼 엽전과 곡옥을 줍니다. 자리를 비운 동안 쌓인 보상이 사라지던 문제도 고쳤습니다.</p></div></li>
 <li><time datetime="2026-12-28">12월 28일</time><div><h3>웹에서도 할 수 있습니다</h3><p>이 사이트에서 설치 없이 바로 게임을 열 수 있습니다. 컴퓨터나 휴대폰에 내려받아 두면 인터넷이 끊겨도 됩니다. <a href="/download/">게임 하기</a>에서 시작하세요.</p></div></li>
-<li><time datetime="2026-12-28">12월 28일</time><div><h3>구글 플레이에 나왔습니다</h3><p>심사를 통과해 누구나 무료로 받을 수 있습니다. 다음 판에는 영웅 동료 29명과 함께 오르는 한계의 탑 50층, 보스 토벌, 밤마다 몰려오는 요괴를 막는 백귀야행이 들어갑니다. 새 판이 구글 심사를 통과하면 이 자리에 알리겠습니다.</p></div></li>
+<li><time datetime="2026-12-28">12월 28일</time><div><h3>구글 플레이에 나왔습니다</h3><p>심사를 통과해 누구나 무료로 받을 수 있습니다. 동료 29명, 한계의 탑, 보스 토벌, 새 백귀야행은 웹과 원스토어에 먼저 들어갔습니다. 구글 플레이는 새 판이 심사를 통과하면 이 자리에 알리겠습니다.</p></div></li>
+<li><time datetime="2026-12-27">12월 27일</time><div><h3>보스와 요괴를 새로 그렸습니다</h3><p>한계의 탑 보스들과 일반 요괴 104마리의 도트를 새로 그리고 동작을 붙였습니다. 만신 할머니, 무희 연화, 대장장이 쇠돌, 달토끼, 사냥꾼 범돌, 승병 무진도 새 모습입니다.</p>{im("n-tower.jpg","한계의 탑 50층 요괴 마왕","np")}</div></li>
+<li><time datetime="2026-12-25">12월 25일</time><div><h3>원스토어에 나왔습니다</h3><p>원스토어 앱에서 「꼬마 검객 키우기」를 찾으면 바로 할 수 있습니다. 새 판이 나오면 따로 받지 않아도 최신판으로 열립니다. <a href="/one/">원스토어에서 하기</a></p></div></li>
 <li><time datetime="2026-12-23">12월 23일</time><div><h3>공식 사이트를 열었습니다</h3><p>맛보기 전투를 눌러 보고 팔도 지도와 캐릭터, 키우는 법을 볼 수 있습니다. 가입 없이 글을 쓰는 주막 게시판도 열었습니다. 활잡이 진량화의 기술 화면을 더 크고 화려하게 바꾸는 일과, 새 영웅 동료 여섯 명을 만드는 일을 함께 하고 있습니다.</p></div></li>
 <li><time datetime="2026-12-22">12월 22일</time><div><h3>칼질 동작을 새로 그렸습니다</h3><p>국이연이 칼을 앞으로 내려치는 두 동작을 새로 만들었습니다. 남녀 국이연과 구미호 스킨 모두에 들어갑니다. 이날부터 필살기 장면도 움직이는 그림으로 바꾸기 시작했습니다.</p></div></li>
 <li><time datetime="2026-12-21">12월 21일</time><div><h3>구글 플레이 정식 출시 심사를 넣었습니다</h3><p>앱을 처음 올린 날입니다. 하루 동안 고치고 다시 올리기를 여섯 번 한 끝에 1.0.15판으로 심사를 넣었습니다.</p></div></li>
@@ -207,7 +229,9 @@ f'''<section class="sec"><div class="wrap two"><div><h1>게임 하기</h1><p>컴
 <section class="sec pale"><div class="wrap"><h2>시작하기 전에 알아 두세요</h2><p>웹판 기록은 지금 쓰는 브라우저에만 저장됩니다. 방문 기록과 사이트 데이터를 지우면 게임 기록도 함께 사라지고, 다른 기기나 구글 플레이 앱으로 옮길 수 없습니다. 오래 키울 생각이라면 <a href="{STORE}" rel="noopener">구글 플레이 앱</a>을 권합니다.</p><p>웹판에서는 아직 돈을 내고 사는 상품을 살 수 없습니다.</p><p>막히는 곳이 있으면 <a href="{OPENTALK}" target="_blank" rel="noopener">카카오톡 오픈채팅방</a>에서 물어보세요.</p></div></section>''', extra='<script src="/play-dl.js?v=1" defer></script>')
 
 # ───────── 자주 묻는 질문
-FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사이트의 「구글 플레이에서 받기」 단추를 누르거나, 구글 플레이에서 「꼬마 검객 키우기」를 찾아 받으면 됩니다. 컴퓨터에서 하거나 설치 없이 해 보고 싶다면 「게임 하기」에서 웹판을 여세요. 원스토어 앱에도 있고, 토스는 곧 열립니다.'),
+FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사이트의 「구글 플레이에서 받기」 단추를 누르거나, 구글 플레이에서 「꼬마 검객 키우기」를 찾아 받으면 됩니다. 컴퓨터에서 하거나 설치 없이 해 보고 싶다면 「게임 하기」에서 웹판을 여세요. 원스토어 앱에도 나와 있고, 토스는 곧 열립니다.'),
+('구글 플레이, 원스토어, 웹은 무엇이 다른가요?','같은 게임입니다. 웹과 원스토어에는 새 내용이 먼저 들어가고, 구글 플레이는 새 판이 심사를 통과한 뒤에 들어갑니다. 이 사이트의 웹판에서는 유료 상품을 살 수 없습니다.'),
+('쿠폰은 어디에 넣나요?','게임 안 설정 → 기타에서 넣습니다. 지금 쓸 수 있는 쿠폰은 「꼬마검객」이고 곡옥 300개를 줍니다. 2027년 1월 22일까지입니다.'),
 ('아이폰에서도 할 수 있나요?','애플 앱스토어판을 준비하고 있습니다. 날짜는 정해지면 소식에 적겠습니다. 그 전에는 사파리에서 웹판을 열어 볼 수는 있지만, 모든 아이폰에서 잘 되는지는 아직 확인하지 못했습니다.'),
 ('무료인가요?','무료로 받아서 할 수 있습니다. 게임 안에는 광고 제거, 꾸러미, 곡옥, 스킨 같은 유료 상품이 있고 결제는 구글 플레이가 처리합니다.'),
 ('광고가 자꾸 뜨나요?','아닙니다. 「광고 보기」를 직접 눌렀을 때만 나오고, 보면 보상을 받습니다. 「광고 제거」 상품을 사면 광고 없이 보상을 받습니다.'),

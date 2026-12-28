@@ -68,3 +68,13 @@ footer{background:#070920;color:var(--mut);font-size:15px;border-top:3px solid v
 .miss{background:#3a0d10;border:2px solid var(--red);border-radius:12px;padding:14px 18px}
 @media(min-width:900px){.hqr{display:flex;flex-direction:column;align-items:center;position:absolute;z-index:4;right:22px;bottom:78px;width:158px;padding:10px 10px 12px;background:rgba(12,16,48,.9);border:2px solid var(--gold);border-radius:14px;color:#fff;text-decoration:none;text-align:center}.hqr .qr{width:100%}.hqr b{font:400 18px/1.3 Jua,sans-serif;margin-top:9px}}
 @media(max-width:760px){.g1{display:block}.g1 .qr{display:none}.g1 .btn,.go .btn{display:block;text-align:center}}
+
+/* 12-28 동료 카드 */
+.gM{--g:#ff5a4d}.gL{--g:#ffb52e}.gU{--g:#b07bff}.gH{--g:#4da3ff}
+.gr{color:var(--g);font-size:29px;margin:38px 0 14px}.gr small{font-size:18px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}.cards figure{margin:0;border:3px solid var(--g);border-radius:12px;overflow:hidden;background:var(--n1)}.cards img{width:100%;aspect-ratio:1;object-fit:cover}
+.cards figcaption{padding:10px 12px 14px;font-size:15px;line-height:1.5;color:var(--mut)}.cards figcaption b{display:block;font:400 21px/1.35 Jua,sans-serif;color:#fff}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:4px 0 16px;margin-top:22px;scrollbar-color:var(--gd) transparent}.strip img{width:148px;height:148px;flex:none;border-radius:12px;border:3px solid var(--gd)}
+.tale figure>img{width:100%;aspect-ratio:16/9;object-fit:cover}.np{width:100%;max-width:640px;border:3px solid var(--gd);border-radius:12px;margin-top:8px}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:12px}.strip img{width:118px;height:118px}}
+.inapp a.btn[href="/one/"]{display:none!important}
