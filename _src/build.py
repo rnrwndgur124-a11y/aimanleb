@@ -40,6 +40,8 @@ def cta(big=True):
     if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a><a class="btn gold" href="/play/">웹에서 바로 하기</a>'
     return f'<span class="state"><i></i>{STATUS}</span>'
 
+BUB = '<svg viewBox="0 0 64 60" aria-hidden="true"><path fill="#241a12" d="M32 4C15.400 4 2 14.600 2 27.700c0 8.500 5.700 15.900 14.200 20.100L13 58.500c-.3 1 .9 1.800 1.800 1.200L27.500 51c1.500.2 3 .3 4.500.3 16.600 0 30-10.600 30-23.600S48.600 4 32 4z"/></svg>'
+def talk(): return f'<a class="talk" href="{OPENTALK}" target="_blank" rel="noopener">{BUB}<span><b>카카오톡 오픈채팅방</b><small>공략, 질문, 버그 신고를 만든 사람과 바로 이야기하세요</small></span><em>들어가기</em></a>' if OPENTALK else ''
 def where(): return '<ul class="where">' + ''.join(f'<li>{"<a href=" + chr(34) + u + chr(34) + ">" if u else "<div>"}<b>{n}</b><span>{t}</span>{"</a>" if u else "</div>"}</li>' for n, t, u in WHERE) + '</ul>'
 
 CSS = open(os.path.join(HERE,'style.css'),encoding='utf-8').read(); JS = open(os.path.join(HERE,'battle.js'),encoding='utf-8').read()
@@ -59,11 +61,12 @@ def page(path, title, desc, body, index=True, extra=''):
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">{'<link rel="manifest" href="/play.webmanifest"><link rel="apple-touch-icon" href="/img/app192.png">' if path == '/download/' else ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=1228b">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
+<link rel="stylesheet" href="/style.css?v=1228c">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
 </head><body><header><div class="wrap"><a class="logo" href="/">꼬마 검객 키우기</a><nav aria-label="주 메뉴">{nav}</nav></div></header>
 <main>{body}</main>
+{'<a class="tfab" href="'+OPENTALK+'" target="_blank" rel="noopener">'+BUB+'오픈톡</a>' if OPENTALK and path != '/community/' else ''}
 <footer><div class="wrap"><a href="{OPENTALK}" target="_blank" rel="noopener">카카오톡 오픈채팅</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><p>만든 곳: 영상떡상레이더 (대표 국중혁, 사업자등록번호 348-26-02083)<br>© 2026 영상떡상레이더. 게임 화면과 그림은 「꼬마 검객 키우기」에서 가져왔습니다.</p></div></footer>
-<script src="/game.js?v=1228b" defer></script>{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
+<script src="/game.js?v=1228c" defer></script>{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
     d = OUT + path if path.endswith('/') else None
     f = os.path.join(d, 'index.html') if d else OUT + path
     os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(doc)
@@ -86,6 +89,7 @@ def select():
 UB = ''.join(f'<button type="button" class="ub" data-u="{k}"><img src="/img/ult-{k}.jpg" alt="" width="56" height="56" loading="lazy"><span>{n}<small>필살기 쓰기</small></span></button>' for k,n in [('mun','문다람'),('jin','진량화'),('guk','국이연')])
 page('/', '꼬마 검객 키우기 공식 사이트 | 조선팔도 방치형 RPG', '조선팔도 112개 고을의 요괴를 물리치는 방치형 RPG 「꼬마 검객 키우기」 공식 사이트. 맛보기 전투, 캐릭터, 팔도 지도, 출시 소식.',
 f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture>{PET}<div class="in"><p>요괴가 들끓는 조선팔도, 꼬마 검객이 간다</p><div class="row">{cta()}<a class="btn" href="#battle">맛보기 전투</a></div></div></div>
+<div class="wrap">{talk()}</div>
 <section class="sec"><div class="wrap"><h1>붉은 달이 뜬 밤</h1><div class="tale">
 <figure class="fr">{im("op_yokai.jpg","붉은 달 아래 구미호가 요괴 떼를 이끌고 마을을 덮치는 장면")}<figcaption><b>요괴가 내려왔다</b>붉은 달 아래 꼬리 아홉 달린 여우가 요괴 떼를 이끌고 마을을 덮칩니다.</figcaption></figure>
 <figure class="fr">{im("op_king.jpg","임금이 무릎 꿇은 국이연에게 칼을 내리는 장면")}<figcaption><b>임금이 칼을 내리다</b>모두가 물러설 때 나선 것은 작은 아이였습니다. 임금은 국이연에게 칼을 맡깁니다.</figcaption></figure>
@@ -159,7 +163,7 @@ f'''<section class="sec"><div class="wrap"><h1>제작 일지</h1><p>「꼬마 �
 <section class="sec pale"><div class="wrap"><h2>해 보고 배운 세 가지</h2><h3>AI는 말한 대로 만듭니다</h3><p>「칼이 날아가게 해 줘」로는 부족했습니다. 칼 다섯 자루가 주인공 곁을 돌다가 하나씩 날아가 찌르고 다시 돌아온다고, 움직임까지 말해야 원하는 것이 나왔습니다.</p><h3>완벽하게 하려다 보면 못 냅니다</h3><p>고칠 것은 끝이 없습니다. 일단 내고 업데이트로 채우기로 했습니다.</p><h3>마지막 단추는 사람이 누릅니다</h3><p>결제와 인증처럼 책임이 따르는 일은 끝까지 직접 했습니다. AI가 아무리 잘해도 책임은 만든 사람 몫이기 때문입니다.</p></div></section>''')
 
 # ───────── 커뮤니티
-OT = f'<div class="ot fr"><div><h2>오픈톡방</h2><p>실시간으로 떠들고 싶다면 카카오톡 오픈채팅으로 오세요.</p></div><a class="btn gold" href="{OPENTALK}" target="_blank" rel="noopener">오픈톡 들어가기</a></div>' if OPENTALK else ''
+OT = talk()
 page('/community/', '주막 게시판: 자유, 공략, 질문, 버그 신고 | 꼬마 검객 키우기', '꼬마 검객 키우기 커뮤니티. 가입 없이 글과 댓글을 쓸 수 있습니다. 자유, 공략, 질문, 버그·건의.',
 f'''<section class="sec"><div class="wrap nar"><h1>주막 게시판</h1><p>원정길에 쉬어 가는 곳입니다. 가입 없이 닉네임만 적고 쓰면 됩니다. 만든 사람도 여기서 글을 읽습니다.</p>{OT}<div id="board"><noscript>게시판을 보려면 자바스크립트를 켜 주세요.</noscript></div></div></section>
 <section class="sec pale" id="rule"><div class="wrap nar"><h2>이용 규칙</h2><p>욕설, 비방, 음란한 글, 광고, 도배, 거래 글은 지웁니다. 전화번호, 메신저 아이디, 이름 같은 개인정보는 본인 것도 남의 것도 적지 마세요. 인터넷 주소와 전화번호는 자동으로 막힙니다.</p><p>문제가 있는 글은 「신고」를 눌러 주세요. 세 사람이 신고하면 자동으로 가려지고, 운영자가 확인해 지웁니다. 내 글을 지우고 싶으면 닉네임과 제목을 적어 <a href="/contact/">문의하기</a>로 보내 주세요.</p></div></section>''', extra='<script src="/board.js?v=1" defer></script>')
