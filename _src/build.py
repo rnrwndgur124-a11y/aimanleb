@@ -28,20 +28,20 @@ PD = [
  ('hamnam','함경남도',56,24,'함흥 원산 북청 단천 영흥 홍원 갑산 삼수','눈이 쌓이기 시작합니다. 끝 고을 삼수와 갑산은 "삼수갑산"이라는 말이 나온 험한 산골입니다.'),
  ('hambuk','함경북도',78,12,'경성 길주 회령 명천 부령 종성 무산 백두산','두만강을 따라가다 백두산에 닿습니다. 이 여정의 마지막 도입니다.'),
 ]
-NAV = [('/map/','팔도 지도'),('/heroes/','캐릭터'),('/guide/','키우는 법'),('/community/','주막 게시판'),('/news/','소식'),('/story/','제작 일지'),('/faq/','자주 묻는 질문')]
+NAV = [('/download/','게임 하기'),('/map/','팔도 지도'),('/heroes/','캐릭터'),('/guide/','키우는 법'),('/community/','주막 게시판'),('/news/','소식'),('/story/','제작 일지'),('/faq/','자주 묻는 질문')]
 
 def im(n, alt, cls='', lazy=True, scale=1):
     w, h = Image.open(os.path.join(IMG, n)).size
     return f'<img src="/img/{n}" width="{int(w*scale)}" height="{int(h*scale)}" alt="{html.escape(alt)}"' + (f' class="{cls}"' if cls else '') + (' loading="lazy"' if lazy else '') + '>'
 
 def cta(big=True):
-    if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a>'
+    if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a><a class="btn gold" href="/play/">웹에서 바로 하기</a>'
     return f'<span class="state"><i></i>{STATUS}</span>'
 
 CSS = open(os.path.join(HERE,'style.css'),encoding='utf-8').read(); JS = open(os.path.join(HERE,'battle.js'),encoding='utf-8').read()
 
 PAGES = {}
-BAN = {'/community/':'bt4','/map/':'bg-gyeongbuk','/heroes/':'op_gate','/guide/':'bt1','/news/':'op_king','/story/':'op_yokai','/faq/':'bg-pyeongnam','/contact/':'bg-pyeongbuk','/privacy/':'bg-gangwon','/terms/':'bg-gangwon'}
+BAN = {'/download/':'op_gate','/community/':'bt4','/map/':'bg-gyeongbuk','/heroes/':'op_gate','/guide/':'bt1','/news/':'op_king','/story/':'op_yokai','/faq/':'bg-pyeongnam','/contact/':'bg-pyeongbuk','/privacy/':'bg-gangwon','/terms/':'bg-gangwon'}
 def page(path, title, desc, body, index=True, extra=''):
     if path in BAN:
         h = body.find('<h1>'); e = body.find('</h1>') + 5; h1 = body[h:e]
@@ -53,13 +53,13 @@ def page(path, title, desc, body, index=True, extra=''):
     doc = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}
-<link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">
+<link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">{'<link rel="manifest" href="/play.webmanifest"><link rel="apple-touch-icon" href="/img/app192.png">' if path == '/download/' else ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=1223k">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
+<link rel="stylesheet" href="/style.css?v=1228a">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
 </head><body><header><div class="wrap"><a class="logo" href="/">꼬마 검객 키우기</a><nav aria-label="주 메뉴">{nav}</nav></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><p>만든 곳: 영상떡상레이더 (대표 국중혁, 사업자등록번호 348-26-02083)<br>© 2026 영상떡상레이더. 게임 화면과 그림은 「꼬마 검객 키우기」에서 가져왔습니다.</p></div></footer>
-<script src="/game.js?v=1223k" defer></script>{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
+<script src="/game.js?v=1228a" defer></script>{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
     d = OUT + path if path.endswith('/') else None
     f = os.path.join(d, 'index.html') if d else OUT + path
     os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(doc)
@@ -81,7 +81,7 @@ def select():
     return f'<div class="select fr"><div class="pick" role="group" aria-label="캐릭터 고르기">{p}</div><div>{v}</div></div>'
 UB = ''.join(f'<button type="button" class="ub" data-u="{k}"><img src="/img/ult-{k}.jpg" alt="" width="56" height="56" loading="lazy"><span>{n}<small>필살기 쓰기</small></span></button>' for k,n in [('mun','문다람'),('jin','진량화'),('guk','국이연')])
 page('/', '꼬마 검객 키우기 공식 사이트 | 조선팔도 방치형 RPG', '조선팔도 112개 고을의 요괴를 물리치는 방치형 RPG 「꼬마 검객 키우기」 공식 사이트. 맛보기 전투, 캐릭터, 팔도 지도, 출시 소식.',
-f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture>{PET}<div class="in"><p>요괴가 들끓는 조선팔도, 꼬마 검객이 간다</p><div class="row">{cta()}<a class="btn gold" href="#battle">맛보기 전투</a><a class="btn" href="/heroes/">캐릭터 보기</a></div></div></div>
+f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture>{PET}<div class="in"><p>요괴가 들끓는 조선팔도, 꼬마 검객이 간다</p><div class="row">{cta()}<a class="btn" href="#battle">맛보기 전투</a></div></div></div>
 <section class="sec"><div class="wrap"><h1>붉은 달이 뜬 밤</h1><div class="tale">
 <figure class="fr">{im("op_yokai.jpg","붉은 달 아래 구미호가 요괴 떼를 이끌고 마을을 덮치는 장면")}<figcaption><b>요괴가 내려왔다</b>붉은 달 아래 꼬리 아홉 달린 여우가 요괴 떼를 이끌고 마을을 덮칩니다.</figcaption></figure>
 <figure class="fr">{im("op_king.jpg","임금이 무릎 꿇은 국이연에게 칼을 내리는 장면")}<figcaption><b>임금이 칼을 내리다</b>모두가 물러설 때 나선 것은 작은 아이였습니다. 임금은 국이연에게 칼을 맡깁니다.</figcaption></figure>
@@ -91,7 +91,7 @@ f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/he
 <p class="note" style="margin-top:22px">게임 그림으로 만든 맛보기입니다. 실제 게임의 수치와 규칙은 다릅니다.</p></div></section>
 <section class="sec"><div class="wrap"><h2>누구와 떠날까</h2>{select()}<div class="row" style="margin-top:28px"><a class="btn" href="/heroes/">동료와 요괴 더 보기</a></div></div></section>
 <section class="sec mapsec"><div class="wrap"><h2>팔도 원정, 1,120단계</h2><p>14개 도, 112개 고을. 도를 누르면 지나가는 고을이 보입니다.</p>{mapbox()}<div class="row"><a class="btn" href="/map/">원정길 전체 보기</a></div></div></section>
-<section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이에서 무료로 받아 바로 시작할 수 있습니다. 회원 가입은 없습니다.</p>{cta()}<div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a></div></div></section>
+<section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이에서 무료로 받아 바로 시작하거나, 설치 없이 웹에서 할 수 있습니다. 회원 가입은 없습니다.</p><div class="row" style="justify-content:center">{cta()}</div><div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a></div></div></section>
 <button type="button" id="snd" aria-pressed="false">음악 켜기</button>''')
 
 # ───────── 지도
@@ -131,8 +131,9 @@ page('/guide/', '키우는 법: 처음 시작하는 분을 위한 순서 | 꼬�
 
 # ───────── 소식
 page('/news/', '소식: 출시 일정과 업데이트 | 꼬마 검객 키우기', '꼬마 검객 키우기의 구글 플레이 출시 소식과 업데이트 기록.',
-f'''<section class="sec"><div class="wrap"><h1>소식</h1><p>출시 상황과 바뀐 점을 날짜순으로 적습니다.</p><div style="margin:18px 0 10px">{cta()}</div>
+f'''<section class="sec"><div class="wrap"><h1>소식</h1><p>출시 상황과 바뀐 점을 날짜순으로 적습니다.</p><div class="row" style="margin:18px 0 10px">{cta()}</div>
 <ul class="log">
+<li><time datetime="2026-12-28">12월 28일</time><div><h3>웹에서도 할 수 있습니다</h3><p>이 사이트에서 설치 없이 바로 게임을 열 수 있습니다. 컴퓨터나 휴대폰에 내려받아 두면 인터넷이 끊겨도 됩니다. <a href="/download/">게임 하기</a>에서 시작하세요.</p></div></li>
 <li><time datetime="2026-12-28">12월 28일</time><div><h3>구글 플레이에 나왔습니다</h3><p>심사를 통과해 누구나 무료로 받을 수 있습니다. 다음 판에는 영웅 동료 29명과 함께 오르는 한계의 탑 50층, 보스 토벌, 밤마다 몰려오는 요괴를 막는 백귀야행이 들어갑니다. 새 판이 구글 심사를 통과하면 이 자리에 알리겠습니다.</p></div></li>
 <li><time datetime="2026-12-23">12월 23일</time><div><h3>공식 사이트를 열었습니다</h3><p>맛보기 전투를 눌러 보고 팔도 지도와 캐릭터, 키우는 법을 볼 수 있습니다. 가입 없이 글을 쓰는 주막 게시판도 열었습니다. 활잡이 진량화의 기술 화면을 더 크고 화려하게 바꾸는 일과, 새 영웅 동료 여섯 명을 만드는 일을 함께 하고 있습니다.</p></div></li>
 <li><time datetime="2026-12-22">12월 22일</time><div><h3>칼질 동작을 새로 그렸습니다</h3><p>국이연이 칼을 앞으로 내려치는 두 동작을 새로 만들었습니다. 남녀 국이연과 구미호 스킨 모두에 들어갑니다. 이날부터 필살기 장면도 움직이는 그림으로 바꾸기 시작했습니다.</p></div></li>
@@ -159,9 +160,19 @@ page('/community/', '주막 게시판: 자유, 공략, 질문, 버그 신고 | �
 f'''<section class="sec"><div class="wrap nar"><h1>주막 게시판</h1><p>원정길에 쉬어 가는 곳입니다. 가입 없이 닉네임만 적고 쓰면 됩니다. 만든 사람도 여기서 글을 읽습니다.</p>{OT}<div id="board"><noscript>게시판을 보려면 자바스크립트를 켜 주세요.</noscript></div></div></section>
 <section class="sec pale" id="rule"><div class="wrap nar"><h2>이용 규칙</h2><p>욕설, 비방, 음란한 글, 광고, 도배, 거래 글은 지웁니다. 전화번호, 메신저 아이디, 이름 같은 개인정보는 본인 것도 남의 것도 적지 마세요. 인터넷 주소와 전화번호는 자동으로 막힙니다.</p><p>문제가 있는 글은 「신고」를 눌러 주세요. 세 사람이 신고하면 자동으로 가려지고, 운영자가 확인해 지웁니다. 내 글을 지우고 싶으면 닉네임과 제목을 적어 <a href="/contact/">문의하기</a>로 보내 주세요.</p></div></section>''', extra='<script src="/board.js?v=1" defer></script>')
 
+# ───────── 게임 하기 (웹판·내려받기)
+page('/download/', '게임 하기: 웹에서 바로, 내려받기 | 꼬마 검객 키우기', '꼬마 검객 키우기를 설치 없이 웹에서 바로 하거나, 컴퓨터와 휴대폰에 내려받아 인터넷 없이 하는 방법.',
+f'''<section class="sec"><div class="wrap two"><div><h1>게임 하기</h1><p>컴퓨터와 휴대폰 브라우저에서 바로 열립니다. 가입도 설치도 필요 없습니다. 휴대폰은 가로로 돌려서 하세요.</p><div class="row"><a class="btn gold" href="/play/">바로 하기</a><button type="button" class="btn" id="dl">게임 내려받기</button><button type="button" class="btn gold" id="ins" hidden>앱으로 설치</button></div>
+<div hidden style="margin-top:22px;height:22px;border:3px solid var(--gold);border-radius:12px;overflow:hidden;background:#0c1030"><div id="dlb" style="height:100%;width:0;background:linear-gradient(#fff0a8,#ffc93a)"></div></div><p id="dlm" aria-live="polite" style="margin-top:12px"></p></div><div class="pic">{im("play.jpg","꼬마 검객 키우기 게임 화면",lazy=False)}</div></div></section>
+<section class="sec pale"><div class="wrap"><h2>내려받는 순서</h2><ol class="steps">
+<li><div><h3>「게임 내려받기」를 누릅니다</h3><p>게임 그림과 소리가 이 브라우저에 저장됩니다. 약 100MB라 와이파이에서 받는 편이 좋습니다. 다 받으면 인터넷이 끊겨도 할 수 있습니다.</p></div></li>
+<li><div><h3>「앱으로 설치」를 누릅니다</h3><p>크롬과 엣지에서 이 단추가 뜹니다. 누르면 바탕화면이나 홈 화면에 아이콘이 생깁니다. 단추가 안 보이면 브라우저 메뉴의 「앱 설치」나 「홈 화면에 추가」를 고르세요.</p></div></li>
+<li><div><h3>아이콘을 눌러 시작합니다</h3><p>주소창 없이 게임만 크게 열립니다.</p></div></li></ol></div></section>
+<section class="sec"><div class="wrap"><h2>시작하기 전에 알아 두세요</h2><p>웹판 기록은 지금 쓰는 브라우저에만 저장됩니다. 방문 기록과 사이트 데이터를 지우면 게임 기록도 함께 사라지고, 다른 기기나 구글 플레이 앱으로 옮길 수 없습니다. 오래 키울 생각이라면 <a href="{STORE}" rel="noopener">구글 플레이 앱</a>을 권합니다.</p><p>웹판에서는 아직 돈을 내고 사는 상품을 살 수 없습니다.</p></div></section>''', extra='<script src="/play-dl.js?v=1" defer></script>')
+
 # ───────── 자주 묻는 질문
-FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사이트의 「구글 플레이에서 받기」 단추를 누르거나, 구글 플레이에서 「꼬마 검객 키우기」를 찾아 받으면 됩니다.'),
-('아이폰에서도 할 수 있나요?','지금은 안드로이드용만 있습니다. 아이폰용은 정해진 일정이 없습니다.'),
+FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사이트의 「구글 플레이에서 받기」 단추를 누르거나, 구글 플레이에서 「꼬마 검객 키우기」를 찾아 받으면 됩니다. 컴퓨터에서 하거나 설치 없이 해 보고 싶다면 「게임 하기」에서 웹판을 여세요.'),
+('아이폰에서도 할 수 있나요?','아이폰 앱은 없고 정해진 일정도 없습니다. 사파리에서 웹판을 열어 볼 수는 있지만, 모든 아이폰에서 잘 되는지는 아직 확인하지 못했습니다.'),
 ('무료인가요?','무료로 받아서 할 수 있습니다. 게임 안에는 광고 제거, 꾸러미, 곡옥, 스킨 같은 유료 상품이 있고 결제는 구글 플레이가 처리합니다.'),
 ('광고가 자꾸 뜨나요?','아닙니다. 「광고 보기」를 직접 눌렀을 때만 나오고, 보면 보상을 받습니다. 「광고 제거」 상품을 사면 광고 없이 보상을 받습니다.'),
 ('회원 가입을 해야 하나요?','필요 없습니다. 바로 시작할 수 있습니다.'),
@@ -180,6 +191,7 @@ page('/contact/', '문의하기 | 꼬마 검객 키우기', '꼬마 검객 키�
 page('/privacy/', '개인정보처리방침 | 꼬마 검객 키우기', '꼬마 검객 키우기 게임과 공식 사이트의 개인정보 처리 안내.',
 '''<section class="sec"><div class="wrap"><h1>개인정보처리방침</h1><h2>게임</h2><p>「꼬마 검객 키우기 : 방치형 RPG」 앱의 개인정보 처리는 <a href="/kkoma/privacy/">게임 개인정보처리방침</a>에 적혀 있습니다.</p>
 <h2 style="margin-top:30px">이 사이트</h2><p>이 사이트는 회원 가입을 받지 않습니다. 주막 게시판에 쓴 닉네임, 글, 댓글, 쓴 시각과 임의로 만든 네 글자 구분값은 Google Firebase에 저장되어 모두에게 보입니다. 이름이나 연락처는 받지 않으니 적지 마세요. 같은 사람인지 가리는 값과 숨긴 글 목록은 이용자의 브라우저에만 저장됩니다. 신고하면 신고한 시각과 임의 구분값이 함께 저장됩니다. 글은 삭제를 요청하거나 운영자가 지울 때까지 보관합니다. 방문자 수를 세기 위해 쿠키를 쓰지 않는 Cloudflare 웹 분석을 사용합니다. 글꼴을 불러오기 위해 Google Fonts에 접속하며, 이때 IP 주소가 Google에 전달될 수 있습니다. 메일로 문의하시면 보내신 주소와 내용은 답을 드리는 데만 씁니다.</p>
+<p>「게임 하기」의 웹판 기록과 내려받은 파일은 이용자의 브라우저에만 저장되고 저희에게 보내지 않습니다.</p>
 <h2 style="margin-top:30px">예전 AI만렙 회원</h2><p>이 주소에서 운영하던 AI만렙에 로그인한 적이 있다면 <a href="/account-delete/">계정 삭제 페이지</a>에서 계정 정보를 지울 수 있습니다.</p>
 <h2 style="margin-top:30px">책임자와 문의</h2><p>영상떡상레이더 대표 국중혁. 연락처는 <a href="/contact/">문의하기</a>에 있습니다. 내용이 바뀌면 이 페이지에 알립니다.</p><p class="note">시행일 2026년 12월 23일</p></div></section>''')
 page('/terms/', '이용약관 | 꼬마 검객 키우기', '꼬마 검객 키우기 공식 사이트 이용약관.',
@@ -191,6 +203,7 @@ page('/404.html', '길을 잃었습니다 | 꼬마 검객 키우기', '찾는 �
 f'''<section class="sec"><div class="wrap two"><div><h1>여긴 지도에 없는 고을입니다</h1><p>이 주소는 이제 게임 「꼬마 검객 키우기」 공식 사이트입니다. 예전 AI만렙에 있던 글은 내렸습니다.</p><div class="row"><a class="btn gold" href="/">첫 화면으로</a><a class="btn" href="/map/">팔도 지도 보기</a></div></div><div class="pic">{im("bg-hambuk.jpg","눈 덮인 국경의 망루")}</div></div></section>''', index=False)
 
 open(OUT + '/style.css', 'w').write(CSS.strip()); open(OUT + '/game.js', 'w').write(JS); open(OUT + '/board.js', 'w').write(open(os.path.join(HERE,'board.js'),encoding='utf-8').read())
+open(OUT + '/play-dl.js', 'w').write(open(os.path.join(HERE,'play_dl.js'),encoding='utf-8').read())
 # 예전 AI만렙 앱(PWA)이 남긴 저장본을 지우고 스스로 사라지는 서비스 워커
 open(OUT + '/sw.js', 'w').write("self.addEventListener('install',function(){self.skipWaiting()});self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(function(){return self.registration.unregister()}).then(function(){return self.clients.matchAll({type:'window'})}).then(function(c){c.forEach(function(w){w.navigate(w.url)})}))});\n")
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')

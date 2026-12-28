@@ -1,0 +1,1 @@
+Object.assign(window.GLB,{"k_gumiho": "a/k_gumiho.glb", "k_tiger": "a/k_tiger.glb", "k_fox": "a/k_fox.glb", "k_pet": "a/k_pet.glb", "k_tigercub": "a/k_tigercub.glb", "k_ghost": "a/k_ghost.glb", "k_ogre": "a/k_ogre.glb", });
