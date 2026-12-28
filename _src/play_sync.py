@@ -14,7 +14,7 @@ for r, _, fs in os.walk(P):   # 게임에서 빠진 파일은 여기서도 뺀�
         if os.path.relpath(os.path.join(r, n), P) not in NEW: os.remove(os.path.join(r, n))
 f = P + '/one.js'; s = open(f, encoding='utf-8').read(); assert s.count('import(CF.sdk)') == 1; open(f, 'w', encoding='utf-8').write(s.replace('import(CF.sdk)', "Promise.reject('웹판')"))
 f = P + '/index.html'; s = open(f, encoding='utf-8').read(); assert s.count('<meta charset="utf-8">') >= 1
-s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><link rel="manifest" href="/play.webmanifest"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/img/app192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0912"><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/play/sw.js",{scope:"/play/"}).catch(function(){})</script>', 1)
+s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><link rel="manifest" href="/play.webmanifest"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/img/app192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0912"><script>window.__fameCF={any:1,s:"w"}</script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/play/sw.js",{scope:"/play/"}).catch(function(){})</script>', 1)
 open(f, 'w', encoding='utf-8').write(s)
 L = []
 for r, _, fs in os.walk(P):
