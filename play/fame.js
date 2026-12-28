@@ -14,7 +14,7 @@
   const L = W.localStorage, jp = t => { try { return JSON.parse(t); } catch (e) { return null; } };
   const lget = k => { try { return jp(L.getItem(k)); } catch (e) { return null; } }, lset = (k, v) => { try { L.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const sv = () => { try { return SV || {}; } catch (e) { return {}; } }, mv = () => { try { return MV; } catch (e) { return null; } };
-  const KEY = ['p', 'l', 'c'], SLOT = ['weapon', 'sub', 'helm', 'armor', 'legs', 'shoes', 'hand', 'ring', 'neck', 'shin'], UID = /^[A-Za-z0-9]{20,40}$/;
+  const KEY = ['p', 'c'] /* 12-29 레벨 순 뺌(레벨은 올리기만 한다) */, SLOT = ['weapon', 'sub', 'helm', 'armor', 'legs', 'shoes', 'hand', 'ring', 'neck', 'shin'], UID = /^[A-Za-z0-9]{20,40}$/;
   const clean = (t, n) => String(t == null ? '' : t).replace(/[&<>"'`\\]/g, '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
   const num = (v, max) => { v = Math.floor(+v); return v > 0 && isFinite(v) ? Math.min(v, max) : 0; };
 
