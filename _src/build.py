@@ -8,10 +8,14 @@ IMG = os.path.join(OUT, 'img') if os.path.isdir(os.path.join(OUT, 'img')) else o
 BASE = 'https://aimanleb.com'; NAME = '꼬마 검객 키우기'; TODAY = '2026-12-28'
 # 출시되면 STORE에 구글 플레이 주소를 넣고 다시 만들면 모든 단추가 바뀐다
 STORE = 'https://play.google.com/store/apps/details?id=com.tteoksang.kkomageomgaek'
+# 원스토어: 상품 번호 0001015987. 원스토어 앱을 여는 주소는 원스토어 개발자 문서의 딥링크다
+ONE_INTENT = 'intent://common/product/0001015987#Intent;scheme=onestore;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=https%3A%2F%2Faimanleb.com%2Fone%2F%3Fno;end'
+# 토스가 열리면 여기에 토스 주소를 넣고 다시 만든다(가게 간판의 토스 QR은 /toss/ 로 온다)
+TOSS = ''
 # 오픈채팅 주소(https://open.kakao.com/o/...)를 넣으면 게시판에 입장 단추가 생긴다
 OPENTALK = 'https://open.kakao.com/o/gIbJHs3i'
 # 받는 곳: (이름, 상태, 주소). 주소가 생기면 넣는다. 넣으면 누르는 단추가 된다
-WHERE = [('구글 플레이','지금 받기',STORE),('웹','설치 없이 바로 하기','/play/'),('원스토어','원스토어 앱에서 「꼬마 검객 키우기」 찾기',''),('토스','곧 열립니다',''),('애플 앱스토어','준비 중입니다','')]
+WHERE = [('구글 플레이','지금 받기',STORE),('웹','설치 없이 바로 하기','/play/'),('원스토어','원스토어 앱에서 하기','/one/'),('토스','곧 열립니다',''),('애플 앱스토어','준비 중입니다','')]
 STATUS = '구글 플레이에서 무료로 받을 수 있습니다'
 
 PD = [
@@ -36,6 +40,18 @@ def im(n, alt, cls='', lazy=True, scale=1):
     w, h = Image.open(os.path.join(IMG, n)).size
     return f'<img src="/img/{n}" width="{int(w*scale)}" height="{int(h*scale)}" alt="{html.escape(alt)}"' + (f' class="{cls}"' if cls else '') + (' loading="lazy"' if lazy else '') + '>'
 
+def qr(text, label):
+    import segno
+    q = segno.make(text, error='m', micro=False); n = q.symbol_size(border=0)[0]; d = []
+    for y, row in enumerate(q.matrix):
+        x = 0
+        while x < n:
+            x0 = x
+            while x < n and row[x]: x += 1
+            if x > x0: d.append(f'M{x0} {y}h{x-x0}v1h-{x-x0}z')
+            else: x += 1
+    return f'<svg class="qr" viewBox="-3 -3 {n+6} {n+6}" shape-rendering="crispEdges" role="img" aria-label="{label}"><path fill="#fff" d="M-3-3h{n+6}v{n+6}H-3z"/><path fill="#0c1030" d="{"".join(d)}"/></svg>'
+
 def cta(big=True):
     if STORE: return f'<a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a><a class="btn gold" href="/play/">웹에서 바로 하기</a>'
     return f'<span class="state"><i></i>{STATUS}</span>'
@@ -54,14 +70,14 @@ def page(path, title, desc, body, index=True, extra=''):
         body = f'<div class="ban" style="background-image:url(/img/{BAN[path]}.jpg)"><div class="wrap">{h1 if path != "/heroes/" else "<h1>캐릭터</h1>"}</div></div>' + (body[:h] + body[e:] if '<h1>' in body else body)
     nav = ''.join(f'<a href="{u}"' + (' aria-current="page"' if u == path else '') + f'>{t}</a>' for u, t in NAV)
     ld = {"@context":"https://schema.org","@type":"VideoGame","name":"꼬마 검객 키우기 : 방치형 RPG","genre":"방치형 RPG","gamePlatform":"Android","inLanguage":"ko","url":BASE+'/',"image":BASE+'/img/hero.jpg',"author":{"@type":"Organization","name":"영상떡상레이더"}} if path == '/' else None
-    beacon = f'''<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF}"}}'></script>''' if CF else ''
+    beacon = f'''<script>if(self===top){{var b=document.createElement("script");b.defer=true;b.src="https://static.cloudflareinsights.com/beacon.min.js";b.setAttribute("data-cf-beacon",'{{"token": "{CF}"}}');document.body.appendChild(b)}}else document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.host===location.host&&/^http/.test(a.protocol))return;e.preventDefault();e.stopPropagation();var t=a.href.replace(/^mailto:|\\?.*$/g,""),d=document.createElement("div"),ok=function(y){{d.textContent=y?"주소를 복사했어요. 인터넷 창에 붙여 넣어 주세요":t;d.className="cpy";document.body.appendChild(d);setTimeout(function(){{d.remove()}},3200)}};try{{navigator.clipboard.writeText(t).then(function(){{ok(1)}},function(){{old()}})}}catch(x){{old()}}function old(){{var i=document.createElement("textarea");i.value=t;document.body.appendChild(i);i.select();var y=0;try{{y=document.execCommand("copy")}}catch(x){{}}i.remove();ok(y)}}}},true)</script>''' if CF else ''
     PAGES[path] = index
     doc = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">{'<link rel="manifest" href="/play.webmanifest"><link rel="apple-touch-icon" href="/img/app192.png">' if path == '/download/' else ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=1228c">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
+<script>if(self!==top)document.documentElement.className="inapp"</script><link rel="stylesheet" href="/style.css?v=1228d">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
 </head><body><header><div class="wrap"><a class="logo" href="/">꼬마 검객 키우기</a><nav aria-label="주 메뉴">{nav}</nav></div></header>
 <main>{body}</main>
 {'<a class="tfab" href="'+OPENTALK+'" target="_blank" rel="noopener">'+BUB+'오픈톡</a>' if OPENTALK and path != '/community/' else ''}
@@ -88,7 +104,7 @@ def select():
     return f'<div class="select fr"><div class="pick" role="group" aria-label="캐릭터 고르기">{p}</div><div>{v}</div></div>'
 UB = ''.join(f'<button type="button" class="ub" data-u="{k}"><img src="/img/ult-{k}.jpg" alt="" width="56" height="56" loading="lazy"><span>{n}<small>필살기 쓰기</small></span></button>' for k,n in [('mun','문다람'),('jin','진량화'),('guk','국이연')])
 page('/', '꼬마 검객 키우기 공식 사이트 | 조선팔도 방치형 RPG', '조선팔도 112개 고을의 요괴를 물리치는 방치형 RPG 「꼬마 검객 키우기」 공식 사이트. 맛보기 전투, 캐릭터, 팔도 지도, 출시 소식.',
-f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture>{PET}<div class="in"><p>요괴가 들끓는 조선팔도, 꼬마 검객이 간다</p><div class="row">{cta()}<a class="btn" href="#battle">맛보기 전투</a></div></div></div>
+f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/hero-m.jpg">{im("hero.jpg","꼬마 검객 키우기 : 방치형 RPG. 활을 든 진량화, 붉은 머리의 국이연, 갓을 쓴 문다람",lazy=False)}</picture>{PET}<div class="in"><p>요괴가 들끓는 조선팔도, 꼬마 검객이 간다</p><div class="row">{cta()}<a class="btn" href="#battle">맛보기 전투</a></div></div><a class="hqr dl" href="{STORE}" rel="noopener">{qr(STORE,"구글 플레이로 가는 QR")}<b>폰으로 찍으면<br>바로 설치</b></a></div>
 <div class="wrap">{talk()}</div>
 <section class="sec"><div class="wrap"><h1>붉은 달이 뜬 밤</h1><div class="tale">
 <figure class="fr">{im("op_yokai.jpg","붉은 달 아래 구미호가 요괴 떼를 이끌고 마을을 덮치는 장면")}<figcaption><b>요괴가 내려왔다</b>붉은 달 아래 꼬리 아홉 달린 여우가 요괴 떼를 이끌고 마을을 덮칩니다.</figcaption></figure>
@@ -101,6 +117,18 @@ f'''<div class="hero"><picture><source media="(max-width:640px)" srcset="/img/he
 <section class="sec mapsec"><div class="wrap"><h2>팔도 원정, 1,120단계</h2><p>14개 도, 112개 고을. 도를 누르면 지나가는 고을이 보입니다.</p>{mapbox()}<div class="row"><a class="btn" href="/map/">원정길 전체 보기</a></div></div></section>
 <section class="sec end"><div class="wrap"><h2>지금 출정하세요</h2><p>구글 플레이에서 무료로 받아 바로 시작하거나, 설치 없이 웹에서 할 수 있습니다. 회원 가입은 없습니다.</p><div class="row" style="justify-content:center">{cta()}</div><p style="margin-top:20px">원스토어에도 나왔습니다. 토스는 곧 열리고, 애플은 준비 중입니다.</p><div class="row"><a class="btn gold" href="/guide/">키우는 법 미리 보기</a><a class="btn" href="/news/">소식</a><a class="btn" href="/community/">주막 게시판</a><a class="btn" href="{OPENTALK}" target="_blank" rel="noopener">오픈톡 들어가기</a></div></div></section>
 <button type="button" id="snd" aria-pressed="false">음악 켜기</button>''')
+
+# ───────── 가게 간판 QR이 오는 쪽(주소를 바꾸지 말 것: 인쇄된 간판이 이 주소를 쓴다)
+page('/one/', '원스토어에서 하기 | 꼬마 검객 키우기', '원스토어 앱에서 「꼬마 검객 키우기」를 바로 여는 쪽.',
+f'''<section class="sec go"><div class="wrap nar"><h1>원스토어에서 하기</h1><p class="miss" id="no" hidden>이 휴대폰에는 원스토어 앱이 없는 것 같습니다. 아래에서 골라 주세요.</p>
+<div id="ob"><p>단추를 누르면 원스토어 앱이 열리고 「꼬마 검객 키우기」가 나옵니다.</p><p><a class="btn gold big" id="og" href="{html.escape(ONE_INTENT)}">원스토어에서 열기</a></p>
+<p class="note">안 열리면 원스토어 앱을 켜고 「꼬마 검객 키우기」를 찾아 주세요.</p></div>
+<div id="ios" hidden><p>아이폰용 앱은 아직 준비 중입니다. 지금은 웹에서 해 볼 수 있습니다.</p><p><a class="btn gold big" href="/play/">웹에서 바로 하기</a></p></div>
+<div class="alt dl" id="alt"><h2>원스토어 앱이 없다면</h2><div class="row">{cta()}</div></div></div></section>''', index=False,
+extra='''<script>(function(){var g=function(i){return document.getElementById(i)},u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)){g("ios").hidden=false;g("ob").hidden=true;g("alt").hidden=true}else if(/[?&]no/.test(location.search)){g("no").hidden=false;g("ob").hidden=true}})()</script>''')
+page('/toss/', '토스에서 하기 | 꼬마 검객 키우기', '토스 앱에서 「꼬마 검객 키우기」를 여는 쪽.',
+(f'''<section class="sec go"><div class="wrap nar"><h1>토스에서 하기</h1><p>단추를 누르면 토스 앱에서 게임이 열립니다.</p><p><a class="btn gold big" href="{html.escape(TOSS)}">토스에서 열기</a></p></div></section>''' if TOSS else
+f'''<section class="sec go"><div class="wrap nar"><h1>토스판은 곧 열려요</h1><p>토스 앱 안에서 하는 판을 준비하고 있습니다. 열리면 이 QR 그대로 바로 들어가집니다.</p><div class="alt dl"><h2>지금 하고 싶다면</h2><div class="row">{cta()}</div></div></div></section>'''), index=False)
 
 # ───────── 지도
 provs = ''.join(f'<article class="prov" id="{p[0]}">{im("bg-"+p[0]+".jpg","게임 속 "+p[1]+" 풍경")}<h3>{i+1}. {p[1]}</h3>{towns(p[4])}<p>{p[5]}</p></article>' for i, p in enumerate(PD))
@@ -172,7 +200,7 @@ f'''<section class="sec"><div class="wrap nar"><h1>주막 게시판</h1><p>원�
 page('/download/', '게임 하기: 웹에서 바로, 내려받기 | 꼬마 검객 키우기', '꼬마 검객 키우기를 설치 없이 웹에서 바로 하거나, 컴퓨터와 휴대폰에 내려받아 인터넷 없이 하는 방법.',
 f'''<section class="sec"><div class="wrap two"><div><h1>게임 하기</h1><p>컴퓨터와 휴대폰 브라우저에서 바로 열립니다. 가입도 설치도 필요 없습니다. 휴대폰은 가로로 돌려서 하세요.</p><div class="row"><a class="btn gold" href="/play/">바로 하기</a><button type="button" class="btn" id="dl">게임 내려받기</button><button type="button" class="btn gold" id="ins" hidden>앱으로 설치</button></div>
 <div hidden style="margin-top:22px;height:22px;border:3px solid var(--gold);border-radius:12px;overflow:hidden;background:#0c1030"><div id="dlb" style="height:100%;width:0;background:linear-gradient(#fff0a8,#ffc93a)"></div></div><p id="dlm" aria-live="polite" style="margin-top:12px"></p></div><div class="pic">{im("play.jpg","꼬마 검객 키우기 게임 화면",lazy=False)}</div></div></section>
-<section class="sec pale"><div class="wrap"><h2>어디서 할 수 있나요</h2>{where()}</div></section><section class="sec"><div class="wrap"><h2>웹판 내려받는 순서</h2><ol class="steps">
+<section class="sec pale"><div class="wrap"><h2>어디서 할 수 있나요</h2><div class="g1 fr dl">{qr(STORE,"구글 플레이로 가는 QR")}<div><h3>구글 플레이</h3><p>안드로이드폰은 여기서 받으세요. 컴퓨터로 보고 있다면 휴대폰 카메라로 QR을 찍으면 설치 화면이 바로 열립니다.</p><a class="btn gold" href="{STORE}" rel="noopener">구글 플레이에서 받기</a></div></div>{where()}</div></section><section class="sec"><div class="wrap"><h2>웹판 내려받는 순서</h2><ol class="steps">
 <li><div><h3>「게임 내려받기」를 누릅니다</h3><p>게임 그림과 소리가 이 브라우저에 저장됩니다. 약 100MB라 와이파이에서 받는 편이 좋습니다. 다 받으면 인터넷이 끊겨도 할 수 있습니다.</p></div></li>
 <li><div><h3>「앱으로 설치」를 누릅니다</h3><p>크롬과 엣지에서 이 단추가 뜹니다. 누르면 바탕화면이나 홈 화면에 아이콘이 생깁니다. 단추가 안 보이면 브라우저 메뉴의 「앱 설치」나 「홈 화면에 추가」를 고르세요.</p></div></li>
 <li><div><h3>아이콘을 눌러 시작합니다</h3><p>주소창 없이 게임만 크게 열립니다.</p></div></li></ol></div></section>
