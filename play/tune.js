@@ -21,13 +21,13 @@
   const P = window.GLB; if (P) for (const k in A) if (!T[k]) { P['sm_atlas_c' + k] = 'mob/c' + k + '.webp'; T[k] = A[k]; }
 } catch (e) { console.log('mob table', e.message); } })();
 /* 맞춤: 도전 곡옥 · 도전 권장 전투력 표시 · 사냥 뒤쪽 난이도 · 윗등급으로 갈아입을 때 강화 넘겨받기 */
-(() => { 'use strict'; const W = window, D = document; try { if (!W.MV || !SV || !SV.idle || W.__tune) return; } catch (e) { return; } const X = W.__tune = Object.assign({ on: 1, n0: 1100, n1: 1800, F: 1, rec: 1.3, carry: .6 }, W.__tuneCF || {});
+(() => { 'use strict'; const W = window, D = document; try { if (!W.MV || !SV || !SV.idle || W.__tune) return; } catch (e) { return; } const X = W.__tune = Object.assign({ on: 1, n0: 1100, n1: 1800, F: 1, rec: 1, carry: .6 }, W.__tuneCF || {});
   const say = (t, ms) => { try { pdSay(t, ms || 3600); } catch (e) {} };
   /* ── 사냥: 1,100단계까지는 그대로, 그 뒤로 요괴 체력을 서서히 올린다 ── */
   X.f = n => { if (!X.on || !(n > X.n0)) return 1; return Math.pow(X.F, Math.min(1, (n - X.n0) / (X.n1 - X.n0))); };
   for (const k of ['mobHp', 'mobH', 'bossHp']) { const o = MV[k]; if (typeof o === 'function') MV[k] = function (n) { const v = o.apply(this, arguments); return typeof v === 'number' && typeof n === 'number' ? Math.round(v * X.f(n)) : v; }; }
-  /* ── 도전 권장 전투력: 바위는 그대로 두고, 보여 주는 숫자만 실제로 깨지는 값에 가깝게 ── */
-  X.recOf = v => { const z = v * X.rec, d = Math.pow(10, Math.max(0, Math.floor(Math.log10(z)) - 1)); return Math.round(z / d) * d; };
+  /* ── 도전 권장 전투력: 12-28 21:57 회장님 "그렇게 안 오르잖아": 화면 숫자를 1.3배로 부풀려 보여 줘서 30만씩이 40만씩으로 보였다 → 정한 값 그대로 보여 주고(100만 · 130만 · 160만 …). 실제로 해 보니 권장 전투력이면 40초 안에 깨진다 ── */
+  X.recOf = v => Math.round(v * X.rec);
   { const o = MV.chalHtml; if (o) MV.chalHtml = function () { let h = o.apply(this, arguments); if (!X.on || typeof h !== 'string') return h; try { let need = 0; h = h.replace(/(권장 파티 전투력<em>)([\d,]+)(<\/em>)/, (m, a, n, c) => { need = X.recOf(+n.replace(/,/g, '')); return a + need.toLocaleString('en-US') + c; }); if (need && MV.partyPow() < need) h = h.replace(/<span>(내 파티<em>)/, '<span class="no">$1'); } catch (e) { X.err = String(e); } return h; }; }
   /* ── 동료 레벨: 앞으로 국이연과 똑같이 오른다. 이미 더 높은 동료는 내리지 않고, 국이연이 따라올 때까지 그 레벨에 머문다 ── */
   { const K = 'pd_clv', L = W.localStorage; let F = null; try { F = JSON.parse(L.getItem(K)); } catch (e) {} if (!F || typeof F !== 'object') F = {};
