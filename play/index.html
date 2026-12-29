@@ -14569,7 +14569,7 @@ try { MV.APPREL = (window.__ONE || (location.host === 'kkoma.local' || location.
       if (MV.LINE && MV.NOBOSS !== 0 && I.kp >= 1 && !G.boss && !G._bossSeen) G._bossSeen = 1; /* 회장님 2026-12-20 00:37 "두억시니 빼고": 일자 사냥길에는 두령이 안 나온다. 요괴를 다 잡으면 바로 다음 단계 */
       /* 두령을 잡았으면 다음 단계 (두령 나오기보다 먼저 본다) */
       if (G._bossSeen && !G.boss) { G._bossSeen = 0; if (G._bossLost) { G._bossLost = 0; } else { const prevCh = CHI(); I.st = (I.st || 0) + 1; I.kp = 0; I.bk = (I.bk || 0) + 1; try { sfx('coin'); } catch (e) {}
-          for (const t of TABS) if (t.op && t.op === I.st) setTimeout(() => { MV.idleFx && MV.idleFx.unlock('메뉴 「' + t.n + '」'); }, 2600); for (const e of G.en) if (!e.boss) e.hp = Math.min(e.hp, 1); try { save(); } catch (e) {}
+          for (const t of TABS) if (t.op && t.op === I.st) setTimeout(() => { MV.idleFx && MV.idleFx.unlock('메뉴 「' + t.n + '」'); }, 2600); for (const e of G.en) if (!e.boss && !e._rock /* 12-29: 사냥 단계가 넘어가는 순간 탑·레이드·도전에 들어가면 그 두령 체력까지 1이 돼 공짜로 이기던 것 */) e.hp = Math.min(e.hp, 1); try { save(); } catch (e) {}
           for (const k of UPK) if (UP[k].op === I.st && I.st > 0) setTimeout(() => { MV.idleFx && MV.idleFx.unlock(UP[k].n); }, 1300);
           if (CHI() !== prevCh) { const nm = (STAGES[prevCh] || {}).n || ''; MV.idleFx && MV.idleFx.chapter(nm, CHN()); setTimeout(() => { try { const G3 = window.__G(); if (G3 && G3.idle && !G3.over) MV.idleGo(); } catch (e) {} }, 2300); } else { MV.idleFx && MV.idleFx.stage(STN(I.st)); } } if (prevBgm) { try { bgm(prevBgm); } catch (e) {} prevBgm = null; } }
       /* 두령 */
