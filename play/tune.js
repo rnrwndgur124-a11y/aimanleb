@@ -29,9 +29,8 @@
   /* ── 도전 권장 전투력: 12-28 21:57 회장님 "그렇게 안 오르잖아": 화면 숫자를 1.3배로 부풀려 보여 줘서 30만씩이 40만씩으로 보였다 → 정한 값 그대로 보여 주고(100만 · 130만 · 160만 …). 실제로 해 보니 권장 전투력이면 40초 안에 깨진다 ── */
   X.recOf = v => Math.round(v * X.rec);
   { const o = MV.chalHtml; if (o) MV.chalHtml = function () { let h = o.apply(this, arguments); if (!X.on || typeof h !== 'string') return h; try { let need = 0; h = h.replace(/(권장 파티 전투력<em>)([\d,]+)(<\/em>)/, (m, a, n, c) => { need = X.recOf(+n.replace(/,/g, '')); return a + need.toLocaleString('en-US') + c; }); if (need && MV.partyPow() < need) h = h.replace(/<span>(내 파티<em>)/, '<span class="no">$1'); } catch (e) { X.err = String(e); } return h; }; }
-  /* ── 동료 레벨: 앞으로 국이연과 똑같이 오른다. 이미 더 높은 동료는 내리지 않고, 국이연이 따라올 때까지 그 레벨에 머문다 ── */
-  { const K = 'pd_clv', L = W.localStorage; let F = null; try { F = JSON.parse(L.getItem(K)); } catch (e) {} if (!F || typeof F !== 'object') F = {};
-    X.clv = () => { if (!X.on) return; const i = SV.idle, c = i && i.cxp; if (!c) return; const me = i.lv || 1; let ch = 0; for (const w of ['cmpA', 'cmpM']) { const q = c[w]; if (!q || typeof q.lv !== 'number') continue; if (typeof F[w] !== 'number') { F[w] = q.lv; ch = 1; } const want = Math.max(F[w], me); if (q.lv !== want) { q.lv = want; q.xp = 0; X.clvN = (X.clvN || 0) + 1; } else if (q.xp) q.xp = 0; } if (ch) { try { L.setItem(K, JSON.stringify(F)); } catch (e) {} setTimeout(() => say('이제 동료 레벨은 국이연과 똑같이 올라요', 5000), 9000); } };
+  /* ── 동료 레벨: 12-29 18:20 회장님 "레벨은 동료 그냥 주인공이랑 똑같게 해놔" → 언제나 국이연 레벨 그대로 ── */
+  { X.clv = () => { if (!X.on) return; const i = SV.idle; if (!i) return; const me = i.lv || 1, c = i.cxp || (i.cxp = {}); for (const w of ['cmpA', 'cmpM']) { const q = c[w] || (c[w] = { lv: me, xp: 0 }); if (q.lv !== me) { q.lv = me; X.clvN = (X.clvN || 0) + 1; } if (q.xp) q.xp = 0; } };
     setInterval(() => { try { X.clv(); } catch (e) { X.err = String(e); } }, 1000); try { X.clv(); } catch (e) {} }
   /* ── 강화 넘겨받기: 같은 칸의 윗등급 장비로 갈아입을 때 낀 장비 강화의 10분의 6을 옮긴다 ── */
   const inv = id => SV.inv.find(i => i.id === id), eqOf = it => it.c === 'gu' ? (SV.ceq || {}).cmpA : it.c === 'mu' ? (SV.ceq || {}).cmpM : SV.eq;
