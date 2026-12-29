@@ -77,11 +77,11 @@ def page(path, title, desc, body, index=True, extra=''):
 <title>{title}</title><meta name="description" content="{html.escape(desc)}">{'' if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{BASE}{path}"><link rel="icon" href="/favicon.png">{'<link rel="manifest" href="/play.webmanifest"><link rel="apple-touch-icon" href="/img/app192.png">' if path == '/download/' else ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{title}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{BASE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<script>if(self!==top)document.documentElement.className="inapp"</script><link rel="stylesheet" href="/style.css?v=1228e">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
+<script>if(self!==top)document.documentElement.className="inapp"</script><link rel="stylesheet" href="/style.css?v=1229a">{'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>' if ld else ''}
 </head><body><header><div class="wrap"><a class="logo" href="/">꼬마 검객 키우기</a><nav aria-label="주 메뉴">{nav}</nav></div></header>
 <main>{body}</main>
 {'<a class="tfab" href="'+OPENTALK+'" target="_blank" rel="noopener">'+BUB+'오픈톡</a>' if OPENTALK and path != '/community/' else ''}
-<footer><div class="wrap"><a href="{OPENTALK}" target="_blank" rel="noopener">카카오톡 오픈채팅</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><p>만든 곳: 영상떡상레이더 (대표 국중혁, 사업자등록번호 348-26-02083)<br>© 2026 영상떡상레이더. 게임 화면과 그림은 「꼬마 검객 키우기」에서 가져왔습니다.</p></div></footer>
+<footer><div class="wrap"><a href="{OPENTALK}" target="_blank" rel="noopener">카카오톡 오픈채팅</a><a href="/contact/">문의하기</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/odds/">뽑기 확률</a><p>만든 곳: 영상떡상레이더 (대표 국중혁, 사업자등록번호 348-26-02083)<br>© 2026 영상떡상레이더. 게임 화면과 그림은 「꼬마 검객 키우기」에서 가져왔습니다.</p></div></footer>
 <script src="/game.js?v=1228c" defer></script>{extra}<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.update()}})}}).catch(function(){{}})</script>{beacon}</body></html>'''
     d = OUT + path if path.endswith('/') else None
     f = os.path.join(d, 'index.html') if d else OUT + path
@@ -241,6 +241,13 @@ FAQ = [('어디서 받나요?','구글 플레이에 나와 있습니다. 이 사
 ('몇 살부터 할 수 있나요?','만 13세 이상을 대상으로 만들었습니다. 귀여운 캐릭터가 요괴를 칼과 활로 물리치는 정도이고 피는 나오지 않습니다.'),
 ('AI로 만든 게임인가요?','네. 코드와 그림, 소리를 모두 AI로 만들었고 방향과 선택은 사람이 했습니다. 자세한 과정은 제작 일지에 있습니다.'),
 ('예전 AI만렙 사이트는 어디로 갔나요?','이 주소는 2026년 12월 23일부터 「꼬마 검객 키우기」 공식 사이트로 바뀌었습니다. 예전에 로그인했던 계정을 지우고 싶다면 계정 삭제 페이지(aimanleb.com/account-delete/)를 이용해 주세요.')]
+# 확률 정보(12-29): 게임 안 「확률 정보」「확률 보기」 창과 똑같은 값만 쓴다. 게임 값이 바뀌면 여기도 바꾼다(출처: index.html RATE()·뽑기 표, card.js B·R·Q)
+def tb(h, rows): return '<div class="tb"><table><tr>' + ''.join(f'<th>{x}</th>' for x in h) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in rows) + '</table></div>'
+page('/odds/', '뽑기 확률 정보 | 꼬마 검객 키우기', '꼬마 검객 키우기의 모든 뽑기 확률입니다. 동료 뽑기, 장비 뽑기, 레전드리 뽑기, 복주머니 확률을 게임 안과 똑같이 적었습니다.', """<section class="sec"><div class="wrap doc"><h1>뽑기 확률 정보</h1><p>게임 안 「확률 정보」와 같은 내용입니다. 2026년 12월 29일 기준이며, 바뀌면 이 페이지도 함께 고칩니다.</p>
+<h2>레전드리 장비 뽑기 · 레전드리 무기 뽑기 (유료)</h2>""" + tb(['나오는 것','확률'], [['레전드리 1개','3%'],['부위 5가지 가운데 하나','각 0.6%'],['그 안에서 전사형 · 궁수형 · 마법형 가운데 하나','품목마다 0.2%'],['장비 없음','97%'],['신화 파편 1개 (위 결과와 상관없이 매번)','100%']]) + """<p>장비 뽑기는 머리 · 갑옷 · 하의 · 신발 · 각반이, 무기 뽑기는 주무기 · 보조무기 · 장갑 · 반지 · 목걸이가 나옵니다. 파편을 모으는 동안 30번째, 50번째, 70번째 뽑기에는 레전드리 1개를 확정으로 더 드립니다. 파편 100개를 모으면 원하는 종류와 부위의 신화 1개로 바꿀 수 있습니다. 장비 파편과 무기 파편은 따로 모이고 없어지지 않습니다. 10번 뽑기는 1번 뽑기를 10번 하는 것과 확률이 같습니다.</p>
+<h2>영웅 이상 장비 뽑기 · 무기 뽑기 (곡옥)</h2>""" + tb(['등급','확률'], [['영웅','90%'],['유니크','8%'],['레전드리','2%'],['신화','0% (나오지 않음)']]) + """<p>등급, 부위(5가지, 각 20%), 종류(전사형 · 궁수형 · 마법형, 각 33.3%) 순서로 따로 정해집니다. 여러 번 뽑기는 값만 싸지고 확률은 같습니다.</p>
+<h2>동료 뽑기 (곡옥)</h2><h3>영웅 · 유니크 뽑기</h3>""" + tb(['등급','나올 확률','동료 하나마다','카드 1장이 통째로','조각으로'], [['영웅 (6명)','85%','14.167%','0.850%','84.150%'],['유니크 (10명)','15%','1.500%','0.045%','14.955%']]) + '<h3>레전드리 · 신화 뽑기</h3>' + tb(['등급','나올 확률','동료 하나마다','카드 1장이 통째로','조각으로'], [['레전드리 (8명)','92%','11.500%','0.276%','91.724%'],['신화 (5명)','8%','1.600%','0.008%','7.992%']]) + '<h3>조각이 나올 때 개수</h3>' + tb(['1개','2개','3개','5개','10개'], [['40%','28%','18%','10%','4%']]) + """<p>카드 1장을 만드는 데 드는 조각은 영웅 10개, 유니크 20개, 레전드리 30개, 신화 40개입니다. 레전드리 · 신화 뽑기는 신화 카드가 통째로 나오지 않은 채 100번째가 되면 신화 카드 1장이 반드시 나옵니다. 위 표는 이 확정을 빼고 계산한 확률입니다.</p>
+<h2>그 밖의 무작위 보상 (무료 · 광고)</h2>""" + tb(['나오는 것','확률'], [['곡옥 상자: 30~150개, 10개 단위 13가지','각 7.7%'],['복주머니 장비: 희귀','70%'],['복주머니 장비: 영웅','25%'],['복주머니 장비: 유니크','5%']]) + """<p>확률이 궁금하거나 이상한 점이 있으면 <a href="/contact/">문의하기</a>로 알려 주세요.</p></div></section>""")
 page('/faq/', '자주 묻는 질문: 출시, 아이폰, 결제, 기록 옮기기 | 꼬마 검객 키우기', '꼬마 검객 키우기 출시 시기, 아이폰 지원, 광고와 결제, 휴대폰을 바꿀 때 기록 옮기는 법.',
 '<section class="sec"><div class="wrap"><h1>자주 묻는 질문</h1>' + ''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(FAQ)) + '<p style="margin-top:26px">여기에 없는 것은 <a href="/contact/">문의하기</a>로 보내 주세요.</p></div></section>')
 

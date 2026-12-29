@@ -78,3 +78,5 @@ footer{background:#070920;color:var(--mut);font-size:15px;border-top:3px solid v
 .tale figure>img{width:100%;aspect-ratio:16/9;object-fit:cover}.np{width:100%;max-width:640px;border:3px solid var(--gd);border-radius:12px;margin-top:8px}
 @media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:12px}.strip img{width:118px;height:118px}}
 .inapp a.btn[href="/one/"]{display:none!important}
+
+.tb{overflow-x:auto;margin:12px 0 18px}.tb table{border-collapse:collapse;width:100%;min-width:320px}.tb th,.tb td{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 25%,transparent);padding:9px 12px;text-align:left}.tb th{font-weight:700}
