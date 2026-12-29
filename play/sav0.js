@@ -38,7 +38,7 @@ window.pdSay = (t, ms) => { if (window.__ld && window.__ld.on) { window.__ld.q.p
   const lvl = t => { const s = ok(t); return s ? +s.idle.lv || 1 : 0; }; S.seal = () => { top = Math.max(top, lvl(L.getItem(MAIN)));
     P.removeItem = function (k) { if (this === L && !S.free && KEEP(String(k))) { S.blocked0 = (S.blocked0 || 0) + 1; return; } return rem0.apply(this, arguments); };
     P.clear = function () { if (this === L && !S.free) { S.blocked0 = (S.blocked0 || 0) + 1; return; } return clr0.apply(this, arguments); };
-    P.setItem = function (k, v) { if (this !== L || k !== MAIN) return set0.apply(this, arguments); if (!S.free) { const n = lvl(String(v)); if (!n && !top) return; /* 처음 켠 사람: 아직 지킬 기록이 없다. 다시 켜지 않고 다음 저장을 기다린다(12-27: 새 사람이 첫 화면에서 저절로 한 번 다시 켜지던 것) */ if (!n || (top >= 5 && n < top * .7)) { S.blocked++; return; } top = Math.max(top, n); } else top = lvl(String(v));
+    P.setItem = function (k, v) { if (this !== L || k !== MAIN) return set0.apply(this, arguments); if (!S.free) { const n = lvl(String(v)); if (!n && !top) return; /* 처음 켠 사람: 아직 지킬 기록이 없다. 다시 켜지 않고 다음 저장을 기다린다(12-27: 새 사람이 첫 화면에서 저절로 한 번 다시 켜지던 것) */ if (!n || S.blocked /* 12-29: 이상한 기록을 한 번 막았으면 다시 켜질 때까지는 아무것도 덮어쓰지 않는다(그사이 레벨만 올라가 통과되던 틈) */ || (top >= 5 && n < top * .7)) { S.blocked++; return; } top = Math.max(top, n); } else top = lvl(String(v));
       try { return set0.call(this, k, v); } catch (e) { S.full = (S.full || 0) + 1; for (const x of ['bgy_sv2_bak2', 'bgy_sv2_bak', BK]) { try { rem0.call(this, x); return set0.call(this, k, v); } catch (e2) {} } throw e; } }; };
   const raw = L.getItem(MAIN); let b = null; try { b = good(JSON.parse(L.getItem(BK) || 'null')); } catch (e) {}
   if (!ok(raw)) {
