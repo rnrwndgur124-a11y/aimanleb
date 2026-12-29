@@ -17562,7 +17562,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
       else if (/^gem\d$/.test(p)) { const k = +p.slice(3), q = GEMQ[k] || 0, first = !b['gem' + k]; b['gem' + k] = 1; SV.gem = (SV.gem || 0) + q * (first ? 2 : 1); msg = '곡옥 ' + (q * (first ? 2 : 1)).toLocaleString() + (first ? ' (첫 구매 2배)' : ''); }
       else if (p === 'pass30') { msg = MV.passAdd ? MV.passAdd() : ''; }       else if (/^lg[gw](1|10)$/.test(p)) { msg = MV.lgPull ? MV.lgPull(p[2] === 'w' ? 'wpn' : 'gear', +p.slice(3)) : ''; }
       else if (p === 'first1100') { if (b.first1100 && restore) return ''; if (b.first1100) return ''; b.first1100 = 1; if (!restore && MV.firstGive) msg = MV.firstGive(); }
-      else if (p === 'skin_gumim' || p === 'skin_gumif') { const k = p === 'skin_gumim' ? 'gumiM' : 'gumiF'; SV.skins9 = SV.skins9 || {}; if (SV.skins9[k]) return ''; if (MV.skinBuy) MV.skinBuy(k); else SV.skins9[k] = 1; msg = ''; }
+      else if (p === 'skin_gumim' || p === 'skin_gumif') { const k = p === 'skin_gumim' ? 'gumiM' : 'gumiF'; SV.skins9 = SV.skins9 || {}; if (SV.skins9[k]) return ''; if (MV.skinBuy && !restore) MV.skinBuy(k); else SV.skins9[k] = 1; /* 12-29 15:35 다시 깔 때 스킨만 되살리고 덤 곡옥은 또 안 준다 */ msg = ''; }
       return msg; };
     MV.payOn = () => !!(window.AndroidPay && window.AndroidPay.buy);
     MV.payBuy = (key) => { const p = PID[key] || key; if (!MV.payOn()) { try { toast('결제는 앱에서 할 수 있어요', 2000); } catch (e) {} return; } if (!CONS(p) && p !== 'pkauto' && p.indexOf('skin_') !== 0 ? B()[key] : (p === 'pkauto' && B().pkAuto)) { try { toast('이미 가지고 있어요'); } catch (e) {} return; }
