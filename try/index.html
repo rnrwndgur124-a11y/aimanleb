@@ -18217,7 +18217,9 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
   MV.TWN = TWN; MV.RDB = RDB;
   const TW = () => (SV.tw = SV.tw || { f: 0 }), RD = () => { const d = new Date().toDateString(); if (!SV.rd || SV.rd.d !== d) SV.rd = { d, n: 0, best: (SV.rd && SV.rd.best) || {} }; return SV.rd; };
   /* 12-27 10:46 회장님 "풀강 기준이 맥스 · 그 전에 잡을 보스들도 투력 만들고 · 한계의 탑도 하드모드 넣어서 투력 올려놔": 일반 50층이 258만에서 끝나는데 국이연 맥스(신화 50강 + 빨간 별 10, 레벨 50)는 4억 2,888만 → 하드 1층 300만 ~ 50층 4억 2천만. MV._twH 가 1이면 하드 */
-  const twRec = n => MV._twH ? (v => { const k = Math.pow(10, Math.floor(Math.log10(v)) - 2); return Math.round(v / k) * k; })(3e6 * Math.pow(140, (n - 1) / 49)) : n < 25 && MV.MSW !== 0 ? Math.round(400 * Math.pow((MV.twBase || 10000) * Math.pow(MV.twGr || 1.12, 24) / 400, (n - 1) / 24)) /* 12-30 21:45 막 시작한 사람도 첫날 몇 층은 오르게: 1층 400에서 시작해 25층에서 원래 값과 만난다 */: Math.round((MV.twBase || 10000) * Math.pow(MV.twGr || 1.12, n - 1)), twRew = n => { const b = (MV._twH ? 30 : 20) + n; /* 12-23 11:11 곡옥 공급 과잉: 20+4×층 → 20+층. 50층 누적 7,500 → 2,775 */ return { gem: n % 10 === 0 ? b * 3 : b, gold: twRec(n) * 3 }; };
+  /* 12-30 22:26 회장님 "26레벨에 전투력 110만인대 50층 다깻네": 장비 열한 칸의 힘이 검 하나로 모이면서 예전 표는 하루 만에 끝났다 → 새 사람 전투력을 강마다 재서(1강 1,500 · 10강 4,700 · 20강 9만 9천 · 30강 92만 · 40강 514만 · 50강 3,085만) 1~100층을 다시 맞췄다: 10강 10층쯤 · 20강 29층쯤 · 30강 48층쯤 · 40강 70층쯤 · 50강에 날까지 세워야 100층. 하드 = 51~100층 */
+  const TWP = [[1, 900], [5, 2300], [10, 5200], [20, 3e4], [30, 1.2e5], [40, 4.2e5], [50, 1.15e6], [60, 2.6e6], [70, 5.6e6], [80, 1.2e7], [90, 2.7e7], [100, 6.2e7]], twR1 = N => { let v = TWP[0][1]; for (let q = 1; q < TWP.length; q++) { const A = TWP[q - 1], B = TWP[q]; if (N >= A[0] && N <= B[0]) { v = Math.exp(Math.log(A[1]) + (Math.log(B[1]) - Math.log(A[1])) * (N - A[0]) / (B[0] - A[0])); break; } } const k = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 2)); return Math.round(v / k) * k; };
+  const twRec = n => MV.MSW !== 0 ? twR1(Math.max(1, Math.min(100, n + (MV._twH ? 50 : 0)))) : MV._twH ? (v => { const k = Math.pow(10, Math.floor(Math.log10(v)) - 2); return Math.round(v / k) * k; })(3e6 * Math.pow(140, (n - 1) / 49)) : Math.round((MV.twBase || 10000) * Math.pow(MV.twGr || 1.12, n - 1)), twRew = n => { const b = (MV._twH ? 30 : 20) + n; /* 12-23 11:11 곡옥 공급 과잉: 20+4×층 → 20+층. 50층 누적 7,500 → 2,775 */ return { gem: n % 10 === 0 ? b * 3 : b, gold: twRec(n) * 3 }; };
   MV.twRec = twRec; MV.twRew = twRew;
   const CP = () => { try { return MV.cpNow ? MV.cpNow() : (+(String((document.querySelector('#idleHud .icp em') || {}).textContent || '0').replace(/[^0-9]/g, '')) || 1000); } catch (e) { return 1000; } };
   /* 싸움 판 */
@@ -20033,7 +20035,7 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
   MV.twWeekBuf = weekBuf;
   const TW = () => { const T = MV._twH ? (SV.twh = SV.twh || { f: 0 }) : (SV.tw = SV.tw || { f: 0 }), w = WEEK(); if (T.wk !== w) { T.wk = w; T.wkF = T.f || 0; T.wkC = 0; } return T; };
   const wkRew = T => { let g = 0, y = 0; for (let n = 1; n <= (T.wkF || 0); n++) { const r = MV.twRew(n); g += r.gem; y += r.gold; } return { gem: Math.floor(g * (MV.twWkGem == null ? .1 : MV.twWkGem)), gold: y }; };
-  let twSel = 0, twAuto = 0, twHelp = 0, twHd = null; /* 하드 모드: 일반 50층을 다 깨면 열린다. 층수는 SV.twh 에 따로 */
+  let twSel = 0, twAuto = MV.MSW !== 0 ? 1 : 0 /* 12-30 22:23 회장님 "탑에서만 가야지": 이기면 바로 다음 층 */, twHelp = 0, twHd = null; /* 하드 모드: 일반 50층을 다 깨면 열린다. 층수는 SV.twh 에 따로 */
   const hdOpen = () => !!(MV.HDALL || (SV.tw && SV.tw.f >= 50)), hdSet = h => { twHd = MV._twH = h ? 1 : 0; };
   const gearLv = v => v < 1.5e6 ? '' : '<br>이 보스에 맞는 장비 · ' + (v <= 7e6 ? '유니크 강화' : v <= 1.06e7 ? '유니크 풀강' : v <= 4.1e7 ? '레전드리 강화' : v <= 6.3e7 ? '레전드리 풀강' : v <= 2.79e8 ? '신화 강화' : '신화 풀강');
   const twDraw = W => { const T = TW(), next = Math.min(50, (T.f || 0) + 1), done = (T.f || 0) >= 50, cp = CP(); if (!twSel || twSel > Math.min(50, next + 0)) twSel = done ? 50 : next; const n = twSel, rec = MV.twRec(n), r = MV.twRew(n), sc = (MV.TWS || {})[n] || {}, el = sc.el || 'none', cleared = n <= (T.f || 0), sg = sigs(sc), wk = wkRew(T), bf = weekBuf();
@@ -20072,10 +20074,13 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
   const twEnd = (c, w) => { MV._twH = c.hd; document.body.classList.remove('pdtwH'); ultStop(); if (MV._dk2 === c) MV._dk2 = null; gBack(c); critOn(c, 0); const n = c.n, T = TW(); let rw = null, first = 0;
     if (w) { if ((T.f || 0) < n) { first = 1; T.f = n; rw = MV.twRew(n); SV.gem = (SV.gem || 0) + rw.gem; SV.gold = (SV.gold || 0) + rw.gold; } sv(); snd('chest'); } else snd('hurt');
     const canNext = w && n < 50, auto = canNext && twAuto && !MV._down;
+    /* 12-30 22:23 회장님 "탑에서만 가야지 · 왜 홈화면 갔다가 왔다갔다하고": 이기면 그 자리에서 바로 다음 층이 시작된다(사이에 사냥터가 보이지 않는다). 지거나 멈추면 탑 창 위에 결과가 뜬다 */
+    if (MV.MSW !== 0 && w && twAuto && !MV._down && (n < 50 || !c.hd)) { if (rw) say(n + '층 정복! 곡옥 +' + rw.gem + ' · 엽전 +' + fm(rw.gold), 1500); if (n < 50) twSel = n + 1; else { hdSet(1); twSel = 1; } if (twGo(twSel)) return; }
+    if (MV.MSW !== 0) { twSel = Math.min(50, (TW().f || 0) + 1); try { twOpen(); } catch (e) {} }
     band({ sm: '한계의 탑 ' + (c.hd ? '하드 ' : '') + n + '층', ti: w ? MV.TWN[n - 1] + ' 정복!' : MV.TWN[n - 1] + '에게 졌어요', tm: w ? '걸린 시간 ' + mmss(c.el) : '', gr: w ? '' : '실패', fail: !w,
       rw: rw ? '<span>' + gemI() + '곡옥 +' + rw.gem + '</span><span>' + goldI() + '엽전 +' + fm(rw.gold) + '</span>' : '', nt: w ? (first ? (!c.hd && n === 50 ? '<b>하드 모드가 열렸어요!</b>' : '') : '이미 깬 층이라 보상은 없어요') : '더 강해져서 다시 도전해요 · 사냥터는 그대로예요',
-      bts: (w ? (canNext ? '<i class="go" data-b="next">' + (n + 1) + '층 도전</i>' : '') : '<i class="go" data-b="re">다시 도전</i>') + '<i data-b="list">탑 목록</i><i data-b="out">나가기</i>', auto: auto ? 1.5 : 0, autoTx: (n + 1) + '층으로 올라가요',
-      on: b => { if (b === 'next') { twSel = n + 1; if (!twGo(n + 1)) twOpen(); } else if (b === 're') { if (!twGo(n)) twOpen(); } else if (b === 'list') { twSel = Math.min(50, (TW().f || 0) + 1); twOpen(); } } }); };
+      bts: (w ? (canNext ? '<i class="go" data-b="next">' + (n + 1) + '층 도전</i>' : '') : '<i class="go" data-b="re">다시 도전</i>') + (MV.MSW !== 0 ? (w ? '' : '<i data-b="whet">검 벼리기</i>') + '<i data-b="list">탑 보기</i><i data-b="home">나가기</i>' : '<i data-b="list">탑 목록</i><i data-b="out">나가기</i>'), auto: auto && MV.MSW === 0 ? 1.5 : 0, autoTx: (n + 1) + '층으로 올라가요',
+      on: b => { if (b === 'home') { rm('pdDkT'); } else if (b === 'whet') { rm('pdDkT'); window.__msw && window.__msw.show('wht'); } else if (b === 'next') { twSel = n + 1; if (!twGo(n + 1)) twOpen(); } else if (b === 're') { if (!twGo(n)) twOpen(); } else if (b === 'list') { twSel = Math.min(50, (TW().f || 0) + 1); twOpen(); } } }); };
 
   /* ── 레이드(보스 토벌) ── */
   const R45 = [[1e6, 3e6, 1e7, 2.2e7, 5e7, 1.2e8, 2.8e8], [2.5e6, 7.5e6, 1.8e7, 4e7, 9e7, 2e8, 3.5e8], [6e6, 1.8e7, 3.5e7, 6.2e7, 1.5e8, 2.75e8, 4.2e8]], GMUL = [1, 2, 4, 5, 6, 6, 6, 6, 6, 6], RSMAX = 9; /* 12-27 6~10단계: 유니크 풀강 → 레전드리 풀강(삼두 해태왕 7단계) → 신화 풀강(10단계 4억 2천만)까지 잡을 보스를 채움 */
@@ -22007,7 +22012,7 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
 <script src="boss.js"></script><script src="hero.js"></script><script src="vit.js"></script><script src="tip.js"></script>
 <script src="card.js"></script>
 <script src="away.js"></script>
-<script src="dare.js"></script><script src="quit.js"></script><script src="night.js"></script><script src="calm.js"></script><script src="tune.js"></script><script src="trim.js"></script><script src="sav.js"></script><script src="fame.js"></script><script src="juice.js"></script><script src="skfx.js"></script><script src="nw.js"></script><script src="hp.js"></script><script src="/try/mysw.js?v=1798636789"></script><script src="/try/onesw.js?v=1798636789"></script><script src="/try/myth.js?v=1798636789"></script><script src="dbl.js"></script><script src="adrule.js"></script><script src="shopmin.js"></script><script src="bst.js"></script><script src="/try/hit.js?v=1798636789"></script><script src="bgx.js"></script><script src="dot.js"></script><script src="gen12.js"></script><script src="gkit.js"></script><script src="gen14.js"></script><script src="gen18.js"></script><script src="gen19.js"></script><script src="gen20.js"></script><script src="gen21.js"></script><script src="gen22.js"></script>
+<script src="dare.js"></script><script src="quit.js"></script><script src="night.js"></script><script src="calm.js"></script><script src="tune.js"></script><script src="trim.js"></script><script src="sav.js"></script><script src="fame.js"></script><script src="juice.js"></script><script src="skfx.js"></script><script src="nw.js"></script><script src="hp.js"></script><script src="/try/mysw.js?v=1798637467"></script><script src="/try/onesw.js?v=1798637467"></script><script src="/try/myth.js?v=1798637467"></script><script src="dbl.js"></script><script src="adrule.js"></script><script src="shopmin.js"></script><script src="bst.js"></script><script src="/try/hit.js?v=1798637467"></script><script src="bgx.js"></script><script src="dot.js"></script><script src="gen12.js"></script><script src="gkit.js"></script><script src="gen14.js"></script><script src="gen18.js"></script><script src="gen19.js"></script><script src="gen20.js"></script><script src="gen21.js"></script><script src="gen22.js"></script>
 <script>
 /* 12-27 가방 한도 정리(invCap) 안전판. 예전 것은 가방이 160개를 넘으면 말없이 낮은 등급부터 엽전으로 바꿨고, 동료가 낀 장비·잠근 장비·강화한 장비도 가리지 않았다.
    → 그 셋은 건드리지 않고, 분해한 것으로 쳐서 곡옥을 주고(가방 분해와 같은 값), 몇 개를 바꿨는지 알려 준다. 150개까지 줄이는 것은 그대로. */
@@ -22176,9 +22181,9 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
     A.nrm = one(sc, n, sc.ph[pi].rot, A.iv0 * iq) * k / (A.enr ? 1.25 : 1);
     if (pi > 0) { let r = 0; const nm = sc.ph[pi].nm || '', L = sc.ph.length, two = /마당/.test(nm), lab = two ? nm.split(' · ')[0] : (L === 2 ? '분노' : pi === L - 1 ? '마지막 마당' : ['', '둘째 마당', '셋째 마당', '넷째 마당'][pi] || ''), nar = two ? (nm.split(' · ')[1] || nm) : nm;
       /* 말하는 보스는 제 목소리로 한마디 하고(boss.js), 화면 가운데에 보스 얼굴과 함께 뜬다. 그게 꺼져 있으면 위쪽 알림 칸에 글만 */
-      try { if (MV.bossPhase) r = MV.bossPhase(pi, nar, lab) || 0; } catch (x) {}
+      try { if (MV.BPSHOW === 1 /* 12-30 22:28 회장님 "적스킬 중간에 뜨는대 굳이안떠도돼" */ && MV.bossPhase) r = MV.bossPhase(pi, nar, lab) || 0; } catch (x) {}
       if (!(r & 2)) { try { MV.bsfx && MV.bsfx('roar', .9); } catch (x) {} }
-      if (!(r & 1)) { try { if (window.pdSay) window.pdSay((lab ? lab + ' · ' : '') + nar, 2600); } catch (x) {} }
+      if (!(r & 1) && MV.BPSHOW === 1) { try { if (window.pdSay) window.pdSay((lab ? lab + ' · ' : '') + nar, 2600); } catch (x) {} }
       try { shake(.35); } catch (x) {} } };
   const own = (A) => A && A.phOwn && A.scr && A.scr.own && MV.TWPH !== 0;
   const nx = MV.twNext; MV.twNext = function (A, G, e) {
