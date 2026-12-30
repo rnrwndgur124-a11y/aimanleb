@@ -1,0 +1,119 @@
+/* 명예의 전당 서버 순위 — 2026-12-26 23:27 회장님 "그리고서버랭킹순위반영해 바로" · 23:48 "통합으로해"(스토어 구분 없이 한 순위표)
+   · 올리기: kg/r/<내 번호> = { n 이름, p 전투력, l 레벨, c 도전 단계, f 얼굴 열쇠, s 스토어, t 서버 시각 } · 장비: kg/g/<내 번호> = { g: 글, t }
+   · 내 번호 = 파이어베이스 익명 로그인 번호(가입 화면 없이 기기마다 하나). 서버 규칙이 "자기 번호 줄만 고칠 수 있다"를 확인한다 → 남의 줄을 덮어쓸 수 없다.
+   · 서버에서 받은 기록만 보여 준다(지어낸 순위 없음). 못 받으면 예전처럼 "집계 전" 그대로 둔다.
+   · 서버는 낮아지는 기록을 받지 않는다(최고 기록) → 내 최고 기록을 폰에도 적어 두고(pd_rkb) 그 값으로 올린다.
+   · 서버에서 온 글(이름·장비 이름)은 꺾쇠·따옴표를 지우고 길이를 자른 뒤에만 화면에 넣는다.
+   · 무료 서버 한도를 아끼려고: 순위는 위에서 100명만 받는다. 뒤에서 받는 것은 30분에 한 번, 하루 횟수 제한(pd_rkq).
+   · 스토어: 원스토어(웹 주소 host)는 그대로 켜지고, 구글·토스 빌드는 window.__fameCF = { any: 1, s: 'g' | 't' } 를 넣으면 같은 순위표에 올라간다. */
+(() => { try {
+  const W = window, D = document; if (W.__fame) return; W.__fame = 1;
+  const CF = Object.assign({ on: 1, url: 'https://tuzaworld-f5ebf-default-rtdb.asia-southeast1.firebasedatabase.app/kg/', ak: 'AIzaSyCMKWVGmU4JDZ55aJ0ZAQmSihq6ZtZG9Gw', host: 'rnrwndgur124-a11y.github.io', any: 0, s: '', top: 100, gap: 240000 }, W.__fameCF || {});
+  const live = () => !!(CF.on && (CF.test || ((CF.any || location.hostname === CF.host) && !navigator.webdriver)));
+  const store = () => /^[a-z]{1,2}$/.test(CF.s || '') ? CF.s : (location.hostname === CF.host ? 'o' : '');
+  const L = W.localStorage, jp = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+  const lget = k => { try { return jp(L.getItem(k)); } catch (e) { return null; } }, lset = (k, v) => { try { L.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const sv = () => { try { return SV || {}; } catch (e) { return {}; } }, mv = () => { try { return MV; } catch (e) { return null; } };
+  const KEY = ['p', 'c', 'w', 'b', 'y'] /* 12-29 레벨 순 뺌(레벨은 올리기만 한다) · 한계의 탑 w · 레이드 b · 백귀야행 y 추가 */, EX = ['w', 'b', 'y'], EXM = { w: 100, b: 30999, y: 50 },
+    /* 레이드 점수 b = 보스·단계 차례(권장 전투력이 낮은 것부터 1~30) × 1000 + (999 - 걸린 시간×10). 높은 것을 깬 사람이 위, 같으면 빨리 깬 사람이 위. 서버에 이미 올라간 값이라 이 차례(RO)는 바꾸지 않는다. '보스_단계' */
+    RO = ['0_0', '1_0', '0_1', '2_0', '1_1', '0_2', '2_1', '1_2', '0_3', '2_2', '1_3', '0_4', '2_3', '1_4', '0_5', '1_5', '2_4', '0_6', '2_5', '1_6', '0_7', '2_6', '1_7', '0_8', '2_7', '1_8', '2_8', '0_9', '1_9', '2_9'],
+    rdBest = () => { let b = 0; const B = sv().rdb; if (B && typeof B === 'object') for (const k in B) { const i = RO.indexOf(k), t = B[k] && +B[k].t; if (i < 0 || !(t > 0) || t > 60) continue; b = Math.max(b, (i + 1) * 1000 + Math.max(0, 999 - Math.round(t * 10))); } return b; },
+    rdTx = v => { const i = Math.floor(v / 1000), k = RO[i - 1]; if (!k) return '-'; const m = mv(), nm = ((m && m.RDB && m.RDB[+k[0]]) || {}).n || '보스'; return nm + ' ' + (+k[2] + 1) + '단계 · ' + ((999 - v % 1000) / 10).toFixed(1) + '초'; },
+    VAL = { p: x => x.p.toLocaleString(), c: x => x.c + '단계', w: x => x.w > 50 ? '하드 ' + (x.w - 50) + '층' : x.w + '층', b: x => rdTx(x.b), y: x => x.y + '단계' }, SLOT = ['weapon', 'sub', 'helm', 'armor', 'legs', 'shoes', 'hand', 'ring', 'neck', 'shin'], UID = /^[A-Za-z0-9]{20,40}$/;
+  /* 12-30 23:39 회장님 "닉네임 욕 , 음란물도못하게해": 예전에 그런 이름으로 올라온 기록은 이름을 가린다 */ const okN = t => { try { return window.__nick && window.__nick.bad(t) ? '이름 없는 검객' : t; } catch (e) { return t; } }; const clean = (t, n) => String(t == null ? '' : t).replace(/[&<>"'`\\]/g, '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const num = (v, max) => { v = Math.floor(+v); return v > 0 && isFinite(v) ? Math.min(v, max) : 0; };
+
+  /* 익명 로그인: 가입 화면이 없다. 받은 번호는 폰(pd_rka)과 저장(pdr)에 적어 두어 다음에도 같은 줄에 올린다 */
+  let AU = null, auP = null, auBad = 0;
+  const auLoad = () => { let a = lget('pd_rka'); if (!a || typeof a.r !== 'string') { a = null; try { const s = sv().pdr; if (s && typeof s.r === 'string') a = { u: s.u, r: s.r }; } catch (e) {} } return a && UID.test(a.u || '') ? a : null; };
+  const auSave = a => { lset('pd_rka', a); try { const s = sv(); if (s && typeof s === 'object') s.pdr = { u: a.u, r: a.r }; } catch (e) {} };
+  const idp = async (url, body, form) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 9000); try { const r = await fetch(url + '?key=' + CF.ak, { method: 'POST', headers: { 'content-type': form ? 'application/x-www-form-urlencoded' : 'application/json' }, body: form ? body : JSON.stringify(body), signal: c.signal, cache: 'no-store' }); const j = await r.json().catch(() => null); if (!r.ok) { const e = new Error('로그인 ' + r.status); e.st = r.status; throw e; } return j; } finally { clearTimeout(tm); } };
+  const auth = () => { if (AU && AU.t && AU.x > Date.now() + 120000) return Promise.resolve(AU); if (auP) return auP; if (auBad > 2 || !CF.ak) return Promise.reject(new Error('로그인 못 함'));
+    auP = (async () => { try { const a = AU || auLoad(); if (a && a.t && a.x > Date.now() + 120000) return (AU = a);
+        if (a && a.r) { try { const j = await idp('https://securetoken.googleapis.com/v1/token', 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.r), 1); if (!j || !j.id_token || !UID.test(j.user_id || '')) throw new Error('답이 이상함'); AU = { u: j.user_id, t: j.id_token, r: j.refresh_token || a.r, x: Date.now() + (+j.expires_in || 3600) * 1000 }; auSave(AU); return AU; } catch (e) { if (e.st !== 400) throw e; /* 400 = 그 번호가 서버에서 없어짐 → 아래에서 새로 받는다 */ } }
+        const j = await idp('https://identitytoolkit.googleapis.com/v1/accounts:signUp', { returnSecureToken: true }); if (!j || !j.idToken || !UID.test(j.localId || '')) throw new Error('답이 이상함');
+        AU = { u: j.localId, t: j.idToken, r: j.refreshToken, x: Date.now() + (+j.expiresIn || 3600) * 1000 }; auSave(AU); return AU; } catch (e) { auBad++; throw e; } finally { auP = null; } })(); return auP; };
+  let PUB = ''; try { const a = auLoad(); if (a) PUB = a.u; } catch (e) {}
+  const pub = async () => { PUB = (await auth()).u; return PUB; };
+
+  const nick = () => { let has = 0; try { has = L.getItem('pd_nick'); } catch (e) {} return clean(has ? (sv().nick || '국이연') : '이름 없는 검객', 12) || '이름 없는 검객'; };
+  const faceKey = () => { try { const m = mv(), g = W.GLB || {}, v = m && m.faceNow && m.faceNow(); if (!v) return ''; for (const k of ['op_f_hero', 'op_f_heroF'].concat((m.SKN || []).map(x => x.face))) if (k && /^[A-Za-z0-9_]{1,24}$/.test(k) && g[k] === v) return k; } catch (e) {} return ''; };
+  /* 지금 내 기록. 전투력은 화면 왼쪽 위 숫자(쉼표만 있는 숫자일 때만), 폰에 적어 둔 최고 기록과 견주어 큰 쪽 */
+  const mine = () => { const I = sv().idle || {}, e = D.querySelector('#idleHud .icp em'), t = e ? e.textContent.trim() : '', p = /^[\d,]+$/.test(t) ? +t.replace(/,/g, '') : 0, B = lget('pd_rkb') || {};
+    const r = { n: nick(), p: Math.max(num(p, 1e12), num(B.p, 1e12)), l: Math.max(num(I.lv || 1, 99999), num(B.l, 99999)), c: Math.max(num(Math.max(0, (I.chal || 1) - 1, I.brk || 0), 99999), num(B.c, 99999)), f: faceKey() };
+    { const S = sv(), t = num((S.tw || {}).f, 50), h = num((S.twh || {}).f, 50); r.w = Math.max(t >= 50 ? 50 + h : t, num(B.w, 100)); r.b = Math.max(rdBest(), num(B.b, 30999)); r.y = Math.max(num(S.bgClr, 50), num(B.y, 50)); }
+    if (r.p !== B.p || r.l !== B.l || r.c !== B.c || EX.some(k => r[k] !== (B[k] || 0))) lset('pd_rkb', { p: r.p, l: r.l, c: r.c, w: r.w, b: r.b, y: r.y }); return r; };
+
+  const call = async (m, path, body) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 9000); try { const r = await fetch(CF.url + path, { method: m, body: body === undefined ? undefined : JSON.stringify(body), signal: c.signal, cache: 'no-store' }); if (!r.ok) { const e = new Error('서버 ' + r.status); e.st = r.status; throw e; } return m === 'GET' ? await r.json() : true; } finally { clearTimeout(tm); } };
+  /* 하루에 순위를 받는 횟수 제한(무료 서버 한도 보호): 전부 240번, 그중 뒤에서 받는 것 24번 */
+  const spend = bgUse => { const d = new Date().toISOString().slice(0, 10); let q = lget('pd_rkq'); if (!q || q.d !== d) q = { d, n: 0, b: 0 }; if (q.n >= 240 || (bgUse && q.b >= 24)) return false; q.n++; if (bgUse) q.b++; lset('pd_rkq', q); return true; };
+
+  /* 받기: 탭마다 위에서 CF.top 명 */
+  const CA = {}; let denied = 0, opened = (lget('pd_rkh') || {}).ok ? 1 : 0;
+  const pull = async (tab, bgUse) => { const f = KEY[tab] || 'p', c = CA[f]; if (c && Date.now() - c.at < 30000) return c.list; if (!spend(bgUse)) { if (c) return c.list; throw new Error('오늘 받을 횟수를 다 씀'); }
+    const o = await call('GET', 'r.json?orderBy=%22' + f + '%22&limitToLast=' + CF.top), list = []; let raw = 0; opened = 1; denied = 0;
+    if (o && typeof o === 'object') for (const k in o) { raw++; const r = o[k]; if (!r || typeof r !== 'object' || !UID.test(k)) continue; const p = num(r.p, 1e12); if (!p || (f !== 'p' && f !== 'c' && !(num(r[f], EXM[f]) > 0))) continue; list.push({ k, w: num(r.w, 100), b: num(r.b, 30999), y: num(r.y, 50), n: clean(r.n, 12) || '이름 없는 검객', p, l: num(r.l, 99999) || 1, c: num(r.c, 99999), f: /^[A-Za-z0-9_]{1,24}$/.test(r.f || '') ? r.f : '', t: +r.t || 0 }); }
+    list.sort((a, b) => (b[f] - a[f]) || (a.t - b.t)); CA[f] = { at: Date.now(), list, full: raw >= CF.top }; return list; };
+
+  /* 올리기: 서버가 읽기를 허락한 것을 한 번이라도 확인한 기기에서만(막혀 있을 때 헛 번호를 만들지 않게) */
+  let lastPush = 0, lastKey = '', pushing = null, gearKey = '', gearAt = 0;
+  const gear = async a => { try { const m = mv(); if (!m || !m.hallMine) return; const P = m.hallMine(), eq = ((P && P.eq) || []).filter(e => e && e.n).map(e => ({ s: e.s, c: e.c, r: e.r, n: clean(e.n, 16), lv: num(e.lv, 9999) || 1 })), g = JSON.stringify(eq); if (g === gearKey || g.length > 1500 || Date.now() - gearAt < 60000) return; await call('PUT', 'g/' + a.u + '.json?print=silent&auth=' + a.t, { g, t: { '.sv': 'timestamp' } }); gearKey = g; gearAt = Date.now(); } catch (e) {} };
+  const push = force => { if (!live() || denied > 2 || !opened) return Promise.resolve(false); if (pushing) return pushing;
+    pushing = (async () => { try { const r = mine(); if (!(r.p > 0)) return false; const key = [r.n, r.p, r.l, r.c, r.f, r.w, r.b, r.y].join('|'), now = Date.now();
+      if (key === lastKey) return true; if (!force && lastPush && now - lastPush < CF.gap) return false;
+      const a = await auth(); PUB = a.u; const path = 'r/' + a.u + '.json', Q = '?print=silent&auth=' + a.t, body = { n: r.n, p: r.p, l: r.l, c: r.c, f: r.f, s: store(), t: { '.sv': 'timestamp' } }; for (const k of EX) if (r[k] > 0) body[k] = r[k];
+      try { await call('PUT', path + Q, body); }
+      catch (e) { if (e.st !== 401 && e.st !== 403) throw e; /* 서버에 더 높은 기록이 있으면 거절된다 → 서버 것과 합쳐 한 번 더 */ let s = null; try { s = await call('GET', path); } catch (e2) { denied++; return false; } if (!s) { denied++; return false; }
+        body.p = Math.max(body.p, num(s.p, 1e12)); body.l = Math.max(body.l, num(s.l, 99999)); body.c = Math.max(body.c, num(s.c, 99999)); for (const k of EX) { const v = Math.max(body[k] || 0, num(s[k], EXM[k])); if (v > 0) body[k] = v; } lset('pd_rkb', { p: body.p, l: body.l, c: body.c, w: body.w || 0, b: body.b || 0, y: body.y || 0 }); await call('PUT', path + Q, body); }
+      lastPush = Date.now(); lastKey = [body.n, body.p, body.l, body.c, body.f, body.w || 0, body.b || 0, body.y || 0].join('|'); gear(a); return true; } catch (e) { return false; } finally { pushing = null; } })(); return pushing; };
+
+  /* 목록 + 내 지금 기록(방금 올린 것이 목록에 아직 없어도 바로 반영) */
+  const merged = f => { const c = CA[f]; if (!c) return null; const my = PUB, mr = mine();
+    let A = c.list.map(x => x.k === my ? Object.assign({}, x, { n: mr.n, p: Math.max(x.p, mr.p), l: Math.max(x.l, mr.l), c: Math.max(x.c, mr.c), w: Math.max(x.w, mr.w), b: Math.max(x.b, mr.b), y: Math.max(x.y, mr.y), f: mr.f || x.f }) : x);
+    if (my && mr.p > 0 && lastPush && !A.some(x => x.k === my) && mr[f] > 0 && (!c.full || mr[f] >= A[A.length - 1][f])) A.push({ k: my, n: mr.n, p: mr.p, l: mr.l, c: mr.c, w: mr.w, b: mr.b, y: mr.y, f: mr.f, t: Date.now() });
+    A.sort((a, b) => (b[f] - a[f]) || (a.t - b.t)); A = A.slice(0, CF.top); return { A, i: my ? A.findIndex(x => x.k === my) : -1, full: c.full }; };
+  /* 왼쪽 위 순위 칸·프로필용: 전투력 순위. 전체 인원은 목록이 100명 미만일 때만 정확히 안다 → 그때만 "상위 몇 %" */
+  const setRank = () => { try { const M = merged('p'); if (!M) return; const ri = M.i >= 0 ? { rank: M.i + 1, pct: (M.full || M.A.length < 30) ? 0 : Math.max(.1, (M.i + 1) / M.A.length * 100) /* 사람이 30명이 안 될 때는 "상위 몇 %"를 빼고 순위만(1명일 때 "1위 · 상위 100%"가 되는 것을 막는다) */ } : (M.full ? { rank: 0, pct: 0, out: CF.top } : null); if (ri) { MV.rankInfo = ri; lset('pd_rkh', { ok: 1, at: Date.now(), ri }); } else lset('pd_rkh', { ok: 1, at: Date.now() }); } catch (e) {} };
+
+  /* 그리기 */
+  { const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent =
+    'html:not(#_):not(#_):not(#_) #pdHall .pdht{display:flex!important;flex-wrap:nowrap!important;gap:5px!important}html:not(#_):not(#_):not(#_) #pdHall .pdht>div{flex:1 1 0!important;width:auto!important;min-width:0!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap!important;text-align:center!important}' +
+    '#pdHall .pdrkl{margin:10px 12px 0;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}' +
+    '#pdHall .pdrkr{display:grid;grid-template-columns:54px 36px 1fr auto;align-items:center;column-gap:10px;padding:6px 12px;border-radius:10px;background:#1b1b1b;border:1px solid #3a3a3a;font-size:18px;line-height:24px;color:#e8e8e8;cursor:pointer;flex:none}' +
+    '#pdHall .pdrkr.me{border-color:#ffd24a;background:#2c2510}#pdHall .pdrkr b{font-weight:400;color:#ffe08a;white-space:nowrap}#pdHall .pdrkr.r1 b{color:#ffd700}#pdHall .pdrkr.r2 b{color:#d8e0ea}#pdHall .pdrkr.r3 b{color:#e0a060}' +
+    '#pdHall .pdrkr i{width:36px;height:36px;border-radius:8px;background:#111 center 18%/150% no-repeat;display:block}#pdHall .pdrkr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#pdHall .pdrkr em{font-style:normal;color:#ffd24a;white-space:nowrap}' +
+    '#pdHall .pdrke{padding:14px 8px;text-align:center;color:#a9a9a9;font-size:15px}#pdHall .pdrkg{flex:none;margin:0 2px 4px}#pdHall .pdrkg .pdrke{padding:6px}' +
+    /* 순위가 뜨면 아래 내 줄은 작게. "장비 보기" 글씨가 숫자와 겹치지 않게 오른쪽 가운데로 */
+    '#pdHall.pdrkon .pdhr2{margin:8px 12px!important;padding:6px 12px!important}#pdHall.pdrkon .pdhr2 i{width:44px!important;height:44px!important}#pdHall.pdrkon .pdhr2 em{font-size:22px!important;margin-right:66px!important}#pdHall.pdrkon .pdhr2 .pdhv9{bottom:50%!important;transform:translateY(50%)}#pdHall.pdrkon p{margin-bottom:10px!important}' +
+    '#pdHall .pdhb>.pdhg{margin-left:12px!important;margin-right:12px!important}';
+    D.head.appendChild(st); }
+  const GE = {}; let openK = '';
+  const gearHtml = (list) => { const m = mv(); if (!m || !m.hallGear) return ''; const by = {}; for (const e of list) if (e && SLOT.includes(e.s) && !by[e.s]) { const n = clean(e.n, 16); if (n && /^[a-z0-9]{1,8}$/i.test(e.c || '')) by[e.s] = { s: e.s, c: e.c, r: Math.max(0, Math.min(5, Math.floor(+e.r) || 0)), n, lv: num(e.lv, 9999) || 1 }; } return m.hallGear({ eq: SLOT.map(s => by[s] || { s }) }); };
+  const showGear = async (el, row, k) => { const old = el.querySelector('.pdrkg'); if (old) old.remove(); if (openK === k) { openK = ''; return; } openK = k; const g = D.createElement('div'); g.className = 'pdrkg'; g.innerHTML = '<div class="pdrke">장비 불러오는 중…</div>'; row.after(g);
+    let list = null; try { if (k === PUB) { const m = mv(), P = m && m.hallMine && m.hallMine(); list = (P && P.eq) || []; } else { const c = GE[k]; if (c && Date.now() - c.at < 60000) list = c.list; else { const o = await call('GET', 'g/' + k + '.json'); list = (o && typeof o.g === 'string' && jp(o.g)) || []; if (!Array.isArray(list)) list = []; GE[k] = { at: Date.now(), list }; } } } catch (e) { list = null; }
+    if (openK !== k || !g.isConnected) return; const h = list && list.length ? gearHtml(list) : ''; g.innerHTML = h || '<div class="pdrke">' + (list ? '장비 기록이 아직 없어요' : '지금은 장비를 불러오지 못했어요') + '</div>'; try { g.scrollIntoView({ block: 'nearest' }); } catch (e) {} };
+  const fill = (POP, tab) => { const box = POP.firstChild, f = KEY[tab] || 'p', M = merged(f); if (!box || !M) return; let el = box.querySelector('.pdrkl'); if (!el) { el = D.createElement('div'); el.className = 'pdrkl'; box.insertBefore(el, box.querySelector('.pdhr2') || null);
+      el.addEventListener('pointerdown', ev => { const r = ev.target.closest && ev.target.closest('[data-rk]'); if (!r) return; ev.stopPropagation(); try { sfx('ui'); } catch (e) {} showGear(el, r, r.dataset.rk); }); }
+    const g = W.GLB || {}, A = M.A, i = M.i, val = x => x[f] > 0 || f === 'c' ? VAL[f](x) : '-', face = x => (x.f && g[x.f]) || g.op_f_hero || '';
+    el.style.maxHeight = (() => { try { return MV._hallV ? '120px' : ''; } catch (e) { return ''; } })(); openK = '';
+    el.innerHTML = A.length ? A.map((x, j) => '<div class="pdrkr' + (j < 3 ? ' r' + (j + 1) : '') + (j === i ? ' me' : '') + '" data-rk="' + x.k + '"><b>' + (j + 1) + '위</b><i' + (face(x) ? ' style="background-image:url(' + face(x) + ')"' : '') + '></i><span>' + okN(x.n) + '</span><em>' + val(x) + '</em></div>').join('') : '<div class="pdrke">아직 오른 기록이 없어요</div>';
+    POP.classList.add('pdrkon'); const p = box.querySelector('p');
+    if (p) p.textContent = i >= 0 ? '내 순위 ' + (i + 1).toLocaleString() + '위' + (M.full ? '' : ' · 전체 ' + A.length.toLocaleString() + '명') + ' · 줄을 누르면 검이 보여요' : (!(mine()[f] > 0) ? '아직 내 기록이 없어요. 한 번 깨면 순위에 올라가요' : M.full ? '아직 ' + CF.top + '위 밖이에요. 더 키워서 올라가 보세요!' : '내 기록은 잠시 뒤 순위에 올라가요');
+    if (tab === 0) setRank(); };
+  let seq = 0;
+  const NOT = '순위는 아직 집계 전이에요 · 지금은 내 기록만 보여요. 전투력을 키워 두세요!';
+  MV.hallVal = f => { try { const r = mine(); return r[f] > 0 ? VAL[f](r) : '아직 없음'; } catch (e) { return '-'; } };
+  const hook = (POP, tab) => { if (!live() || !POP) return; const f = KEY[tab] || 'p', id = ++seq, c = CA[f], box = POP.firstChild, p = box && box.querySelector('p');
+    if (c) fill(POP, tab); else if (p && denied < 3) p.textContent = '순위를 불러오는 중이에요…';
+    if (denied > 2 || (c && lastPush && Date.now() - c.at < 30000)) return; /* 방금 받았으면 다시 받지 않는다(탭 넘기기·장비 펼치기 때) */
+    (async () => { const stale = () => id !== seq || !POP.classList.contains('on'); try { await pull(tab); if (stale()) return; fill(POP, tab); if (await push(true) && !stale()) fill(POP, tab); }
+      catch (e) { if (e && (e.st === 401 || e.st === 403)) denied++; if (stale()) return; const p2 = POP.firstChild && POP.firstChild.querySelector('p'); if (p2 && !CA[f]) p2.textContent = NOT; } })(); };
+  const arm = () => { const m = mv(); if (!m) return false; m.hallRank = hook; try { const h = lget('pd_rkh'); if (h && h.ri && Date.now() - h.at < 7200000 && !m.rankInfo) m.rankInfo = h.ri; } catch (e) {} return true; }; if (!arm()) { let n = 0; const tm = setInterval(() => { if (arm() || ++n > 100) clearInterval(tm); }, 200); }
+
+  /* 뒤에서: 켜고 조금 뒤 한 번, 그 뒤 30분마다. 받은 지 30분이 안 됐으면 받지 않고, 100위 밖이 확실하면 올리기만 한다 */
+  let bgN = 0;
+  const bg = async () => { try { if (!live() || denied > 2 || D.visibilityState !== 'visible') return; const r = mine(); if (!(r.p > 0)) return; const h = lget('pd_rkh') || {}, c = CA.p, far = c && c.full && c.list.length && r.p < c.list[c.list.length - 1].p;
+      if (!(far && bgN) && !(h.at && Date.now() - h.at < 1500000 && opened)) await pull(0, 1); bgN++; await push(false); setRank(); } catch (e) { if (e && (e.st === 401 || e.st === 403)) denied++; } };
+  setTimeout(bg, 9000); setInterval(bg, 1800000);
+  W.__fameT = { CF, live, pub, mine, push, pull, hook, auth, state: () => ({ denied, opened, auBad, PUB, lastPush }) };
+} catch (e) { try { console.log('fame', e); } catch (e2) {} } })();
