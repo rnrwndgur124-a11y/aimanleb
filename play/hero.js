@@ -61,7 +61,7 @@
     puff(f, k, q) { const z = Math.abs(S1(k * Math.PI * 3)); q.at(f.x, f.o.y, 1 + .14 * z, 1 - .1 * z, 0, fade(k, .08, .82)); },
     lob(f, k, q) { const a = k; q.at(mix(f.x0 + .6, f.x, a), mix(f.y0, .8, a) + (f.o.H || 3.4) * 4 * a * (1 - a) * .55, 1, 1, -a * TAU * (f.o.sp || 0), 1); },
     bite(f, k, q) { const a = cl(k / .16), z = a < 1 ? mix(1.5, .82, ei(a)) : mix(.82, 1, eo(seg(k, .16, .4))); q.at(f.x, f.o.y || 1.3, a < 1 ? 1.1 : 1 + .06 * S1(k * 60) * (1 - k), z, 0, fade(k, .06, .72)); },
-    pack(f, k, q) { const a = eo(cl(k / .2)), e = seg(k, .88, 1), b = Math.abs(S1(k * 34 + f.i)); q.bot(mix(f.x0 - 1, X9(f) - 1, a) + .35 * S1(k * 40 + f.i * 2) * a - 7 * e, -.2 + .35 * b, 1, 1 - .08 * b, .08 * S1(k * 40 + f.i), Math.min(1, k * 12) * (1 - e)); },
+    pack(f, k, q) { if (f.n === 'h1_8' && MV.hound9) { if (f.hd9 == null) f.hd9 = MV.hound9(f.x0, () => X9(f), f.i || 0) ? 1 : 0; if (f.hd9) { q.no(); return; } } const a = eo(cl(k / .2)), e = seg(k, .88, 1), b = Math.abs(S1(k * 34 + f.i)); q.bot(mix(f.x0 - 1, X9(f) - 1, a) + .35 * S1(k * 40 + f.i * 2) * a - 7 * e, -.2 + .35 * b, 1, 1 - .08 * b, .08 * S1(k * 40 + f.i), Math.min(1, k * 12) * (1 - e)); },
     roll(f, k, q) { const a = f.T > 1 ? k : eio(k), x = mix(f.x0 + 1, f.x + (f.o.keep ? 6 : 4.5), a); q.at(x, (f.o.y || 1.6) + .2 * Math.abs(S1(k * 22)), 1, 1, -k * TAU * (f.o.sp || 3), fade(k, .08, .82)); },
     rocket(f, k, q) { const a = ei(k); q.at(mix(f.x0 + 1, f.x, k), mix(1.4, 4.6, a), 1, 1, .5 * (1 - k), 1); },
     grow(f, k, q) { const a = back(cl(k / .3)); q.at(f.x, f.o.y ?? YC, a * mix(1, 1.14, k), a * mix(1, 1.14, k), f.o.rr ? f.sd * 6 : 0, fade(k, .06, .5)); },
