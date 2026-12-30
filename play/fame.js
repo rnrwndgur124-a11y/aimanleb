@@ -20,7 +20,7 @@
     rdBest = () => { let b = 0; const B = sv().rdb; if (B && typeof B === 'object') for (const k in B) { const i = RO.indexOf(k), t = B[k] && +B[k].t; if (i < 0 || !(t > 0) || t > 60) continue; b = Math.max(b, (i + 1) * 1000 + Math.max(0, 999 - Math.round(t * 10))); } return b; },
     rdTx = v => { const i = Math.floor(v / 1000), k = RO[i - 1]; if (!k) return '-'; const m = mv(), nm = ((m && m.RDB && m.RDB[+k[0]]) || {}).n || '보스'; return nm + ' ' + (+k[2] + 1) + '단계 · ' + ((999 - v % 1000) / 10).toFixed(1) + '초'; },
     VAL = { p: x => x.p.toLocaleString(), c: x => x.c + '단계', w: x => x.w > 50 ? '하드 ' + (x.w - 50) + '층' : x.w + '층', b: x => rdTx(x.b), y: x => x.y + '단계' }, SLOT = ['weapon', 'sub', 'helm', 'armor', 'legs', 'shoes', 'hand', 'ring', 'neck', 'shin'], UID = /^[A-Za-z0-9]{20,40}$/;
-  const clean = (t, n) => String(t == null ? '' : t).replace(/[&<>"'`\\]/g, '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+  /* 12-30 23:39 회장님 "닉네임 욕 , 음란물도못하게해": 예전에 그런 이름으로 올라온 기록은 이름을 가린다 */ const okN = t => { try { return window.__nick && window.__nick.bad(t) ? '이름 없는 검객' : t; } catch (e) { return t; } }; const clean = (t, n) => String(t == null ? '' : t).replace(/[&<>"'`\\]/g, '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
   const num = (v, max) => { v = Math.floor(+v); return v > 0 && isFinite(v) ? Math.min(v, max) : 0; };
 
   /* 익명 로그인: 가입 화면이 없다. 받은 번호는 폰(pd_rka)과 저장(pdr)에 적어 두어 다음에도 같은 줄에 올린다 */
@@ -96,9 +96,9 @@
       el.addEventListener('pointerdown', ev => { const r = ev.target.closest && ev.target.closest('[data-rk]'); if (!r) return; ev.stopPropagation(); try { sfx('ui'); } catch (e) {} showGear(el, r, r.dataset.rk); }); }
     const g = W.GLB || {}, A = M.A, i = M.i, val = x => x[f] > 0 || f === 'c' ? VAL[f](x) : '-', face = x => (x.f && g[x.f]) || g.op_f_hero || '';
     el.style.maxHeight = (() => { try { return MV._hallV ? '120px' : ''; } catch (e) { return ''; } })(); openK = '';
-    el.innerHTML = A.length ? A.map((x, j) => '<div class="pdrkr' + (j < 3 ? ' r' + (j + 1) : '') + (j === i ? ' me' : '') + '" data-rk="' + x.k + '"><b>' + (j + 1) + '위</b><i' + (face(x) ? ' style="background-image:url(' + face(x) + ')"' : '') + '></i><span>' + x.n + '</span><em>' + val(x) + '</em></div>').join('') : '<div class="pdrke">아직 오른 기록이 없어요</div>';
+    el.innerHTML = A.length ? A.map((x, j) => '<div class="pdrkr' + (j < 3 ? ' r' + (j + 1) : '') + (j === i ? ' me' : '') + '" data-rk="' + x.k + '"><b>' + (j + 1) + '위</b><i' + (face(x) ? ' style="background-image:url(' + face(x) + ')"' : '') + '></i><span>' + okN(x.n) + '</span><em>' + val(x) + '</em></div>').join('') : '<div class="pdrke">아직 오른 기록이 없어요</div>';
     POP.classList.add('pdrkon'); const p = box.querySelector('p');
-    if (p) p.textContent = i >= 0 ? '내 순위 ' + (i + 1).toLocaleString() + '위' + (M.full ? '' : ' · 전체 ' + A.length.toLocaleString() + '명') + ' · 줄을 누르면 장비가 보여요' : (!(mine()[f] > 0) ? '아직 내 기록이 없어요. 한 번 깨면 순위에 올라가요' : M.full ? '아직 ' + CF.top + '위 밖이에요. 더 키워서 올라가 보세요!' : '내 기록은 잠시 뒤 순위에 올라가요');
+    if (p) p.textContent = i >= 0 ? '내 순위 ' + (i + 1).toLocaleString() + '위' + (M.full ? '' : ' · 전체 ' + A.length.toLocaleString() + '명') + ' · 줄을 누르면 검이 보여요' : (!(mine()[f] > 0) ? '아직 내 기록이 없어요. 한 번 깨면 순위에 올라가요' : M.full ? '아직 ' + CF.top + '위 밖이에요. 더 키워서 올라가 보세요!' : '내 기록은 잠시 뒤 순위에 올라가요');
     if (tab === 0) setRank(); };
   let seq = 0;
   const NOT = '순위는 아직 집계 전이에요 · 지금은 내 기록만 보여요. 전투력을 키워 두세요!';

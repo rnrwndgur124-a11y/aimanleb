@@ -99,7 +99,7 @@ ${H}#bagPop .pdtabs.pdfit>div{padding-left:7px!important;padding-right:7px!impor
 })();
 /* 12-27 13:01 회장님 "도전할 때 뜨는 창 · 홈에 창은 뭐 켜면 안 보이게 해놔": 창이 하나라도 열리면 뒤에 깔린 홈 칸(전투력 · 가이드 · 업그레이드 · 단추 · 스킬 · 얻은 것 · 숫자)과 싸움 칸을 숨긴다. 닫으면 바로 다시 나온다.
    자리(크기)는 그대로 두고 안 보이게만 한다. 창이 열렸는지는 MV.winOpen 그대로 쓴다. 끄기: MV.HUDHIDE = 0 */
-(function () { try { const D = document, HUD = ['idleHud', 'pdMenuBtn', 'pdTopShop', 'pdTopSet', 'pdHB', 'pdRS', 'pdGd', 'lootF', 'lineBar', 'lineHp', 'bigN', 'pdH3hp', 'pdUlt', 'pdBan', 'pdStag', 'pdDown', 'hud', 'pdHn', 'pdCmpHud', 'pdBR', 'pdHPbg', 'pdHPx', 'pdRkT', 'pdDkC', 'pdDkT', 'pdNb'], SK = {}; HUD.forEach(k => { SK[k] = 1; });
+(function () { try { const D = document, HUD = ['idleHud', 'pdMenuBtn', 'pdTopShop', 'pdTopSet', 'pdHB', 'pdRS', 'pdGd', 'lootF', 'lineBar', 'lineHp', 'bigN', 'pdH3hp', 'pdUlt', 'pdBan', 'pdStag', 'pdDown', 'hud', 'pdHn', 'pdCmpHud', 'pdBR', 'pdHPbg', 'pdHPx', 'pdRkT', 'pdDkC', /* 12-30 22:55 한계의 탑 창(pdDkT)이 레이드 창 위에서 숨던 것 → 뺌 */ 'pdNb'], SK = {}; HUD.forEach(k => { SK[k] = 1; });
   const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = HUD.map(k => 'html.pdhw #' + k + ',html.pdhw #' + k + ' *').join(',') + '{visibility:hidden!important;pointer-events:none!important}html.pdhw #pdSay.pdbt,html.pdhw .pdfly{visibility:hidden!important}'; D.head.appendChild(st);
   const R = D.documentElement; let on = 0; const upd = () => { try { const v = MV.HUDHIDE !== 0 && !!(MV.winOpen && MV.winOpen()); if (v !== !!on) { on = v; R.classList.toggle('pdhw', v); R.classList.toggle('pdwin', !!(MV.winOpen && MV.winOpen())); } } catch (e) {} };
   /* 싸움 알림(누가 되살아났다 · 쓰러졌다)은 창이 열려 있는 동안 창 위로 뜨지 않는다. 창에서 누른 일의 알림(강화 · 착용 등)은 그대로 뜬다 */

@@ -16,7 +16,9 @@
   let S0 = null, base = 0, want = 0; const quiet = f => { const h = W.__herox; if (h && h.quiet) h.quiet(f); else f(); };
   const put = () => { const S = G.S; if (!S || !(S.maxHp > 0)) return; const b = S.maxHp, r = G.hp / b; base = b; S0 = S; want = Math.round(b + X.me()); if (want !== b) { S.maxHp = want; if (G.hp > 1) quiet(() => { G.hp = Math.min(want, r * want); }); } };
   const back = () => { const S = G && G.S; if (!S || S !== S0 || !base || S.maxHp !== want || want === base) return; const r = G.hp / want; S.maxHp = base; if (G.hp > 1) quiet(() => { G.hp = Math.max(1, r * base); }); };
-  const f0 = MV.flow; MV.flow = function () { let ok = 0; try { if (typeof G === 'object' && G && G.S) { back(); ok = 1; } } catch (e) { X.err = String(e); } const r = f0.apply(this, arguments); if (ok) try { put(); } catch (e) { X.err = String(e); } return r; };
+  /* 12-31 00:10: 장비를 다시 셈하는 길(MV.gearNow → MV._idleApply)은 여기를 안 거쳐서, 싸우는 도중에 한 번이라도 불리면 줄어든 체력이 도로 꽉 찼다. 두 길 모두 「되돌리기 → 셈 → 다시 얹기」로 싸고, 겹쳐 불리면 맨 바깥에서 한 번만 한다 */
+  let dp = 0; const wrap = f0 => function () { let ok = 0; try { if (!dp && typeof G === 'object' && G && G.S) { back(); ok = 1; } } catch (e) { X.err = String(e); } dp++; try { return f0.apply(this, arguments); } finally { dp--; if (ok) try { put(); } catch (e) { X.err = String(e); } } };
+  MV.flow = wrap(MV.flow); if (MV._idleApply) MV._idleApply = wrap(MV._idleApply);
   /* 레이드·탑 보스 기술은 최대 체력의 몇 분의 몇으로 때린다 → 방어구로 늘어난 만큼은 덜 아프게 */
   let nb = 0; const h0 = MV._nbHit; if (h0) MV._nbHit = function () { nb++; try { return h0.apply(this, arguments); } finally { nb--; } };
   X.prop = () => X.on && !nb && want > base && base && G.S === S0 && D.body.classList.contains('pdarena') ? base / want : 1;
