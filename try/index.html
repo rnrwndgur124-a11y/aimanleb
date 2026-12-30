@@ -11492,7 +11492,7 @@ html:not(#_):not(#_) body #lvup .hklvs em{display:block;font-style:normal;font-s
   const _re3 = MV.runEnd; MV.runEnd = function () { try { const G = window.__G(), S = MV.fl; if (G && MV.stand && S && !S.end && !G._itDone && (!G.mode || G.mode === 'horde')) { G._itDone = 1; const sid = MV.tut ? 's1' : (G.st && G.st.id), got = [];
       let open50 = 0; if (sid === 's1' && !SV.base5) { SV.base5 = 1; for (const s of ['helm', 'armor', 'shoes', 'arrow', 'ring']) got.push(give(s)); if (MV.tut) { /* 희귀(파랑) 활도 같이 — 회장님 지시. 본 판 여우고개는 원래 보상으로 희귀 활이 나온다 */ const w = newItem('weapon', 1, SV.cls); SV.inv.push(w); try { SV.newIt = (SV.newIt || []).concat([w.id]); } catch (e) {} got.push(w); } if (!SV.open50) { SV.open50 = 1; SV.gold = (SV.gold || 0) + 50000; open50 = 1; } /* 오픈 기념 엽전 5만 — 회장님 지시 */ }
       else if (!MV.tut && !G.mode && (G.si || 0) + 1 <= 10 && Math.random() < .5) got.push(give(nonW()));
-      if (got.length) { save(); MV._winMore = got; const msg = got.length > 1 ? (open50 ? '오픈 기념! 희귀 활 + 기본 장비 5개 + 엽전 50,000' : '희귀 활과 기본 장비를 받았어요 · 장비 창에서 착용해 주세요') : '일반 장비 획득: ' + got[0].n; setTimeout(() => { try { toast(msg, 2600); sfx('chest'); } catch (e) {} }, 4600); } } } catch (e) {} return _re3.apply(this, arguments); };
+      if (got.length) { save(); MV._winMore = got; const msg = got.length > 1 ? (open50 ? '오픈 기념! 엽전 50,000' : '희귀 활과 기본 장비를 받았어요 · 장비 창에서 착용해 주세요') : '일반 장비 획득: ' + got[0].n; setTimeout(() => { try { toast(msg, 2600); sfx('chest'); } catch (e) {} }, 4600); } } } catch (e) {} return _re3.apply(this, arguments); };
   /* 기본 장비는 이미 받았는데 오픈 기념 엽전을 못 받은 사람도 전부 받게 */ const late = () => { try { if (typeof SV === 'undefined' || !SV) return setTimeout(late, 800); if (SV.base5 && !SV.open50) { SV.open50 = 1; SV.gold = (SV.gold || 0) + 50000; save(); setTimeout(() => { try { toast('오픈 기념! 엽전 50,000을 받았어요', 2600); } catch (e) {} }, 2500); } } catch (e) {} }; setTimeout(late, 2500);
   const _e3 = endRun; endRun = function (win, quit) { let it = null; try { const G = window.__G(); if (G && MV.stand && !MV.tut && !G.mode && !win && !quit && !G.over && !G._itDone && (G.si || 0) + 1 <= 10) { G._itDone = 1; const L = (MV.FLOW && MV.FLOW.len) || 300, t = Math.min(L, (typeof HK !== 'undefined' && HK.clock) || 0); if (Math.random() < .45 * (t / L)) it = 1; } } catch (e) {}
     const r = _e3.apply(this, arguments); try { if (it) { const got = give(nonW()); save(); setTimeout(() => { try { toast('일반 장비 획득: ' + got.n, 2400); } catch (e) {} }, 900); } } catch (e) {} return r; };
@@ -15687,16 +15687,16 @@ try { MV._qSide = new T.Quaternion(); } catch (e) {}
           const tx = e ? e.x - .4 : G.x + 3, ty = e ? (e.boss ? 2.2 : 1.1) : 1.4;
           if (bg.ph === 1) { const p = Math.min(1, bg.t / .14); x = hx + (tx - hx) * p; y = hy + (ty - hy) * p; rot = -.5; if (p >= 1) { bg.ph = 2; bg.t = 0; MV._bgNow = 1; try { if (e && e.hp > 0) { e._kx = 1; e._kz = 0; e._hfT = 0; hurtEnemy(e, (G.S.dmg || 1) * (MV.bgMul ? MV.bgMul() : .5), 0, 1, 0); } else { const hf = MV._hfx || (MV._hfx = []); if (hf.length < 12) hf.push({ x: tx, z: (G._lz == null ? G.z : G._lz), sc: .8, t: 0, y: ty - 1.15 * .8, c: 1 }); } } catch (er) {} MV._bgNow = 0; } }
           else { const p = Math.min(1, bg.t / .2); x = tx + (hx - tx) * p; y = ty + (hy - ty) * p; rot = -.5 + .35 * p; if (p >= 1) bg.ph = 0; } }
-        sBg.position.set(x, y, z); sBg.scale.set(2.3, 2.3, 1); sBg.material.rotation = rot; sBg.visible = true;
+        sBg.position.set(x, y, z); sBg.scale.set(2.3, 2.3, 1); sBg.material.rotation = rot; sBg.visible = MV.BG2 === 1; /* 12-30 21:54 회장님 "국이연 검 두개나온다 · 하나만나와야하는대": 곁에 떠 있던 검 그림은 감춘다(때리는 힘은 그대로). 예전: MV.BG2 = 1 */
         /* 2026-12-20 16:05 회장님 "비검도 존재감 있게 주위에 기운 같은 거 돌아다니게 해": 칼 뒤에 푸른 기운 고리가 천천히 돌고, 작은 하늘빛 불티 둘이 칼 둘레를 맴돌고, 날아갈 때는 잔상이 따라간다(전부 예전에 뽑아 둔 그림: fx_sk 회전 고리 · fx_hit 불티) */
         const now = performance.now() / 1000;
         if (!aur) { aur = []; if (GLB.fx_sk) { const t = new T.TextureLoader().load(GLB.fx_sk); t.magFilter = T.NearestFilter; t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.repeat.set(1 / 3, 1 / 2); t.offset.set(2 / 3, .5); try { t.encoding = sBg.material.map.encoding; } catch (e) {} const s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, fog: false, opacity: .55 })); s.renderOrder = 7; SC.add(s); aur.push(s); } else aur.push(null);
           for (let i = 0; i < 2; i++) { if (!GLB.fx_hit) { aur.push(null); continue; } const t = new T.TextureLoader().load(GLB.fx_hit); t.magFilter = T.NearestFilter; t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.repeat.set(1 / 6, 1); t.offset.set(1 / 6, 0); try { t.encoding = sBg.material.map.encoding; } catch (e) {} const s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, fog: false })); s.material.color.setRGB(.55, .9, 1.6); s.renderOrder = 9; SC.add(s); aur.push(s); }
           for (let i = 0; i < 2; i++) { const s = mk(3); s.renderOrder = 7; aur.push(s); } }
-        if (aur[0]) { const k = 2.5 + Math.sin(now * 3) * .2; aur[0].position.set(x, y, z - .01); aur[0].scale.set(k, k, 1); aur[0].material.rotation = now * 2.4; aur[0].material.opacity = .45 + Math.sin(now * 4) * .12; aur[0].visible = true; }
-        for (let i = 0; i < 2; i++) { const s = aur[1 + i]; if (!s) continue; const a = now * 3.2 + i * Math.PI; s.position.set(x + Math.cos(a) * 1.05, y + Math.sin(a) * .55, z + .01); const k = .7 + Math.sin(now * 6 + i) * .15; s.scale.set(k, k, 1); s.visible = true; }
+        if (aur[0]) { const k = 2.5 + Math.sin(now * 3) * .2; aur[0].position.set(x, y, z - .01); aur[0].scale.set(k, k, 1); aur[0].material.rotation = now * 2.4; aur[0].material.opacity = .45 + Math.sin(now * 4) * .12; aur[0].visible = MV.BG2 === 1 || !!bg.ph; }
+        for (let i = 0; i < 2; i++) { const s = aur[1 + i]; if (!s) continue; const a = now * 3.2 + i * Math.PI; s.position.set(x + Math.cos(a) * 1.05, y + Math.sin(a) * .55, z + .01); const k = .7 + Math.sin(now * 6 + i) * .15; s.scale.set(k, k, 1); s.visible = MV.BG2 === 1 || !!bg.ph; }
         tr.unshift([x, y, rot]); if (tr.length > 7) tr.length = 7;
-        for (let i = 0; i < 2; i++) { const s = aur[3 + i], q = tr[(i + 1) * 3]; if (!s) continue; if (bg.ph && q) { s.position.set(q[0], q[1], z - .005); s.scale.set(2.3, 2.3, 1); s.material.rotation = q[2]; s.material.opacity = i ? .22 : .4; s.visible = true; } else s.visible = false; }
+        for (let i = 0; i < 2; i++) { const s = aur[3 + i], q = tr[(i + 1) * 3]; if (!s) continue; if (MV.BG2 === 1 && bg.ph && q) { s.position.set(q[0], q[1], z - .005); s.scale.set(2.3, 2.3, 1); s.material.rotation = q[2]; s.material.opacity = i ? .22 : .4; s.visible = true; } else s.visible = false; }
       } else { if (sBg) sBg.visible = false; if (aur) for (const s of aur) if (s) s.visible = false; }
       /* 호신 보호막 */
       const bar = el('pdShBar');
@@ -16684,8 +16684,8 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
     let opened = 0, rew = null;
     W.addEventListener('click', ev => { ev.stopPropagation(); const t = ev.target;
       if (!opened && t.closest && t.closest('.pc')) { opened = 1; const pc = W.querySelector('.pc'); pc.classList.add('sh'); try { sfx('ui'); } catch (e) {}
-        setTimeout(() => { if (MV.giftDone()) { W.remove(); return; } const gem = 30 + Math.floor(Math.random() * 51), gold = 1500 + Math.floor(Math.random() * 3500), r = roll(); let it = null;
-          try { const C = ['weapon', 'sub', 'helm', 'armor', 'legs', 'shoes', 'hand', 'ring', 'neck', 'shin']; for (let k = 0; k < 20 && !it; k++) { const s = C[Math.floor(Math.random() * C.length)], cs = ['sw', 'gu', 'mu'].filter(c => g['gi_' + c + '_' + s + '_' + r]); if (!cs.length) continue; const c = cs[Math.floor(Math.random() * cs.length)]; it = { id: Date.now().toString(36) + 'g' + k, s, r, c, lv: 1, n: MV.gearName ? MV.gearName(c, s, r) : s }; } } catch (e) {}
+        setTimeout(() => { if (MV.giftDone()) { W.remove(); return; } const r = roll(), gem = 30 + Math.floor(Math.random() * 51) + (MV.MSW !== 0 ? [0, 5, 20, 80][r] || 0 : 0), gold = 1500 + Math.floor(Math.random() * 3500); let it = null;
+          if (MV.MSW === 0) try { const C = ['weapon', 'sub', 'helm', 'armor', 'legs', 'shoes', 'hand', 'ring', 'neck', 'shin']; for (let k = 0; k < 20 && !it; k++) { const s = C[Math.floor(Math.random() * C.length)], cs = ['sw', 'gu', 'mu'].filter(c => g['gi_' + c + '_' + s + '_' + r]); if (!cs.length) continue; const c = cs[Math.floor(Math.random() * cs.length)]; it = { id: Date.now().toString(36) + 'g' + k, s, r, c, lv: 1, n: MV.gearName ? MV.gearName(c, s, r) : s }; } } catch (e) {}
           SV.gift9 = today9(); SV.gem = (SV.gem || 0) + gem; SV.gold = (SV.gold || 0) + gold; if (it) { SV.inv = SV.inv || []; SV.inv.push(it); SV.newIt = (SV.newIt || []).concat([it.id]); } try { save(); } catch (e) {} rew = { gem, gold, it };
           const bx = W.querySelector('.bx'); const b = document.createElement('div'); b.className = 'boom'; W.appendChild(b); setTimeout(() => b.remove(), 800); try { sfx('chest'); } catch (e) {}
           bx.innerHTML = '<h3>득템!</h3><div class="rw"><div style="animation-delay:.05s">' + (g.uiic_13 ? '<img src="' + g.uiic_13 + '" alt="">' : '') + '<b>곡옥 ' + gem + '</b><small>곡옥</small></div><div style="animation-delay:.2s">' + (g.uiic_14 ? '<img src="' + g.uiic_14 + '" alt="">' : '') + '<b>' + gold.toLocaleString() + '</b><small>엽전</small></div>' + (it ? '<div style="animation-delay:.35s;border-color:' + GC[it.r] + ';box-shadow:0 0 16px ' + GC[it.r] + '"><img src="' + g['gi_' + it.c + '_' + it.s + '_' + it.r] + '" alt=""><b style="color:' + GC[it.r] + ';font-size:14px">' + it.n + '</b><small>' + GN[it.r] + ' 장비</small></div>' : '') + '</div><div class="go">받기</div><div class="hint" style="font-size:12px">내일 또 열 수 있어요</div>'; }, 900); return; }
@@ -16710,26 +16710,18 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
   const UPS = ['a', 'h', 'g', 'd', 's', 'c', 'r'], upSum = () => { const I = SV.idle || {}; let n = 0; for (const k of UPS) n += +I[k] || 0; return n; };
   const base = () => { const I = SV.idle || {}; return { up: upSum(), bk: +I.bk || 0, st: +I.st || 0, lv: +I.lv || 1 }; };
   const dl = (q, k) => { const b = q.b || {}, I = SV.idle || {}; const v = k === 'up' ? upSum() : k === 'lv' ? (+I.lv || 1) : (+I[k] || 0); return Math.max(0, v - (b[k] || (k === 'lv' ? 1 : 0))); };
+  /* 12-30 21:49 회장님 "오늘의 임무도 존나쉽게해서 다깨게 해버려" · 21:42 "직장인들이 맨날와서 꾸준히할수있게": 날마다 같은 다섯 가지, 3분이면 다 깨진다. 곡옥 합계는 예전 평균과 같게(하나씩 120 + 다 하면 50 = 170) */
   const POOL = [
-    { k: 'k300', n: '요괴 300마리 잡기', how: '그냥 사냥하면 저절로 돼요', need: 300, gem: 20, gold: 2000, f: q => q.p.kill || 0 },
-    { k: 'k1000', n: '요괴 1,000마리 잡기', how: '계속 사냥하면 돼요', need: 1000, gem: 30, gold: 5000, f: q => q.p.kill || 0 },
-    { k: 'k2000', n: '요괴 2,000마리 잡기', how: '오래 사냥하면 돼요', need: 2000, gem: 40, gold: 8000, f: q => q.p.kill || 0 },
-    { k: 'gift', n: '오늘의 복주머니 열기', how: '상점 맨 위 「일일 선물」', need: 1, gem: 10, go: 'shop', f: () => (MV.giftDone && MV.giftDone()) ? 1 : 0 },
-    { k: 'ad', n: '광고 상점에서 1번 받기', how: '상점 「광고 상점」', need: 1, gem: 20, go: 'shop', f: () => adN() },
-    { k: 'ad3', n: '광고 상점에서 3번 받기', how: '상점 「광고 상점」', need: 3, gem: 40, go: 'shop', f: () => adN() },
-    { k: 'chal', n: '도전 1번 이기기', how: '오른쪽 아래 「도전」', need: 1, gem: 30, go: 'chal', f: q => q.p.chal || 0 },
-    /* 12-21 22:50 회장님 "일일미션 공 방 엽전 강화하기 넣지 말 것, 갈수록 찍기 힘들어짐": 강화 10번·30번 임무 뺌 */
-    { k: 'bk3', n: '두령 3마리 쓰러뜨리기', how: '요괴를 다 잡으면 두령이 나와요', need: 3, gem: 25, gold: 4000, f: q => dl(q, 'bk') },
-    { k: 'bk10', n: '두령 10마리 쓰러뜨리기', how: '사냥을 계속하면 돼요', need: 10, gem: 40, gold: 8000, f: q => dl(q, 'bk') },
-    { k: 'st3', n: '단계 3개 올라가기', how: '두령을 잡으면 다음 단계로 가요', need: 3, gem: 30, gold: 5000, f: q => dl(q, 'st') },
-    { k: 'lv2', n: '레벨 2 올리기', how: '요괴를 잡으면 경험치가 올라요', need: 2, gem: 20, gold: 3000, f: q => dl(q, 'lv') },
-    { k: 'ult3', n: '필살기 3번 쓰기', how: '필살 게이지가 차면 저절로 써요', need: 3, gem: 20, gold: 3000, f: q => q.p.ult || 0 },
-    { k: 'ult10', n: '필살기 10번 쓰기', how: '오래 사냥하면 돼요', need: 10, gem: 35, gold: 6000, f: q => q.p.ult || 0 } ];
-  const FIX = ['k300', 'gift'], NPICK = 5, RRMAX = 3;
+    { k: 'in', n: '오늘도 들어오기', how: '들어오면 바로 끝나요', need: 1, gem: 20, gold: 2000, f: () => 1 },
+    { k: 'kill', n: '요괴 50마리 잡기', how: '켜 두면 저절로 돼요', need: 50, gem: 20, gold: 4000, f: q => q.p.kill || 0 },
+    { k: 'gift', n: '오늘의 복주머니 열기', how: '눌러서 열기만 하면 돼요', need: 1, gem: 10, go: 'gift', f: () => (MV.giftDone && MV.giftDone()) ? 1 : 0 },
+    { k: 'whet', n: '검 벼리기 1번', how: '「내 검」에서 「벼리기」를 눌러요', need: 1, gem: 30, go: 'sword', f: q => q.p.whet || 0 },
+    { k: 'send', n: '검을 탑으로 1번 보내기', how: '「내 검」에서 「보내기」를 눌러요', need: 1, gem: 40, go: 'sword', f: q => q.p.send || 0 } ];
+  const FIX = ['in', 'kill', 'gift', 'whet', 'send'], NPICK = 5, RRMAX = 0;
   const seedRand = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
-  const pickDay = (q) => { if (q.sel && q.sel.length) return; const r = seedRand(q.d + '|' + (SV.nick || '')), rest = POOL.map(m => m.k).filter(k => FIX.indexOf(k) < 0 && k !== 'k1000'); const sel = FIX.slice();
+  const pickDay = (q) => { if (q.sel && q.sel.length) return; const r = seedRand(q.d + '|' + (SV.nick || '')), rest = POOL.map(m => m.k).filter(k => FIX.indexOf(k) < 0); const sel = FIX.slice();
     while (sel.length < NPICK && rest.length) { const k = rest.splice(Math.floor(r() * rest.length), 1)[0]; if (sel.some(x => x.slice(0, 2) === k.slice(0, 2))) continue; sel.push(k); }
-    while (sel.length < NPICK) sel.push('k1000'); q.sel = sel; };
+    q.sel = sel; };
   const Lget = () => { const q = D(); if (!q.b) q.b = base(); if (q.sel && q.sel.some(k => !POOL.find(m => m.k === k))) q.sel = null; /* 뺀 임무가 오늘 목록에 있으면 다시 고른다 */ pickDay(q); return q.sel.map(k => POOL.find(m => m.k === k)).filter(Boolean); };
   const L = new Proxy([], { get: (t, prop) => { const a = Lget(); const v = a[prop]; return typeof v === 'function' ? v.bind(a) : v; } });
   MV.dqReroll = (k) => { const q = D(); Lget(); q.rr = q.rr || 0; if (q.rr >= RRMAX) { try { toast('오늘은 더 못 바꿔요 (하루 ' + RRMAX + '번)'); } catch (e) {} return; } const i = q.sel.indexOf(k); if (i < 0 || q.got[k]) return;
@@ -16748,18 +16740,18 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
   document.head.appendChild(st);
   const g = () => window.GLB || {};
   const gi = () => g().uiic_13 ? '<img src="' + g().uiic_13 + '" alt="">' : '', yi = () => g().uiic_14 ? '<img src="' + g().uiic_14 + '" alt="">' : '';
-  const draw = () => { const q = D(); let done = 0, h = '<div class="bx"><h2><div>오늘의 임무<small>매일 밤 12시에 새 임무 · 바꾸기 ' + Math.max(0, 3 - (D().rr || 0)) + '번 남음</small></div><span data-x="1">✕</span></h2><div class="ls">';
+  const draw = () => { const q = D(); let done = 0, h = '<div class="bx"><h2><div>오늘의 임무<small>3분이면 다 끝나요 · 매일 밤 12시에 다시 시작</small></div><span data-x="1">✕</span></h2><div class="ls">';
     for (const m of L) { const v = Math.min(m.need, m.f(q)), ok = v >= m.need, got = !!q.got[m.k]; if (got) done++;
       h += '<div class="r' + (got ? ' got' : ok ? ' ok' : '') + '"><div class="t"><b>' + m.n + '</b><small>' + (got ? '다 받았어요' : ok ? '다 했어요! 받기를 눌러요' : '어떻게? ' + m.how) + '</small><div class="bar"><i style="width:' + (v / m.need * 100).toFixed(0) + '%"></i></div></div><div class="rw">' + v.toLocaleString() + ' / ' + m.need.toLocaleString() + '<br>' + gi() + m.gem + (m.gold ? ' ' + yi() + m.gold.toLocaleString() : '') + '</div>' +
-        (got ? '<div class="bt no">받음</div>' : ok ? '<div class="bt get" data-dq="' + m.k + '">받기</div>' : (m.go ? '<div class="bt go" data-dgo="' + m.go + '">하러 가기</div>' : '<div class="bt no">하는 중</div>') + '<div class="bt rr" data-drr="' + m.k + '">바꾸기</div>') + '</div>'; }
+        (got ? '<div class="bt no">받음</div>' : ok ? '<div class="bt get" data-dq="' + m.k + '">받기</div>' : (m.go ? '<div class="bt go" data-dgo="' + m.go + '">하러 가기</div>' : '<div class="bt no">하는 중</div>')) + '</div>'; }
     const allOk = done === L.length, allGot = !!q.got.all;
-    h += '</div><div class="all"><div class="t"><b>다 하면 보너스 곡옥 ' + ALLGEM + '</b><small>' + done + ' / ' + L.length + ' 완료</small></div>' + (allGot ? '<div class="bt no">받음</div>' : allOk ? '<div class="bt get" data-dq="all">받기</div>' : '<div class="bt no">' + done + '/' + L.length + '</div>') + '</div></div>';
+    h += '</div><div class="all"><div class="t"><b>' + (allGot ? '오늘 할 일 끝!' : '다 하면 보너스 곡옥 ' + ALLGEM) + '</b><small>' + (allGot ? '내일 또 만나요' : done + ' / ' + L.length + ' 완료') + '</small></div>' + (allGot ? '<div class="bt no">받음</div>' : allOk ? '<div class="bt get" data-dq="all">받기</div>' : '<div class="bt no">' + done + '/' + L.length + '</div>') + '</div></div>';
     /* 12-22 22:42 회장님 "오늘의 임무 창 크게 · 왜 창이 계속 올라가, 둔 대로 가만히 있게": 다시 그릴 때마다 목록이 맨 위로 튀던 것 → 내려 둔 자리 그대로 */ let sc9 = 0; try { const l9 = P.querySelector('.ls'); if (l9) sc9 = l9.scrollTop; } catch (e9) {} P.innerHTML = h; try { const l9 = P.querySelector('.ls'); if (l9 && sc9) l9.scrollTop = sc9; } catch (e9) {} };
   MV.dqReady = () => { try { const q = D(); if (L.some(m => !q.got[m.k] && m.f(q) >= m.need)) return true; return !q.got.all && L.every(m => q.got[m.k]); } catch (e) { return false; } };
   MV.dqOpen = () => { const app = document.getElementById('app') || document.body; if (!P) { P = document.createElement('div'); P.id = 'pdDQ'; app.appendChild(P);
       for (const en of ['pointerdown', 'pointerup', 'mousedown', 'touchstart']) P.addEventListener(en, e => e.stopPropagation());
       P.addEventListener('click', ev => { ev.stopPropagation(); const t = ev.target; if (t === P || (t.dataset && t.dataset.x)) { P.classList.remove('on'); try { sfx('ui'); } catch (e) {} return; }
-        { const rb = t.closest && t.closest('[data-drr]'); if (rb) { MV.dqReroll(rb.dataset.drr); draw(); return; } } const gb = t.closest && t.closest('[data-dgo]'); if (gb) { P.classList.remove('on'); try { sfx('ui'); } catch (e) {} if (gb.dataset.dgo === 'shop' && MV.shopOpen) MV.shopOpen(); else if (gb.dataset.dgo === 'chal') { const c = document.querySelector('[data-a="chal"]'); if (c) c.click(); } return; }
+        { const rb = t.closest && t.closest('[data-drr]'); if (rb) { MV.dqReroll(rb.dataset.drr); draw(); return; } } const gb = t.closest && t.closest('[data-dgo]'); if (gb) { P.classList.remove('on'); try { sfx('ui'); } catch (e) {} if (gb.dataset.dgo === 'gift') MV.giftOpen && MV.giftOpen(); else if (gb.dataset.dgo === 'sword') window.__msw && window.__msw.show(); else if (gb.dataset.dgo === 'shop' && MV.shopOpen) MV.shopOpen(); else if (gb.dataset.dgo === 'chal') { const c = document.querySelector('[data-a="chal"]'); if (c) c.click(); } return; }
         const b = t.closest && t.closest('[data-dq]'); if (!b) return; const q = D(), k = b.dataset.dq;
         if (k === 'all') { if (q.got.all || !L.every(m => q.got[m.k])) return; q.got.all = 1; SV.gem = (SV.gem || 0) + ALLGEM; try { MV.rewPop ? MV.rewPop([{ src: g().uiic_13, n: '곡옥 ' + ALLGEM, to: 'gem', k: 5 }]) : toast('보너스 곡옥 ' + ALLGEM + '개!', 1600); } catch (e) {} }
         else { const m = L.find(x => x.k === k); if (!m || q.got[k] || m.f(q) < m.need) return; q.got[k] = 1; SV.gem = (SV.gem || 0) + m.gem; if (m.gold) SV.gold = (SV.gold || 0) + m.gold; try { const L9 = [{ src: g().uiic_13, n: '곡옥 ' + m.gem, to: 'gem', k: 4 }]; if (m.gold) L9.push({ src: g().uiic_14, n: '엽전 ' + m.gold.toLocaleString(), to: 'gold', k: 4 }); MV.rewPop ? MV.rewPop(L9) : toast('받았어요', 1600); } catch (e) {} }
@@ -17368,7 +17360,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
       const pct9 = v => Math.round(v * 100).toLocaleString() + '%';
       const fixSk = () => { try { if (MV.SKDFIX === 0) return; const D = MV.SKD, SK = MV._sk || []; if (D) { const g9 = id => SK.find(s => (s.id || s.k) === id) || {}; const w = g9('wave'), n = g9('nanmu'), c = g9('combo'), bg = MV.bgMul ? MV.bgMul() : .5;
             D.wave = (w.cd || 5) + '초마다 앞으로 검기를 날려요. 요괴는 ' + (w.max || 5) + '마리까지 공격력의 ' + pct9(w.mul || 2.5) + ' 피해를 입고, 두령은 한 번에 공격력의 ' + pct9(MV.WVB || 6) + ' 피해를 입어요. 스킬 돌파 1단계마다 요괴에게 주는 피해가 10%씩 늘어나요.';
-            D.bigeom = '칸에 넣어 두면 늘 켜져요. 하늘빛 칼 한 자루가 곁에 떠 있다가 평타를 칠 때마다 같이 날아가 한 번 더 베어요. 평타 피해의 ' + pct9(bg) + '를 더 줘요.';
+            D.bigeom = '칸에 넣어 두면 늘 켜져요. 평타를 칠 때마다 검의 기운이 같이 날아가 한 번 더 베어요. 평타 피해의 ' + pct9(bg) + '를 더 줘요.';
             D.def20 = '칸에 넣어 두면 늘 켜져요. 국이연의 방어력이 20% 올라가요.';
             D.pow10 = '칸에 넣어 두면 늘 켜져요. 국이연의 공격력과 체력이 10%씩 올라가요.';
             D.shield = '칸에 넣어 두면 늘 켜져요. 공격력의 10%만큼 피해를 막아 주는 보호막이 생겨요. 보호막이 깨지면 20초 뒤에 다시 생겨요.';
@@ -17384,7 +17376,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
       try { const SWK = { pl_guk3: 'skin/sw_guk3_', pl_guk2: 'skin/sw_guk2_', pl_guk: 'skin/sw_guk_' /* 달리기(26번째 줄)만 바꾼 그림판 */ }, SEG = { pl_guk: { 225: [.583,.599,.873,.696], 226: [.555,.593,.855,.656], 227: [.522,.616,.828,.627], 228: [.482,.633,.787,.659], 229: [.479,.618,.777,.688], 230: [.498,.604,.794,.680], 231: [.517,.593,.818,.644], 232: [.528,.624,.834,.640] }, pl_guk3: [[.616,.618,.853,.727],0,0,0,0,0,[.583,.705,.824,.813],[.585,.701,.833,.809],[.604,.636,.845,.747],[.616,.618,.853,.727],[.666,.534,.891,.447],[.620,.407,.668,.170],0,0,0,0,0,[.546,.681,.712,.858]], pl_guk2: [[.565,.589,.876,.736],[.657,.581,.855,.626],0,[.667,.549,.890,.642],0,0,[.333,.603,.236,.290],[.341,.634,.100,.513],0,[.565,.589,.876,.736],[.664,.454,.870,.307],0,0,0,0,0,[.491,.661,.782,.850],[.485,.650,.783,.840],[.565,.589,.876,.736],[.580,.567,.841,.350],0,0,0,0,0,0,[.632,.558,.894,.519],[.565,.589,.876,.736],[.581,.486,.798,.240],[.302,.338,.166,.142],[.333,.408,.084,.434],0,0,0,0,0,[.622,.602,.881,.726],0,0,[.433,.384,.028,.306],[.481,.175,.271,.218],[.481,.175,.271,.218],0,0,0,[.675,.588,.889,.653],[.543,.501,.750,.460],0,[.668,.479,.838,.354],0,0,0,0,[.622,.602,.881,.726]] }, swC = {}, SWP = { 3: ['gold', '#ffe08a'], 4: ['green', '#8dffc0'], 5: ['sky', '#bfe6ff'], 10: ['gold', '#e8dcc8'], 11: ['sky', '#d6e8ff'], 12: ['sky', '#d9c2ff'] };
         const swW = () => { try { const w = SV.eq && SV.eq.weapon && SV.inv.find(i => i.id === SV.eq.weapon); return w && (w.c || 'sw') === 'sw' && (w.r >= 3 || w.ml && MV.MSW !== 0) ? w : null; } catch (e9) { return null; } };
         MV.swGrade = () => { const w = swW(); return w ? w.r >= 3 ? Math.min(5, w.r) : 10 + w.r /* 12-30 21:27 회장님 "검마다 모습": 녹슨 환도 10 · 무관 환도 11 · 운검 12 */ : 0; };
-        const swKey = (m) => { if (m._swK !== undefined) return m._swK; let k = null; try { const src = (m.image && (m.image.currentSrc || m.image.src)) || '', G9 = window.GLB || {}; /* 스킨을 입으면 GLB.pl_guk·2·3 자체가 그 스킨 그림판으로 바뀐다(MV.sexArt) → 기본 남자 그림판(G._plM)일 때만 바꾼다. 안 그러면 스킨 입은 캐릭터가 기본 국이연으로 변한다 */ const B9 = G9._plM || { a: G9.pl_guk, b: G9.pl_guk2, c: G9.pl_guk3 }, O9 = { pl_guk: B9.a, pl_guk2: B9.b, pl_guk3: B9.c }; for (const n in SWK) if (O9[n] && src === O9[n]) k = n; if (m.image && m.image.width) m._swK = k; } catch (e9) {} return k; };
+        const swKey = (m) => { if (m._swK !== undefined) return m._swK; let k = null; try { const src = (m.image && (m.image.currentSrc || m.image.src)) || '', G9 = window.GLB || {}; /* 스킨을 입으면 GLB.pl_guk·2·3 자체가 그 스킨 그림판으로 바뀐다(MV.sexArt) → 기본 남자 그림판(G._plM)일 때만 바꾼다. 안 그러면 스킨 입은 캐릭터가 기본 국이연으로 변한다 */ const B9 = G9._plM || { a: G9.pl_guk, b: G9.pl_guk2, c: G9.pl_guk3 }, O9 = { pl_guk: B9.a, pl_guk2: B9.b, pl_guk3: B9.c }; for (const n in SWK) if (O9[n] && (src === O9[n] || src === new URL(O9[n], document.baseURI).href /* 12-30 21:58 그림이 파일로 바뀐 뒤 주소가 앞부분까지 붙어 비교가 어긋나, 손의 검이 안 바뀌고 있었다 */)) k = n; if (m.image && m.image.width) m._swK = k; } catch (e9) {} return k; };
         let glT = null; const GL = [];
         const glTex = () => { if (glT) return glT; const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.fillStyle = '#fff'; for (let i = 0; i < 16; i++) { const w = i < 3 ? 3 : i < 8 ? 2 : 1; x.fillRect(16 - w / 2, 16 - i - 1, w, 1); x.fillRect(16 - w / 2, 16 + i, w, 1); x.fillRect(16 - i - 1, 16 - w / 2, 1, w); x.fillRect(16 + i, 16 - w / 2, 1, w); } glT = new THREE.CanvasTexture(c); glT.magFilter = THREE.NearestFilter; return glT; };
         let lastW = null, lastG = -1;
@@ -17510,7 +17502,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
       { t: '방어력 5번 올리기', s: '아래 「방어력」을 눌러 강화해요', v: () => I().d || 0, n: 5, gem: 20, at: () => upBtn('방어력') },
       { t: '오늘의 임무 열어 보기', s: '오른쪽 「임무」에서 매일 곡옥을 받아요', v: () => SV.gdq ? 1 : 0, n: 1, gem: 20, at: () => document.querySelector('#pdRS [data-hp=quest]') },
       { t: '특성 수련 시작하기', s: '오른쪽 「특성」에서 무료 수련을 눌러요', v: () => ((SV.tal || 0) > 0 || SV.talT) ? 1 : 0, n: 1, gem: 30, at: () => document.querySelector('#pdRS [data-hp=tal]') },
-      { t: '전투력 5,000 달성하기', s: '공격력·방어력을 올리고 장비를 껴요', v: () => cp(), n: 5000, gem: 30, at: () => upBtn('공격력') },
+      { t: '전투력 5,000 달성하기', s: '공격력·방어력을 올리고 검을 강화해요', v: () => cp(), n: 5000, gem: 30, at: () => upBtn('공격력') },
       { t: '도전 1단계 깨기', s: '오른쪽 아래 「도전」을 눌러요', v: () => Math.max(0, (I().chal || 1) - 1), n: 1, gem: 50, at: () => byTxt(/^도전/, '#pdBR .pdupc') },
       { t: '내 검 5강 만들기', s: '오른쪽 「내 검」에서 「강화하기」를 눌러요', v: () => { try { return SV.gdW || (window.__msw && __msw.my() && __msw.my().ml) || 0; } catch (e) { return 0; } }, n: 5, gem: 50, at: () => document.querySelector('#pdRS .pdMsB') } /* 12-30 21:23 회장님: 백귀야행은 하고 싶은 사람만 → 가이드에서 뺌 */, /* 12-22 12:03 회장님 "처음 시작할때 가이드하게하고 / 도전하게하고 / 백귀야행 튜토리얼하게하면돼잖아" */
       { t: '검을 벼려 탑 1층 깨기', s: '「내 검」에서 벼리고 「보내기」를 눌러요', v: () => (SV.tw && SV.tw.f) ? 1 : 0, n: 1, gem: 50, at: () => document.querySelector('#pdRS .pdMsB') || document.querySelector('#pdMenuBtn') }, { t: '보스 토벌 해 보기', s: '「메뉴」 → 레이드 → 보스 토벌 (이지)', v: () => (SV.ev && SV.ev.raid) ? 1 : 0, n: 1, gem: 50, at: () => document.querySelector('#pdMenuBtn') }, /* 12-22 17:36 회장님 "새 콘텐츠 알림·가이드" */
@@ -17761,18 +17753,14 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
 
   /* 6. 도움말 창(메뉴 「도움말」): 「오늘의 임무」 창(#pdDQ) 틀을 그대로 복사 */
   const HELP = [
-    ['장비 착용', '가방에서 장비를 누르면 설명이 나오고, 한 번 더 누르면 착용하거나 해제해요. 전사 장비는 국이연, 궁수 장비는 진량화, 법사 장비는 문다람이 착용해요. 지금보다 좋은 장비를 얻으면 저절로 착용해요.'],
-    ['분해', '필요 없는 장비를 분해하면 곡옥을 받아요. 착용 중인 장비와 🔒 잠근 장비는 분해되지 않아요. 「일괄 분해」를 누르면 등급을 골라 한꺼번에 분해할 수 있어요.'],
-    ['합성', '같은 등급 장비 8개를 합치면 한 등급 위 장비 1개가 나와요(일반 → 희귀 → 영웅 → 유니크, 유니크까지만). 착용 중이거나 잠근 장비, 강화했거나 잠재가 붙은 장비는 재료로 쓰지 않아요. 「한 번에 합치기」는 합칠 수 있는 만큼 다 합치고, 「하나만 합성」은 한 번만 합쳐요. 장비를 눌러 「합성」을 누르면 그 장비를 넣어서 합쳐요.'],
-    ['잠금', '아끼는 장비는 눌러서 🔓 잠금을 걸어 두세요. 잠근 장비는 분해와 합성에서 빠져요.'],
-    ['강화', '메뉴 「강화」에서 곡옥으로 장비를 강화해요. 강화는 희귀 등급 장비부터 할 수 있고, 실패하지 않아요.'],
-    ['대장간 강화', '메뉴 「대장간 강화」에서 바늘이 가운데에 멈추도록 누르면 착용한 무기에 별이 붙어요. 하루에 무료로 3번, 광고를 보면 3번 더 할 수 있어요.'],
-    ['잠재력', '잠재권 1장으로 착용한 장비의 잠재력을 새로 돌려요. 잠재가 붙은 장비는 합성 재료로 쓰지 않아요.'],
+    ['내 검', '장비는 검 한 자루뿐이에요. 요괴를 잡으면 곡옥이 모이고, 「내 검」에서 「강화하기」를 누르면 검이 강해져요. 10강마다 검의 모습이 바뀌어요. 실패하거나 부서지는 일은 없어요.'],
+    ['벼리기', '하루 세 번 검의 날을 세울 수 있어요. 누를수록 날이 서고, 다음에 탑으로 보낼 때 그만큼 세져요. 삐끗하면 오늘 날만 무뎌지고 검은 멀쩡해요. 끝까지 세우면 빨간 별이 하나 영원히 붙어요.'],
+    ['탑으로 보내기', '국이연이 검을 들고 혼자 한계의 탑을 올라가요. 싸우는 모습을 직접 봐도 되고 결과만 봐도 돼요. 100층에는 요괴 마왕이 있어요.'],
     ['필살기', '필살 게이지가 다 차면 필살기를 쓸 수 있어요. 필살 단추 위 「자동」을 누르면 게이지가 찰 때마다 저절로 써요.'],
     ['도전', '40초 안에 바위를 깨는 도전이에요. 깨면 곡옥과 엽전을 받고, 광고를 보면 2배로 받아요.'],
     ['특성 수련', '「특성」에서 무료 수련을 누르면 하루 뒤에 다음 특성이 열려요. 곡옥을 쓰면 바로 열 수 있어요.'],
-    ['오늘의 임무', '매일 밤 12시에 새 임무가 나와요. 마음에 안 드는 임무는 하루 3번까지 바꿀 수 있고, 다 하면 보너스 곡옥을 받아요.'],
-    ['동료', '진량화(궁수)와 문다람(법사)은 국이연을 돕는 동료예요. 동료에게 장비를 착용시키면 더 강해져요.'],
+    ['오늘의 임무', '3분이면 다 끝나는 다섯 가지예요. 다 하면 보너스 곡옥을 받아요. 매일 밤 12시에 다시 시작해요.'],
+    ['동료', '진량화(궁수)와 문다람(법사)은 국이연을 돕는 동료예요. 동료는 국이연 힘의 몇 퍼센트로 싸우기 때문에, 검을 강화하면 동료도 같이 세져요. 새 동료는 동료 카드에서 만나요. 출석 15일에는 영웅 동료, 30일에는 신화 동료를 드려요.'],
     ['기록 저장', '기록은 저절로 저장돼요. 앱을 지우면 기록도 지워지니 조심해 주세요.'] ];
   let HP = null; const cloneCss = () => { if (document.getElementById('pdHelpCss')) return; let out = ''; for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch (e) { continue; } for (const r of rs) if (r.selectorText && r.selectorText.indexOf('#pdDQ') >= 0) out += r.cssText.split('#pdDQ').join('#pdHelp') + '\n'; }
     out += '#pdHelp .r{display:block!important}#pdHelp .r .t b{display:block;font-size:20px;color:#ffe08a;margin-bottom:4px}#pdHelp .r .t p{margin:0;font-size:16px;line-height:1.55;color:#eee;word-break:keep-all}' +
@@ -20115,7 +20103,7 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
         '<div class="pdkW"><span>' + gemI() + '곡옥 ' + rw.gem + '</span><span>' + goldI() + '엽전 ' + fm(rw.gold) + '</span>' + (MFQ(rdS) ? '<span style="color:#ff9a8a">◆ ' + MFN(rdB) + ' ' + MFQ(rdS) + '</span>' : '') + '<small>' + (rdG === 0 ? '15초 안에' : GR[rdG][0] + ' · ' + (rdG === 4 ? 60 : GR[rdG][1]) + '초 안에') + (old9 ? '<br>티켓 1장 기준' : '') + '</small></div>' +
         '<div class="pdkS">동료 협동 효과 (' + pn + '/3)</div><div class="pdkU' + (pn >= 2 ? '' : ' off') + '">둘이 살아서 싸우는 동안 공격력 1.05배' + (pn >= 2 ? '<u>✓</u>' : '') + '</div><div class="pdkU' + (pn >= 3 ? '' : ' off') + '">셋이 살아서 싸우는 동안 공격력 1.1배' + (pn >= 3 ? '<u>✓</u>' : '') + '</div>' +
         '<div class="pdkI" style="margin-top:2px"><span>최고 기록 <b>' + (bst ? GR[bst.g][0] + ' · ' + bst.t + '초' : '없음') + '</b></span><span>' + (old9 ? '보상 티켓 <b>' + K.n + ' / ' + TKMAX() + '</b>' : '오늘 보상 <b>' + (ok9 ? '1번 남음' : '받음') + '</b>') + '</span></div>' +
-        (!old9 ? '<div class="pdkTk"><span>보스마다 하루 한 번 보상 · 밤 12시에 다시</span></div>' : '<div class="pdkTk"><span>한 번에 쓸 티켓</span><span style="margin-left:auto"></span>' + [1, 2, 3].map(k => '<i data-tk="' + k + '" class="' + (k === rdT && K.n > 0 ? 'on' : '') + (k > K.n ? ' off' : '') + '">' + k + '</i>').join('') + '</div>') +
+        (!old9 ? '<div class="pdkTk"><span>하루 한 번 보상 · 밤 12시에 다시</span></div>' : '<div class="pdkTk"><span>한 번에 쓸 티켓</span><span style="margin-left:auto"></span>' + [1, 2, 3].map(k => '<i data-tk="' + k + '" class="' + (k === rdT && K.n > 0 ? 'on' : '') + (k > K.n ? ' off' : '') + '">' + k + '</i>').join('') + '</div>') +
         '<div class="pdkGo' + (left > 0 ? '' : ' off') + '" data-go="1">' + (left <= 0 ? '오늘 입장을 다 했어요' : !old9 ? (use > 0 ? '입장하기<small>이기면 오늘 보상을 받아요 · 지면 다시 할 수 있어요</small>' : '연습 입장<small>오늘 보상은 받았어요 · 내일 또 받아요</small>') : use > 0 ? '입장하기<small>이기면 티켓 ' + use + '장 사용 · 보상 ' + use + '배</small>' : '연습 입장<small>티켓이 없어 보상은 없어요</small>') + '</div></div>' +
       (rdHelp ? '<div class="pdkHelp" data-q="1">큰 보스를 60초 안에 쓰러뜨려요. 셋이 자동으로 싸워요.<br>빨리 쓰러뜨릴수록 등급(S~D)이 높고 보상이 늘어요. 못 쓰러뜨리면 보상이 없어요.<br>' + (old9 ? '보상 티켓은 매일 ' + TKDAY() + '장씩 채워지고 ' + TKMAX() + '장까지 모여요. 한 번에 1~3장을 쓰면 보상도 그만큼 받아요. 티켓은 이겼을 때만 줄어요.<br>티켓이 없어도' : '보상은 보스마다 하루 한 번, 이겼을 때 받아요. 지면 다시 할 수 있어요. 밤 12시에 다시 채워져요.<br>높은 단계일수록 보상이 크니 이길 수 있는 가장 높은 단계를 고르세요. 7단계부터는 신화 파편도 나와요(삼두 해태왕은 무기, 나머지는 장비).<br>보상을 받은 보스도') + ' 연습으로 들어갈 수 있어요(보상 없음). 입장은 하루 ' + ENT() + '번이에요.</div>' : ''); };
   const rdOpen = q9 => { rdHelp = 0; if (!q9 && !OLDTK()) { const f = MV.RDB.findIndex((b, i) => can(i)); if (!can(rdB) && f >= 0) rdB = f; rdS = bestS(rdB); } const W = mk('pdDkR', 'pdDk', (e, W) => { const t = e.target;
@@ -20301,7 +20289,7 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
     W.innerHTML = '<div class="pdciH"><h3>캐릭터 정보</h3>' + d.tabs.map(t => '<div class="pdciT' + (t.k === k ? ' on' : '') + '" data-ck="' + t.k + '"><i style="background-image:' + (t.face || 'none').replace(/"/g, "'") + '"></i>' + t.n + '</div>').join('') + '<div class="pdciX">✕</div></div>' +
       '<div class="pdciL"><div class="pdciC">' + SL[0].map(cell).join('') + '</div><div class="pdciM"><b>' + nm + '</b><span>' + (tb.sm || '') + '</span><div class="pdciP" style="background-image:' + (d.pt || 'none').replace(/"/g, "'") + '"></div><div class="pdciS"></div></div><div class="pdciC">' + SL[1].map(cell).join('') + '</div></div>' +
       '<div class="pdciR"><div class="pdciCp">전투력<b>' + cpOf(k) + '</b></div><div class="pdciG">' + stats.map(a => '<div>' + a[0] + '<b>' + a[1] + '</b></div>').join('') + '</div>' +
-        (gp > 0 ? '<div class="pdciN">장비 등급 효과 · 공격력 +' + fmN(atk * gp / (100 + gp)) + '</div>' : '') + (!me ? '<div class="pdciN w">국이연 공격력의 10분의 ' + share + '만큼 싸워요 · 장비를 끼우면 더 강해져요</div>' : '') +
+        (gp > 0 ? '<div class="pdciN">검 모습 효과 · 공격력 +' + fmN(atk * gp / (100 + gp)) + '</div>' : '') + (!me ? '<div class="pdciN w">국이연 힘의 ' + Math.round(atk / (S.dmg || 1) * 100) + '%로 싸워요. 검을 강화하면 같이 강해져요</div>' : '') +
         '<div class="pdciK">스킬 (금색 = 칸에 넣은 것)</div><div class="pdciSk">' + sk + '</div></div>' +
       '<div class="pdciF"><i data-go="bag">가방 · 장비</i><i data-go="enh">강화</i><i data-go="sk">스킬</i><i data-go="ward">옷장</i></div>'; };
   let busy = 0; const open = k => { if (busy) return; busy = 1; cap(k, d => { busy = 0; if (!d) return; draw(k, d); }); };
@@ -22017,7 +22005,7 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
 <script src="boss.js"></script><script src="hero.js"></script><script src="vit.js"></script><script src="tip.js"></script>
 <script src="card.js"></script>
 <script src="away.js"></script>
-<script src="dare.js"></script><script src="quit.js"></script><script src="night.js"></script><script src="calm.js"></script><script src="tune.js"></script><script src="trim.js"></script><script src="sav.js"></script><script src="fame.js"></script><script src="juice.js"></script><script src="skfx.js"></script><script src="nw.js"></script><script src="hp.js"></script><script src="/try/mysw.js"></script><script src="/try/myth.js"></script><script src="fifty.js"></script><script src="dbl.js"></script><script src="adrule.js"></script><script src="shopmin.js"></script><script src="bst.js"></script><script src="hit.js"></script><script src="bgx.js"></script><script src="dot.js"></script><script src="gen12.js"></script><script src="gkit.js"></script><script src="gen14.js"></script><script src="gen18.js"></script><script src="gen19.js"></script><script src="gen20.js"></script><script src="gen21.js"></script><script src="gen22.js"></script>
+<script src="dare.js"></script><script src="quit.js"></script><script src="night.js"></script><script src="calm.js"></script><script src="tune.js"></script><script src="trim.js"></script><script src="sav.js"></script><script src="fame.js"></script><script src="juice.js"></script><script src="skfx.js"></script><script src="nw.js"></script><script src="hp.js"></script><script src="/try/mysw.js"></script><script src="/try/onesw.js"></script><script src="/try/myth.js"></script><script src="dbl.js"></script><script src="adrule.js"></script><script src="shopmin.js"></script><script src="bst.js"></script><script src="/try/hit.js"></script><script src="bgx.js"></script><script src="dot.js"></script><script src="gen12.js"></script><script src="gkit.js"></script><script src="gen14.js"></script><script src="gen18.js"></script><script src="gen19.js"></script><script src="gen20.js"></script><script src="gen21.js"></script><script src="gen22.js"></script>
 <script>
 /* 12-27 가방 한도 정리(invCap) 안전판. 예전 것은 가방이 160개를 넘으면 말없이 낮은 등급부터 엽전으로 바꿨고, 동료가 낀 장비·잠근 장비·강화한 장비도 가리지 않았다.
    → 그 셋은 건드리지 않고, 분해한 것으로 쳐서 곡옥을 주고(가방 분해와 같은 값), 몇 개를 바꿨는지 알려 준다. 150개까지 줄이는 것은 그대로. */
