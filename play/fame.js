@@ -33,10 +33,12 @@
         if (a && a.r) { try { const j = await idp('https://securetoken.googleapis.com/v1/token', 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.r), 1); if (!j || !j.id_token || !UID.test(j.user_id || '')) throw new Error('답이 이상함'); AU = { u: j.user_id, t: j.id_token, r: j.refresh_token || a.r, x: Date.now() + (+j.expires_in || 3600) * 1000 }; auSave(AU); return AU; } catch (e) { if (e.st !== 400) throw e; /* 400 = 그 번호가 서버에서 없어짐 → 아래에서 새로 받는다 */ } }
         const j = await idp('https://identitytoolkit.googleapis.com/v1/accounts:signUp', { returnSecureToken: true }); if (!j || !j.idToken || !UID.test(j.localId || '')) throw new Error('답이 이상함');
         AU = { u: j.localId, t: j.idToken, r: j.refreshToken, x: Date.now() + (+j.expiresIn || 3600) * 1000 }; auSave(AU); return AU; } catch (e) { auBad++; throw e; } finally { auP = null; } })(); return auP; };
+  /* 12-31 10:40 회장님 "국이연 내거 여러개더 못하게해 · 내거중복도 다빼버려": 「국이연」이 들어간 이름은 회장님 번호 하나만 쓴다. 다른 줄은 순위에서 뺀다 */
+  const OWN = 'hM1JYPpnjof7DCNctSrrD9gVYk02', guk = n => /국이연/.test(String(n || '').normalize('NFKC').replace(/[\s\d._\-~*·ㄱ-ㅎㅏ-ㅣ]/g, ''));
   let PUB = ''; try { const a = auLoad(); if (a) PUB = a.u; } catch (e) {}
   const pub = async () => { PUB = (await auth()).u; return PUB; };
 
-  const nick = () => { let has = 0; try { has = L.getItem('pd_nick'); } catch (e) {} return clean(has ? (sv().nick || '국이연') : '이름 없는 검객', 12) || '이름 없는 검객'; };
+  const nick = () => { let has = 0; try { has = L.getItem('pd_nick'); } catch (e) {} const n = clean(has && !sv().nkw /* 이름 장부에 아직 못 올린 이름은 겹칠 수 있어 순위에 안 올린다 */ ? sv().nick || '' : '', 12); return !n || (guk(n) && PUB !== OWN) ? '이름 없는 검객' : n; };
   const faceKey = () => { try { const m = mv(), g = W.GLB || {}, v = m && m.faceNow && m.faceNow(); if (!v) return ''; for (const k of ['op_f_hero', 'op_f_heroF'].concat((m.SKN || []).map(x => x.face))) if (k && /^[A-Za-z0-9_]{1,24}$/.test(k) && g[k] === v) return k; } catch (e) {} return ''; };
   /* 지금 내 기록. 전투력은 화면 왼쪽 위 숫자(쉼표만 있는 숫자일 때만), 폰에 적어 둔 최고 기록과 견주어 큰 쪽 */
   const mine = () => { const I = sv().idle || {}, e = D.querySelector('#idleHud .icp em'), t = e ? e.textContent.trim() : '', p = /^[\d,]+$/.test(t) ? +t.replace(/,/g, '') : 0, B = lget('pd_rkb') || {};
@@ -71,7 +73,7 @@
   const merged = f => { const c = CA[f]; if (!c) return null; const my = PUB, mr = mine();
     let A = c.list.map(x => x.k === my ? Object.assign({}, x, { n: mr.n, p: Math.max(x.p, mr.p), l: Math.max(x.l, mr.l), c: Math.max(x.c, mr.c), w: Math.max(x.w, mr.w), b: Math.max(x.b, mr.b), y: Math.max(x.y, mr.y), f: mr.f || x.f }) : x);
     if (my && mr.p > 0 && lastPush && !A.some(x => x.k === my) && mr[f] > 0 && (!c.full || mr[f] >= A[A.length - 1][f])) A.push({ k: my, n: mr.n, p: mr.p, l: mr.l, c: mr.c, w: mr.w, b: mr.b, y: mr.y, f: mr.f, t: Date.now() });
-    A.sort((a, b) => (b[f] - a[f]) || (a.t - b.t)); A = A.slice(0, CF.top); return { A, i: my ? A.findIndex(x => x.k === my) : -1, full: c.full }; };
+    A.sort((a, b) => (b[f] - a[f]) || (a.t - b.t)); /* 12-31 09:56 회장님 "중복닉네임다없애고": 같은 이름은 점수가 가장 높은 한 사람만 보인다(내 줄은 늘 남긴다) */ { const S = new Set(), nm = x => String(x.n || '').normalize('NFKC').toLowerCase().replace(/[\s._\-~*·]/g, ''), me = my && A.find(x => x.k === my), mn = me ? nm(me) : ''; A = A.filter(x => { const q = nm(x); if (guk(q) && x.k !== OWN) return false; if (!q || q === '이름없는검객' || x === me) return true; if (q === mn || S.has(q)) return false; S.add(q); return true; }); } A = A.slice(0, CF.top); return { A, i: my ? A.findIndex(x => x.k === my) : -1, full: c.full }; };
   /* 왼쪽 위 순위 칸·프로필용: 전투력 순위. 전체 인원은 목록이 100명 미만일 때만 정확히 안다 → 그때만 "상위 몇 %" */
   const setRank = () => { try { const M = merged('p'); if (!M) return; const ri = M.i >= 0 ? { rank: M.i + 1, pct: (M.full || M.A.length < 30) ? 0 : Math.max(.1, (M.i + 1) / M.A.length * 100) /* 사람이 30명이 안 될 때는 "상위 몇 %"를 빼고 순위만(1명일 때 "1위 · 상위 100%"가 되는 것을 막는다) */ } : (M.full ? { rank: 0, pct: 0, out: CF.top } : null); if (ri) { MV.rankInfo = ri; lset('pd_rkh', { ok: 1, at: Date.now(), ri }); } else lset('pd_rkh', { ok: 1, at: Date.now() }); } catch (e) {} };
 
@@ -89,9 +91,9 @@
     D.head.appendChild(st); }
   const GE = {}; let openK = '';
   const gearHtml = (list) => { const m = mv(); if (!m || !m.hallGear) return ''; const by = {}; for (const e of list) if (e && SLOT.includes(e.s) && !by[e.s]) { const n = clean(e.n, 16); if (n && /^[a-z0-9]{1,8}$/i.test(e.c || '')) by[e.s] = { s: e.s, c: e.c, r: Math.max(0, Math.min(5, Math.floor(+e.r) || 0)), n, lv: num(e.lv, 9999) || 1 }; } return m.hallGear({ eq: SLOT.map(s => by[s] || { s }) }); };
-  const showGear = async (el, row, k) => { const old = el.querySelector('.pdrkg'); if (old) old.remove(); if (openK === k) { openK = ''; return; } openK = k; const g = D.createElement('div'); g.className = 'pdrkg'; g.innerHTML = '<div class="pdrke">장비 불러오는 중…</div>'; row.after(g);
+  const showGear = async (el, row, k) => { const old = el.querySelector('.pdrkg'); if (old) old.remove(); if (openK === k) { openK = ''; return; } openK = k; const g = D.createElement('div'); g.className = 'pdrkg'; g.innerHTML = '<div class="pdrke">검 불러오는 중…</div>'; row.after(g);
     let list = null; try { if (k === PUB) { const m = mv(), P = m && m.hallMine && m.hallMine(); list = (P && P.eq) || []; } else { const c = GE[k]; if (c && Date.now() - c.at < 60000) list = c.list; else { const o = await call('GET', 'g/' + k + '.json'); list = (o && typeof o.g === 'string' && jp(o.g)) || []; if (!Array.isArray(list)) list = []; GE[k] = { at: Date.now(), list }; } } } catch (e) { list = null; }
-    if (openK !== k || !g.isConnected) return; const h = list && list.length ? gearHtml(list) : ''; g.innerHTML = h || '<div class="pdrke">' + (list ? '장비 기록이 아직 없어요' : '지금은 장비를 불러오지 못했어요') + '</div>'; try { g.scrollIntoView({ block: 'nearest' }); } catch (e) {} };
+    if (openK !== k || !g.isConnected) return; const h = list && list.some(e => e && e.s === 'weapon' && e.n) ? gearHtml(list) : ''; g.innerHTML = h || '<div class="pdrke">' + (list ? '검 기록이 아직 없어요' : '지금은 검을 불러오지 못했어요') + '</div>'; try { g.scrollIntoView({ block: 'nearest' }); } catch (e) {} };
   const fill = (POP, tab) => { const box = POP.firstChild, f = KEY[tab] || 'p', M = merged(f); if (!box || !M) return; let el = box.querySelector('.pdrkl'); if (!el) { el = D.createElement('div'); el.className = 'pdrkl'; box.insertBefore(el, box.querySelector('.pdhr2') || null);
       el.addEventListener('pointerdown', ev => { const r = ev.target.closest && ev.target.closest('[data-rk]'); if (!r) return; ev.stopPropagation(); try { sfx('ui'); } catch (e) {} showGear(el, r, r.dataset.rk); }); }
     const g = W.GLB || {}, A = M.A, i = M.i, val = x => x[f] > 0 || f === 'c' ? VAL[f](x) : '-', face = x => (x.f && g[x.f]) || g.op_f_hero || '';

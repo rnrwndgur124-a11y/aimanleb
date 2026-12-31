@@ -2,7 +2,7 @@
    이미 하던 사람은 단계 숫자를 그대로 두고, 지금 단계의 난이도에 가장 가까운 자리부터 이어 간다. */
 (() => {
   const W = window, MV = W.MV; if (!MV || !MV.chalRec || !MV.chalRew || W.__pdch) return; try { if (!SV) return; } catch (e) { return; }
-  const TB = [1, 1, 2, 4, 7, 12, 20, 30, 45, 70, 100], tab = t => t < 1 ? 1 : t <= 10 ? TB[t] : 100 + 30 * (t - 10), OLD = 1.15;
+  /* 12-31 회장님 "난이도 다 맞춰놔": 11단계부터 검 강수에 맞춰 불어난다(20단계 31강 · 40단계 40강 · 60단계 47강 · 100단계 천총운검 17강 · 150단계 천총운검 42강쯤). 전에는 한 단계에 똑같이 30씩이라 45강이면 끝까지 다 깼다 */ const TB = [1, 1, 2, 4, 7, 12, 20, 30, 45, 70, 100], KN = [[10, 100], [20, 350], [30, 800], [40, 1850], [50, 3900], [60, 8300], [80, 17500], [100, 37000], [150, 115000]], TX = t => { for (let i = 1; i < KN.length; i++) if (t <= KN[i][0]) { const [a, b] = KN[i - 1], [c, d] = KN[i]; return b * Math.pow(d / b, (t - a) / (c - a)); } return 115000 * Math.pow(1.02, t - 150); }, tab = t => t < 1 ? 1 : t <= 10 ? TB[t] : TX(t), OLD = 1.15;
   const off = () => { const s = SV, c = Math.max(1, (s.idle && s.idle.chal) | 0); if (!s.pdch || typeof s.pdch.o !== 'number') { let b = 1, d = 1e9; if (c > 1) for (let t = 1; t < 4000; t++) { const e = Math.abs(tab(t) - OLD * c); if (e < d) { d = e; b = t; } else if (tab(t) > OLD * c) break; } s.pdch = { o: c > 1 ? c - b : 0 }; } return s.pdch.o; };
   const rec = n => tab(Math.max(1, (n | 0)) - off()) * 1e4; /* 파티 전투력 */
   MV.chalRec = n => rec(n) / 2.3;
