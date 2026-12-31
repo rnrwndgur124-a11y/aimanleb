@@ -18760,7 +18760,7 @@ try { MV.ATK2OK = Object.assign({ base: 1, baseF: 1, gumiF: 1, gumiM: 1, nari: 1
     '.pdHca{position:absolute;right:14px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0;padding:5px 12px 4px;border-radius:999px;background:#2a2622;border:1px solid #c9a35a;color:#f3e6c4;font-family:Jua,sans-serif;font-size:14px;white-space:nowrap}.pdHca i{display:inline-block;width:16px;height:16px;border-radius:4px;border:1.5px solid #c9a35a;background:#14110e;font-style:normal;font-size:13px;line-height:15px;text-align:center;color:#80ff65}.pdHca.on{border-color:#80ff65}' +
     '#pdHcs{position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:40;cursor:pointer;display:none;padding:7px 18px 5px;border-radius:999px;background:linear-gradient(#7a8494,#4a5262);border:2px solid #e8edf5;box-shadow:0 3px 0 #1c2230;color:#fff;font-family:Jua,sans-serif;font-size:15px;white-space:nowrap}';
   document.head.appendChild(st);
-  let run = 0, n0 = 0, wasRock = 0, okAt = 0, goAt = 0, offAt = 0, STOP = null;
+  let run = 0, n0 = 0, wasRock = 0, okAt = 0, goAt = 0, offAt = 0, STOP = null, adW = 0, seenW = 0;
   const stop = (msg) => { if (!run) return; run = 0; okAt = goAt = offAt = 0; try { if (msg) toast(msg, 2600); } catch (e) {} };
   setInterval(() => { try { if (MV.CHAUTO === 0) return; const now = performance.now(), I = SV.idle || {}, on = !!SET().chAuto;
     /* 켜기 단추 */ const go = [...document.querySelectorAll('[data-chgo]')].find(e => e.offsetParent); if (go && go.parentNode && !go.parentNode.querySelector('.pdHca')) { const t = document.createElement('div'); t.className = 'pdHca'; t.innerHTML = '<i></i>이기면 계속 도전'; try { if (getComputedStyle(go.parentNode).position === 'static') go.parentNode.style.position = 'relative'; } catch (e) {} go.parentNode.appendChild(t); for (const en of ['pointerdown', 'mousedown', 'touchstart']) t.addEventListener(en, ev => ev.stopPropagation()); t.addEventListener('click', ev => { ev.stopPropagation(); SET().chAuto = SET().chAuto ? 0 : 1; try { sfx('ui'); save(); } catch (e) {} }); }
@@ -18772,12 +18772,17 @@ try { MV.ATK2OK = Object.assign({ base: 1, baseF: 1, gumiF: 1, gumiM: 1, nari: 1
     if (!rock && wasRock && run) offAt = now;
     wasRock = rock; if (!run) return; if (!on) { stop(''); return; }
     const W = document.getElementById('pdRkW');
+    /* 12-31 16:15 회장님 "2배받기 누르면 이상한 몹들 나온다 · 자동도전 오류": 「광고 보고 2배」를 누르면 창이 다른 길로 닫혀서 자동 도전이 다음 바위로 안 넘어가고 사냥 요괴가 나왔다 → 누르면 창이 닫힐 때까지 기다렸다가 바로 다음 바위로 잇는다 */
+    if (W && !W.__cw) { W.__cw = 1; W.addEventListener('click', ev => { if (ev.target.closest('[data-ad4]')) adW = performance.now(); }, true); }
+    if (W) seenW = 1; else { if (seenW && !goAt && !rock) goAt = now + 100; seenW = 0; adW = 0; }
+    if (adW && W && W.offsetParent !== null && now - adW > 6000) adW = 0; /* 광고를 중간에 닫았으면 그냥 받고 잇는다 */
+    if (W && adW && now - adW < 120000) { offAt = 0; okAt = 0; return; }
     if (W && W.offsetParent !== null) { offAt = 0; if (!okAt) okAt = now + (MV.CHCHAIN === 0 ? 1300 : 300); else if (now >= okAt) { const b = W.querySelector('[data-ok]'); if (b) b.click(); okAt = 0; goAt = now + (MV.CHCHAIN === 0 ? 1800 : 200); } return; } /* 12-23 21:16 회장님 "바위 도전할 거면 바위만 부수고 계속 바위만 나오고 다시 왼쪽에서 걸어와서 잡아야지, 왜 몬스터 나왔다가 그거 잡고 바위 잡고 반복하냐": 「이기면 계속 도전」일 때는 바위를 깨면 사냥으로 안 돌아가고 바로 다음 바위(그 사이 요괴는 치운다) + 셋이 왼쪽에서 다시 걸어 들어온다. 예전: MV.CHCHAIN = 0 */
     if (goAt && now >= goAt) { if (rock || MV._arena || MV._down) { goAt = now + 1000; return; } const G = window.__G && window.__G(); if (!(G && G.idle && !G.over) || G.boss) { goAt = now + 1000; return; } goAt = 0; try { MV.chalGo(); } catch (e) { stop(''); } offAt = 0; try { if (MV.CHCHAIN !== 0 && MV._rockOn && MV.walkInAll) MV.walkInAll(); } catch (e) {} return; }
     if (offAt && !goAt && !okAt && now - offAt > 2500) { if ((I.chal || 1) <= n0) stop('자동 도전 끝 · ' + (I.chal || 1) + '단계에서 멈췄어요'); else offAt = 0; }
   } catch (e) {} }, 300);
   /* 바위와 바위 사이(받기 창 ~ 다음 바위)에는 사냥 요괴를 화면에 안 둔다 */
-  setInterval(() => { try { if (MV.CHAUTO === 0 || MV.CHCHAIN === 0 || !run || MV._rockOn || MV._arena) return; const W = document.getElementById('pdRkW'); if (!((W && W.offsetParent !== null) || goAt)) return; const G = window.__G && window.__G(); if (!(G && G.idle && !G.over)) return; for (const o of G.en.slice()) if (!o.boss && !o._rock) { const i = G.en.indexOf(o); if (i >= 0) G.en.splice(i, 1); try { if (typeof SC !== 'undefined' && o.g) SC.remove(o.g); } catch (x) {} } } catch (e) {} }, 60);
+  setInterval(() => { try { if (MV.CHAUTO === 0 || MV.CHCHAIN === 0 || !run || MV._rockOn || MV._arena) return; const W = document.getElementById('pdRkW'); if (!(W || seenW || goAt)) return; const G = window.__G && window.__G(); if (!(G && G.idle && !G.over)) return; for (const o of G.en.slice()) if (!o.boss && !o._rock) { const i = G.en.indexOf(o); if (i >= 0) G.en.splice(i, 1); try { if (typeof SC !== 'undefined' && o.g) SC.remove(o.g); } catch (x) {} } } catch (e) {} }, 60);
 } catch (e) { console.log('chauto ' + e); } })();
 
 /* ═════════ 2026-12-23 22:27 회장님(다른 게임 메뉴 사진) "이런 식으로 잘 해놔 메뉴":
@@ -22035,7 +22040,7 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
 </style>
 <script src="lite.js"></script><script src="menu4.js"></script><script src="aura.js"></script><script src="noad.js"></script><script src="hall.js"></script><script src="skslot.js"></script><script src="swstory.js"></script>
 <script src="wpn.js"></script>
-<script src="nari.js"></script><script src="shopx.js"></script>
+<script src="nari.js"></script><script src="gf3.js"></script><script src="bv.js"></script><script src="shopx.js"></script>
 <script src="boss.js"></script><script src="hero.js"></script><script src="vit.js"></script><script src="tip.js"></script>
 <script src="card.js"></script>
 <script src="away.js"></script>
