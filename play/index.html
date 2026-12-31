@@ -341,7 +341,7 @@ body{background:radial-gradient(circle at 50% 30%,#3a2a1e,#120c08 70%)!important
 box-shadow:inset 0 0 90px 20px rgba(10,6,4,.55),inset 0 0 160px 60px rgba(120,10,6,0)}
 #vig.on{opacity:1}
 #vig.hurt{box-shadow:inset 0 0 90px 20px rgba(10,6,4,.55),inset 0 0 110px 18px rgba(170,20,14,.42);transition:opacity .08s}
-#vig.low{box-shadow:inset 0 0 90px 20px rgba(10,6,4,.5),inset 0 0 130px 30px rgba(150,16,10,.3)}#vig.low::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 170px 60px rgba(190,24,16,.5);animation:pdlow9 1.1s ease-in-out infinite;will-change:opacity}@keyframes pdlow9{0%,100%{opacity:0}50%{opacity:1}}
+#vig.low{box-shadow:inset 0 0 90px 20px rgba(10,6,4,.5),inset 0 0 130px 30px rgba(150,16,10,.3)}#vig.low::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 170px 60px rgba(190,24,16,.5);opacity:.6}@keyframes pdlow9{0%,100%{opacity:0}50%{opacity:1}}
 @keyframes lowhp{0%,100%{box-shadow:inset 0 0 90px 20px rgba(10,6,4,.5),inset 0 0 130px 30px rgba(150,16,10,.3)}50%{box-shadow:inset 0 0 90px 20px rgba(10,6,4,.5),inset 0 0 170px 60px rgba(190,24,16,.62)}}
 #flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;background:#fff;mix-blend-mode:screen;transition:opacity .16s ease-out}
 
@@ -14635,17 +14635,20 @@ try { MV.APPREL = (window.__ONE || (location.host === 'kkoma.local' || location.
   css._dk = 1; /* 전체 색 바꾸기(파랑·보라→갈색, 둥근 모서리→8px)에서 빼 둔다: 이 화면은 파스텔·동글동글이 맞다 */ document.head.appendChild(css);
   const IMG = k => (window.GLB && GLB[k]) ? '<img src="' + GLB[k] + '" alt="">' : '';
   const buy = (k, auto) => { const I = IS(), u = UP[k], l = I[k] || 0; if (ULOCK(k)) { try { sfx('hurt'); toast(STN(u.op) + ' 단계에서 열려요'); } catch (e) {} return; } if (u.max && l >= u.max) return; const c = cost(k); if (SV.gold < c) { if (!auto) { try { sfx('hurt'); toast('엽전이 모자라요'); } catch (e) {} } return; } SV.gold -= c; I[k] = l + 1; apply(); try { sfx('coin'); } catch (e) {} try { save(); } catch (e) {} draw(1); try { MV.idleFx && MV.idleFx.buy(hud.querySelector('.iup[data-k=' + k + ']'), u.val(I[k])); } catch (e) {} };
+  /* 12-31 11:24 회장님 "탑 깰 때마다 전투력이 왜 올라감 → 그렇게해": 벼린 날의 힘은 전투력 숫자에 섞지 않고(순위도 이 숫자를 쓴다) 옆에 따로 「벼린 날 2.4배」로 보여 준다 */
+  let cpB = 0, cpEt = -1e9, edB = null; const CPS = () => { const c = CP(), n = performance.now(), on = MV._edgeOn > 1; if (on) cpEt = n; if (!on && n - cpEt > 700) cpB = c; const v = (on || n - cpEt <= 700) ? (cpB || Math.round(c / (on ? MV._edgeOn : 1))) : c;
+    try { const show = on && document.body.classList.contains('pdarena'); if (show && !edB) { edB = document.createElement('div'); edB.id = 'pdEdgB'; edB.style.cssText = 'position:fixed;left:calc(14px + env(safe-area-inset-left));top:40px;z-index:60;padding:3px 10px 2px;border-radius:9px;background:rgba(18,15,20,.86);border:1px solid #7fb4ff;color:#cfe4ff;font:400 13px/1.35 Jua,sans-serif;pointer-events:none;white-space:nowrap'; document.body.appendChild(edB); } if (edB) { const t = show ? '벼린 날 · 힘 ' + MV._edgeOn + '배' : ''; if (edB._t !== t) { edB._t = t; edB.textContent = t; edB.style.display = t ? 'block' : 'none'; } } } catch (e) {} return v; };
   let last = '';
   const draw = (force) => { const G = window.__G(), I = IS(); if (!hud) return;
     const boss = G && G.boss && G.boss._idle, pct = boss ? Math.max(0, bossT / (G._bossMax || BOSS_T)) : (I.kp || 0);
-    { const em = hud.querySelector('.icp em'), tgt = CP(); hud._cp = hud._cp == null ? tgt : hud._cp + (tgt - hud._cp) * .18; if (Math.abs(tgt - hud._cp) < 1) hud._cp = tgt; const v = Math.round(hud._cp); if (em && em.textContent !== v.toLocaleString()) em.textContent = v.toLocaleString(); }
+    { const em = hud.querySelector('.icp em'), tgt = CPS(); hud._cp = hud._cp == null ? tgt : hud._cp + (tgt - hud._cp) * .18; if (Math.abs(tgt - hud._cp) < 1) hud._cp = tgt; const v = Math.round(hud._cp); if (em && em.textContent !== v.toLocaleString()) em.textContent = v.toLocaleString(); }
     const key = [I.st, I.q, I.bk, Math.round(pct * 200), Math.floor(SV.gold), I.a, I.h, I.d, I.s, I.c, I.m, I.g, I.lv, Math.round((I.xp || 0) * 10), I.auto, G ? Math.round(G.hp) : 0, boss ? 1 : 0].join(); if (!force && key === last) return; last = key;
     hud.querySelector('.ist').innerHTML = ((MV.pdTitle && MV._sideOn) ? MV.pdTitle(I.st) : STN(I.st) + ' <small>' + ((MV.REG && MV._sideOn) ? MV.REG[CHI()] + ' · ' : '') + CHN() + '</small>') + (boss ? ' <em>' + (G.boss._ch ? '대두령' : '두령') + '</em>' : '');
     const bi = hud.querySelector('.ibar i'); bi.style.width = (pct * 100).toFixed(1) + '%'; bi.className = boss ? 'ibs' : ''; hud.querySelector('.ibar b').textContent = boss ? Math.ceil(bossT) + '초' : Math.floor(pct * 100) + '%';
     hud.querySelector('.igd > span').textContent = fm(SV.gold);
     for (const k of UPK) { const b = hud.querySelector('.iup[data-k=' + k + ']'), u = UP[k], l = I[k] || 0, mx = u.max && l >= u.max, c = cost(k), lk = ULOCK(k); b.className = 'iup' + (lk ? ' ilock' : mx ? ' imax' : SV.gold < c ? ' ipoor' : ''); b.querySelector('.ih small').textContent = 'Lv.' + l; b.querySelector('.iv').textContent = lk ? '잠김' : u.val(l); b.querySelector('.ic > span').textContent = lk ? STN(u.op) + ' 열림' : mx ? '최고' : fm(c); }
     hud.querySelector('.ilvn').textContent = 'Lv.' + (I.lv || 1); hud.querySelector('.ilv i').style.width = Math.min(100, (I.xp || 0) / NEEDX(I.lv || 1) * 100) + '%';
-    { const cp = CP(), em = hud.querySelector('.icp em'); if (hud._cp == null) hud._cp = cp; if (cp !== hud._cpT) { if (hud._cpT != null && cp > hud._cpT) { MV.idleFx && MV.idleFx.cp(em, cp - hud._cpT); } hud._cpT = cp; } }
+    { const cp = CPS(), em = hud.querySelector('.icp em'); if (hud._cp == null) hud._cp = cp; if (cp !== hud._cpT) { if (hud._cpT != null && cp > hud._cpT) { MV.idleFx && MV.idleFx.cp(em, cp - hud._cpT); } hud._cpT = cp; } }
     { const q = QN(), done = q.ok(I), r = QR(); const qs = hud.querySelector('.iqs'); qs.classList.toggle('done', done); hud.querySelector('.iqt').textContent = (done ? '완료! ' : '할 일 · ') + q.t; hud.querySelector('.iqb i').style.width = done ? '100%' : '0%'; hud.querySelector('.iqr').innerHTML = done ? '받기' : '곡옥 ' + r.gem; }
     hud.querySelectorAll('.itab').forEach((b, i) => { const t = TABS[i], lk = TLOCK(t); b.classList.toggle('lock', lk); b.querySelector('small').textContent = lk ? STN(t.op) : ''; });
     const hpE = hud.querySelector('.ihp i'); if (hpE && G && G.S) hpE.style.width = Math.max(0, Math.min(100, G.hp / G.S.maxHp * 100)) + '%';
@@ -17508,16 +17511,16 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
       { t: '레벨 5 달성하기', s: '요괴를 잡으면 경험치가 올라요', v: () => I().lv || 1, n: 5, gem: 20, at: () => document.querySelector('#idleHud .ipf') },
       { t: '스킬 배우기', s: '레벨 5가 되면 아래 + 칸을 눌러 스킬을 배워요', v: () => skN(), n: 1, gem: 30, at: () => document.querySelector('#lineBar .lsk') },
       { t: '방어력 5번 올리기', s: '아래 「방어력」을 눌러 강화해요', v: () => I().d || 0, n: 5, gem: 20, at: () => upBtn('방어력') },
-      { t: '오늘의 임무 열어 보기', s: '오른쪽 「임무」에서 매일 곡옥을 받아요', v: () => SV.gdq ? 1 : 0, n: 1, gem: 20, at: () => document.querySelector('#pdRS [data-hp=quest]') },
-      { t: '특성 수련 시작하기', s: '오른쪽 「특성」에서 무료 수련을 눌러요', v: () => ((SV.tal || 0) > 0 || SV.talT) ? 1 : 0, n: 1, gem: 30, at: () => document.querySelector('#pdRS [data-hp=tal]') },
+      { t: '오늘의 임무 열어 보기', s: '「메뉴」의 「임무」에서 매일 곡옥을 받아요', v: () => SV.gdq ? 1 : 0, n: 1, gem: 20, at: () => document.querySelector(window.__menu4 ? '#pdMenuBtn' : '#pdRS [data-hp=quest]') },
+      { t: '특성 수련 시작하기', s: '「메뉴」의 「특성」에서 무료 수련을 눌러요', v: () => ((SV.tal || 0) > 0 || SV.talT) ? 1 : 0, n: 1, gem: 30, at: () => document.querySelector(window.__menu4 ? '#pdMenuBtn' : '#pdRS [data-hp=tal]') },
       { t: '전투력 5,000 달성하기', s: '공격력·방어력을 올리고 검을 강화해요', v: () => cp(), n: 5000, gem: 30, at: () => upBtn('공격력') },
       { t: '도전 1단계 깨기', s: '오른쪽 아래 「도전」을 눌러요', v: () => Math.max(0, (I().chal || 1) - 1), n: 1, gem: 50, at: () => byTxt(/^도전/, '#pdBR .pdupc') },
-{ t: '내 검 5강 만들기', s: '오른쪽 「내 검」 → 「강화」에서 곡옥으로 강화해요', v: () => { try { return SV.gdW || (window.__msw && __msw.my() && __msw.my().ml) || 0; } catch (e) { return 0; } }, n: 5, gem: 50, at: () => document.querySelector('#pdRS .pdMsB') } /* 12-30 21:23 회장님: 백귀야행은 하고 싶은 사람만 → 가이드에서 뺌 */, /* 12-22 12:03 회장님 "처음 시작할때 가이드하게하고 / 도전하게하고 / 백귀야행 튜토리얼하게하면돼잖아" */
-      { t: '검을 벼려 탑 1층 깨기', s: '「내 검」 → 「검 벼리기」에서 벼리고 「탑으로 보내기」를 눌러요', v: () => (SV.tw && SV.tw.f) ? 1 : 0, n: 1, gem: 50, at: () => document.querySelector('#pdRS .pdMsB') || document.querySelector('#pdMenuBtn') }, { t: '보스 토벌 해 보기', s: '「메뉴」 → 레이드 → 보스 토벌 (이지)', v: () => (SV.ev && SV.ev.raid) ? 1 : 0, n: 1, gem: 50, at: () => document.querySelector('#pdMenuBtn') }, /* 12-22 17:36 회장님 "새 콘텐츠 알림·가이드" */
+{ t: '내 검 5강 만들기', s: '「메뉴」의 「내 검」 → 「강화」에서 곡옥으로 강화해요', v: () => { try { return SV.gdW || (window.__msw && __msw.my() && __msw.my().ml) || 0; } catch (e) { return 0; } }, n: 5, gem: 50, at: () => document.querySelector(window.__menu4 ? '#pdMenuBtn' : '#pdRS .pdMsB') } /* 12-30 21:23 회장님: 백귀야행은 하고 싶은 사람만 → 가이드에서 뺌 */, /* 12-22 12:03 회장님 "처음 시작할때 가이드하게하고 / 도전하게하고 / 백귀야행 튜토리얼하게하면돼잖아" */
+      { t: '검을 벼려 탑 1층 깨기', s: '「내 검」 → 「검 벼리기」에서 벼리고 「탑으로 보내기」를 눌러요', v: () => (SV.tw && SV.tw.f) ? 1 : 0, n: 1, gem: 50, at: () => document.querySelector(window.__menu4 ? '#pdMenuBtn' : '#pdRS .pdMsB') || document.querySelector('#pdMenuBtn') }, { t: '보스 토벌 해 보기', s: '「메뉴」 → 레이드 → 보스 토벌 (이지)', v: () => (SV.ev && SV.ev.raid) ? 1 : 0, n: 1, gem: 50, at: () => document.querySelector('#pdMenuBtn') }, /* 12-22 17:36 회장님 "새 콘텐츠 알림·가이드" */
       { t: '자동 업그레이드 켜기', s: '광고 한 번이면 알아서 강화해요', v: () => I().auto ? 1 : 0, n: 1, gem: 20, at: () => byTxt(/^자동 업그레이드/) },
       { t: '경기 1챕터 끝내기', s: '한양 10단계까지 가요', v: () => Math.min(10, (I().st || 0)), n: 10, gem: 50, at: () => document.querySelector('#idleHud .itp') } ];
     /* 12-30 22:10 회장님 "가이드에 넣어서 알려줘야할거아니야": 새로 시작한 사람은 검 순서(강화 → 보너스 강화 → 벼리기 → 탑)를 맨 먼저 배운다. 하던 사람은 예전 차례 그대로 */
-    const STP0 = STEPS.slice(), STPB = { t: '보너스 강화 해 보기', s: '「내 검」 → 「보너스 강화」에서 바늘을 가운데에 맞춰요', v: () => { try { return SV.gdB || (__msw.my().rs > 0) || (SV.fg && SV.fg.it && SV.fg.it._all && SV.fg.it._all.n > 0) ? 1 : 0; } catch (e) { return 0; } }, n: 1, gem: 30, at: () => document.querySelector('#pdRS .pdMsB') }, gdOrd = () => { if (SV.gdN || !(SV.gd > 0)) { if (!SV.gdN) SV.gdN = 1; if (STEPS.length === STP0.length) { const f = t => STP0.find(x => x.t.startsWith(t)), L = [f('내 검 5강'), STPB, f('검을 벼려'), f('공격력 5번'), f('레벨 5'), f('스킬 배우기'), f('방어력 5번'), f('오늘의 임무'), f('특성 수련'), f('전투력 5,000'), f('도전 1단계'), f('보스 토벌'), f('자동 업그레이드'), f('경기 1챕터')].filter(Boolean); if (L.length === STP0.length + 1) STEPS.splice(0, STEPS.length, ...L); } } };
+    const STP0 = STEPS.slice(), STPB = { t: '보너스 강화 해 보기', s: '「내 검」 → 「보너스 강화」에서 바늘을 가운데에 맞춰요', v: () => { try { return SV.gdB || (__msw.my().rs > 0) || (SV.fg && SV.fg.it && SV.fg.it._all && SV.fg.it._all.n > 0) ? 1 : 0; } catch (e) { return 0; } }, n: 1, gem: 30, at: () => document.querySelector(window.__menu4 ? '#pdMenuBtn' : '#pdRS .pdMsB') }, gdOrd = () => { if (SV.gdN || !(SV.gd > 0)) { if (!SV.gdN) SV.gdN = 1; if (STEPS.length === STP0.length) { const f = t => STP0.find(x => x.t.startsWith(t)), L = [f('내 검 5강'), STPB, f('검을 벼려'), f('공격력 5번'), f('레벨 5'), f('스킬 배우기'), f('방어력 5번'), f('오늘의 임무'), f('특성 수련'), f('전투력 5,000'), f('도전 1단계'), f('보스 토벌'), f('자동 업그레이드'), f('경기 1챕터')].filter(Boolean); if (L.length === STP0.length + 1) STEPS.splice(0, STEPS.length, ...L); } } };
     MV._gdPlace = (R) => { const a = R._el.getBoundingClientRect(); R.style.position = 'fixed'; R.style.left = '100px'; R.style.top = '100px'; R.style.width = '100px'; R.style.height = '100px'; const r = R.getBoundingClientRect(); const kx = r.width ? 100 / r.width : 1, ky = r.height ? 100 / r.height : 1; /* 화면 배율(zoom)이 걸려 있어도 정확히 겹치게 */
       R.style.left = ((a.left - 5) * kx) + 'px'; R.style.top = ((a.top - 5) * ky) + 'px'; R.style.width = ((a.width + 10) * kx) + 'px'; R.style.height = ((a.height + 10) * ky) + 'px'; };
     let E = null, ringT = 0;
@@ -18322,7 +18325,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
     win('pdRdW', html(), (e, W) => { const d = e.target.closest('[data-df]'); if (d) { selD = +d.dataset.df; W.querySelector('.bx').innerHTML = html(); try { sfx('ui'); } catch (x) {} return; } const c = e.target.closest('[data-rb]'); if (!c) return; if (RD().n >= RMAX()) { try { toast('오늘 토벌 횟수를 다 썼어요 · 내일 다시 와요', 2200); sfx('hurt'); } catch (x) {} return; } W.remove(); const P = document.getElementById('pdMini'); if (P) P.classList.remove('on'); MV.raidGo(+c.dataset.rb, selD); }); };
   MV.raidGo = (i, df) => { MV._rdI = i; df = df || 0; const b = RDB[i], cp = CP(), rec = RREC[i][df], D = DF[df]; const hk = Math.min(4, D[2] * Math.pow(Math.max(.4, rec / Math.max(1, cp)), 1.3));
     /* 12-23 10:35 회장님 "못 깨면 못 얻는 거야 · 왜 템을 주냐": 60초 안에 쓰러뜨려야만 보상(전에는 넣은 피해 칸만큼 줬다). 체력은 셋의 실제 화력 기준(권장 전투력이면 약 40초). 예전 방식: MV.RDKILL = 0 */
-    const hp = arHp(rec, cp, MV.RDSEC || 50 /* 12-31 회장님 "너무 쉬워도 노잼 · 시뮬 돌려서 맞춰놔": 27이면 권장 전투력에서 10~18초에 끝남 → 50(약 30초) */ /* 12-23 16:45 자동 싸움 회의: 18이면 권장 전투력에서 8~11초에 끝남 → 챗지피티 27 · 제미나이 23. 재 보니 27일 때 권장에서 21~33초(둘의 목표가 겹치는 곳) */, rec * 25), step = hp / 10;
+    const hp = arHp(rec, cp, MV.RDSEC || 17 /* 11:55 시계를 바로잡아 50 → 17(같은 세기) · 12-31 회장님 "너무 쉬워도 노잼 · 시뮬 돌려서 맞춰놔": 27이면 권장 전투력에서 10~18초에 끝남 → 50(약 30초) */ /* 12-23 16:45 자동 싸움 회의: 18이면 권장 전투력에서 8~11초에 끝남 → 챗지피티 27 · 제미나이 23. 재 보니 27일 때 권장에서 21~33초(둘의 목표가 겹치는 곳) */, rec * 25), step = hp / 10;
     const ok = MV.arenaGo({ img: b.k, title: '보스 토벌 · ' + b.n + ' (' + D[0] + ')', intro: b.n + '(' + D[0] + ')이(가) 나타났어요! 60초 안에 쓰러뜨리세요', hp, tiers: 10, tierStep: step, iv: b.iv, hf: b.hf, hk, size: MV.rdSize || 7.5, dx: 10, ox: 1.6, t: 60,
       onEnd: (w, dealt) => { const R = RD(); R.n++; const k = w ? 10 : Math.min(9, Math.floor(dealt / step)); R.best = R.best || {}; const bk = i + '_' + df; R.best[bk] = Math.max(R.best[bk] || 0, k);
         if (!w) { try { save(); toast('토벌 실패 · 보스를 쓰러뜨리지 못해 보상이 없어요 (' + k + '칸 · 오늘 횟수는 쓰였어요)', 3000); sfx('hurt'); } catch (e) {} return; }
@@ -19866,7 +19869,7 @@ try { MV.ATK2OK = Object.assign({ base: 1, baseF: 1, gumiF: 1, gumiM: 1 }, MV.AT
   /* 토벌 보스 체력(고정) = 권장 × .225 × RDSEC. 18이면 권장 1.12배 하드가 17.9초(처음 10초 몰아치기에 끝남) → 25(권장×5.6)로 올려 권장 = 전투력에서 25~30초, 권장 1.12배에서 35초쯤 */
   /* 14:35 되돌림: 탑·토벌 체력은 오늘 아침 방식 그대로 둔다(회장님이 직접 해 보신 상태를 바꾸지 않는다). 고정 체력으로 시험해 보려면 MV.ARFIX = 1, MV.RDSEC = 25 */
   /* 싸움이 실제로 돈 시간(한 장면에 최대 0.05초까지만 셈 = 게임 본체와 같은 규칙). 바위·탑·토벌 시간초가 이걸 따라간다 */
-  { let l9 = performance.now(); MV._capT = 0; const f9 = (n9) => { try { MV._capT += Math.min(.05, Math.max(0, (n9 - l9) / 1000)); l9 = n9; } catch (e) {} requestAnimationFrame(f9); }; requestAnimationFrame(f9); }
+  { let l9 = performance.now(); MV._capT = 0; const f9 = (n9) => { try { MV._capT += Math.min(.05, Math.max(0, (n9 - l9) / 1000)) * (MV.SPCLK === 0 ? 1 : Math.max(1, window.__SPEED || 1)) /* 12-31 11:50 2배·4배에서 피해만 빨라지고 제한 시간은 1배로 흘러 거의 그냥 이겼다 → 시간도 같은 빠르기로 */; l9 = n9; } catch (e) {} requestAnimationFrame(f9); }; requestAnimationFrame(f9); }
   const _hp = MV.rockHp, _eta = MV.rockEta;
   /* 12-23 13:50 회장님 "예상 59초 화력 부족이 아니라 1초 화력 부족이라고 · 63단계인데 · 바위에 체력만 올리고 방어력을 안 올린 게 문제 아니냐 · 챗지피티 제미나이랑 토론하면서 이유 찾고 완벽하게 해결해"
      찾은 까닭(직접 잼): 바위·요괴에는 방어력이 아예 없고(받은 피해 그대로), 문제는 둘. ① 바위 체력이 권장 전투력×3.72로 고정인데 계정 5개로 재 보니 한 판(36초)에 실제로 주는 피해는 파티 전투력×5.5~7.4 → 전투력 39만이 권장 72만을 거의 깸. ② 예상 시간을 평타 셈으로만 해서 필살기·스킬(처음 10초에 절반)이 빠짐 → 59초라 나오고 실제는 41초.
@@ -21554,7 +21557,7 @@ setTimeout(() => { try {
   ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach((n) => window.addEventListener(n, touch, { passive: true, capture: true }));
   document.addEventListener('visibilitychange', touch);
   const tick = () => { try { if (MV.PWR === 0) { window.__FPSCAP = 0; return; } const base = MV.fpsBase || 30, idle = MV.fpsIdle || 20, quiet = performance.now() - lastIn, bd = document.body.classList, /* 12-29 14:00 회장님 "발열문제 잡아": body.pdult3 는 필살기 때만이 아니라 늘 켜져 있어서 사냥 내내 60장씩 그리고 있었다 → 필살기 판이 실제로 떠 있을 때만 본다 */ ult = MV._ultHold || !!document.getElementById('pdUltCut') || bd.contains('pdhcon') || bd.contains('pdulting'), play = bd.contains('playing') && !bd.contains('idle-on') /* 직접 움직이는 백귀야행 */, busy = ult || play || ((MV._arena || MV._rockOn || (window.__SPEED || 1) > 1) && quiet < 60000);
-      window.__FPSCAP = busy ? (MV.fpsBoss || 60) /* 회의(dkq47): 필살기 · 보스전만 60 */ : (quiet > (MV.idleSec || 180) * 1000 && !MV._arena && !MV._rockOn) ? Math.min(base, idle) : base; MV._pwrIdle = window.__FPSCAP < base ? 1 : 0; } catch (e) {} };
+      window.__FPSCAP = busy ? (ult && !((window.__SPEED || 1) > 1) ? (MV.fpsUlt || 45) : play ? 60 : (MV.fpsBoss || 30)) /* 12-31 11:30 회장님 "발열 잡아 · 4배라 그런가": 탑·레이드·도전도 30장, 필살기만 45장(2배·4배에서는 30장) */ : (quiet > (MV.idleSec || 180) * 1000 && !MV._arena && !MV._rockOn) ? Math.min(base, idle) : base; MV._pwrIdle = window.__FPSCAP < base ? 1 : 0; } catch (e) {} };
   tick(); setInterval(tick, 1000);
 } catch (e) { console.log('pwr ' + e); } })();
 
@@ -22022,7 +22025,7 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
 .mcard h4{margin:0 0 2px;font-size:17px}.mcard p{margin:0;font-size:12.5px;color:#5a4a38}.mcard small{display:block;margin-top:3px;font-size:12px;color:#9a3a1a}
 .mrew{text-align:center;margin:6px 0 10px}.mrew b{display:block;color:#ffd84a;font-size:20px}.mrew span{color:#fff;font-size:16px}
 </style>
-<script src="lite.js"></script><script src="shopx.js"></script>
+<script src="lite.js"></script><script src="menu4.js"></script><script src="shopx.js"></script>
 <script src="boss.js"></script><script src="hero.js"></script><script src="vit.js"></script><script src="tip.js"></script>
 <script src="card.js"></script>
 <script src="away.js"></script>
