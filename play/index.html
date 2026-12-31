@@ -16101,14 +16101,14 @@ try { MV._qSide = new T.Quaternion(); } catch (e) {}
     if (doc) return '<div class="pdbk" data-bk="1">‹ 돌아가기</div><div class="pddoc"><b style="font-weight:400;font-size:17px;color:#fff">' + DOC[doc][0] + '</b>\n' + DOC[doc][1] + '</div>';
     if (tab === 'snd') return rw('소리', '끄면 아무 소리도 나지 않아요', tg('on', !MV._startMute)) + rw('배경음', '', '<input type="range" min="0" max="100" value="' + Math.round(s.vm * 100) + '" data-v="vm">') + rw('효과음', '', '<input type="range" min="0" max="100" value="' + Math.round(s.vs * 100) + '" data-v="vs">') + rw('진동', '세게 맞을 때 기기가 떨려요', tg('vib', SV.vib));
     if (tab === 'scr') return rw('화면 흔들림·멈칫', '세게 때리거나 맞을 때 화면이 흔들리고 잠깐 멈춰요', tg('shake', !s.noShake)) + rw('피해 숫자', '요괴를 때릴 때 숫자가 떠요', tg('dmg', !s.noDmg)) + rw('사냥 중 필살기 컷인', '끄면 두령·도전에서만 컷인이 나와요', tg('cut', !s.noCut)) + rw('절전 모드', '덜 뜨겁고 배터리를 아껴요 (움직임이 조금 덜 부드러워요)', tg('eco', SV.eco));
-    if (tab === 'ntf') return rw('보상 가득 알림', '꺼 둔 동안 모인 보상이 가득 차면 알려 줘요', tg('ntA', s.ntA !== 0)) + rw('이벤트 알림', '새 이벤트와 쿠폰 소식을 알려 줘요', tg('ntE', !!s.ntE)) + '<div class="pdvr" style="padding:10px 0">알림은 앱으로 설치했을 때 울려요.</div>';
+    if (tab === 'ntf' && MV.ntRow) return MV.ntRow(rw, tg, draw); if (tab === 'ntf') return rw('보상 가득 알림', '꺼 둔 동안 모인 보상이 가득 차면 알려 줘요', tg('ntA', s.ntA !== 0)) + rw('이벤트 알림', '새 이벤트와 쿠폰 소식을 알려 줘요', tg('ntE', !!s.ntE)) + '<div class="pdvr" style="padding:10px 0">알림은 앱으로 설치했을 때 울려요.</div>';
     if (tab === 'acc') { const nk = localStorage.getItem('pd_nick') ? (SV.nick || '') : '';
       /* 12-21 19:51 회장님 "설정에 남캐 여캐 바꾸는 거 없애, 닉네임 바꾸는 거랑, 그냥 한 번 하면 끝임" */ return rw('이름', nk ? '한 번 정하면 바꿀 수 없어요' : '문다람이 합류하면 정해요', '<span style="font-size:18px;color:#fff">' + (nk ? nk.replace(/[<>&"']/g, '') : '-') + '</span>') + rw('계정 연결', MV.gcOn ? '구글 플레이 게임즈에 기록을 저장하고 있어요' : '기기를 바꿔도 기록을 이어 가요', '<div class="pdbt" data-a="acct">' + (MV.gcOn ? '연결됨' : '연결') + '</div>') + rw('구매 복원', '산 상품이 안 보일 때 눌러요', '<div class="pdbt" data-a="rest">복원</div>'); }
     return rw('언어', '', '<span class="pdlg">' + Object.entries((window.__I18N || { names: { ko: '한국어' } }).names).map(q => '<div data-noi18n="1" data-lg="' + q[0] + '"' + (((window.__I18N || {}).lang || 'ko') === q[0] ? ' class="on"' : '') + '>' + q[1] + '</div>').join('') + '</span>') +
       rw('쿠폰', '쿠폰 글자를 넣고 받기를 눌러요', '<span class="pdin"><input maxlength="20" data-cp="1" placeholder="쿠폰 입력"><div class="pdbt" data-a="cpn">받기</div></span>') +
       rw('문의하기', MAIL, '<div class="pdbt" data-a="mail">주소 복사</div>') + rw('이용약관', '', '<div class="pdbt" data-a="docA">보기</div>') + rw('개인정보 처리방침', '', '<div class="pdbt" data-a="docB">보기</div>') +
       rw('판 번호', '', '<span class="pdvr">' + ver() + '</span>'); };
-  const draw = () => { const TB = [['snd', '소리'], ['scr', '화면'], ['ntf', '알림'], ['acc', '계정'], ['etc', '기타']].filter(t => !((window.__ONE || window.__tossBack) && (t[0] === 'acc' || t[0] === 'ntf'))); /* 12-27 13:32 회장님 "이런 게 왜 필요해 · 필요없는 거 다 지워" */ if (!TB.some(t => t[0] === tab)) tab = 'snd';
+  const draw = () => { const TB = [['snd', '소리'], ['scr', '화면'], ['ntf', '알림'], ['acc', '계정'], ['etc', '기타']].filter(t => !((window.__ONE || window.__tossBack) && (t[0] === 'acc' || t[0] === 'ntf')) && !(t[0] === 'ntf' && !MV.ntRow)) /* 2027-01-01: 알림 칸은 폰 알림이 되는 앱(1.0.28부터)에서만 보인다 */; /* 12-27 13:32 회장님 "이런 게 왜 필요해 · 필요없는 거 다 지워" */ if (!TB.some(t => t[0] === tab)) tab = 'snd';
     POP.firstChild.innerHTML = '<h2>설정<span data-x="1">✕</span></h2><div class="pdsm"><div class="pdsl">' + TB.map(t => '<div data-tb="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</div>').join('') + '</div><div class="pdsr">' + body() + '</div></div>';
     POP.querySelectorAll('input[data-v]').forEach(r => { r.oninput = () => { S()[r.dataset.v] = (+r.value) / 100; }; r.onchange = () => { sv(); if (r.dataset.v === 'vs') bip(); }; }); };
   const close = () => { sv(); POP.classList.remove('on'); doc = null; };
@@ -16128,7 +16128,7 @@ try { MV._qSide = new T.Quaternion(); } catch (e) {}
     if (k === 'on') { MV._startMute = MV._startMute ? 0 : 1; try { localStorage.setItem('bgy_snd3', MV._startMute ? '0' : '1'); } catch (e) {} if (!MV._startMute) { try { audio(); if (typeof AC !== 'undefined' && AC && AC.state === 'suspended') AC.resume(); } catch (e) {} } }
     else if (k === 'vib') { SV.vib = SV.vib ? 0 : 1; try { if (SV.vib && navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
     else if (k === 'shake') s.noShake = s.noShake ? 0 : 1; else if (k === 'dmg') s.noDmg = s.noDmg ? 0 : 1; else if (k === 'eco') SV.eco = SV.eco ? 0 : 1; else if (k === 'cut') s.noCut = s.noCut ? 0 : 1; /* 12-23 필살기 컷인: 끄면 평소 사냥에서는 컷인·기합 소리 없이 바로 베고, 두령·도전 바위에서만 나온다 */
-    else if (k === 'ntA') s.ntA = s.ntA === 0 ? 1 : 0; else if (k === 'ntE') s.ntE = s.ntE ? 0 : 1;
+    else if (k === 'ntD') { bip(); MV.ntTog(); draw(); return; } else if (k === 'ntA') s.ntA = s.ntA === 0 ? 1 : 0; else if (k === 'ntE') s.ntE = s.ntE ? 0 : 1;
     sv(); bip(); draw(); };
   MV.setOpen = function () { if (MV.SETNEW === 0) return _old.apply(this, arguments);
     const app = document.getElementById('app') || document.body;
@@ -22046,7 +22046,7 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
 .mcard h4{margin:0 0 2px;font-size:17px}.mcard p{margin:0;font-size:12.5px;color:#5a4a38}.mcard small{display:block;margin-top:3px;font-size:12px;color:#9a3a1a}
 .mrew{text-align:center;margin:6px 0 10px}.mrew b{display:block;color:#ffd84a;font-size:20px}.mrew span{color:#fff;font-size:16px}
 </style>
-<script src="lite.js"></script><script src="menu4.js"></script><script src="aura.js"></script><script src="noad.js"></script><script src="goal.js"></script><script src="again.js"></script><script src="att7.js"></script><script src="hall.js"></script><script src="skslot.js"></script><script src="swstory.js"></script>
+<script src="lite.js"></script><script src="menu4.js"></script><script src="aura.js"></script><script src="noad.js"></script><script src="goal.js"></script><script src="again.js"></script><script src="att7.js"></script><script src="noti.js"></script><script src="hall.js"></script><script src="skslot.js"></script><script src="swstory.js"></script>
 <script src="wpn.js"></script>
 <script src="nari.js"></script><script src="gf3.js"></script><script src="bv.js"></script><script src="shopx.js"></script>
 <script src="boss.js"></script><script src="hero.js"></script><script src="vit.js"></script><script src="tip.js"></script>
