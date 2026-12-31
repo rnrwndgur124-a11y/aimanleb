@@ -9,12 +9,14 @@
   const scene = () => { try { return SC; } catch (e) { return null; } }, cam = () => { try { return CAM; } catch (e) { return null; } };
   const find = () => { const s = scene(); if (!s) return null; for (const m of s.children) if (m.isMesh && m.renderOrder === -20 && m.material && m.material.map && !m.__bgx) return m; return null; };
   const make = (k) => { if (SET[k]) return SET[k]; const S = SET[k] = { n: 0, g: new T.Group(), m: {} }, D = LAY[k], N = ORD.filter(n => D[n]); for (const n of N) { const t = L.load('bgl/' + k + '_' + n + '.webp', () => { S.n++; if (S.n === N.length) S.ok = 1; }, undefined, () => { S.bad = 1; }); t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearFilter; t.generateMipmaps = false; if (T.sRGBEncoding && M && M.material.map.encoding) t.encoding = M.material.map.encoding; const [y0, y1] = D[n], h = (y1 - y0) * PXU, front = n === 'top' || n === 'bot', mt = new T.MeshBasicMaterial({ map: t, transparent: n !== 'sky', depthTest: false, depthWrite: false, fog: false }); mt.toneMapped = M ? M.material.toneMapped : true; const q = new T.Mesh(new T.PlaneGeometry(1, 1), mt); q.scale.set(VW, h, 1); q.position.set(0, GY + (GR - (y0 + y1) / 2) * PXU, 0); q.renderOrder = RO[n]; q.frustumCulled = false; q.__bgx = 1; t.repeat.x = VW / WD; S.m[n] = q; S.g.add(q); } S.g.position.z = Z; return S; };
-  const off = () => { if (G && G.g.parent) G.g.parent.remove(G.g); if (M) M.layers.set(0); G = null; X.on = 0; };
+  /* 12-31 18:35 회장님 "저기 영상애는 몹들이안보이냐?": 요괴 그림판은 '불투명'으로 먼저 그려지는데 겹 배경(가장자리가 비치는 그림)이 그 뒤에 그려져 파주에서만 요괴를 덮었다. 겹 배경이 켜진 동안 요괴도 같은 차례(renderOrder)로 그리게 한다 */
+  let mt9 = 0; const mobs = (on) => { const s = scene(); if (!s) return; s.traverse(m => { if (m.isInstancedMesh && m.material && m.material.uniforms && m.material.uniforms.cell && m.material.transparent !== on) { m.material.transparent = on; m.material.needsUpdate = true; } }); };
+  const off = () => { if (G) try { mobs(false); } catch (e) {} if (G && G.g.parent) G.g.parent.remove(G.g); if (M) M.layers.set(0); G = null; X.on = 0; };
   const tick = () => { requestAnimationFrame(tick); try {
       const s = scene(), c = cam(); if (!s || !c) return; if (!M || M.parent !== s) { off(); M = find(); if (!M) return; }
       const im = M.material.map && M.material.map.image, r = im && /bgt\/(\d+)\./.exec(im.src || ''), k = r ? r[1] : null; if (k !== cur) { off(); cur = k; }
       if (MV.BGLX === 0 || !k || !LAY[k] || !M.visible) { if (G) off(); return; } const S = make(k); if (!S.ok || S.bad) return;
-      if (!G) { G = S; s.add(S.g); M.layers.set(30); X.on = 1; } const x = c.position.x; S.g.position.x = M.position.x; const col = M.material.color;
+      if (!G) { G = S; s.add(S.g); M.layers.set(30); X.on = 1; } if (mt9++ % 20 === 0) mobs(true); const x = c.position.x; S.g.position.x = M.position.x; const col = M.material.color;
       for (const n in S.m) { const q = S.m[n], u = x * K0 * RATE[n] / WD; q.material.map.offset.x = u - Math.floor(u); q.material.color.copy(col); }
     } catch (e) { X.err = String(e && e.message || e); } }; tick();
 })();
