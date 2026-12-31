@@ -19852,7 +19852,7 @@ try { MV.ATK2OK = Object.assign({ base: 1, baseF: 1, gumiF: 1, gumiM: 1, nari: 1
 (function () { try {
   let snap = null, was = 0;
   const ready = () => { try { const I = (typeof SV !== 'undefined' && SV && SV.idle) || {}; snap = { sk: (MV._sk || []).map(x => [x, x._t || 0]), csk: MV.cskTAll ? MV.cskTAll() : null, g: I.ult ? I.ult.g : null };
-    for (const x of (MV._sk || [])) if (x) x._t = 0; if (MV.cskTAll) MV.cskTAll({}); /* 12-24 11:00 찾은 것: 탑 · 레이드는 "필살기 0에서 시작"으로 정했는데 여기서 다시 가득 채워서, 탑은 들어가자마자 필살기가 나갔다(레이드는 0.35초 뒤 다시 0으로 눌러 우연히 안 나감). 탑 · 레이드 싸움(MV._dk2)에서는 필살기 게이지를 건드리지 않는다. 예전: MV.DKULT0 = 0 */ if (MV._dk2 && MV.DKULT0 !== 0) snap.g = null; else if (I.ult && I.ult.got) I.ult.g = 1; } catch (e) { console.log('fightrdy ' + e); } };
+    for (const x of (MV._sk || [])) if (x) x._t = 0; if (MV.cskTAll) MV.cskTAll({}); /* 12-24 11:00 찾은 것: 탑 · 레이드는 "필살기 0에서 시작"으로 정했는데 여기서 다시 가득 채워서, 탑은 들어가자마자 필살기가 나갔다(레이드는 0.35초 뒤 다시 0으로 눌러 우연히 안 나감). 탑 · 레이드 싸움(MV._dk2)에서는 필살기 게이지를 건드리지 않는다. 예전: MV.DKULT0 = 0 */ if ((MV._dk2 || (MV._arA && MV._arA.tri9)) && MV.DKULT0 !== 0) snap.g = null; else if (I.ult && I.ult.got) I.ult.g = 1; } catch (e) { console.log('fightrdy ' + e); } };
   const back = () => { try { if (!snap) return; const I = (typeof SV !== 'undefined' && SV && SV.idle) || {}; for (const p of snap.sk) if (p[0]) p[0]._t = p[1]; if (snap.csk && MV.cskTAll) MV.cskTAll(snap.csk); if (I.ult && snap.g != null) I.ult.g = snap.g; snap = null; } catch (e) { console.log('fightrdy ' + e); } };
   /* 12-24 00:15~00:21 회장님 "왜 도전하기 하면 계속 필살기 쓰냐 · 고쳐": 바위를 이어서 치면 바위마다 새로 들어가는 셈이라 그때마다 필살기 게이지가 가득 차서 바위마다 필살기가 나갔다.
      → 싸움이 끝나고 1.5초 안에 다시 싸움에 들어가면(이어 치기) 같은 싸움으로 본다: 게이지·쿨을 다시 채우지도, 되돌리지도 않는다. 필살기는 첫 바위에서 한 번, 그 뒤로는 평소처럼 30초마다. 예전: MV.RDYCHAIN = 0 */
