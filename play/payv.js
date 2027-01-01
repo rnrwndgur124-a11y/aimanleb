@@ -2,7 +2,7 @@
    ① 모든 판: 구글 계정에 산 기록이 없는 스킨은 1분쯤 뒤 거둔다(진짜 산 사람은 게임을 켤 때마다 구글이 산 기록을 알려 줘 저절로 되살아난다).
    ② 1.0.29(129)부터: 구글이 찍은 결제 도장(서명)을 구글 공개 열쇠로 확인한다. ENF 0 = 기록만, 1 = 도장이 틀리면 주지 않고, 거짓으로 가진 것도 거둔다. 진짜 결제가 통과하는 기록(pvk)을 본 뒤 1로 바꾼다.
    통계: sk 가진 스킨 수 · pt 결제 번호 수 · po 구글이 알려 준 산 물건 수 · pvk 도장 맞음 · pvx 도장 틀림 · pvr 거둔 수. 원스토어·웹은 건드리지 않는다 */
-(() => { 'use strict'; const W = window; if (!W.__GP || W.__payv) return; const X = W.__payv = { ENF: 0, own: {}, good: {}, V: {}, q: 0, err: '' };
+(() => { 'use strict'; const W = window; if (!W.__GP || W.__payv) return; const X = W.__payv = { ENF: 1 /* 01-01 14:40 진짜 결제 도장이 맞는 것(pvk 24)과 가짜 도장 26번(pvx)을 실제로 보고 켰다 */, own: {}, good: {}, V: {}, q: 0, err: '' };
   const KEY = W.__pvKey || 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAviCb9BXt4kCvJTm6w+cuiB495hDCQJmYJe0twCwQG+MyLyo6EUBa5Rn3O2iq8GjVFJpuwGEpHx3GIwz1bTUWQlaJlfQNf7vvdsME//zUNFsv06GpQOP8Hb/S2Ww9aCvCizlvo53sySvRg3NPnncrNVgiY9lsQPxxB/K04uTEn1EBaUCDvNTO7PRGl+oU0dmPOaqJsRm7Bt9jlQj+hM7AHHN3LfoB1N0iewmh/CYgBiva0qSoHE8IPVmi/2naHIl/kiiunNL5Z8SFS677NT+tsmaKN0RgkhwshYOQcXYHZ05iIyA9bT9EjAg52kBHLk/5jVUedwp7T9vfHSobTmBywwIDAQAB';
   const PKG = 'com.tteoksang.kkomageomgaek', SK = { gumiM: 'skin_gumim', gumiF: 'skin_gumif', nari: 'skin_nari', sunbi: 'skin_sunbi' }, BY = { noAd1: 'noad1', noAdAll: 'noadall', pkAuto: 'pkauto' }, NEW = () => (W.__AV || 0) >= 129;
   const E = (k, n) => { try { const e = W.__sav2.T.e; e[k] = n == null ? (e[k] || 0) + 1 : n; } catch (e) {} }, b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
