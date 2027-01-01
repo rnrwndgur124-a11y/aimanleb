@@ -7636,18 +7636,19 @@ const AWK_FLASH = ['#9fd0ff', '#ff9070', '#fff0b0', '#a0ffc0'];
     AWK.ok = 1;
   };
   a.onload = () => { A = a; done(); }; b.onload = () => { B = b; done(); };
-  a.src = 'a/6b1776274ad0.webp'; b.src = 'a/db32c6d05fee.webp';
+  /* 01-01 켜는 시간: 옛 각성 그림은 켤 때 만들지 않고, 싸움터가 뜬 지 20초 뒤부터 3초에 하나씩 만든다 */ const LZ = []; let lzT = 0; const lz = f => { LZ.push(f); if (!lzT) { lzT = 1; let n = 0; const iv = setInterval(() => { if (document.getElementById('pdStart') || document.hidden) { n = 0; return; } if (++n < 7) return; const g = LZ.shift(); if (!g) { clearInterval(iv); return; } try { g(); } catch (e) {} }, 3000); } };
+  lz(() => { a.src = 'a/6b1776274ad0.webp'; }); lz(() => { b.src = 'a/db32c6d05fee.webp'; });
   // 킬링 영상에서 뽑은 움직이는 신수 (12장 넘김 그림)
   AWK.FL = [];
   AWK.FLA = []; AWK.FLX = {};
   const sheet = (src, cols, rows, n, done, alpha) => { const im = new Image(); im.onload = () => { const arr = [], cw = im.width / cols, ch = im.height / rows; for (let k = 0; k < n; k++) { const c = document.createElement('canvas'); c.width = cw; c.height = ch; c.getContext('2d').drawImage(im, (k % cols) * cw, Math.floor(k / cols) * ch, cw, ch, 0, 0, cw, ch); const t = tex(alpha === false ? c : alphaize(c)); try { R.initTexture(t); } catch (e) { } arr.push(t); } done(arr, cw / ch); }; im.src = src; };
-  sheet('a/8e5a4d37bcc4.webp', 4, 4, 16, (a, r) => { AWK.FL[1] = a; AWK.FLA[1] = r; });
-  sheet('a/d18a018da03e.webp', 4, 3, 12, (a, r) => { AWK.FL[2] = a; AWK.FLA[2] = r; });
-  sheet('a/78641db03e5e.webp', 4, 2, 8, (a, r) => { AWK.TR = a; AWK.TRA = r; });
-  sheet('a/f5dd8c598d4a.webp', 4, 3, 12, (a, r) => { AWK.FL[3] = a; AWK.FLA[3] = r; });
-  sheet('a/62aaa95e319b.webp', 6, 4, 24, (a, r) => { AWK.FLX.dragon = a; AWK.FLX.dragonR = r; });
-  sheet('a/12485953b8d6.webp', 4, 4, 16, (a, r) => { AWK.FLX.burst = a; AWK.FLX.burstR = r; }, false);
-  const dr = new Image(); dr.onload = () => { AWK.ring = tex(alphaize(dr)); try { R.initTexture(AWK.ring); } catch (e) { } }; dr.src = 'a/b3635a89f8a5.webp';
+  lz(() => sheet('a/8e5a4d37bcc4.webp', 4, 4, 16, (a, r) => { AWK.FL[1] = a; AWK.FLA[1] = r; }));
+  lz(() => sheet('a/d18a018da03e.webp', 4, 3, 12, (a, r) => { AWK.FL[2] = a; AWK.FLA[2] = r; }));
+  lz(() => sheet('a/78641db03e5e.webp', 4, 2, 8, (a, r) => { AWK.TR = a; AWK.TRA = r; }));
+  lz(() => sheet('a/f5dd8c598d4a.webp', 4, 3, 12, (a, r) => { AWK.FL[3] = a; AWK.FLA[3] = r; }));
+  lz(() => sheet('a/62aaa95e319b.webp', 6, 4, 24, (a, r) => { AWK.FLX.dragon = a; AWK.FLX.dragonR = r; }));
+  lz(() => sheet('a/12485953b8d6.webp', 4, 4, 16, (a, r) => { AWK.FLX.burst = a; AWK.FLX.burstR = r; }, false));
+  const dr = new Image(); dr.onload = () => { AWK.ring = tex(alphaize(dr)); try { R.initTexture(AWK.ring); } catch (e) { } }; lz(() => { dr.src = 'a/b3635a89f8a5.webp'; });
 })();
 
 function awkSprite(map, add, op) {
@@ -10109,7 +10110,7 @@ MV.runEnd = function () { const S = MV.fl; if (!S || S.end) return; S.end = 1; /
     try { let wb = document.getElementById('hkWin'); if (!wb) { wb = document.createElement('div'); wb.id = 'hkWin'; wb.style.cssText = 'position:absolute;left:0;right:0;top:30%;text-align:center;z-index:60;pointer-events:none;font-family:Jua,sans-serif;font-size:64px;color:#ffe08a;text-shadow:0 4px 0 #5a2a08,0 0 22px rgba(255,200,80,.9);letter-spacing:6px;transform:scale(.3);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s'; par.appendChild(wb); }
       wb.innerHTML = (MV.tut ? '성공!' : '평정 완료!') + '<div style="font-size:22px;letter-spacing:1px;margin-top:8px;color:#fff3d0">곡옥 ' + F.jade + '개 획득</div>'; wb.style.display = 'block'; requestAnimationFrame(() => { wb.style.transform = 'scale(1)'; wb.style.opacity = '1'; });
       setTimeout(() => { try { wb.style.opacity = '0'; wb.style.transform = 'scale(.3)'; setTimeout(() => { wb.style.display = 'none'; }, 300); } catch (e8) {} }, 2600); } catch (e9) {}
-    try { G.pend = 0; document.getElementById('lvup').classList.add('hidden'); } catch (e9) {} scene = 'over'; try { G.inv = 99; } catch (e9) {} void again; MV._winInfo = { jade: (MV.tut || MV._firstClr) ? F.jade : 0, t: (typeof HK !== 'undefined' && HK.clock) || 0, kills: G.kills || 0, lv: G.lv || 1, name: MV.tut ? '튜토리얼' : (G.st && G.st.n) || '' }; setTimeout(() => { try { MV.winPanel(home); } catch (e9) { home(); } }, 2500); /* 승리 연출 뒤 결과 창 → 홈 */ }, 1800); };
+    try { G.pend = 0; document.getElementById('lvup').classList.add('hidden'); } catch (e9) {} scene = 'over'; try { G.inv = 99; } catch (e9) {} void again; MV._winInfo = { jade: (MV.tut || MV._firstClr) ? F.jade : 0, t: (typeof HK !== 'undefined' && HK.clock) || 0, kills: G.kills || 0, lv: G.lv || 1, name: MV.tut ? '튜토리얼' : (G.st && G.st.n) || '' }; setTimeout(() => { try { MV.winPanel(home); } catch (e9) { home(); } }, 2500); /* 승리 연출 뒤 결과 창 → 홈 */ }, MV.FASTST !== 0 && MV.tut && MV._qkT && document.getElementById('qkCover') ? 30 : 1800) /* 01-01 켜는 시간: 처음 켤 때 화면 뒤에서 몰래 도는 연습판은 승리 연출을 기다리지 않는다. 끄기 MV.FASTST = 0 */; };
 
 // 찐 두령: ① 알림(붉은 테두리 + 현판) ② 네모난 결투장이 서고 주인공이 담을 뛰어넘어 들어간다 ③ 싸움
 MV.finale = function (dt, S, G, F) {
@@ -14877,13 +14878,13 @@ MV.QUICK = 1;
     document.head.appendChild(st); const cv = document.createElement('div'); cv.id = 'qkCover'; cv.textContent = '불러오는 중'; (document.body || document.documentElement).appendChild(cv);
     const vis = (el) => !!el && !el.classList.contains('hidden') && el.offsetParent !== null; let n = 0, tutT = 0, done = 0;
     const end = () => { if (done) return; done = 1; clearInterval(iv); try { cv.remove(); } catch (e) {} };
-    const iv = setInterval(function () { try { if (++n > 200) return end(); if (!document.body.contains(cv)) document.body.appendChild(cv);
+    const iv = setInterval(function () { try { if (++n > 800) return end(); if (!document.body.contains(cv)) document.body.appendChild(cv);
         const G = window.__G && window.__G(); if (G && G.idle && typeof scene !== 'undefined' && scene === 'play' && MV._sideOn) { if (++tutT > 2) end(); return; }
         if (!localStorage.getItem('bgy_login')) { const g = document.getElementById('kGuest'); if (vis(g)) { g.click(); return; } }
         const go = document.getElementById('kGo'); if (vis(go)) { go.click(); return; }
         const hs = document.getElementById('hkSasin'); if (vis(hs)) { const c = hs.querySelector('.cd[data-k=cheong]'), b = hs.querySelector('.go'); if (c && b) { c.click(); b.click(); } return; }
         if (MV.tut && G && typeof scene !== 'undefined' && scene === 'play' && !G.idle && !MV._qkT) { MV._qkT = 1; try { G.pend = 0; const lv = document.getElementById('lvup'); if (lv) lv.classList.add('hidden'); MV.runEnd(); } catch (e) { console.log('quick tut ' + e); } }
-      } catch (e) {} }, 200); } catch (e) {} })();
+      } catch (e) {} }, 50); } catch (e) {} })();
 /* 회장님 2026-12-20 19:12 "왜 출정이 나오고 · 저 옛날 거 다 없애라고 · 내가 쓰는 것만 둬": 옛 홈 화면(상점·장비·출정·특성·임무 줄, 「출정하기」 카드, 가호 고르기)은 어떤 길로 돌아와도 보여 주지 않고 곧바로 싸움터로 들어간다. 처음 40초만 지켜보던 것을 게임 내내 지켜본다. 시험할 때만 MV.OLDHUB = 1 */
 (function () { try { let t9 = 0; const vis = (el) => !!el && !el.classList.contains('hidden') && el.offsetParent !== null;
   setInterval(function () { try { if (MV.OLDHUB || typeof scene === 'undefined') return; const G = window.__G && window.__G();
@@ -15555,7 +15556,7 @@ try { MV._qSide = new T.Quaternion(); } catch (e) {}
   const ver = document.createElement('div'); ver.className = 'pdsv'; ver.textContent = VER; S.appendChild(ver);
   let pct = 4, stage = 'load', t0 = Date.now(); const layer = document.createElement('div'); S.appendChild(layer);
   const ready = () => { try { const G = window.__G && window.__G(); return !!(G && G.idle && typeof scene !== 'undefined' && scene === 'play' && !document.getElementById('qkCover')); } catch (e) { return false; } };
-  const close = () => { stage = 'done'; S.style.transition = 'opacity .45s'; S.style.opacity = '0'; setTimeout(() => { try { S.remove(); } catch (e) {} }, 480); };
+  const close = () => { stage = 'done'; S.style.transition = 'opacity .2s'; S.style.opacity = '0'; setTimeout(() => { try { S.remove(); } catch (e) {} }, 220); };
   const box = (html) => { layer.innerHTML = '<div class="pdsdim"><div class="pdsbx">' + html + '</div></div>'; return layer.querySelector('.pdsbx'); };
   /* 12-29 11:13 회장님 "처음 게임 시작할 때 구글 로그인하게 해야 할 거 아니야": 구글 앱(__GP)에서만. 로그인돼 있으면 구글에 저장된 기록을 먼저 확인하고, 아니면 로그인 창을 먼저 띄운다. 로그인이 안 되는 폰도 게임은 할 수 있게 「로그인 없이 하기」를 두되 켤 때마다 다시 권한다. 끄기 MV.GLOGIN = 0 */
   /* 12-31 17:05 첫 화면(pick.js)에서 고른 국이연을 새 기록에 한 번만 적는다 */ try { if (LS('pd_sexN')) { const s9 = LS('pd_sex'); if ((s9 === 'm' || s9 === 'f') && SV.sex == null && ((SV.idle || {}).lv || 1) < 3) { SV.sex = s9; save(); } localStorage.removeItem('pd_sexN'); } } catch (e) {}
@@ -15617,7 +15618,7 @@ try { MV._qSide = new T.Quaternion(); } catch (e) {}
     layer.onclick = (ev) => { if (stage !== 'op') return; if (ev.target.closest('[data-skip]')) { clearInterval(ty); layer.onclick = null; how(); return; } if (!full) { clearInterval(ty); full = 1; const tx = layer.querySelector('.tx'); if (tx) tx.innerHTML = SL[i].t; return; } i++; if (i >= SL.length) { layer.onclick = null; how(); } else show(); }; show(); };
   const iv = setInterval(() => { try { if (stage !== 'load') { clearInterval(iv); return; } const r = ready(), el = (Date.now() - t0) / 1000; pct = r ? 100 : Math.min(92, 4 + el * 9); if (bar) bar.style.width = pct + '%';
       if (r || el > 45) { clearInterval(iv); stage = 'title'; setTimeout(() => { if (load) load.style.display = 'none'; if (MV.QSTART) { next(); return; } const tp = document.createElement('div'); tp.className = 'pdstap'; tp.textContent = '화면을 눌러 시작'; S.appendChild(tp);
-          const go = () => { if (stage !== 'title') return; S.removeEventListener('click', go); tp.remove(); next(); }; S.addEventListener('click', go); }, 450); } } catch (e) { console.log('pdStart', e); } }, 250);
+          const go = () => { if (stage !== 'title') return; S.removeEventListener('click', go); tp.remove(); next(); }; S.addEventListener('click', go); }, MV.QSTART ? 60 : 450); } } catch (e) { console.log('pdStart', e); } }, 60);
 } catch (e) { console.log('pdStart0', e); try { const S = document.getElementById('pdStart'); if (S) S.remove(); } catch (e2) {} } })();
 /* 자동 강화 네모 단추: 꺼짐 = 회색 칸에 큰 「꺼짐」, 켜짐 = 초록 칸에 큰 「켜짐」 + 남은 시간 */
 (function () { try { const st = document.createElement('style'); st._dk = 1; st._mp = 1;
