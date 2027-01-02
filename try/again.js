@@ -1,0 +1,20 @@
+/* 12-31 17:40 회장님 "탑에서 졌을 때 다시 하고 싶게 만들기": 진 창에 ① 지난번보다 얼마나 더 깎았나 ② 검을 몇 강 더 올리면 이길 만한가, 곡옥이 얼마나 필요한가를 바로 보여 준다. 셈: 보스 체력을 (100-남은 %)만큼 깎았으니 힘이 100/(100-남은 %)배면 된다 → 검 공격력 표로 몇 강인지. 끄기 MV.AGAIN = 0 */
+(() => { 'use strict'; const W = window; let MV; try { MV = W.MV; if (W.__again || !MV) return; } catch (e) { return; } const num = n => Math.floor(n).toLocaleString('ko-KR');
+  const need = (ml, p) => { const T = W.__msw.tab, x = 100 / Math.max(1, 100 - p); for (let l = ml + 1; l <= 349; l++) if (T.A(l) / T.A(ml) >= x) return { n: l - ml, g: T.CUM[l] - T.CUM[ml] }; return null; };
+  const X = W.__again = { need, err: '', txt: (key, p) => { try { if (MV.AGAIN === 0 || p == null || !W.__msw) return ''; const i = W.__msw.my(); if (!i) return ''; const o = SV.twL || {}, L = []; if (o.k === key && o.p - p >= 1) L.push(`<b>지난번보다 ${Math.round(o.p - p)}% 더 깎았어요!</b>`); SV.twL = { k: key, p: Math.round(p * 10) / 10 }; const q = need(i.ml, p); if (q) { const g = Math.max(0, q.g - (i.pg || 0) - (SV.gem || 0)); L.push(q.n <= 15 ? `검을 <b>${q.n}강</b> 더 올리면 이길 만해요` + (g ? ` · 곡옥 ${num(g)}개 더 모으기` : ' · 지금 곡옥으로 바로 돼요!') : '검을 더 키워서 다시 와요'); } return L.join('<br>'); } catch (e) { X.err = String(e); return ''; } } }; })();
+
+/* 01-02 15:40 회장님 "전부 보고 우리 거로 도입해 보면"(다른 1인 개발 게임의 '진 제자가 보내는 편지'에서 배운 것 → 우리 식): 탑에서 지면 이긴 보스가 국이연에게 편지를 보낸다. 얼마나 깎았는지에 따라 말이 달라지고, 많이 깎을수록 보스가 겁을 먹는다. 그림은 그 층 보스 그림(tb_n). 끄기 MV.LETTER = 0 */
+(() => { 'use strict'; const W = window, A = W.__again; let MV; try { MV = W.MV; if (!A || !MV || A.let) return; } catch (e) { return; }
+  const T = [
+    [3, [['살았… 아니, 내가 이겼다!', '문은 잠갔다. 열쇠는 삼켰다.'], ['방금 건 아슬아슬했던 게 아니다. 봐준 거다.', '손이 떨려서 글씨가 이 모양이다.'], ['한 대만 더 맞았으면… 아무것도 아니다.', '제발 오늘은 그만 와라.']]],
+    [20, [['솔직히 말하마. 조금 무서웠다.', '부하들한테는 내가 쉽게 이겼다고 했다. 비밀이다.'], ['그 검, 어디서 났느냐. 아직도 얼얼하다.', '당분간 오지 마라. 부탁이다.'], ['오늘 이긴 건 나다. 그런데 왜 내가 누워 있지?', '약값은 네가 내라.']]],
+    [50, [['제법 아프더구나. 팔이 아직 저리다.', '절반 넘게 깎인 건 오랜만이다.'], ['꼬마라고 얕봤다. 반성하고 있다.', '다음에는 나도 밥 먹고 싸우겠다.'], ['네가 간 뒤로 창문을 두 번 봤다.', '무서워서 그런 건 아니다.']]],
+    [80, [['덕분에 낮잠에서 깼다.', '다음에는 진짜로 상대해 주마.'], ['몸풀기로는 딱 좋았다.', '검에 기름칠은 하고 다니느냐?'], ['어깨가 시원하더구나. 또 두드려 다오.', '이번엔 좀 더 세게.']]],
+    [101, [['꼬마야, 왔다 간 줄도 몰랐다.', '칼은 들고 온 거 맞느냐?'], ['모기인 줄 알고 손을 휘저었다. 미안하다.', '검부터 키워서 오너라.'], ['간지러워서 웃다가 이겼다.', '다음에는 안 웃기게 와라.']]]];
+  const st = document.createElement('style'); st._dk = 1; st._mp = 1; const H = 'html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body ';
+  st.textContent = H + '.pdLt{display:flex!important;align-items:center;gap:10px;width:min(480px,88vw);margin:2px auto 6px;padding:8px 14px 8px 10px;box-sizing:border-box;background:#f8e6bd;border:2px solid #c9964a;border-radius:12px;text-align:left;box-shadow:0 3px 0 rgba(60,30,10,.35)}' +
+    H + '.pdLt .f{flex:none;width:58px;height:58px;border-radius:10px;background:#3a2c5c center 12%/contain no-repeat}' + H + '.pdLt p{margin:0!important;flex:1;min-width:0;color:#43290f!important;font-size:14px!important;line-height:1.35!important;text-shadow:none!important;-webkit-text-stroke:0!important}' +
+    H + '.pdLt p b{display:block;color:#43290f!important;font-size:17px!important;text-shadow:none!important}' + H + '.pdLt p small{display:block;color:#9a3520!important;font-size:14px!important;text-shadow:none!important}' + H + '.pdLt p u{display:block;text-decoration:none;text-align:right;color:#7d5a30!important;font-size:12px!important;text-shadow:none!important}';
+  document.head.appendChild(st); let last = -1;
+  A.pick = p => { const L = (T.find(r => p < r[0]) || T[4])[1]; let i = Math.floor(Math.random() * L.length); if (L[i][0] === last) i = (i + 1) % L.length; last = L[i][0]; return L[i]; };
+  A.let = (n, p) => { try { if (MV.LETTER === 0 || p == null) return ''; const nm = MV.TWN[n - 1], im = (W.GLB || {})['tb_' + n] || '', m = A.pick(p); return '<span class="pdLt"><i class="f" style="background-image:url(' + im + ')"></i><p><b>' + m[0] + '</b><small>덧붙임. ' + m[1] + '</small><u>— ' + n + '층 ' + nm + '</u></p></span>'; } catch (e) { A.err = String(e); return ''; } }; })();
