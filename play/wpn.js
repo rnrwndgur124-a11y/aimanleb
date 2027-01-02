@@ -19,6 +19,7 @@
     if (bk) { x.drawImage(TC, dx, dy); x.drawImage(B, sx, sy, 180, 180, dx, dy, 180, 180); return; }
     x.drawImage(B, sx, sy, 180, 180, dx, dy, 180, 180); x.drawImage(TC, dx, dy);
     /* 주먹(빨강)은 늘, 머리(초록)는 부채일 때만 앞으로 */ hx.globalCompositeOperation = 'source-over'; hx.clearRect(0, 0, 180, 180); hx.drawImage(K, sx, sy, 180, 180, 0, 0, 180, 180); const P = hx.getImageData(0, 0, 180, 180), d = P.data; for (let p = 0; p < d.length; p += 4) d[p + 3] = d[p] > 128 || (fan && d[p + 1] > 128) ? 255 : 0; hx.putImageData(P, 0, 0); hx.globalCompositeOperation = 'source-in'; hx.drawImage(B, sx, sy, 180, 180, 0, 0, 180, 180); hx.globalCompositeOperation = 'source-over'; x.drawImage(HC, dx, dy); };
+  X.cell = cell;
   X.need = (sk, r) => [im('skin/bd_' + sk + '.webp'), im('skin/mk_' + sk + '.webp'), im(r === 'fan' ? FAN : IC[r]), im('skin/fx80.webp')];
   X.ready = (sk, r) => X.need(sk, r).every(okI);
   /* 휘두름 빛(원래 장면에 있던 것): 칸 번호 → fx80 그림 자리 */ const FX = {"11":0,"26":1,"27":2,"33":3,"34":4,"35":5,"41":6,"42":7,"47":8,"48":9,"56":10,"57":11,"58":12,"66":13,"67":14,"68":15,"69":16,"73":17,"74":18,"76":19,"77":20,"78":21,"79":22};
