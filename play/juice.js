@@ -6,7 +6,7 @@
   const T = W.THREE, MV = W.MV || (typeof window.MV !== 'undefined' ? window.MV : null); if (!T) return;
   const M = () => (typeof W.MV !== 'undefined' ? W.MV : {}), off = () => M().JU === 0 || W.__JU === 0, now = () => performance.now(), g_ = () => { try { return W.__G && W.__G(); } catch (e) { return null; } };
   const uW = { value: 0 }, KEY = 'pj'; let SCN = null, bgM = [], dim = 1, dimT = 1, blk = 0, whT = 0, zmT = 0, zmA = 0, zmL = 260, slow = 0, lastImp = -1e9, FXL = [], prevHp = new WeakMap(), bossO = null, bossSeen = new WeakSet(), nameT = 0;
-  const low = () => { try { return (W.DPRCAP || M().DPRCAP || 2) <= 1.25; } catch (e) { return false; } };
+  const low = () => { try { return (W.DPRCAP || M().DPRCAP || 2) <= 1.5; } catch (e) { return false; } };
 
   /* ── 하얗게 칠하는 장치를 요괴·인물 재질에 심는다 ── */
   /* 챗지피티 88점 "맞은 놈이 누군지 안 보인다" → 국이연·맞은 두령 100%, 동료 55%, 잡요괴 35%(사냥터 떼 처치는 요괴가 주인공이라 100%) */

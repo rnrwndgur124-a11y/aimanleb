@@ -2,7 +2,7 @@
    기 모으기 → 뻗어 나감 → 번쩍 → 산산조각 → 바닥 흔적 순서로 살아 움직인다. 조각은 앞뒤(깊이)로 퍼지고 요괴 앞·뒤에 나뉘어 그려진다.
    인물마다 조각 모양·색·움직임이 다르다. 피해·재사용 시간은 하나도 안 건드린다. 끄기 MV.SKFX = 0 */
 (() => {
-  const W = window, T = W.THREE; if (!T || W.__sf) return; const F = W.__sf = { n: 0 }; const MV = () => W.MV || {}, on = () => MV().SKFX !== 0 && !F.dead, low = () => { try { return (W.DPRCAP || MV().DPRCAP || 2) <= 1.25; } catch (e) { return false; } };
+  const W = window, T = W.THREE; if (!T || W.__sf) return; const F = W.__sf = { n: 0 }; const MV = () => W.MV || {}, on = () => MV().SKFX !== 0 && !F.dead, low = () => { try { return (W.DPRCAP || MV().DPRCAP || 2) <= 1.5; } catch (e) { return false; } };
   const MAX = 560, R = Math.random, TAU = 6.2832, rr = (a, b) => a + (b - a) * R(), cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, eo = t => 1 - (1 - t) ** 3;
   /* 모양 번호 */ const S = { shard: 0, chip: 1, petal: 2, leaf: 3, drop: 4, streak: 5, dot: 6, flame: 7, ring: 8, smoke: 9, bolt: 10, star: 11, feather: 12, coin: 13, arc: 14, stain: 15, rock: 16, ink: 17, note: 18, glow: 19, paper: 20, snow: 21, spear: 22, bubble: 23, geyser: 24 };
   const VS = 'attribute vec4 iP; attribute vec4 iS; attribute vec4 iC; attribute vec4 iE; varying vec2 u; varying vec4 vC; varying vec4 vS; varying vec4 vE; void main(){ u=uv; vC=iC; vS=iS; vE=iE; vec2 p=position.xy*iS.xy; float c=cos(iP.w),s=sin(iP.w); vec3 w=vec3(iP.x+p.x*c-p.y*s,iP.y+p.x*s+p.y*c,iP.z); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.0); }';
